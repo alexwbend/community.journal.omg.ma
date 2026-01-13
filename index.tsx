@@ -2,6 +2,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthenticationProvider } from "identity._.mathematikoi.agency";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router";
+import "./index.css";
+
+import ThemeProvider from "./services/theme";
 
 function Application() {
   return (
@@ -29,7 +32,9 @@ createRoot(document.getElementById("application")!).render(
   >
     <BrowserRouter>
       <QueryClientProvider client={client}>
-        <Application />
+        <ThemeProvider>
+          <Application />
+        </ThemeProvider>
       </QueryClientProvider>
     </BrowserRouter>
   </AuthenticationProvider>

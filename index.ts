@@ -8,6 +8,6 @@ api.use(express.json());
 
 // api.use("/resource", undefined);
 
-api.listen(import.meta.env.PORT, () => {
-  console.log(`api server running on port ${import.meta.env.PORT}`);
+api.listen(process.env.PORT, () => {
+  console.log(`api server running on port ${process.env.PORT}`);
 });

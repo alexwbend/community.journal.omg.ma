@@ -1,0 +1,67 @@
+import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button, Modal, Upload, message } from "antd";
+import type { UploadFile } from "antd";
+import { useState } from "react";
+
+async function uploadDocument(file: File): Promise<{ url: string }> {
+    const body = new FormData();
+    body.append("file", file);
+    const response = await fetch(new URL("/document", "http://localhost:3001"), { method: "POST", body });
+    if (!response.ok) throw new Error("Upload failed");
+    return response.json();
+}
+
+export default function Create() {
+    const [open, setOpen] = useState(false);
+    const [fileList, setFileList] = useState<UploadFile[]>([]);
+    const queryClient = useQueryClient();
+
+    const { mutate, isPending } = useMutation({
+        mutationFn: (file: File) => uploadDocument(file),
+        onSuccess: () => {
+            message.success("Document uploaded");
+            setFileList([]);
+            setOpen(false);
+            queryClient.invalidateQueries({ queryKey: ["documents"] });
+        },
+        onError: () => message.error("Upload failed"),
+    });
+
+    function handleOk() {
+        const raw = fileList[0]?.originFileObj;
+        if (raw) mutate(raw);
+    }
+
+    return (
+        <div>
+            <Modal
+                open={open}
+                onCancel={() => setOpen(false)}
+                title="create document"
+                centered
+                onOk={handleOk}
+                okText="upload"
+                confirmLoading={isPending}
+                okButtonProps={{ disabled: fileList.length === 0 }}
+            >
+                <Upload
+                    fileList={fileList}
+                    beforeUpload={() => false}
+                    onChange={({ fileList: next }) => setFileList(next.slice(-1))}
+                    maxCount={1}
+                >
+                    <Button icon={<UploadOutlined />}>select file</Button>
+                </Upload>
+            </Modal>
+            <Button
+                type="primary"
+                size="middle"
+                icon={<PlusOutlined />}
+                onClick={() => setOpen(true)}
+            >
+                create
+            </Button>
+        </div>
+    );
+}

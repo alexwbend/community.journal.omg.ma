@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "client"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Document {
+  identifier String @id @default(uuid())
+
+  url String
+
+  Historical Historical?
+}
+
+model Historical {
+  identifier String @id @default(uuid())
+
+  Document Document @relation(fields: [document], references: [identifier])
+  document String @unique
+}

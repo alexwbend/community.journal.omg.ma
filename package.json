@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --mode application.development",
-    "build": "vite build --mode application.production",
-    "preview": "vite preview --mode application.production",
-    "api": "bun --env-file=secrets/api.development.env --preload ./instrumentation.ts --hot index.ts"
+    "application:development": "vite --mode application.development",
+    "application:build": "vite build --mode application.production",
+    "api:development": "bun --env-file=secrets/api.development.env --preload ./instrumentation.ts --hot index.ts",
+    "api:build": "docker compose build api",
+    "build": "npm run application:build && npm run api:build"
   },
   "dependencies": {
     "@opentelemetry/instrumentation-express": "^0.72.0",

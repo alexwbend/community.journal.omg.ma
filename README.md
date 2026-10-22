@@ -20,6 +20,16 @@ npm run api   # API on the PORT of secrets/api.development.env
 The SPA reads the identity server, realm and client from `.env.application.development` (`npm run dev`)
 and `.env.application.production` (`npm run build`). Each project points them at its own realm.
 
+## Deploy
+
+`docker-compose.yml` builds both images on the host from the `Dockerfile`; no image is pushed.
+Set `x-context` to the project's host and the Traefik `Host(...)` rules to its domains, then:
+
+```bash
+ssh-add   # the build fetches integration.identity.mathematikoi.co over SSH
+docker --context <x-context> compose up -d --build
+```
+
 ## Start a project from it
 
 ```bash

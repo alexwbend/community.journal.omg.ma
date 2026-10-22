@@ -1,0 +1,52 @@
+# The host this stack runs on. A made-up context: set the project's own before deploying.
+x-context: change-me
+
+# application.boilerplates.mathematikoi.agency: SPA (nginx) and API (Bun). secrets/*.env are encrypted
+# with git-crypt, so run `git-crypt unlock` after cloning. The build fetches the private identity
+# package over SSH, so load a key with GitHub access first: `ssh-add`.
+# Start: docker --context <x-context> compose up -d --build   ·   Stop: docker --context <x-context> compose down
+name: application-boilerplates-mathematikoi-agency
+
+services:
+  web:
+    build:
+      context: .
+      target: web
+      ssh:
+        - default
+    container_name: application-boilerplates-mathematikoi-agency-web
+    restart: unless-stopped
+    networks:
+      - default
+      - proxy.mathematikoi.co
+    labels:
+      # TLS and the HTTP→HTTPS redirect are set on the websecure entrypoint of the proxy stack.
+      traefik.enable: "true"
+      traefik.docker.network: proxy.mathematikoi.co
+      traefik.http.routers.application-boilerplates-mathematikoi-agency.rule: Host(`application.boilerplates.mathematikoi.agency`)
+      traefik.http.routers.application-boilerplates-mathematikoi-agency.entrypoints: websecure
+      traefik.http.services.application-boilerplates-mathematikoi-agency.loadbalancer.server.port: "80"
+
+  api:
+    build:
+      context: .
+      target: api
+      ssh:
+        - default
+    container_name: application-boilerplates-mathematikoi-agency-api
+    restart: unless-stopped
+    env_file: secrets/api.env
+    networks:
+      - default
+      - proxy.mathematikoi.co
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: proxy.mathematikoi.co
+      traefik.http.routers.application-boilerplates-mathematikoi-agency-api.rule: Host(`api.application.boilerplates.mathematikoi.agency`)
+      traefik.http.routers.application-boilerplates-mathematikoi-agency-api.entrypoints: websecure
+      # Must match PORT in secrets/api.env.
+      traefik.http.services.application-boilerplates-mathematikoi-agency-api.loadbalancer.server.port: "3001"
+
+networks:
+  proxy.mathematikoi.co:
+    external: true

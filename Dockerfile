@@ -7,10 +7,11 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=ssh npm ci
 
-# SPA: static Vite build (.env.application.production) served by nginx.
+# SPA: static Vite build (.env.application.production) served by nginx (application:build only; `npm run build`
+# would also run api:build, which calls docker and cannot run inside the image).
 FROM dependencies AS build
 COPY . .
-RUN npm run build
+RUN npm run application:build
 
 FROM nginx:alpine AS web
 COPY nginx.conf /etc/nginx/conf.d/default.conf

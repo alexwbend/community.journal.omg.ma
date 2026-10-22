@@ -9,16 +9,16 @@ Starter for an SPA and its API.
 ## Run
 
 ```bash
-npm install   # fetches integration.identity.mathematikoi.co over SSH: load a key with GitHub access first
-npm run dev   # SPA on http://localhost:5173
-npm run api   # API on the PORT of secrets/api.development.env
+npm install                       # fetches integration.identity.mathematikoi.co over SSH: load a key with GitHub access first
+npm run application:development   # SPA on http://localhost:5173
+npm run api:development           # API on the PORT of secrets/api.development.env
 ```
 
 `secrets/*.env` are encrypted with git-crypt: run `git-crypt unlock` after cloning.
 `secrets/*.env.sample` lists the variables each one holds.
 
-The SPA reads the identity server, realm and client from `.env.application.development` (`npm run dev`)
-and `.env.application.production` (`npm run build`). Both point at `development.mathematikoi.agency`, the
+The SPA reads the identity server, realm and client from `.env.application.development` (`application:development`)
+and `.env.application.production` (`application:build`). Both point at `development.mathematikoi.agency`, the
 shared realm for development on https://identity.mathematikoi.co, and its public client `application`
 (any redirect URI). Each project points production at its own realm.
 

@@ -14,6 +14,9 @@ npm run dev   # SPA on http://localhost:5173
 npm run api   # API on the PORT of .env.api
 ```
 
+The SPA reads the identity server, realm and client from `.env.application.development` (`npm run dev`)
+and `.env.application.production` (`npm run build`). Each project points them at its own realm.
+
 ## Start a project from it
 
 ```bash

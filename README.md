@@ -18,7 +18,9 @@ npm run api   # API on the PORT of secrets/api.development.env
 `secrets/*.env.sample` lists the variables each one holds.
 
 The SPA reads the identity server, realm and client from `.env.application.development` (`npm run dev`)
-and `.env.application.production` (`npm run build`). Each project points them at its own realm.
+and `.env.application.production` (`npm run build`). Both point at `development.mathematikoi.agency`, the
+shared realm for development on https://identity.mathematikoi.co, and its public client `application`
+(any redirect URI). Each project points production at its own realm.
 
 ## Deploy
 

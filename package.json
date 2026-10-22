@@ -3,20 +3,23 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "api": "bun --env-file=.env.api --hot index.ts"
+    "dev": "vite --mode application.development",
+    "build": "vite build --mode application.production",
+    "preview": "vite preview --mode application.production",
+    "api": "bun --env-file=secrets/api.development.env --preload ./instrumentation.ts --hot index.ts"
   },
   "dependencies": {
+    "@opentelemetry/instrumentation-express": "^0.72.0",
+    "@opentelemetry/instrumentation-http": "^0.300.0",
+    "@opentelemetry/sdk-node": "^0.300.0",
     "@tanstack/react-query": "^5.90.12",
     "antd": "^6.1.1",
     "cors": "^2.8.5",
     "express": "^5.2.1",
+    "integration.identity.mathematikoi.co": "github:didmathematikoi/integration.identity.mathematikoi.co.git",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router": "^7.12.0",
-    "integration.identity.mathematikoi.co": "github:didmathematikoi/integration.identity.mathematikoi.co.git"
+    "react-router": "^7.12.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",

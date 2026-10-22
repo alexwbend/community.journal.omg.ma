@@ -11,8 +11,27 @@ Starter for an SPA and its API.
 ```bash
 npm install   # fetches integration.identity.mathematikoi.co over SSH: load a key with GitHub access first
 npm run dev   # SPA on http://localhost:5173
-npm run api   # API on the PORT of .env.api
+npm run api   # API on the PORT of secrets/api.development.env
 ```
+
+`secrets/*.env` are encrypted with git-crypt: run `git-crypt unlock` after cloning.
+`secrets/*.env.sample` lists the variables each one holds.
+
+The SPA reads the identity server, realm and client from `.env.application.development` (`npm run dev`)
+and `.env.application.production` (`npm run build`). Each project points them at its own realm.
+
+## Deploy
+
+`docker-compose.yml` builds both images on the host from the `Dockerfile`; no image is pushed.
+Set `x-context` to the project's host and the Traefik `Host(...)` rules to its domains, then:
+
+```bash
+ssh-add   # the build fetches integration.identity.mathematikoi.co over SSH
+docker --context <x-context> compose up -d --build
+```
+
+Container logs and the API's traces (`instrumentation.ts`) go to observability.mathematikoi.co.
+Put the project's HyperDX ingestion key in `OTEL_EXPORTER_OTLP_HEADERS` of `secrets/api.env`.
 
 ## Start a project from it
 

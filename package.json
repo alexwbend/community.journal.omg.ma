@@ -6,7 +6,7 @@
     "dev": "vite --mode application.development",
     "build": "vite build --mode application.production",
     "preview": "vite preview --mode application.production",
-    "api": "bun --env-file=.env.api --hot index.ts"
+    "api": "bun --env-file=secrets/api.development.env --hot index.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.12",

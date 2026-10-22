@@ -1,15 +1,27 @@
-# boilerplate
+# application.boilerplates.mathematikoi.agency
 
-To install dependencies:
+Starter for an SPA and its API.
+
+- `index.html`, `index.tsx`, `services/`: the SPA (React, Vite, antd), signed in through
+  `integration.identity.mathematikoi.co`.
+- `index.ts`: the API (Express, run with Bun).
+
+## Run
 
 ```bash
-bun install
+npm install   # fetches integration.identity.mathematikoi.co over SSH: load a key with GitHub access first
+npm run dev   # SPA on http://localhost:5173
+npm run api   # API on the PORT of .env.api
 ```
 
-To run:
+## Start a project from it
 
 ```bash
-bun run index.ts
+git clone git@github.com:didmathematikoi/application.boilerplates.mathematikoi.agency.git <project>
+cd <project>
+git remote rename origin starter
+git remote add origin <project repository>
 ```
 
-This project was created using `bun init` in bun v1.2.10. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+Before the first commit, replace every `application.boilerplates.mathematikoi.agency` with the
+project's name. Later changes to the starter are merged with `git fetch starter && git merge starter/main`.

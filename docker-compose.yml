@@ -16,10 +16,14 @@ services:
         - default
     container_name: application-boilerplates-mathematikoi-agency-web
     restart: unless-stopped
+    logging:
+      options:
+        labels: otel.service.name,com.docker.compose.service,com.docker.compose.project
     networks:
       - default
       - proxy.mathematikoi.co
     labels:
+      otel.service.name: application-boilerplates-mathematikoi-agency-web
       # TLS and the HTTP→HTTPS redirect are set on the websecure entrypoint of the proxy stack.
       traefik.enable: "true"
       traefik.docker.network: proxy.mathematikoi.co
@@ -36,10 +40,19 @@ services:
     container_name: application-boilerplates-mathematikoi-agency-api
     restart: unless-stopped
     env_file: secrets/api.env
+    environment:
+      # Traces from instrumentation.ts; the ingestion key (OTEL_EXPORTER_OTLP_HEADERS) is in secrets/api.env.
+      OTEL_SERVICE_NAME: application-boilerplates-mathematikoi-agency-api
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://clickstack:4318
+    logging:
+      options:
+        labels: otel.service.name,com.docker.compose.service,com.docker.compose.project
     networks:
       - default
       - proxy.mathematikoi.co
+      - observability.mathematikoi.co
     labels:
+      otel.service.name: application-boilerplates-mathematikoi-agency-api
       traefik.enable: "true"
       traefik.docker.network: proxy.mathematikoi.co
       traefik.http.routers.application-boilerplates-mathematikoi-agency-api.rule: Host(`api.application.boilerplates.mathematikoi.agency`)
@@ -49,4 +62,6 @@ services:
 
 networks:
   proxy.mathematikoi.co:
+    external: true
+  observability.mathematikoi.co:
     external: true

@@ -20,5 +20,5 @@ COPY --from=build /app/dist /usr/share/nginx/html
 FROM oven/bun:1-alpine AS api
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
-COPY package.json tsconfig.json index.ts ./
-CMD ["bun", "index.ts"]
+COPY package.json tsconfig.json instrumentation.ts index.ts ./
+CMD ["bun", "--preload", "./instrumentation.ts", "index.ts"]

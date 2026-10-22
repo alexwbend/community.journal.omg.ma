@@ -30,6 +30,9 @@ ssh-add   # the build fetches integration.identity.mathematikoi.co over SSH
 docker --context <x-context> compose up -d --build
 ```
 
+Container logs and the API's traces (`instrumentation.ts`) go to observability.mathematikoi.co.
+Put the project's HyperDX ingestion key in `OTEL_EXPORTER_OTLP_HEADERS` of `secrets/api.env`.
+
 ## Start a project from it
 
 ```bash

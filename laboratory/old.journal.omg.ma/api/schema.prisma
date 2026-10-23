@@ -1,0 +1,111 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Issue {
+  id        Int      @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  number String   @unique
+  date   DateTime
+  url    String
+
+  fragments Fragment[]
+  entities Json?
+
+  Fingerprint Fingerprint? @relation(fields: [fingerprint], references: [id])
+  fingerprint Int?
+
+  artifacts Artifact[]
+  Analysis  IssueAnalysis[]
+}
+
+model Fingerprint {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  value String @unique
+
+  Symbols Symbol[]
+
+  Issues Issue[]
+}
+
+model Symbol {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  value String
+
+  Fingerprint Fingerprint @relation(fields: [fingerprint], references: [id])
+  fingerprint Int
+
+  Analysis IssueAnalysis[]
+  Fragments Fragment[]
+
+  semantic String? // heading1, heading2, heading3, paragraph, list-item, code-block
+
+  @@unique([fingerprint, value])
+}
+
+model IssueAnalysis {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Issue   Issue @relation(fields: [issue], references: [id])
+  issue   Int
+
+  Symbol  Symbol @relation(fields: [symbol], references: [id])
+  symbol  Int
+
+  chars      Int
+  percentage Float
+
+  @@unique([issue, symbol])
+}
+
+model Artifact {
+  id        Int      @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Issue Issue @relation(fields: [issue], references: [id])
+  issue Int
+}
+
+model Fragment {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  text        String
+  baseFont    String
+
+  font        String
+  fontRef     String
+  fontSize    Float
+  x           Float
+  y           Float
+  charSpacing Float
+  wordSpacing Float
+
+  width      Float
+  height     Float
+  page       Int
+  pageHeight Float
+  color      String
+
+  Symbol   Symbol @relation(fields: [symbol], references: [id])
+  symbol   Int
+
+  Issue    Issue  @relation(fields: [issue], references: [id])
+  issue    Int
+}

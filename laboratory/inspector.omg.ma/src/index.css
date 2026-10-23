@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --bg0: #0c0e12;
+  --bg1: #11141a;
+  --bg2: #181c24;
+  --bg3: #1f2430;
+  --border: #272d3a;
+  --border2: #313849;
+  --text0: #cdd6f4;
+  --text1: #a6adc8;
+  --text2: #6c7086;
+  --accent: #89b4fa;
+  --green: #a6e3a1;
+  --yellow: #f9e2af;
+  --orange: #fab387;
+  --red: #f38ba8;
+  --teal: #94e2d5;
+  --pink: #f5c2e7;
+  --mauve: #cba6f7;
+  --sel: rgba(137, 180, 250, 0.15);
+  --sel-border: rgba(137, 180, 250, 0.6);
+  --highlight: rgba(249, 226, 175, 0.08);
+  --highlight-border: rgba(249, 226, 175, 0.5);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg0);
+  color: var(--text0);
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Monaco, monospace;
+}
+
+/* Syntax highlighting colors for operator display */
+.t-op {
+  color: var(--yellow);
+  font-weight: 500;
+}
+
+.t-num {
+  color: var(--accent);
+}
+
+.t-str {
+  color: var(--green);
+}
+
+.t-name {
+  color: var(--orange);
+}
+
+.t-kw {
+  color: var(--mauve);
+}
+
+.t-comment {
+  color: var(--text2);
+  font-style: italic;
+}
+
+.t-grp {
+  color: var(--teal);
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border);
+}
+
+/* Selection highlight */
+::selection {
+  background-color: var(--sel);
+  color: var(--text0);
+}

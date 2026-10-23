@@ -1,0 +1,28 @@
+{
+  "name": "hammurabi.napkin.solutions",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "application": "bun --env-file .env --hot application/index.html"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "@types/bun": "latest",
+    "@types/d3": "^7.4.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.12",
+    "antd": "^6.1.0",
+    "d3": "^7.9.0",
+    "pdfjs-dist": "^5.4.449",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-markdown": "^10.1.0",
+    "react-router": "^7.10.1"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "artifact",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "development": "bun --hot --serve annotator.html",
+    "build": "bun build annotator.tsx --outdir=dist"
+  },
+  "dependencies": {
+    "react": "^18",
+    "react-dom": "^18",
+    "pdfjs-dist": "^4.0.379"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^18",
+    "@types/react-dom": "^18"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

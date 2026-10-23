@@ -1,0 +1,1109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Inspector</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg0:     #0c0e12;
+    --bg1:     #11141a;
+    --bg2:     #181c24;
+    --bg3:     #1f2430;
+    --border:  #272d3a;
+    --border2: #313849;
+    --text0:   #cdd6f4;
+    --text1:   #a6adc8;
+    --text2:   #6c7086;
+    --accent:  #89b4fa;
+    --green:   #a6e3a1;
+    --yellow:  #f9e2af;
+    --orange:  #fab387;
+    --red:     #f38ba8;
+    --teal:    #94e2d5;
+    --pink:    #f5c2e7;
+    --mauve:   #cba6f7;
+    --sel:     rgba(137,180,250,0.15);
+    --sel-border: rgba(137,180,250,0.6);
+    --highlight: rgba(249,226,175,0.08);
+    --highlight-border: rgba(249,226,175,0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg0);
+    color: var(--text0);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: var(--bg1);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .logo span { color: var(--text2); font-weight: 300; }
+
+  .drop-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--bg2);
+    border: 1px dashed var(--border2);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-size: 12px;
+    color: var(--text2);
+    min-width: 0;
+  }
+  .drop-area:hover, .drop-area.over { border-color: var(--accent); background: rgba(137,180,250,0.05); color: var(--text1); }
+  .drop-area .icon { font-size: 15px; flex-shrink: 0; }
+  .drop-area .filename { truncate: ellipsis; white-space: nowrap; overflow: hidden; color: var(--text1); }
+  input[type=file] { display: none; }
+
+  .page-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text1);
+    flex-shrink: 0;
+  }
+  .page-controls button {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    color: var(--text1);
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background 0.1s, border-color 0.1s;
+  }
+  .page-controls button:hover:not(:disabled) { background: var(--bg3); border-color: var(--accent); color: var(--accent); }
+  .page-controls button:disabled { opacity: 0.3; cursor: default; }
+  .page-num { padding: 0 6px; }
+
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .zoom-controls select {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    color: var(--text1);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+  }
+
+  .tip {
+    font-size: 11px;
+    color: var(--text2);
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* ── CANVAS PANEL ── */
+  .canvas-panel {
+    flex: 1 1 60%;
+    min-width: 300px;
+    overflow: auto;
+    background: var(--bg0);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    display: inline-block;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.6);
+    cursor: crosshair;
+  }
+
+  #pdf-canvas {
+    display: block;
+    background: #fff;
+  }
+
+  #sel-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sel-rect {
+    position: absolute;
+    border: 1.5px solid var(--sel-border);
+    background: var(--sel);
+    pointer-events: none;
+  }
+
+  /* highlight boxes for hovered inspector ops */
+  .op-highlight {
+    position: absolute;
+    border: 1.5px solid var(--highlight-border);
+    background: var(--highlight);
+    pointer-events: none;
+    border-radius: 1px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 4px;
+    background: var(--border);
+    cursor: col-resize;
+    flex-shrink: 0;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .divider:hover, .divider.dragging { background: var(--accent); }
+  .divider::after {
+    content: '';
+    position: absolute;
+    inset: 0 -4px;
+  }
+
+  /* ── INSPECTOR PANEL ── */
+  .inspector {
+    flex: 0 0 420px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg1);
+    border-left: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .inspector-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .inspector-title {
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 10px;
+  }
+
+  .op-count {
+    margin-left: auto;
+    background: var(--bg3);
+    color: var(--accent);
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-size: 10px;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .filter-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .filter-btn:hover { border-color: var(--text2); color: var(--text1); }
+  .filter-btn.active { background: var(--bg3); border-color: var(--accent); color: var(--accent); }
+
+  #op-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.65;
+  }
+
+  #op-list::-webkit-scrollbar { width: 6px; }
+  #op-list::-webkit-scrollbar-track { background: transparent; }
+  #op-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  .op-group {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2px;
+  }
+
+  .op-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    padding: 2px 10px;
+    cursor: pointer;
+    transition: background 0.08s;
+    position: relative;
+  }
+  .op-row:hover { background: var(--bg2); }
+  .op-row.in-sel { background: rgba(137,180,250,0.06); }
+  .op-row.in-sel::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--accent);
+  }
+  .op-row.hovered { background: var(--bg3); }
+
+  .op-idx {
+    color: var(--text2);
+    min-width: 36px;
+    text-align: right;
+    padding-right: 10px;
+    font-size: 10px;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .op-code {
+    flex: 1;
+    min-width: 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .op-desc {
+    color: var(--text2);
+    font-size: 10px;
+    padding-left: 8px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* syntax colors */
+  .t-op     { color: var(--yellow); font-weight: 500; }
+  .t-num    { color: var(--accent); }
+  .t-str    { color: var(--green); }
+  .t-name   { color: var(--orange); }
+  .t-kw     { color: var(--mauve); }
+  .t-comment{ color: var(--text2); font-style: italic; }
+  .t-grp    { color: var(--teal); }
+
+  /* empty / loading states */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 10px;
+    color: var(--text2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .empty-icon { font-size: 36px; opacity: 0.4; }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 12px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text2);
+    flex-shrink: 0;
+    background: var(--bg0);
+  }
+  .status-bar span { color: var(--text1); }
+
+  /* Loading bar */
+  #loading {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--mauve));
+    animation: loading-bar 1.2s infinite;
+    z-index: 100;
+  }
+  @keyframes loading-bar {
+    0%   { transform: scaleX(0); transform-origin: left; }
+    50%  { transform: scaleX(0.7); transform-origin: left; }
+    100% { transform: scaleX(1); transform-origin: left; opacity: 0; }
+  }
+
+  /* Construct-path sub-rows */
+  .op-sub {
+    padding-left: 48px;
+    background: rgba(0,0,0,0.15);
+    font-size: 10.5px;
+    color: var(--text1);
+  }
+  .op-sub .op-idx { color: transparent; }
+
+  /* Bbox badge */
+  .op-bbox {
+    font-size: 9px;
+    color: var(--text2);
+    padding: 1px 5px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    margin-left: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div id="loading"></div>
+
+<header>
+  <div class="logo">PDF<span>/</span>inspector</div>
+
+  <div class="drop-area" id="drop-area" onclick="document.getElementById('file-input').click()">
+    <span class="icon">📄</span>
+    <span id="drop-label">Drop a PDF here or click to open</span>
+    <span class="filename" id="file-name"></span>
+  </div>
+  <input type="file" id="file-input" accept=".pdf">
+
+  <div class="page-controls">
+    <button id="btn-prev" disabled>‹</button>
+    <span class="page-num"><span id="cur-page">–</span> / <span id="total-pages">–</span></span>
+    <button id="btn-next" disabled>›</button>
+  </div>
+
+  <div class="zoom-controls">
+    <select id="zoom-sel">
+      <option value="0.5">50%</option>
+      <option value="0.75">75%</option>
+      <option value="1" selected>100%</option>
+      <option value="1.25">125%</option>
+      <option value="1.5">150%</option>
+      <option value="2">200%</option>
+    </select>
+  </div>
+
+  <span class="tip">drag to select</span>
+</header>
+
+<div class="main">
+  <div class="canvas-panel" id="canvas-panel">
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="pdf-canvas"></canvas>
+      <div id="sel-overlay"></div>
+    </div>
+    <div class="empty-state" id="canvas-empty">
+      <div class="empty-icon">⬡</div>
+      <div>Open a PDF to begin</div>
+    </div>
+  </div>
+
+  <div class="divider" id="divider"></div>
+
+  <div class="inspector" id="inspector">
+    <div class="inspector-header">
+      <span class="inspector-title">Content Stream</span>
+      <span class="op-count" id="op-count">–</span>
+    </div>
+    <div class="filter-bar" id="filter-bar" style="display:none">
+      <button class="filter-btn active" data-filter="sel">Selection</button>
+      <button class="filter-btn" data-filter="all">All ops</button>
+    </div>
+    <div id="op-list">
+      <div class="empty-state">
+        <div class="empty-icon">⬡</div>
+        <div>Load a PDF, then drag to<br>select a region</div>
+      </div>
+    </div>
+    <div class="status-bar" id="status-bar">
+      <span id="status-cursor">x: – y: –</span>
+      <span id="status-sel">no selection</span>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ── PDF.js setup ──────────────────────────────────────────────────────────────
+const pdfjsLib = window['pdfjs-dist/build/pdf'];
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let pdfDoc = null, currentPage = 1, scale = 1;
+let viewport = null, analyzedOps = [];
+let selection = null; // {x1,y1,x2,y2} canvas px
+let selStart = null, isSelecting = false;
+let filterMode = 'sel'; // 'sel' | 'all'
+let hoveredOpIdx = -1;
+
+const OPS = pdfjsLib.OPS;
+
+// ── Matrix math ───────────────────────────────────────────────────────────────
+const idMat = () => [1,0,0,1,0,0];
+
+function mulMat(m1, m2) {
+  const [a1,b1,c1,d1,e1,f1] = m1, [a2,b2,c2,d2,e2,f2] = m2;
+  return [
+    a1*a2+b1*c2, a1*b2+b1*d2,
+    c1*a2+d1*c2, c1*b2+d1*d2,
+    e1*a2+f1*c2+e2, e1*b2+f1*d2+f2
+  ];
+}
+function tPt(m, x, y) { return [m[0]*x+m[2]*y+m[4], m[1]*x+m[3]*y+m[5]]; }
+function ptsBBox(pts) {
+  if (!pts.length) return null;
+  let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
+  for (const [x,y] of pts) {
+    if (x<x1) x1=x; if (y<y1) y1=y;
+    if (x>x2) x2=x; if (y>y2) y2=y;
+  }
+  return [x1,y1,x2,y2];
+}
+function bboxIntersects(a, b) {
+  return a && b && a[0]<b[2] && a[2]>b[0] && a[1]<b[3] && a[3]>b[1];
+}
+function canvasToView(bbox) {
+  // Convert a canvas-space bbox [x1,y1,x2,y2] using viewport (already in canvas space)
+  return bbox;
+}
+function pdfBBoxToCanvas(x1, y1, x2, y2, vp) {
+  const pts = [
+    vp.convertToViewportPoint(x1,y1),
+    vp.convertToViewportPoint(x2,y1),
+    vp.convertToViewportPoint(x2,y2),
+    vp.convertToViewportPoint(x1,y2),
+  ];
+  const xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+
+// ── Formatting helpers ────────────────────────────────────────────────────────
+const N = v => {
+  if (typeof v !== 'number') return String(v);
+  const s = parseFloat(v.toFixed(4)).toString();
+  return s;
+};
+
+function decodeBytes(bytes) {
+  if (!bytes) return '';
+  if (typeof bytes === 'string') return bytes;
+  const arr = bytes instanceof Uint8Array ? bytes : Array.from(bytes);
+  return arr.map(b => b>=32&&b<127 ? String.fromCharCode(b) : `\\x${b.toString(16).padStart(2,'0')}`).join('');
+}
+
+function formatTJ(arr) {
+  if (!arr) return '[] TJ';
+  const parts = arr.map(v => {
+    if (typeof v === 'number') return N(v);
+    return `(${decodeBytes(v)})`;
+  });
+  return `[${parts.join(' ')}] TJ`;
+}
+
+// ── Operator metadata ─────────────────────────────────────────────────────────
+// Maps OPS code → {pdf operator string, description, format fn → HTML string}
+function h(cls, txt) { return `<span class="${cls}">${escHtml(txt)}</span>`; }
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function fmtArgs(args) {
+  return args.map(v => {
+    if (typeof v === 'number') return h('t-num', N(v));
+    if (typeof v === 'string') return h('t-name', '/'+v);
+    if (v instanceof Uint8Array || Array.isArray(v)) return h('t-str', '('+decodeBytes(v)+')');
+    return h('t-comment', String(v));
+  }).join(' ');
+}
+
+const OPS_META = {
+  2:  { pdf:'w',   cat:'gs',   desc:'Set line width',          fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','w')}` },
+  3:  { pdf:'J',   cat:'gs',   desc:'Set line cap',            fmt:a=>`${h('t-num',a[0])} ${h('t-op','J')}` },
+  4:  { pdf:'j',   cat:'gs',   desc:'Set line join',           fmt:a=>`${h('t-num',a[0])} ${h('t-op','j')}` },
+  5:  { pdf:'M',   cat:'gs',   desc:'Set miter limit',         fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','M')}` },
+  6:  { pdf:'d',   cat:'gs',   desc:'Set dash pattern',        fmt:a=>`[${(a[0]||[]).map(v=>h('t-num',N(v))).join(' ')}] ${h('t-num',N(a[1]))} ${h('t-op','d')}` },
+  7:  { pdf:'ri',  cat:'gs',   desc:'Set rendering intent',    fmt:a=>`${h('t-name','/'+a[0])} ${h('t-op','ri')}` },
+  9:  { pdf:'gs',  cat:'gs',   desc:'Set ext graphics state',  fmt:a=>`${h('t-name','/'+a[0])} ${h('t-op','gs')}` },
+  10: { pdf:'q',   cat:'gs',   desc:'Save graphics state',     fmt:()=>h('t-kw','q') },
+  11: { pdf:'Q',   cat:'gs',   desc:'Restore graphics state',  fmt:()=>h('t-kw','Q') },
+  12: { pdf:'cm',  cat:'gs',   desc:'Concat matrix',           fmt:a=>`${a.slice(0,6).map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','cm')}` },
+  13: { pdf:'m',   cat:'path', desc:'Move to',                 fmt:a=>`${h('t-num',N(a[0]))} ${h('t-num',N(a[1]))} ${h('t-op','m')}` },
+  14: { pdf:'l',   cat:'path', desc:'Line to',                 fmt:a=>`${h('t-num',N(a[0]))} ${h('t-num',N(a[1]))} ${h('t-op','l')}` },
+  15: { pdf:'c',   cat:'path', desc:'Bézier curve to',         fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','c')}` },
+  16: { pdf:'v',   cat:'path', desc:'Bézier curve (v)',        fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','v')}` },
+  17: { pdf:'y',   cat:'path', desc:'Bézier curve (y)',        fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','y')}` },
+  18: { pdf:'h',   cat:'path', desc:'Close path',              fmt:()=>h('t-op','h') },
+  19: { pdf:'re',  cat:'path', desc:'Rectangle',               fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','re')}` },
+  20: { pdf:'S',   cat:'paint',desc:'Stroke path',             fmt:()=>h('t-op','S') },
+  21: { pdf:'s',   cat:'paint',desc:'Close & stroke',          fmt:()=>h('t-op','s') },
+  22: { pdf:'f',   cat:'paint',desc:'Fill (nonzero)',          fmt:()=>h('t-op','f') },
+  23: { pdf:'f*',  cat:'paint',desc:'Fill (even-odd)',         fmt:()=>h('t-op','f*') },
+  24: { pdf:'B',   cat:'paint',desc:'Fill & stroke',           fmt:()=>h('t-op','B') },
+  25: { pdf:'B*',  cat:'paint',desc:'Fill & stroke (EO)',      fmt:()=>h('t-op','B*') },
+  26: { pdf:'b',   cat:'paint',desc:'Close, fill & stroke',    fmt:()=>h('t-op','b') },
+  27: { pdf:'b*',  cat:'paint',desc:'Close, fill, stroke (EO)',fmt:()=>h('t-op','b*') },
+  28: { pdf:'n',   cat:'paint',desc:'End path (no paint)',     fmt:()=>h('t-op','n') },
+  29: { pdf:'W',   cat:'clip', desc:'Clip (nonzero)',          fmt:()=>h('t-kw','W') },
+  30: { pdf:'W*',  cat:'clip', desc:'Clip (even-odd)',         fmt:()=>h('t-kw','W*') },
+  31: { pdf:'BT',  cat:'text', desc:'Begin text',             fmt:()=>h('t-grp','BT') },
+  32: { pdf:'ET',  cat:'text', desc:'End text',               fmt:()=>h('t-grp','ET') },
+  33: { pdf:'Tc',  cat:'text', desc:'Char spacing',           fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','Tc')}` },
+  34: { pdf:'Tw',  cat:'text', desc:'Word spacing',           fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','Tw')}` },
+  35: { pdf:'Tz',  cat:'text', desc:'Horizontal scaling',     fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','Tz')}` },
+  36: { pdf:'TL',  cat:'text', desc:'Text leading',           fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','TL')}` },
+  37: { pdf:'Tf',  cat:'text', desc:'Set font',               fmt:a=>`${h('t-name','/'+a[0])} ${h('t-num',N(a[1]))} ${h('t-op','Tf')}` },
+  38: { pdf:'Tr',  cat:'text', desc:'Text render mode',       fmt:a=>`${h('t-num',a[0])} ${h('t-op','Tr')}` },
+  39: { pdf:'Ts',  cat:'text', desc:'Text rise',              fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','Ts')}` },
+  40: { pdf:'Td',  cat:'text', desc:'Move text pos',          fmt:a=>`${h('t-num',N(a[0]))} ${h('t-num',N(a[1]))} ${h('t-op','Td')}` },
+  41: { pdf:'TD',  cat:'text', desc:'Move text + set leading',fmt:a=>`${h('t-num',N(a[0]))} ${h('t-num',N(a[1]))} ${h('t-op','TD')}` },
+  42: { pdf:'Tm',  cat:'text', desc:'Set text matrix',        fmt:a=>`${a.slice(0,6).map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','Tm')}` },
+  43: { pdf:'T*',  cat:'text', desc:'Next text line',         fmt:()=>h('t-op','T*') },
+  44: { pdf:'Tj',  cat:'text', desc:'Show text',              fmt:a=>`${h('t-str','('+decodeBytes(a[0])+')')} ${h('t-op','Tj')}` },
+  45: { pdf:'TJ',  cat:'text', desc:'Show text (kerned)',     fmt:a=>`<span class="t-str">[${(a[0]||[]).map(v=>typeof v==='number'?h('t-num',N(v)):h('t-str','('+decodeBytes(v)+')')).join(' ')}]</span> ${h('t-op','TJ')}` },
+  46: { pdf:"'",   cat:'text', desc:'Next line show text',    fmt:a=>`${h('t-str','('+decodeBytes(a[0])+')')} ${h('t-op',"'")}` },
+  47: { pdf:'"',   cat:'text', desc:'Set spacing & show text',fmt:a=>`${h('t-num',N(a[0]))} ${h('t-num',N(a[1]))} ${h('t-str','('+decodeBytes(a[2])+')')} ${h('t-op','"')}` },
+  50: { pdf:'CS',  cat:'color',desc:'Stroke color space',     fmt:a=>`${h('t-name','/'+a[0])} ${h('t-op','CS')}` },
+  51: { pdf:'cs',  cat:'color',desc:'Fill color space',       fmt:a=>`${h('t-name','/'+a[0])} ${h('t-op','cs')}` },
+  52: { pdf:'SC',  cat:'color',desc:'Set stroke color',       fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','SC')}` },
+  53: { pdf:'SCN', cat:'color',desc:'Set stroke color (N)',   fmt:a=>`${a.map(v=>typeof v==='string'?h('t-name','/'+v):h('t-num',N(v))).join(' ')} ${h('t-op','SCN')}` },
+  54: { pdf:'sc',  cat:'color',desc:'Set fill color',         fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','sc')}` },
+  55: { pdf:'scn', cat:'color',desc:'Set fill color (N)',     fmt:a=>`${a.map(v=>typeof v==='string'?h('t-name','/'+v):h('t-num',N(v))).join(' ')} ${h('t-op','scn')}` },
+  56: { pdf:'G',   cat:'color',desc:'Stroke gray',            fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','G')}` },
+  57: { pdf:'g',   cat:'color',desc:'Fill gray',              fmt:a=>`${h('t-num',N(a[0]))} ${h('t-op','g')}` },
+  58: { pdf:'RG',  cat:'color',desc:'Stroke RGB',             fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','RG')}` },
+  59: { pdf:'rg',  cat:'color',desc:'Fill RGB',               fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','rg')}` },
+  60: { pdf:'K',   cat:'color',desc:'Stroke CMYK',            fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','K')}` },
+  61: { pdf:'k',   cat:'color',desc:'Fill CMYK',              fmt:a=>`${a.map(v=>h('t-num',N(v))).join(' ')} ${h('t-op','k')}` },
+  62: { pdf:'sh',  cat:'color',desc:'Shading fill',           fmt:a=>`${h('t-name','/'+a[0])} ${h('t-op','sh')}` },
+  66: { pdf:'Do',  cat:'xobj', desc:'Invoke XObject',         fmt:a=>`${h('t-name','/'+(a[0]||'?'))} ${h('t-op','Do')}` },
+  69: { pdf:'BMC', cat:'mc',   desc:'Begin marked content',   fmt:a=>`${h('t-name','/'+a[0])} ${h('t-kw','BMC')}` },
+  70: { pdf:'BDC', cat:'mc',   desc:'Begin marked content',   fmt:a=>`${h('t-name','/'+a[0])} ${h('t-kw','BDC')}` },
+  71: { pdf:'EMC', cat:'mc',   desc:'End marked content',     fmt:()=>h('t-kw','EMC') },
+  72: { pdf:'BX',  cat:'mc',   desc:'Begin compatibility',    fmt:()=>h('t-kw','BX') },
+  73: { pdf:'EX',  cat:'mc',   desc:'End compatibility',      fmt:()=>h('t-kw','EX') },
+  74: { pdf:'Do',  cat:'xobj', desc:'Begin form XObject',     fmt:a=>`${h('t-grp','% begin XObject')} ${a[0]?h('t-name','/'+a[0]):''}` },
+  75: { pdf:'',    cat:'xobj', desc:'End form XObject',       fmt:()=>h('t-grp','% end XObject') },
+  82: { pdf:'Do',  cat:'xobj', desc:'Paint JPEG image',       fmt:a=>`${h('t-name','/'+(a[0]||'?'))} ${h('t-op','Do')} ${h('t-comment','% JPEG')}` },
+  83: { pdf:'Do',  cat:'xobj', desc:'Paint image mask',       fmt:a=>`${h('t-name','/'+(a[0]||'?'))} ${h('t-op','Do')} ${h('t-comment','% mask')}` },
+  85: { pdf:'Do',  cat:'xobj', desc:'Paint image',            fmt:a=>`${h('t-name','/'+(a[0]||'?'))} ${h('t-op','Do')} ${h('t-comment','% image')}` },
+  86: { pdf:'',    cat:'xobj', desc:'Inline image',           fmt:()=>h('t-comment','% inline image') },
+  91: { pdf:'',    cat:'path', desc:'Path operations',        fmt:a=>formatConstructPath(a) },
+};
+
+function formatConstructPath(args) {
+  if (!args || !args[0]) return h('t-comment','% path');
+  const ops = args[0], coords = args[1] || [];
+  const parts = []; let ci = 0;
+  for (const op of ops) {
+    if      (op===OPS.moveTo)    { parts.push(`${h('t-num',N(coords[ci]))} ${h('t-num',N(coords[ci+1]))} ${h('t-op','m')}`); ci+=2; }
+    else if (op===OPS.lineTo)    { parts.push(`${h('t-num',N(coords[ci]))} ${h('t-num',N(coords[ci+1]))} ${h('t-op','l')}`); ci+=2; }
+    else if (op===OPS.curveTo)   { parts.push(`${[0,1,2,3,4,5].map(j=>h('t-num',N(coords[ci+j]))).join(' ')} ${h('t-op','c')}`); ci+=6; }
+    else if (op===OPS.curveTo2)  { parts.push(`${[0,1,2,3].map(j=>h('t-num',N(coords[ci+j]))).join(' ')} ${h('t-op','v')}`); ci+=4; }
+    else if (op===OPS.curveTo3)  { parts.push(`${[0,1,2,3].map(j=>h('t-num',N(coords[ci+j]))).join(' ')} ${h('t-op','y')}`); ci+=4; }
+    else if (op===OPS.closePath) { parts.push(h('t-op','h')); }
+    else if (op===OPS.rectangle) { parts.push(`${[0,1,2,3].map(j=>h('t-num',N(coords[ci+j]))).join(' ')} ${h('t-op','re')}`); ci+=4; }
+  }
+  return parts.join('<br>');
+}
+
+// ── Graphics state simulator → operator bboxes ────────────────────────────────
+function analyzeOperators(fnArray, argsArray, vp) {
+  const results = [];
+  const gstack = [];
+  let ctm = idMat();
+  let textMat = idMat(), textLineMat = idMat();
+  let fontSize = 12, fontName = null;
+  let pathPts = [], pathStart = null;
+  let inText = false;
+
+  function pdfBBox(x1,y1,x2,y2) {
+    return pdfBBoxToCanvas(x1,y1,x2,y2,vp);
+  }
+  function pdfPtsBBox(pts) {
+    const bb = ptsBBox(pts); if (!bb) return null;
+    return pdfBBox(bb[0],bb[1],bb[2],bb[3]);
+  }
+
+  for (let i = 0; i < fnArray.length; i++) {
+    const fn = fnArray[i], args = argsArray[i];
+    let bbox = null;
+
+    switch (fn) {
+      case OPS.save:
+        gstack.push({ctm:[...ctm],textMat:[...textMat],textLineMat:[...textLineMat],fontSize,fontName});
+        break;
+      case OPS.restore:
+        if (gstack.length) { const s=gstack.pop(); ctm=s.ctm; textMat=s.textMat; textLineMat=s.textLineMat; fontSize=s.fontSize; fontName=s.fontName; }
+        break;
+      case OPS.transform:
+        ctm = mulMat(ctm, args);
+        break;
+
+      case OPS.moveTo: {
+        const pt = tPt(ctm, args[0], args[1]);
+        pathStart = pt; pathPts = [pt];
+        break;
+      }
+      case OPS.lineTo: {
+        pathPts.push(tPt(ctm, args[0], args[1]));
+        break;
+      }
+      case OPS.curveTo: {
+        pathPts.push(tPt(ctm,args[0],args[1]), tPt(ctm,args[2],args[3]), tPt(ctm,args[4],args[5]));
+        break;
+      }
+      case OPS.curveTo2: {
+        pathPts.push(tPt(ctm,args[0],args[1]), tPt(ctm,args[2],args[3]));
+        break;
+      }
+      case OPS.curveTo3: {
+        pathPts.push(tPt(ctm,args[0],args[1]), tPt(ctm,args[2],args[3]));
+        break;
+      }
+      case OPS.rectangle: {
+        const [rx,ry,rw,rh] = args;
+        const corners = [tPt(ctm,rx,ry),tPt(ctm,rx+rw,ry),tPt(ctm,rx+rw,ry+rh),tPt(ctm,rx,ry+rh)];
+        pathPts = corners; pathStart = corners[0];
+        bbox = pdfPtsBBox(corners);
+        break;
+      }
+      case OPS.closePath:
+        if (pathStart) pathPts.push(pathStart);
+        break;
+      case OPS.stroke: case OPS.closeStroke:
+      case OPS.fill: case OPS.eoFill:
+      case OPS.fillStroke: case OPS.eoFillStroke:
+      case OPS.closeFillStroke: case OPS.closeEoFillStroke:
+        if (pathPts.length) bbox = pdfPtsBBox(pathPts);
+        pathPts = []; pathStart = null;
+        break;
+      case OPS.endPath:
+        pathPts = []; pathStart = null;
+        break;
+
+      case OPS.constructPath: {
+        const [pops, coords] = args;
+        let ci = 0; pathPts = []; pathStart = null;
+        if (pops) for (const pop of pops) {
+          if      (pop===OPS.moveTo)    { const pt=tPt(ctm,coords[ci],coords[ci+1]); pathStart=pt; pathPts.push(pt); ci+=2; }
+          else if (pop===OPS.lineTo)    { pathPts.push(tPt(ctm,coords[ci],coords[ci+1])); ci+=2; }
+          else if (pop===OPS.curveTo)   { pathPts.push(tPt(ctm,coords[ci],coords[ci+1]),tPt(ctm,coords[ci+2],coords[ci+3]),tPt(ctm,coords[ci+4],coords[ci+5])); ci+=6; }
+          else if (pop===OPS.curveTo2)  { pathPts.push(tPt(ctm,coords[ci],coords[ci+1]),tPt(ctm,coords[ci+2],coords[ci+3])); ci+=4; }
+          else if (pop===OPS.curveTo3)  { pathPts.push(tPt(ctm,coords[ci],coords[ci+1]),tPt(ctm,coords[ci+2],coords[ci+3])); ci+=4; }
+          else if (pop===OPS.rectangle) { const [rx,ry,rw,rh]=[coords[ci],coords[ci+1],coords[ci+2],coords[ci+3]]; pathPts.push(tPt(ctm,rx,ry),tPt(ctm,rx+rw,ry),tPt(ctm,rx+rw,ry+rh),tPt(ctm,rx,ry+rh)); ci+=4; }
+          else if (pop===OPS.closePath) { if (pathStart) pathPts.push(pathStart); }
+        }
+        if (pathPts.length) bbox = pdfPtsBBox(pathPts);
+        break;
+      }
+
+      case OPS.beginText:
+        inText = true;
+        textMat = idMat(); textLineMat = idMat();
+        break;
+      case OPS.endText:
+        inText = false; break;
+      case OPS.setFont:
+        fontName = args[0]; fontSize = args[1]; break;
+      case OPS.setTextMatrix:
+        textMat = [...args]; textLineMat = [...args]; break;
+      case OPS.moveText: {
+        const [tx,ty] = args;
+        textLineMat = mulMat([1,0,0,1,tx,ty], textLineMat);
+        textMat = [...textLineMat]; break;
+      }
+      case OPS.setLeadingMoveText: {
+        const [tx,ty] = args;
+        textLineMat = mulMat([1,0,0,1,tx,ty], textLineMat);
+        textMat = [...textLineMat]; break;
+      }
+      case OPS.nextLine:
+        textMat = [...textLineMat]; break;
+
+      case OPS.showText: case OPS.showSpacedText:
+      case OPS.nextLineShowText: case OPS.nextLineSetSpacingShowText: {
+        // Text origin in page space
+        const [ox, oy] = tPt(ctm, textMat[4], textMat[5]);
+        // Approximate font height in page space
+        const fh = Math.abs(fontSize * textMat[3]) * Math.sqrt(ctm[0]*ctm[0]+ctm[1]*ctm[1]);
+        // Rough width
+        let chars = 8;
+        if (fn === OPS.showText && args[0]) chars = (args[0] instanceof Uint8Array ? args[0].length : String(args[0]).length) || 8;
+        if (fn === OPS.showSpacedText && args[0]) chars = args[0].reduce((s,v)=> s + (typeof v!=='number' ? (v instanceof Uint8Array?v.length:String(v).length) : 0), 0) || 8;
+        const fw = fh * 0.55 * chars;
+        // canvas bbox: note y flips in PDF→canvas
+        const pts = [tPt(ctm,textMat[4],textMat[5])];
+        const canvasPt = vp.convertToViewportPoint(pts[0][0], pts[0][1]);
+        bbox = [canvasPt[0]-1, canvasPt[1]-fh, canvasPt[0]+fw, canvasPt[1]+4];
+        break;
+      }
+
+      // Images: placed in a 1x1 user-space unit box scaled by CTM
+      case OPS.paintImageXObject:
+      case OPS.paintJpegXObject:
+      case OPS.paintImageXObjectRepeat:
+      case OPS.paintImageMaskXObject:
+      case OPS.paintSolidColorImageMask:
+      case 86: { // paintInlineImageXObject
+        const corners = [tPt(ctm,0,0),tPt(ctm,1,0),tPt(ctm,1,1),tPt(ctm,0,1)];
+        bbox = pdfPtsBBox(corners);
+        break;
+      }
+    }
+
+    results.push({ fn, args, bbox, index: i });
+  }
+  return results;
+}
+
+// ── PDF rendering ─────────────────────────────────────────────────────────────
+const canvas = document.getElementById('pdf-canvas');
+const ctx = canvas.getContext('2d');
+
+async function renderPage(pageNum) {
+  if (!pdfDoc) return;
+  document.getElementById('loading').style.display = 'block';
+  try {
+    const page = await pdfDoc.getPage(pageNum);
+    const vp = page.getViewport({ scale });
+    viewport = vp;
+    canvas.width  = vp.width;
+    canvas.height = vp.height;
+    document.getElementById('canvas-empty').style.display = 'none';
+    canvas.style.display = 'block';
+    document.getElementById('sel-overlay').style.display = 'block';
+    document.getElementById('canvas-wrap').style.display = 'inline-block';
+
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+    // Analyze operators
+    const opList = await page.getOperatorList();
+    analyzedOps = analyzeOperators(opList.fnArray, opList.argsArray, vp);
+
+    document.getElementById('op-count').textContent = analyzedOps.length + ' ops';
+    document.getElementById('filter-bar').style.display = 'flex';
+    document.getElementById('cur-page').textContent = pageNum;
+    document.getElementById('total-pages').textContent = pdfDoc.numPages;
+    document.getElementById('btn-prev').disabled = pageNum <= 1;
+    document.getElementById('btn-next').disabled = pageNum >= pdfDoc.numPages;
+
+    selection = null;
+    renderSelOverlay();
+    renderInspector();
+  } finally {
+    document.getElementById('loading').style.display = 'none';
+  }
+}
+
+async function loadPdf(data) {
+  document.getElementById('loading').style.display = 'block';
+  try {
+    pdfDoc = await pdfjsLib.getDocument({ data }).promise;
+    currentPage = 1;
+    await renderPage(1);
+  } catch(e) {
+    alert('Failed to load PDF: ' + e.message);
+    document.getElementById('loading').style.display = 'none';
+  }
+}
+
+// ── Selection ─────────────────────────────────────────────────────────────────
+const selOverlay = document.getElementById('sel-overlay');
+
+function renderSelOverlay() {
+  // Remove old sel rect and highlights
+  selOverlay.querySelectorAll('.sel-rect, .op-highlight').forEach(el => el.remove());
+
+  if (selection) {
+    const [x1,y1,x2,y2] = [
+      Math.min(selection.x1, selection.x2),
+      Math.min(selection.y1, selection.y2),
+      Math.max(selection.x1, selection.x2),
+      Math.max(selection.y1, selection.y2)
+    ];
+    const div = document.createElement('div');
+    div.className = 'sel-rect';
+    div.style.cssText = `left:${x1}px;top:${y1}px;width:${x2-x1}px;height:${y2-y1}px`;
+    selOverlay.appendChild(div);
+  }
+
+  // Highlight hovered op
+  if (hoveredOpIdx >= 0 && analyzedOps[hoveredOpIdx]) {
+    const op = analyzedOps[hoveredOpIdx];
+    if (op.bbox) {
+      const [bx1,by1,bx2,by2] = op.bbox;
+      const div = document.createElement('div');
+      div.className = 'op-highlight';
+      div.style.cssText = `left:${bx1}px;top:${by1}px;width:${bx2-bx1}px;height:${by2-by1}px`;
+      selOverlay.appendChild(div);
+    }
+  }
+}
+
+// ── Inspector rendering ───────────────────────────────────────────────────────
+function getSelBBox() {
+  if (!selection) return null;
+  return [
+    Math.min(selection.x1, selection.x2), Math.min(selection.y1, selection.y2),
+    Math.max(selection.x1, selection.x2), Math.max(selection.y1, selection.y2)
+  ];
+}
+
+function renderInspector() {
+  const list = document.getElementById('op-list');
+  if (!analyzedOps.length) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">⬡</div><div>No operators found</div></div>';
+    return;
+  }
+
+  const selBBox = getSelBBox();
+  let ops = analyzedOps;
+
+  if (filterMode === 'sel') {
+    if (!selBBox) {
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">⊡</div><div>Drag to select a region<br>on the PDF canvas</div></div>';
+      return;
+    }
+    ops = analyzedOps.filter(op => bboxIntersects(op.bbox, selBBox));
+    if (!ops.length) {
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">∅</div><div>No operators in selection</div></div>';
+      return;
+    }
+  }
+
+  const frag = document.createDocumentFragment();
+
+  for (const op of ops) {
+    const meta = OPS_META[op.fn];
+    const inSel = selBBox && bboxIntersects(op.bbox, selBBox);
+
+    const row = document.createElement('div');
+    row.className = 'op-row' + (inSel ? ' in-sel' : '');
+    row.dataset.idx = op.index;
+
+    const idxSpan = document.createElement('span');
+    idxSpan.className = 'op-idx';
+    idxSpan.textContent = op.index;
+    row.appendChild(idxSpan);
+
+    const codeSpan = document.createElement('span');
+    codeSpan.className = 'op-code';
+    if (meta) {
+      try { codeSpan.innerHTML = meta.fmt(op.args || []); }
+      catch { codeSpan.textContent = meta.pdf || ('op'+op.fn); }
+    } else {
+      codeSpan.innerHTML = `<span class="t-comment">% op${op.fn}</span>`;
+    }
+    row.appendChild(codeSpan);
+
+    if (meta) {
+      const desc = document.createElement('span');
+      desc.className = 'op-desc';
+      desc.textContent = meta.desc;
+      row.appendChild(desc);
+    }
+
+    row.addEventListener('mouseenter', () => {
+      hoveredOpIdx = op.index;
+      renderSelOverlay();
+      row.classList.add('hovered');
+    });
+    row.addEventListener('mouseleave', () => {
+      hoveredOpIdx = -1;
+      renderSelOverlay();
+      row.classList.remove('hovered');
+    });
+
+    frag.appendChild(row);
+  }
+
+  list.innerHTML = '';
+  list.appendChild(frag);
+  document.getElementById('op-count').textContent = ops.length + (filterMode==='sel'?' in sel':' ops');
+}
+
+// ── Mouse selection on canvas ─────────────────────────────────────────────────
+const canvasWrap = document.getElementById('canvas-wrap');
+
+function getCanvasPos(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+canvasWrap.addEventListener('mousedown', e => {
+  if (!pdfDoc) return;
+  const pos = getCanvasPos(e);
+  isSelecting = true;
+  selStart = pos;
+  selection = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y };
+  e.preventDefault();
+});
+
+window.addEventListener('mousemove', e => {
+  if (!pdfDoc) return;
+  // Status bar cursor
+  if (viewport) {
+    const r = canvas.getBoundingClientRect();
+    const cx = e.clientX - r.left, cy = e.clientY - r.top;
+    if (cx>=0 && cy>=0 && cx<=canvas.width && cy<=canvas.height) {
+      const [px, py] = viewport.convertToPdfPoint(cx, cy);
+      document.getElementById('status-cursor').innerHTML =
+        `x: <span>${px.toFixed(1)}</span> y: <span>${py.toFixed(1)}</span> ${h('t-comment','% PDF units')}`;
+    }
+  }
+
+  if (!isSelecting) return;
+  const pos = getCanvasPos(e);
+  selection.x2 = Math.max(0, Math.min(canvas.width, pos.x));
+  selection.y2 = Math.max(0, Math.min(canvas.height, pos.y));
+  renderSelOverlay();
+
+  const w = Math.abs(selection.x2-selection.x1), hh = Math.abs(selection.y2-selection.y1);
+  document.getElementById('status-sel').innerHTML = `sel: <span>${Math.round(w)}×${Math.round(hh)}px</span>`;
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isSelecting) return;
+  isSelecting = false;
+  const w = Math.abs(selection.x2-selection.x1), hh = Math.abs(selection.y2-selection.y1);
+  if (w < 3 && hh < 3) { selection = null; document.getElementById('status-sel').textContent = 'no selection'; }
+  renderInspector();
+});
+
+// ── Filter buttons ────────────────────────────────────────────────────────────
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterMode = btn.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b===btn));
+    renderInspector();
+  });
+});
+
+// ── File handling ─────────────────────────────────────────────────────────────
+function handleFile(file) {
+  if (!file || !file.name.endsWith('.pdf')) return;
+  document.getElementById('file-name').textContent = file.name;
+  document.getElementById('drop-label').style.display = 'none';
+  const reader = new FileReader();
+  reader.onload = e => loadPdf(new Uint8Array(e.target.result));
+  reader.readAsArrayBuffer(file);
+}
+
+document.getElementById('file-input').addEventListener('change', e => handleFile(e.target.files[0]));
+
+const dropArea = document.getElementById('drop-area');
+dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.classList.add('over'); });
+dropArea.addEventListener('dragleave', () => dropArea.classList.remove('over'));
+dropArea.addEventListener('drop', e => {
+  e.preventDefault(); dropArea.classList.remove('over');
+  handleFile(e.dataTransfer.files[0]);
+});
+
+// Also allow dropping on canvas area
+document.getElementById('canvas-panel').addEventListener('dragover', e => e.preventDefault());
+document.getElementById('canvas-panel').addEventListener('drop', e => {
+  e.preventDefault(); handleFile(e.dataTransfer.files[0]);
+});
+
+// ── Page navigation ───────────────────────────────────────────────────────────
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if (currentPage > 1) { currentPage--; renderPage(currentPage); }
+});
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (pdfDoc && currentPage < pdfDoc.numPages) { currentPage++; renderPage(currentPage); }
+});
+
+// ── Zoom ──────────────────────────────────────────────────────────────────────
+document.getElementById('zoom-sel').addEventListener('change', e => {
+  scale = parseFloat(e.target.value);
+  if (pdfDoc) renderPage(currentPage);
+});
+
+// ── Divider drag ──────────────────────────────────────────────────────────────
+const divider = document.getElementById('divider');
+const inspector = document.getElementById('inspector');
+let divDragging = false, divStartX = 0, divStartW = 0;
+
+divider.addEventListener('mousedown', e => {
+  divDragging = true; divStartX = e.clientX; divStartW = inspector.offsetWidth;
+  divider.classList.add('dragging'); e.preventDefault();
+});
+window.addEventListener('mousemove', e => {
+  if (!divDragging) return;
+  const delta = divStartX - e.clientX;
+  const newW = Math.max(240, Math.min(800, divStartW + delta));
+  inspector.style.flex = `0 0 ${newW}px`;
+});
+window.addEventListener('mouseup', () => { divDragging = false; divider.classList.remove('dragging'); });
+
+// ── Keyboard ──────────────────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (!pdfDoc) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if (currentPage>1) { currentPage--; renderPage(currentPage); } }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { if (currentPage<pdfDoc.numPages) { currentPage++; renderPage(currentPage); } }
+  if (e.key === 'Escape') { selection = null; renderSelOverlay(); renderInspector(); }
+});
+
+// Initial state
+document.getElementById('canvas-wrap').style.display = 'none';
+document.getElementById('sel-overlay').style.display = 'none';
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+# The host this stack runs on. A made-up context: set the project's own before deploying.
+x-context: change-me
+
+# journal.omg.ma: SPA (nginx) and API (Node, SQLite on the `data` volume). secrets/*.env are encrypted
+# with git-crypt, so run `git-crypt unlock` after cloning. The build fetches the private identity
+# package over SSH, so load a key with GitHub access first: `ssh-add`.
+# Start: docker --context <x-context> compose up -d --build   ·   Stop: docker --context <x-context> compose down
+name: journal-omg-ma
+
+services:
+  web:
+    build:
+      context: .
+      target: web
+      ssh:
+        - default
+    container_name: journal-omg-ma-web
+    restart: unless-stopped
+    logging:
+      options:
+        labels: otel.service.name,com.docker.compose.service,com.docker.compose.project
+    networks:
+      - default
+      - proxy.mathematikoi.co
+    labels:
+      otel.service.name: journal-omg-ma-web
+      # TLS and the HTTP→HTTPS redirect are set on the websecure entrypoint of the proxy stack.
+      traefik.enable: "true"
+      traefik.docker.network: proxy.mathematikoi.co
+      traefik.http.routers.journal-omg-ma.rule: Host(`journal.omg.ma`)
+      traefik.http.routers.journal-omg-ma.entrypoints: websecure
+      traefik.http.services.journal-omg-ma.loadbalancer.server.port: "80"
+
+  api:
+    build:
+      context: .
+      target: api
+      ssh:
+        - default
+    container_name: journal-omg-ma-api
+    restart: unless-stopped
+    env_file: secrets/api.env
+    volumes:
+      # SQLite database; DATABASE_URL in secrets/api.env points inside it (file:./data/journal.db).
+      - data:/app/data
+    environment:
+      # Traces from instrumentation.ts; the ingestion key (OTEL_EXPORTER_OTLP_HEADERS) is in secrets/api.env.
+      OTEL_SERVICE_NAME: journal-omg-ma-api
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://clickstack:4318
+    logging:
+      options:
+        labels: otel.service.name,com.docker.compose.service,com.docker.compose.project
+    networks:
+      - default
+      - proxy.mathematikoi.co
+      - observability.mathematikoi.co
+    labels:
+      otel.service.name: journal-omg-ma-api
+      traefik.enable: "true"
+      traefik.docker.network: proxy.mathematikoi.co
+      traefik.http.routers.journal-omg-ma-api.rule: Host(`api.journal.omg.ma`)
+      traefik.http.routers.journal-omg-ma-api.entrypoints: websecure
+      # Must match PORT in secrets/api.env.
+      traefik.http.services.journal-omg-ma-api.loadbalancer.server.port: "3001"
+
+volumes:
+  data:
+
+networks:
+  proxy.mathematikoi.co:
+    external: true
+  observability.mathematikoi.co:
+    external: true

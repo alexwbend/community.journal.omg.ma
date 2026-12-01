@@ -1,0 +1,91 @@
+# pipeline.boilerplates.mathematikoi.agency
+
+Starter for a data pipeline: code that ingests data from somewhere, enriches it in
+stages, and keeps it in Postgres for other projects to read. Everything runs in one
+container, where [Dagu](https://github.com/dagu-org/dagu) supervises the sources,
+schedules the enrichers and shows every run in a UI.
+
+Generalized from the pipeline of `domains.cyber.omg.ma`. New to data pipelines? Read
+the primer in [pipeline/README.md](pipeline/README.md) first.
+
+## Layout
+
+| Path | What lives there |
+| --- | --- |
+| `sources/` | Ingestion. One folder per source; `sources/example/` stores numbered items. |
+| `enrichers/` | One file per enricher; `enrichers/example.ts` labels each item even or odd. |
+| `services/` | Shared modules: `database` (Prisma client + `schema.prisma`), `stage` (the run modes every enricher uses). |
+| `pipeline/` | Dagu's config and DAGs: which stage runs when, and after what. |
+| `secrets/` | Environment files, encrypted with git-crypt. |
+
+## Run
+
+```bash
+bun install
+git-crypt unlock               # decrypts secrets/*.env
+npm run development            # Postgres, schema, pipeline → UI on http://localhost:8080
+npm run development:stop
+```
+
+Log in with `PIPELINE_USERNAME` / `PIPELINE_PASSWORD` from
+`secrets/pipeline.development.env`. The `source` DAG starts at once and stores a batch
+of items every minute. The `enrichment` DAG runs every 15 minutes; start it from the UI
+to see it straight away.
+
+A single stage can also run on the machine, against the same settings:
+
+```bash
+npm run source:development       # one pass of the example source
+npm run enrichment:development   # the example enricher, in drain mode
+```
+
+## Secrets
+
+| File | Used by |
+| --- | --- |
+| `secrets/pipeline.development.env` | `npm run development` and the `*:development` scripts. |
+| `secrets/pipeline.env` | Production: compose's `--env-file` and the pipeline container's `env_file`. Each project creates its own. |
+| `secrets/pipeline.env.sample` | Not encrypted. Documents every variable. |
+
+`secrets/*.env` are encrypted with git-crypt. To give someone access, run
+`git-crypt add-gpg-user --no-commit <their key>`, then commit the new key file.
+Without `--no-commit`, git-crypt commits on its own.
+
+## Deploy
+
+Set `x-context` in `docker-compose.yml` to the project's host, create
+`secrets/pipeline.env` from the sample, then:
+
+```bash
+docker --context <x-context> compose --env-file secrets/pipeline.env up -d --build
+docker --context <x-context> compose --env-file secrets/pipeline.env run --rm pipeline bunx prisma db push   # first deploy, and after schema changes
+```
+
+The UI is bound to `127.0.0.1` on the host. Reach it over an SSH tunnel:
+`ssh -L 8080:localhost:8080 <host>`. Container logs go to observability.mathematikoi.co
+under each service's `otel.service.name`.
+
+## Start a project from it
+
+```bash
+git clone git@github.com:didmathematikoi/pipeline.boilerplates.mathematikoi.agency.git <project>
+cd <project>
+git remote rename origin starter
+git remote add origin <project repository>
+```
+
+Before the first commit:
+
+- replace every `pipeline.boilerplates.mathematikoi.agency` and
+  `pipeline-boilerplates-mathematikoi-agency` with the project's name;
+- know that a clone shares the starter's git-crypt key: anyone who can unlock the
+  starter can unlock the project's `secrets/`;
+- replace the example source, enricher and `Item` model with the project's own.
+
+Later changes to the starter are merged with `git fetch starter && git merge starter/main`.
+
+## Not done yet
+
+- **Backups**: the `recovery` service and `recovery.recipe=postgres` label (recovery.mathematikoi.co).
+- **Data health**: pending backlog and freshness exported as metrics to HyperDX.
+- **Data contracts**: whether ODCS contracts for published datasets belong in the template.

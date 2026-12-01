@@ -1,0 +1,68 @@
+# The host this stack runs on. A made-up context: set the project's own before deploying.
+x-context: change-me
+
+# pipeline.boilerplates.mathematikoi.agency: Postgres and the pipeline (Dagu running the
+# sources and enrichers). secrets/*.env are encrypted with git-crypt: run `git-crypt unlock`
+# after cloning.
+# Development: npm run development   ·   Stop: npm run development:stop
+# Production:  docker --context <x-context> compose --env-file secrets/pipeline.env up -d --build
+name: pipeline-boilerplates-mathematikoi-agency
+
+# Container logs go to observability.mathematikoi.co under each service's otel.service.name.
+x-logging: &logging
+  options:
+    labels: otel.service.name,com.docker.compose.service,com.docker.compose.project
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pipeline-boilerplates-mathematikoi-agency-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-pipeline}
+    # Published on localhost only, for scripts run on the machine and Prisma Studio.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    logging: *logging
+    labels:
+      otel.service.name: pipeline-boilerplates-mathematikoi-agency-postgres
+
+  # Dagu supervises the sources, schedules the enrichers and serves the UI on
+  # http://localhost:${PIPELINE_PORT}. Its run history and logs are in pipeline-data.
+  pipeline:
+    build: .
+    container_name: pipeline-boilerplates-mathematikoi-agency-pipeline
+    restart: unless-stopped
+    stop_grace_period: 1m
+    # Production: secrets/pipeline.env. Development: secrets/pipeline.development.env
+    # sets PIPELINE_ENV_FILE to itself and is passed to compose with --env-file.
+    env_file:
+      - path: ${PIPELINE_ENV_FILE:-secrets/pipeline.env}
+        required: false
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-pipeline}
+      DAGU_AUTH_BASIC_USERNAME: ${PIPELINE_USERNAME:-admin}
+      DAGU_AUTH_BASIC_PASSWORD: ${PIPELINE_PASSWORD:-admin}
+    ports:
+      - "127.0.0.1:${PIPELINE_PORT:-8080}:8080"
+    volumes:
+      - pipeline-data:/var/lib/dagu
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging: *logging
+    labels:
+      otel.service.name: pipeline-boilerplates-mathematikoi-agency-pipeline
+
+volumes:
+  postgres-data:
+  pipeline-data:

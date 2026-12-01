@@ -35,8 +35,8 @@ export type IssueSumAggregateOutputType = {
 }
 
 export type IssueMinAggregateOutputType = {
-  language: string | null
   id: number | null
+  language: string | null
   createdAt: Date | null
   updatedAt: Date | null
   number: string | null
@@ -45,8 +45,8 @@ export type IssueMinAggregateOutputType = {
 }
 
 export type IssueMaxAggregateOutputType = {
-  language: string | null
   id: number | null
+  language: string | null
   createdAt: Date | null
   updatedAt: Date | null
   number: string | null
@@ -55,8 +55,8 @@ export type IssueMaxAggregateOutputType = {
 }
 
 export type IssueCountAggregateOutputType = {
-  language: number
   id: number
+  language: number
   createdAt: number
   updatedAt: number
   number: number
@@ -75,8 +75,8 @@ export type IssueSumAggregateInputType = {
 }
 
 export type IssueMinAggregateInputType = {
-  language?: true
   id?: true
+  language?: true
   createdAt?: true
   updatedAt?: true
   number?: true
@@ -85,8 +85,8 @@ export type IssueMinAggregateInputType = {
 }
 
 export type IssueMaxAggregateInputType = {
-  language?: true
   id?: true
+  language?: true
   createdAt?: true
   updatedAt?: true
   number?: true
@@ -95,8 +95,8 @@ export type IssueMaxAggregateInputType = {
 }
 
 export type IssueCountAggregateInputType = {
-  language?: true
   id?: true
+  language?: true
   createdAt?: true
   updatedAt?: true
   number?: true
@@ -192,8 +192,8 @@ export type IssueGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 export type IssueGroupByOutputType = {
-  language: string
   id: number
+  language: string
   createdAt: Date
   updatedAt: Date
   number: string
@@ -225,8 +225,8 @@ export type IssueWhereInput = {
   AND?: Prisma.IssueWhereInput | Prisma.IssueWhereInput[]
   OR?: Prisma.IssueWhereInput[]
   NOT?: Prisma.IssueWhereInput | Prisma.IssueWhereInput[]
-  language?: Prisma.StringFilter<"Issue"> | string
   id?: Prisma.IntFilter<"Issue"> | number
+  language?: Prisma.StringFilter<"Issue"> | string
   createdAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   number?: Prisma.StringFilter<"Issue"> | string
@@ -235,8 +235,8 @@ export type IssueWhereInput = {
 }
 
 export type IssueOrderByWithRelationInput = {
-  language?: Prisma.SortOrder
   id?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   number?: Prisma.SortOrder
@@ -250,8 +250,8 @@ export type IssueWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.IssueWhereInput | Prisma.IssueWhereInput[]
   OR?: Prisma.IssueWhereInput[]
   NOT?: Prisma.IssueWhereInput | Prisma.IssueWhereInput[]
-  language?: Prisma.StringFilter<"Issue"> | string
   id?: Prisma.IntFilter<"Issue"> | number
+  language?: Prisma.StringFilter<"Issue"> | string
   createdAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   number?: Prisma.StringFilter<"Issue"> | string
@@ -260,8 +260,8 @@ export type IssueWhereUniqueInput = Prisma.AtLeast<{
 }, "language_id" | "language_number">
 
 export type IssueOrderByWithAggregationInput = {
-  language?: Prisma.SortOrder
   id?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   number?: Prisma.SortOrder
@@ -278,8 +278,8 @@ export type IssueScalarWhereWithAggregatesInput = {
   AND?: Prisma.IssueScalarWhereWithAggregatesInput | Prisma.IssueScalarWhereWithAggregatesInput[]
   OR?: Prisma.IssueScalarWhereWithAggregatesInput[]
   NOT?: Prisma.IssueScalarWhereWithAggregatesInput | Prisma.IssueScalarWhereWithAggregatesInput[]
-  language?: Prisma.StringWithAggregatesFilter<"Issue"> | string
   id?: Prisma.IntWithAggregatesFilter<"Issue"> | number
+  language?: Prisma.StringWithAggregatesFilter<"Issue"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Issue"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Issue"> | Date | string
   number?: Prisma.StringWithAggregatesFilter<"Issue"> | string
@@ -288,8 +288,8 @@ export type IssueScalarWhereWithAggregatesInput = {
 }
 
 export type IssueCreateInput = {
-  language?: string
   id: number
+  language?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   number: string
@@ -298,8 +298,8 @@ export type IssueCreateInput = {
 }
 
 export type IssueUncheckedCreateInput = {
-  language?: string
   id: number
+  language?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   number: string
@@ -308,8 +308,8 @@ export type IssueUncheckedCreateInput = {
 }
 
 export type IssueUpdateInput = {
-  language?: Prisma.StringFieldUpdateOperationsInput | string
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -318,8 +318,8 @@ export type IssueUpdateInput = {
 }
 
 export type IssueUncheckedUpdateInput = {
-  language?: Prisma.StringFieldUpdateOperationsInput | string
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -328,8 +328,8 @@ export type IssueUncheckedUpdateInput = {
 }
 
 export type IssueCreateManyInput = {
-  language?: string
   id: number
+  language?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   number: string
@@ -338,8 +338,8 @@ export type IssueCreateManyInput = {
 }
 
 export type IssueUpdateManyMutationInput = {
-  language?: Prisma.StringFieldUpdateOperationsInput | string
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -348,8 +348,8 @@ export type IssueUpdateManyMutationInput = {
 }
 
 export type IssueUncheckedUpdateManyInput = {
-  language?: Prisma.StringFieldUpdateOperationsInput | string
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -368,8 +368,8 @@ export type IssueLanguageIdCompoundUniqueInput = {
 }
 
 export type IssueCountOrderByAggregateInput = {
-  language?: Prisma.SortOrder
   id?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   number?: Prisma.SortOrder
@@ -382,8 +382,8 @@ export type IssueAvgOrderByAggregateInput = {
 }
 
 export type IssueMaxOrderByAggregateInput = {
-  language?: Prisma.SortOrder
   id?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   number?: Prisma.SortOrder
@@ -392,8 +392,8 @@ export type IssueMaxOrderByAggregateInput = {
 }
 
 export type IssueMinOrderByAggregateInput = {
-  language?: Prisma.SortOrder
   id?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   number?: Prisma.SortOrder
@@ -405,23 +405,11 @@ export type IssueSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 
 
 export type IssueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  language?: boolean
   id?: boolean
+  language?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   number?: boolean
@@ -430,8 +418,8 @@ export type IssueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 }, ExtArgs["result"]["issue"]>
 
 export type IssueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  language?: boolean
   id?: boolean
+  language?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   number?: boolean
@@ -440,8 +428,8 @@ export type IssueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 }, ExtArgs["result"]["issue"]>
 
 export type IssueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  language?: boolean
   id?: boolean
+  language?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   number?: boolean
@@ -450,8 +438,8 @@ export type IssueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 }, ExtArgs["result"]["issue"]>
 
 export type IssueSelectScalar = {
-  language?: boolean
   id?: boolean
+  language?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   number?: boolean
@@ -459,14 +447,14 @@ export type IssueSelectScalar = {
   url?: boolean
 }
 
-export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "id" | "createdAt" | "updatedAt" | "number" | "date" | "url", ExtArgs["result"]["issue"]>
+export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "language" | "createdAt" | "updatedAt" | "number" | "date" | "url", ExtArgs["result"]["issue"]>
 
 export type $IssuePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Issue"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    language: string
     id: number
+    language: string
     createdAt: Date
     updatedAt: Date
     number: string
@@ -555,8 +543,8 @@ export interface IssueDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * // Get first 10 Issues
    * const issues = await prisma.issue.findMany({ take: 10 })
    * 
-   * // Only select the `language`
-   * const issueWithLanguageOnly = await prisma.issue.findMany({ select: { language: true } })
+   * // Only select the `id`
+   * const issueWithIdOnly = await prisma.issue.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends IssueFindManyArgs>(args?: Prisma.SelectSubset<T, IssueFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -600,9 +588,9 @@ export interface IssueDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    *   ]
    * })
    * 
-   * // Create many Issues and only return the `language`
-   * const issueWithLanguageOnly = await prisma.issue.createManyAndReturn({
-   *   select: { language: true },
+   * // Create many Issues and only return the `id`
+   * const issueWithIdOnly = await prisma.issue.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -691,9 +679,9 @@ export interface IssueDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    *   ]
    * })
    * 
-   * // Update zero or more Issues and only return the `language`
-   * const issueWithLanguageOnly = await prisma.issue.updateManyAndReturn({
-   *   select: { language: true },
+   * // Update zero or more Issues and only return the `id`
+   * const issueWithIdOnly = await prisma.issue.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -895,8 +883,8 @@ export interface Prisma__IssueClient<T, Null = never, ExtArgs extends runtime.Ty
  * Fields of the Issue model
  */
 export interface IssueFieldRefs {
-  readonly language: Prisma.FieldRef<"Issue", 'String'>
   readonly id: Prisma.FieldRef<"Issue", 'Int'>
+  readonly language: Prisma.FieldRef<"Issue", 'String'>
   readonly createdAt: Prisma.FieldRef<"Issue", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Issue", 'DateTime'>
   readonly number: Prisma.FieldRef<"Issue", 'String'>
@@ -1112,6 +1100,7 @@ export type IssueCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * The data used to create many Issues.
    */
   data: Prisma.IssueCreateManyInput | Prisma.IssueCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1130,6 +1119,7 @@ export type IssueCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many Issues.
    */
   data: Prisma.IssueCreateManyInput | Prisma.IssueCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

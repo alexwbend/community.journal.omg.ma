@@ -17,14 +17,14 @@ FROM nginx:alpine AS web
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
-# API: Express server run with Node through tsx (Bun cannot load better-sqlite3, used by Prisma).
-# Pending migrations are applied to the SQLite database on the `data` volume at start.
+# API: Express server run with Node through tsx. It reads the corpus database (Postgres) whose
+# migrations core applies; services/database/client is generated from core's schema.
 FROM node:24-alpine AS api
 # qpdf: PDF extraction, libxslt (xsltproc): HTML rendering, for services/akomantoso.
 RUN apk add --no-cache qpdf libxslt
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
-COPY package.json tsconfig.json prisma.config.ts instrumentation.ts index.ts ./
+COPY package.json tsconfig.json instrumentation.ts index.ts ./
 COPY resources ./resources
 COPY services ./services
-CMD ["sh", "-c", "npx prisma migrate deploy && exec node --import tsx --import ./instrumentation.ts index.ts"]
+CMD ["node", "--import", "tsx", "--import", "./instrumentation.ts", "index.ts"]

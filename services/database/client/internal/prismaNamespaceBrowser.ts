@@ -51,9 +51,11 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  Cursor: 'Cursor',
+  Item: 'Item',
+  Issue: 'Issue',
   Document: 'Document',
-  Historical: 'Historical',
-  Issue: 'Issue'
+  Historical: 'Historical'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -63,10 +65,47 @@ export type ModelName = (typeof ModelName)[keyof typeof ModelName]
  */
 
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
+  ReadUncommitted: 'ReadUncommitted',
+  ReadCommitted: 'ReadCommitted',
+  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const CursorScalarFieldEnum = {
+  source: 'source',
+  position: 'position',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CursorScalarFieldEnum = (typeof CursorScalarFieldEnum)[keyof typeof CursorScalarFieldEnum]
+
+
+export const ItemScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  exampleState: 'exampleState',
+  exampleAttempts: 'exampleAttempts',
+  exampleError: 'exampleError',
+  exampleValue: 'exampleValue'
+} as const
+
+export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
+
+
+export const IssueScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  number: 'number',
+  date: 'date',
+  url: 'url'
+} as const
+
+export type IssueScalarFieldEnum = (typeof IssueScalarFieldEnum)[keyof typeof IssueScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {
@@ -85,23 +124,26 @@ export const HistoricalScalarFieldEnum = {
 export type HistoricalScalarFieldEnum = (typeof HistoricalScalarFieldEnum)[keyof typeof HistoricalScalarFieldEnum]
 
 
-export const IssueScalarFieldEnum = {
-  language: 'language',
-  id: 'id',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  number: 'number',
-  date: 'date',
-  url: 'url'
-} as const
-
-export type IssueScalarFieldEnum = (typeof IssueScalarFieldEnum)[keyof typeof IssueScalarFieldEnum]
-
-
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

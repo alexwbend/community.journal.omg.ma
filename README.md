@@ -4,8 +4,11 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
 
 - `index.html`, `index.tsx`, `features/`, `components/`, `services/theme`: the SPA (React, Vite, antd), signed in
   through `integration.identity.mathematikoi.co`.
-- `index.ts`, `resources/`, `services/`: the API (Express, run with Node through tsx; Bun cannot load
-  `better-sqlite3`), with Prisma on SQLite (`services/database`) and object storage (`services/storage`).
+- `index.ts`, `resources/`, `services/`: the API (Express, run with Node through tsx), reading the corpus
+  database through Prisma (`services/database`) and object storage (`services/storage`).
+- `core/`: the pipeline (Bun, Dagu, Postgres), which owns the corpus database: its schema, its migrations and
+  every write. Added from `pipeline.boilerplates.mathematikoi.agency` as a git subtree (remote `pipeline-starter`);
+  see `core/README.md`. `services/database/client` is generated from core's schema: `cd core && bunx prisma generate`.
 
 ## Gazette archive
 
@@ -32,13 +35,13 @@ node --env-file=secrets/api.development.env --import tsx services/sgg.gov.ma/ind
 
 ```bash
 npm install                       # fetches integration.identity.mathematikoi.co over SSH: load a key with GitHub access first
+(cd core && bun install && npm run development)   # Postgres and the pipeline; applies core's migrations
 npm run application:development   # SPA on http://localhost:5173
 npm run api:development           # API on the PORT of secrets/api.development.env
 ```
 
 `secrets/*.env` are encrypted with git-crypt: run `git-crypt unlock` after cloning.
-`secrets/api.env.sample` lists the variables they hold. The Prisma CLI reads `DATABASE_URL` from a local,
-untracked `.env`.
+`secrets/api.env.sample` lists the variables they hold; core's are in `core/secrets/`.
 
 The SPA reads the identity server, realm and client from `.env.application.development` (`application:development`)
 and `.env.application.production` (`application:build`).
@@ -53,7 +56,9 @@ ssh-add   # the build fetches integration.identity.mathematikoi.co over SSH
 docker --context <x-context> compose up -d --build
 ```
 
-The API keeps its SQLite database on the `data` volume and applies pending migrations at start.
+`docker-compose.yml` includes `core/docker-compose.yml`: the pipeline applies pending migrations to Postgres
+at start, and the API reads it. Production needs `core/secrets/pipeline.env` (from its sample) and the same
+Postgres password in the `DATABASE_URL` of `secrets/api.env`.
 Container logs and the API's traces (`instrumentation.ts`) go to observability.mathematikoi.co.
 Put the project's HyperDX ingestion key in `OTEL_EXPORTER_OTLP_HEADERS` of `secrets/api.env`.
 

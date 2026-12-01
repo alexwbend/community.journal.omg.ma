@@ -33,8 +33,10 @@ WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
 
+# core's client only: the api's client (generator `api`) is generated into the application.
+COPY prisma.config.ts ./
 COPY services/database/schema.prisma services/database/schema.prisma
-RUN bunx prisma generate
+RUN bunx prisma generate --generator core
 
 COPY sources sources
 COPY enrichers enrichers
@@ -44,6 +46,7 @@ COPY pipeline/dags pipeline/dags
 
 # Dagu reads $DAGU_HOME/config.yaml. DAGs and config ship in the image; run history
 # and logs go to /var/lib/dagu (a volume, see config.yaml).
+# Pending migrations are applied to the corpus database before Dagu starts any stage.
 ENV DAGU_HOME=/app/pipeline
 EXPOSE 8080
-CMD ["dagu", "start-all"]
+CMD ["sh", "-c", "bunx prisma migrate deploy && exec dagu start-all"]

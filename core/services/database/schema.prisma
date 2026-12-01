@@ -1,10 +1,22 @@
+// The corpus database. core owns it: its stages are the only writers, and its migrations
+// (services/database/migrations) are the only way the schema changes. The URL is in
+// prisma.config.ts.
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
-generator client {
-  provider = "prisma-client-js"
+// core's client, for the stages (Bun).
+generator core {
+  provider = "prisma-client"
+  output   = "client"
+  runtime  = "bun"
+}
+
+// The api's client (Node, through tsx), generated into the application at the repository
+// root. Generate both with `bunx prisma generate` from core/.
+generator api {
+  provider = "prisma-client"
+  output   = "../../../services/database/client"
 }
 
 // How far each source has got. A source reads its row when it starts and advances it
@@ -15,7 +27,7 @@ model Cursor {
   updatedAt DateTime @updatedAt
 }
 
-// What the example source produces; rename and reshape for the project.
+// What the example source produces; replaced by the project's own sources and enrichers.
 // Each enricher owns a group of columns. Its `<enricher>State` column is its work
 // queue: pending → ok, or error (retried until `<enricher>Attempts` reaches the limit).
 model Item {
@@ -28,4 +40,37 @@ model Item {
   exampleValue    String?
 
   @@index([exampleState])
+}
+
+// An issue of the Bulletin officiel, as listed by sgg.gov.ma (services/sgg.gov.ma), in one of its editions:
+// `ar` (the Arabic general edition) or `fr` (the French official translation). `id` is sgg.gov.ma's BoId,
+// unique within an edition only; so is the issue number.
+model Issue {
+  id        Int
+  language  String   @default("ar")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  number String
+  date   DateTime
+  url    String
+
+  @@id([language, id])
+  @@unique([language, number])
+}
+
+// Files uploaded through the api (resources/document.ts), from the application starter.
+model Document {
+  identifier String @id @default(uuid())
+
+  url String
+
+  Historical Historical?
+}
+
+model Historical {
+  identifier String @id @default(uuid())
+
+  Document Document @relation(fields: [document], references: [identifier])
+  document String @unique
 }

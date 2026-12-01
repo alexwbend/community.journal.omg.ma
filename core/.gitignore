@@ -20,3 +20,6 @@ logs
 # editors and OS
 .idea
 .DS_Store
+
+# generated Prisma client (bunx prisma generate)
+services/database/client

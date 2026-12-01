@@ -18,6 +18,21 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
+ * Model Cursor
+ * 
+ */
+export type Cursor = Prisma.CursorModel
+/**
+ * Model Item
+ * 
+ */
+export type Item = Prisma.ItemModel
+/**
+ * Model Issue
+ * 
+ */
+export type Issue = Prisma.IssueModel
+/**
  * Model Document
  * 
  */
@@ -27,8 +42,3 @@ export type Document = Prisma.DocumentModel
  * 
  */
 export type Historical = Prisma.HistoricalModel
-/**
- * Model Issue
- * 
- */
-export type Issue = Prisma.IssueModel

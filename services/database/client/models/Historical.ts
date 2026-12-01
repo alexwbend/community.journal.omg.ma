@@ -1014,6 +1014,7 @@ export type HistoricalCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many Historicals.
    */
   data: Prisma.HistoricalCreateManyInput | Prisma.HistoricalCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1032,6 +1033,7 @@ export type HistoricalCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many Historicals.
    */
   data: Prisma.HistoricalCreateManyInput | Prisma.HistoricalCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

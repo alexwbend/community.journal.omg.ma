@@ -1,7 +1,8 @@
+import { API } from "../../../../services/api";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Descriptions, Result, Space, Spin, Tabs, Tag } from "antd";
 import { Link, useParams } from "react-router";
-import Center from "../../../components/Center";
+import Center from "../../../../components/Center";
 import AkomaNtoso from "./AkomaNtoso";
 import Read from "./Read";
 
@@ -24,7 +25,6 @@ export interface Issue {
 
 const STATUS_COLORS = { listed: "success", changed: "warning", unlisted: "default" } as const;
 
-const API = "http://localhost:3001";
 const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
 const timeFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
 
@@ -59,7 +59,7 @@ export default function Issue() {
                 status="404"
                 title={`BO ${number} (${language})`}
                 subTitle={query.error.message}
-                extra={<Link to="/gazette">back to gazette</Link>}
+                extra={<Link to="/backoffice/gazette">back to gazette</Link>}
             />
         );
     }
@@ -73,7 +73,7 @@ export default function Issue() {
         <div className="h-full flex flex-col gap-4">
             <header className="flex items-center justify-between gap-4">
                 <div className="flex flex-col">
-                    <Link to="/gazette" className="text-xs text-neutral-500">
+                    <Link to="/backoffice/gazette" className="text-xs text-neutral-500">
                         gazette
                     </Link>
                     <h1 className="text-xl">

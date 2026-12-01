@@ -1,3 +1,4 @@
+import { API } from "../../../../services/api";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Tabs } from "antd";
 import { useParams } from "react-router";
@@ -10,7 +11,7 @@ export default function Document() {
         queryKey: ["documents"],
         queryFn: () =>
             fetch(
-                new URL(`/document/${parameters.identifier}`, "http://localhost:3001"),
+                new URL(`/document/${parameters.identifier}`, API),
             ).then((response) => response.json()),
     });
 

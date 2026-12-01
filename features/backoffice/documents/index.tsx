@@ -1,13 +1,14 @@
+import { API } from "../../../services/api";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Card, Empty } from "antd";
 import Document from "./document";
-import Center from "../../components/Center";
+import Center from "../../../components/Center";
 import Create from "./Create";
 import { Link } from "react-router";
 
 function Thumbnail(properties: { document: unknown }) {
     return (
-        <Link to={`/documents/${(properties.document as { identifier: number }).identifier}`}>
+        <Link to={`/backoffice/documents/${(properties.document as { identifier: number }).identifier}`}>
             <Card className="w-60">
                 <a
                     href={(properties.document as { url: string }).url}
@@ -23,7 +24,7 @@ export default function Documents() {
     const query = useQuery({
         queryKey: ["documents"],
         queryFn: () =>
-            fetch(new URL("/document", "http://localhost:3001")).then((response) =>
+            fetch(new URL("/document", API)).then((response) =>
                 response.json(),
             ),
     });

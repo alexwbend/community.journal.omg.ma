@@ -1,6 +1,6 @@
+import { API } from "../../../../services/api";
 import { useQuery } from "@tanstack/react-query";
 
-const API = "http://localhost:3001";
 
 export interface Report {
     pages: number;

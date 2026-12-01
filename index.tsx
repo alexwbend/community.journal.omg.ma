@@ -1,54 +1,83 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthenticationProvider } from "integration.identity.mathematikoi.co";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, Routes, Route, useParams } from "react-router";
+import { BrowserRouter, Navigate, Routes, Route, useLocation, useParams } from "react-router";
 import "./index.css";
 
 import ThemeProvider from "./services/theme";
-import Layout from "./features/layout";
-import Documents from "./features/documents";
-import Document from "./features/documents/document";
-import Gazette from "./features/gazette";
-import Issue from "./features/gazette/issue";
+import Landing from "./features/landing";
+import ExplorerLayout from "./features/explorer/Layout";
+import Explorer from "./features/explorer";
+import BackofficeLayout from "./features/backoffice/Layout";
+import Guard from "./features/backoffice/Guard";
+import Backoffice from "./features/backoffice/Home";
+import Documents from "./features/backoffice/documents";
+import Document from "./features/backoffice/documents/document";
+import Gazette from "./features/backoffice/gazette";
+import Issue from "./features/backoffice/gazette/issue";
+import NotFound from "./features/NotFound";
 
 function Application() {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<></>} />
-        <Route path="/documents" element={<Documents />} />
-        <Route path="/documents/:identifier" element={<Document />} />
-        <Route path="/gazette" element={<Gazette />} />
-        {/* An issue is identified by its edition and number: some exist in one edition only. */}
-        <Route path="/gazette/:language/:number" element={<Issue />} />
-        <Route path="/gazette/:number" element={<ArabicIssue />} />
+      <Route path="/" element={<Landing />} />
+      <Route path="/explorer" element={<ExplorerLayout />}>
+        <Route index element={<Explorer />} />
       </Route>
+      <Route path="/backoffice" element={<Guard />}>
+        <Route element={<BackofficeLayout />}>
+          <Route index element={<Backoffice />} />
+          <Route path="documents" element={<Documents />} />
+          <Route path="documents/:identifier" element={<Document />} />
+          <Route path="gazette" element={<Gazette />} />
+          {/* An issue is identified by its edition and number: some exist in one edition only. */}
+          <Route path="gazette/:language/:number" element={<Issue />} />
+          <Route path="gazette/:number" element={<ArabicIssue />} />
+        </Route>
+      </Route>
+      {/* Paths from before the backoffice moved under /backoffice. */}
+      <Route path="/documents" element={<Moved />} />
+      <Route path="/documents/:identifier" element={<Moved />} />
+      <Route path="/gazette" element={<Moved />} />
+      <Route path="/gazette/:language/:number" element={<Moved />} />
+      <Route path="/gazette/:number" element={<Moved />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
+}
+
+// Old path to its /backoffice equivalent, query string kept.
+function Moved() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate replace to={`/backoffice${pathname}${search}${hash}`} />;
 }
 
 // Links from before issues were routed per edition (/gazette/7559) open the Arabic edition.
 function ArabicIssue() {
   const { number = "" } = useParams();
-  return <Navigate replace to={`/gazette/ar/${encodeURIComponent(number)}`} />;
+  const { search } = useLocation();
+  return <Navigate replace to={`/backoffice/gazette/ar/${encodeURIComponent(number)}${search}`} />;
 }
 
 const client = new QueryClient();
 
+// Stable references: the provider re-initialises keycloak when they change.
+const identity = {
+  client: {
+    url: import.meta.env.VITE_IDENTITY_URL,
+    realm: import.meta.env.VITE_IDENTITY_REALM,
+    clientId: import.meta.env.VITE_IDENTITY_CLIENT_ID,
+  },
+  init: {
+    // Looks for an existing session without forcing a sign-in; /backoffice asks for one (Guard).
+    onLoad: "check-sso" as const,
+    silentCheckSsoRedirectUri: `${window.location.origin}/silent-check-sso.html`,
+    checkLoginIframe: false,
+  },
+};
+
 createRoot(document.getElementById("application")!).render(
-  <AuthenticationProvider
-    configuration={{
-      client: {
-        url: import.meta.env.VITE_IDENTITY_URL,
-        realm: import.meta.env.VITE_IDENTITY_REALM,
-        clientId: import.meta.env.VITE_IDENTITY_CLIENT_ID,
-      },
-      init: {
-        onLoad: "login-required",
-        checkLoginIframe: false,
-      },
-    }}
-  >
+  <AuthenticationProvider configuration={identity}>
     <BrowserRouter>
       <QueryClientProvider client={client}>
         <ThemeProvider>

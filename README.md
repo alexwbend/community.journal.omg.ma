@@ -2,8 +2,14 @@
 
 SPA and API, started from `application.boilerplates.mathematikoi.agency` (git remote `starter`).
 
-- `index.html`, `index.tsx`, `features/`, `components/`, `services/theme`: the SPA (React, Vite, antd), signed in
-  through `integration.identity.mathematikoi.co`.
+- `index.html`, `index.tsx`, `features/`, `components/`, `services/theme`: the SPA (React, Vite, antd), one
+  application with three areas, signed in through `integration.identity.mathematikoi.co`:
+  - `/` landing page (`features/landing`), public;
+  - `/explorer` public explorer (`features/explorer`), own layout; it checks for an existing session (Keycloak
+    `check-sso`, `public/silent-check-sso.html`) without forcing a sign-in;
+  - `/backoffice` (`features/backoffice`: sidebar layout, `gazette/`, `documents/`), behind `Guard`: it starts the
+    sign-in when there is no session and shows a 403 to users without the backoffice role.
+    The old `/gazette` and `/documents` paths redirect to `/backoffice/...`.
 - `index.ts`, `resources/`, `services/`: the API (Express, run with Node through tsx), reading the corpus
   database through Prisma (`services/database`) and object storage (`services/storage`).
 - `core/`: the pipeline (Bun, Dagu, Postgres), which owns the corpus database: its schema, its migrations and
@@ -48,8 +54,18 @@ npm run api:development           # API on the PORT of secrets/api.development.e
 `secrets/*.env` are encrypted with git-crypt: run `git-crypt unlock` after cloning.
 `secrets/api.env.sample` lists the variables they hold; core's are in `core/secrets/`.
 
-The SPA reads the identity server, realm and client from `.env.application.development` (`application:development`)
-and `.env.application.production` (`application:build`).
+The SPA reads these from `.env.application.development` (`application:development`) and
+`.env.application.production` (`application:build`):
+
+| variable | meaning |
+|----------|---------|
+| `VITE_IDENTITY_URL`, `VITE_IDENTITY_REALM`, `VITE_IDENTITY_CLIENT_ID` | Keycloak server, realm and client (one for the whole app) |
+| `VITE_API_URL` | api base URL (default `http://localhost:3001`; production `https://api.journal.omg.ma`) |
+| `VITE_BACKOFFICE_ROLE` | role required for `/backoffice` (default `backoffice`), a realm role or a role of the app's client |
+
+The role must exist in the Keycloak realm and be assigned to the users who may use the backoffice; until it does,
+`/backoffice` answers 403 to everyone. The client also needs `/*` of the app's origin as a valid redirect URI
+(sign-in returns to the requested page, and `silent-check-sso.html` is loaded in an iframe).
 
 ## Deploy
 

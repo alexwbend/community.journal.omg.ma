@@ -1,3 +1,4 @@
+import { API } from "../../../services/api";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Input, Segmented, Table } from "antd";
 import { useState } from "react";
@@ -29,7 +30,7 @@ export default function Gazette() {
     const query = useQuery({
         queryKey: ["issues", language, page, size, search],
         queryFn: async (): Promise<Page> => {
-            const url = new URL("/issues", "http://localhost:3001");
+            const url = new URL("/issues", API);
             url.search = new URLSearchParams({
                 "filter[language]": language,
                 ...(search ? { "filter[number]": search } : {}),
@@ -95,7 +96,7 @@ export default function Gazette() {
                         title: "number",
                         width: 140,
                         render: (_, issue) => (
-                            <Link to={`/gazette/${language}/${encodeURIComponent(issue.attributes.number)}`}>
+                            <Link to={`/backoffice/gazette/${language}/${encodeURIComponent(issue.attributes.number)}`}>
                                 {issue.attributes.number}
                             </Link>
                         ),

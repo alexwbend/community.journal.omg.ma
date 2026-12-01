@@ -1,21 +1,13 @@
-import { Button } from "antd";
-import type { PropsWithChildren } from "react";
 import { Link, Outlet } from "react-router";
 
-export default function Layout(properties: PropsWithChildren) {
+export default function Layout() {
     return (
         <div className="flex h-screen">
             <div className="w-64 bg-neutral-100 flex flex-col gap-4 justify-center p-4">
-                <Link to="/documents">
-                    documents
-                </Link>
-                <Link to="/gazette">
+                <Link to="/backoffice/gazette">
                     gazette
                 </Link>
-                <Link to="/documents">
-                    documents
-                </Link>
-                <Link to="/documents">
+                <Link to="/backoffice/documents">
                     documents
                 </Link>
             </div>

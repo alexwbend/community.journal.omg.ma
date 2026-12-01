@@ -1,5 +1,5 @@
 import { Alert, Button, Descriptions, Space, Spin } from "antd";
-import Center from "../../../components/Center";
+import Center from "../../../../components/Center";
 import { aknUrl, useAkn } from "./akn";
 
 // The issue in Akoma Ntoso (services/akomantoso), transformed by the API when first shown.

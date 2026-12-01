@@ -2,7 +2,7 @@ import { defineCustomElement as defineAkomaNtoso } from "@lawsafrica/law-widgets
 import { defineCustomElement as defineTableOfContents } from "@lawsafrica/law-widgets/dist/components/la-table-of-contents";
 import { Alert, Input, Space, Spin } from "antd";
 import { useMemo, useState } from "react";
-import Center from "../../../components/Center";
+import Center from "../../../../components/Center";
 import { useAkn } from "./akn";
 import type { TOCItem } from "./law-widgets";
 import "./read.css";

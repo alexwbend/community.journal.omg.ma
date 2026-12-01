@@ -1,3 +1,4 @@
+import { API } from "../../../services/api";
 import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button, Modal, Upload, message } from "antd";
@@ -7,7 +8,7 @@ import { useState } from "react";
 async function uploadDocument(file: File): Promise<{ url: string }> {
     const body = new FormData();
     body.append("file", file);
-    const response = await fetch(new URL("/document", "http://localhost:3001"), { method: "POST", body });
+    const response = await fetch(new URL("/document", API), { method: "POST", body });
     if (!response.ok) throw new Error("Upload failed");
     return response.json();
 }

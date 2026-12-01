@@ -104,6 +104,10 @@ export const IssueScalarFieldEnum = {
   layer: 'layer',
   hasIndex: 'hasIndex',
   inspectedAt: 'inspectedAt',
+  readingState: 'readingState',
+  readingAttempts: 'readingAttempts',
+  readingError: 'readingError',
+  readAt: 'readAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -118,7 +122,11 @@ export const PageScalarFieldEnum = {
   words: 'words',
   image: 'image',
   printed: 'printed',
-  header: 'header'
+  header: 'header',
+  readable: 'readable',
+  lines: 'lines',
+  linesSource: 'linesSource',
+  readAt: 'readAt'
 } as const
 
 export type PageScalarFieldEnum = (typeof PageScalarFieldEnum)[keyof typeof PageScalarFieldEnum]

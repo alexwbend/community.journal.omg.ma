@@ -190,6 +190,10 @@ async function batch(): Promise<number> {
                         layer,
                         hasIndex,
                         inspectedAt: new Date(),
+                        // The pages are new: their text layer is to be read again.
+                        readingState: "pending",
+                        readingAttempts: 0,
+                        readingError: null,
                     },
                 }),
             ])

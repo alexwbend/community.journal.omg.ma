@@ -57,6 +57,29 @@ model Issue {
   inspectedAt        DateTime?
   Pages              Page[]
 
+  // The reading enricher (enrichers/reading.ts): pending → ok | error. Reads the text layer of every
+  // inspected page into Page.lines, through services/pages; never pays for vision. Inspection sets
+  // it back to pending when it inspects the issue again (its Page rows are new).
+  readingState    String    @default("pending")
+  readingAttempts Int       @default(0)
+  readingError    String?
+  readAt          DateTime?
+
+  // The index enricher (enrichers/index.ts, later) and the digits.solutions seed
+  // (sources/digits.solutions): the issue's table of contents as Entry rows. pending → ok (entries
+  // stored) | none (the issue has no table of contents) | review (stored, but the source flagged
+  // it) | error. `indexSource` is who set the state: "digits.solutions" or a model name; the seed
+  // never touches an issue whose source is another. `printedFirst`/`printedLast`: the issue's
+  // printed page range, when known (the entries' pages are printed numbers).
+  indexState    String    @default("pending")
+  indexAttempts Int       @default(0)
+  indexError    String?
+  indexSource   String?
+  indexedAt     DateTime?
+  printedFirst  Int?
+  printedLast   Int?
+  Entries       Entry[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -64,9 +87,11 @@ model Issue {
   @@index([language, date])
   @@index([language, sourceId])
   @@index([inspectionState])
+  @@index([readingState])
+  @@index([indexState])
 }
 
-// A page of an issue's PDF, as read by the inspection enricher.
+// A page of an issue's PDF, as read by the inspection enricher, then by services/pages.
 model Page {
   language String
   number   String
@@ -79,7 +104,55 @@ model Page {
   printed Int? // the page number printed in its running header or footer; null when not found
   header  String? // the running header line as read, at most 200 characters
 
+  // The text layer as read by services/pages (null until read). `readable`: it reads as text in the
+  // edition's language (false for image pages, and for text layers that read as noise); such pages
+  // are read by a vision model on demand, and that reading stays in ModelCall (purpose "page",
+  // subject "ar/3000#p2"), not here. `lines`: the readable page's lines in reading order,
+  // [{ text, source, confidence, title, top, column }]; `linesSource` is "text", or "text:shifted"
+  // for the old French layer once decoded.
+  readable    Boolean?
+  lines       Json?
+  linesSource String?
+  readAt      DateTime?
+
   @@id([language, number, index])
+}
+
+// One text listed in an issue's table of contents, in the order listed (`position`, from 1).
+// Pages are the printed numbers (they run on through the year), not positions in the PDF.
+// `type` is one of the vocabulary in services/index/types.ts (French words, whatever the edition:
+// dahir, décret, arrêté, décision, avis, erratum, other...); "" when the index line gave none.
+// `flags` are the verification failures of services/index/verify.ts: empty when the entry is fine.
+model Entry {
+  language String
+  number   String // the issue's number
+  position Int
+
+  Issue Issue @relation(fields: [language, number], references: [language, number], onDelete: Cascade)
+
+  section      String? // the section heading above it, as read
+  type         String
+  issuer       String?
+  textNumber   String? // the text's own number ("1.19.125", "63/ق/2021"), not the issue's
+  date         DateTime? @db.Date // Gregorian, of the text; null when the index gave none or a partial one
+  hijriDate    String? // as given
+  title        String?
+  printedStart Int
+  printedEnd   Int?
+  pageNote     String?
+  raw          String? // the index line as read (digits.solutions' `text`)
+
+  source   String // "text" (the text layer), a model name, or "digits.solutions"
+  seededAt DateTime? // when the seed imported it
+  flags    String[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([language, number, position])
+  @@index([language, number])
+  @@index([type])
+  @@index([date])
 }
 
 // Files uploaded through the api (resources/document.ts), from the application starter.

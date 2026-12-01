@@ -10,9 +10,11 @@
     "migrate:development": "bun --env-file=secrets/pipeline.development.env run prisma migrate dev",
     "listing:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/index.ts",
     "archive:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/archive.ts",
-    "inspection:development": "INSPECTION_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/inspection.ts"
+    "inspection:development": "INSPECTION_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/inspection.ts",
+    "reading:development": "READING_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/reading.ts"
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "pdfjs-dist": "6.5.438",

@@ -1,0 +1,122 @@
+// A page read by a vision model: the request (prompt and rendered page) and the answer's lines.
+//
+// The prompt is digits.solutions' page transcription prompt (corpus/vision_text.py), which was
+// measured on the gazette: verbatim, in reading order, titles of published texts marked "## ", the
+// running header left out, and the printed page number on a first line of its own, so the PDF-to-
+// printed offset of a scanned issue is read, not assumed. Adapted here to:
+//
+//   - both editions: the French one is read left column first, with its own headings and titles;
+//   - lines: one printed line per output line, an index entry's page number kept at the end of the
+//     entry's last line, so `index` reads a scanned index like a text-layer one;
+//   - a word the model cannot read is marked [?], which lowers that line's confidence.
+//
+// The answer is plain text, not JSON: as cheap as the transcription itself (no escaping of Arabic
+// text), and the format digits' cached transcriptions (vision-pages/) are in.
+import type { ModelRequest } from "../models"
+import type { Language } from "../../sources/sgg.gov.ma/editions"
+import type { Line } from "./lines"
+
+export const PURPOSE = "page"
+export const MAX_TOKENS = 32_000
+// As digits sent them: temperature 0 is what its measurement of Gemini 3.8 Flash was made with.
+export const PARAMETERS = { temperature: 0 }
+
+// Confidence of a line as the model gave it, and of a line holding a word marked [?]. On a hand-
+// checked page of BO 6342 (about 450 words), Gemini 3.8 Flash misread none and Qwen 3.7 Flash 1%.
+export const CONFIDENCE = 0.9
+export const UNSURE = 0.5
+
+const EDITIONS = {
+    ar: {
+        name: "Arabic edition",
+        order: "right column first, top to bottom, then the left column; full-width blocks where they fall",
+        articles: "«المادة ...», «الفصل ...»",
+        titles: "the bold heading such as «ظهير شريف رقم 1.92.138 صادر في ... بتنفيذ القانون رقم 9.88 ...», «مرسوم رقم ...», «قرار ...»",
+        banners: "«نصوص عامة», «نصوص خاصة»",
+    },
+    fr: {
+        name: "French edition, the official translation",
+        order: "left column first, top to bottom, then the right column; full-width blocks where they fall",
+        articles: "«Article ...», «ARTICLE PREMIER»",
+        titles: "the bold heading such as «Dahir n° 1-92-138 du ... portant promulgation de la loi n° 9-88 ...», «Décret n° ...», «Arrêté ...»",
+        banners: "«TEXTES GÉNÉRAUX», «TEXTES PARTICULIERS»",
+    },
+} as const
+
+export function prompt(language: Language): string {
+    const edition = EDITIONS[language]
+    return `You transcribe one page of Morocco's Bulletin officiel (${edition.name}), a scanned image.
+
+Transcribe ALL the text of the page verbatim, in reading order (${edition.order}). Copy every word,
+number and punctuation mark exactly as printed: do not translate, correct, summarise or complete
+anything. Write each printed line as one output line: do not join printed lines, do not split them.
+Keep article headings (${edition.articles}) on their own line. In an index (table of contents), keep
+each entry's page number at the end of the entry's last line.
+
+Mark the TITLE of every published text that starts on this page (${edition.titles}) by putting "## "
+at the start of each of its lines. Section banners (${edition.banners}) also get "## ".
+Leave out the running header (newspaper name, issue number and date, page number) from the text.
+Where a word cannot be read, write your best reading followed by [?].
+
+Answer in plain text, no JSON and no code fence: the first line is exactly «PRINTED_PAGE: <the page
+number printed in the header, digits only, or NONE>», then the transcription.`
+}
+
+export function subject(language: Language, number: string, index: number): string {
+    return `${language}/${number}#p${index}`
+}
+
+export function request(language: Language, number: string, index: number, model: string, png: Uint8Array): ModelRequest {
+    return {
+        purpose: PURPOSE,
+        subject: subject(language, number, index),
+        model,
+        prompt: prompt(language),
+        images: [{ mediaType: "image/png", data: png }],
+        maxTokens: MAX_TOKENS,
+        parameters: PARAMETERS,
+    }
+}
+
+// Whether a request kept in ModelCall (images by their hash) asked what request() asks now. A page's
+// image is not compared: its bytes change with pdf.js or the canvas, not with the question, and
+// rendering a page only to find its answer in the cache would need the PDF each time.
+export function sameQuestion(stored: Record<string, unknown>, language: Language): boolean {
+    return (
+        stored.prompt === prompt(language) &&
+        stored.maxTokens === MAX_TOKENS &&
+        (stored.system ?? null) === null &&
+        JSON.stringify(stored.parameters ?? {}) === JSON.stringify(PARAMETERS)
+    )
+}
+
+export interface Answer {
+    printed: number | null
+    lines: Line[]
+}
+
+// The model's answer → the printed page number and the lines. Throws when the first line is not the
+// PRINTED_PAGE line: the answer is not a transcription. An answer cut short (stopReason max_tokens)
+// keeps its lines, at UNSURE confidence.
+export function parse(text: string, model: string, complete = true): Answer {
+    const body = text
+        .trim()
+        .replace(/^```[a-z]*\n?/, "")
+        .replace(/\n?```$/, "")
+        .trim()
+    const [first = "", ...rest] = body.split("\n")
+    const match = /PRINTED_PAGE:\s*(\d+)/.exec(first)
+    if (!match && !first.includes("PRINTED_PAGE")) throw new Error(`no PRINTED_PAGE line: ${JSON.stringify(first.slice(0, 80))}`)
+    const lines: Line[] = []
+    for (const raw of rest) {
+        const title = raw.startsWith("## ")
+        const unsure = raw.includes("[?]")
+        const text = raw
+            .replace(/^## /, "")
+            .replace(/\s*\[\?\]/g, "")
+            .trim()
+        if (!text) continue
+        lines.push({ text, source: model, confidence: unsure || !complete ? UNSURE : CONFIDENCE, title })
+    }
+    return { printed: match ? Number(match[1]) : null, lines }
+}

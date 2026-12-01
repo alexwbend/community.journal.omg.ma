@@ -30,12 +30,14 @@ export type IssueAvgAggregateOutputType = {
   sourceId: number | null
   inspectionAttempts: number | null
   pages: number | null
+  readingAttempts: number | null
 }
 
 export type IssueSumAggregateOutputType = {
   sourceId: number | null
   inspectionAttempts: number | null
   pages: number | null
+  readingAttempts: number | null
 }
 
 export type IssueMinAggregateOutputType = {
@@ -54,6 +56,10 @@ export type IssueMinAggregateOutputType = {
   layer: string | null
   hasIndex: boolean | null
   inspectedAt: Date | null
+  readingState: string | null
+  readingAttempts: number | null
+  readingError: string | null
+  readAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +80,10 @@ export type IssueMaxAggregateOutputType = {
   layer: string | null
   hasIndex: boolean | null
   inspectedAt: Date | null
+  readingState: string | null
+  readingAttempts: number | null
+  readingError: string | null
+  readAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -95,6 +105,10 @@ export type IssueCountAggregateOutputType = {
   layer: number
   hasIndex: number
   inspectedAt: number
+  readingState: number
+  readingAttempts: number
+  readingError: number
+  readAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -105,12 +119,14 @@ export type IssueAvgAggregateInputType = {
   sourceId?: true
   inspectionAttempts?: true
   pages?: true
+  readingAttempts?: true
 }
 
 export type IssueSumAggregateInputType = {
   sourceId?: true
   inspectionAttempts?: true
   pages?: true
+  readingAttempts?: true
 }
 
 export type IssueMinAggregateInputType = {
@@ -129,6 +145,10 @@ export type IssueMinAggregateInputType = {
   layer?: true
   hasIndex?: true
   inspectedAt?: true
+  readingState?: true
+  readingAttempts?: true
+  readingError?: true
+  readAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -149,6 +169,10 @@ export type IssueMaxAggregateInputType = {
   layer?: true
   hasIndex?: true
   inspectedAt?: true
+  readingState?: true
+  readingAttempts?: true
+  readingError?: true
+  readAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -170,6 +194,10 @@ export type IssueCountAggregateInputType = {
   layer?: true
   hasIndex?: true
   inspectedAt?: true
+  readingState?: true
+  readingAttempts?: true
+  readingError?: true
+  readAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -278,6 +306,10 @@ export type IssueGroupByOutputType = {
   layer: string | null
   hasIndex: boolean | null
   inspectedAt: Date | null
+  readingState: string
+  readingAttempts: number
+  readingError: string | null
+  readAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: IssueCountAggregateOutputType | null
@@ -322,6 +354,10 @@ export type IssueWhereInput = {
   layer?: Prisma.StringNullableFilter<"Issue"> | string | null
   hasIndex?: Prisma.BoolNullableFilter<"Issue"> | boolean | null
   inspectedAt?: Prisma.DateTimeNullableFilter<"Issue"> | Date | string | null
+  readingState?: Prisma.StringFilter<"Issue"> | string
+  readingAttempts?: Prisma.IntFilter<"Issue"> | number
+  readingError?: Prisma.StringNullableFilter<"Issue"> | string | null
+  readAt?: Prisma.DateTimeNullableFilter<"Issue"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   Pages?: Prisma.PageListRelationFilter
@@ -344,6 +380,10 @@ export type IssueOrderByWithRelationInput = {
   layer?: Prisma.SortOrderInput | Prisma.SortOrder
   hasIndex?: Prisma.SortOrderInput | Prisma.SortOrder
   inspectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  readingState?: Prisma.SortOrder
+  readingAttempts?: Prisma.SortOrder
+  readingError?: Prisma.SortOrderInput | Prisma.SortOrder
+  readAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   Pages?: Prisma.PageOrderByRelationAggregateInput
@@ -370,6 +410,10 @@ export type IssueWhereUniqueInput = Prisma.AtLeast<{
   layer?: Prisma.StringNullableFilter<"Issue"> | string | null
   hasIndex?: Prisma.BoolNullableFilter<"Issue"> | boolean | null
   inspectedAt?: Prisma.DateTimeNullableFilter<"Issue"> | Date | string | null
+  readingState?: Prisma.StringFilter<"Issue"> | string
+  readingAttempts?: Prisma.IntFilter<"Issue"> | number
+  readingError?: Prisma.StringNullableFilter<"Issue"> | string | null
+  readAt?: Prisma.DateTimeNullableFilter<"Issue"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   Pages?: Prisma.PageListRelationFilter
@@ -392,6 +436,10 @@ export type IssueOrderByWithAggregationInput = {
   layer?: Prisma.SortOrderInput | Prisma.SortOrder
   hasIndex?: Prisma.SortOrderInput | Prisma.SortOrder
   inspectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  readingState?: Prisma.SortOrder
+  readingAttempts?: Prisma.SortOrder
+  readingError?: Prisma.SortOrderInput | Prisma.SortOrder
+  readAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.IssueCountOrderByAggregateInput
@@ -421,6 +469,10 @@ export type IssueScalarWhereWithAggregatesInput = {
   layer?: Prisma.StringNullableWithAggregatesFilter<"Issue"> | string | null
   hasIndex?: Prisma.BoolNullableWithAggregatesFilter<"Issue"> | boolean | null
   inspectedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Issue"> | Date | string | null
+  readingState?: Prisma.StringWithAggregatesFilter<"Issue"> | string
+  readingAttempts?: Prisma.IntWithAggregatesFilter<"Issue"> | number
+  readingError?: Prisma.StringNullableWithAggregatesFilter<"Issue"> | string | null
+  readAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Issue"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Issue"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Issue"> | Date | string
 }
@@ -442,6 +494,10 @@ export type IssueCreateInput = {
   layer?: string | null
   hasIndex?: boolean | null
   inspectedAt?: Date | string | null
+  readingState?: string
+  readingAttempts?: number
+  readingError?: string | null
+  readAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   Pages?: Prisma.PageCreateNestedManyWithoutIssueInput
@@ -464,6 +520,10 @@ export type IssueUncheckedCreateInput = {
   layer?: string | null
   hasIndex?: boolean | null
   inspectedAt?: Date | string | null
+  readingState?: string
+  readingAttempts?: number
+  readingError?: string | null
+  readAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   Pages?: Prisma.PageUncheckedCreateNestedManyWithoutIssueInput
@@ -486,6 +546,10 @@ export type IssueUpdateInput = {
   layer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasIndex?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   inspectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingState?: Prisma.StringFieldUpdateOperationsInput | string
+  readingAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  readingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Pages?: Prisma.PageUpdateManyWithoutIssueNestedInput
@@ -508,6 +572,10 @@ export type IssueUncheckedUpdateInput = {
   layer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasIndex?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   inspectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingState?: Prisma.StringFieldUpdateOperationsInput | string
+  readingAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  readingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Pages?: Prisma.PageUncheckedUpdateManyWithoutIssueNestedInput
@@ -530,6 +598,10 @@ export type IssueCreateManyInput = {
   layer?: string | null
   hasIndex?: boolean | null
   inspectedAt?: Date | string | null
+  readingState?: string
+  readingAttempts?: number
+  readingError?: string | null
+  readAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -551,6 +623,10 @@ export type IssueUpdateManyMutationInput = {
   layer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasIndex?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   inspectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingState?: Prisma.StringFieldUpdateOperationsInput | string
+  readingAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  readingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -572,6 +648,10 @@ export type IssueUncheckedUpdateManyInput = {
   layer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasIndex?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   inspectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingState?: Prisma.StringFieldUpdateOperationsInput | string
+  readingAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  readingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -598,6 +678,10 @@ export type IssueCountOrderByAggregateInput = {
   layer?: Prisma.SortOrder
   hasIndex?: Prisma.SortOrder
   inspectedAt?: Prisma.SortOrder
+  readingState?: Prisma.SortOrder
+  readingAttempts?: Prisma.SortOrder
+  readingError?: Prisma.SortOrder
+  readAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -606,6 +690,7 @@ export type IssueAvgOrderByAggregateInput = {
   sourceId?: Prisma.SortOrder
   inspectionAttempts?: Prisma.SortOrder
   pages?: Prisma.SortOrder
+  readingAttempts?: Prisma.SortOrder
 }
 
 export type IssueMaxOrderByAggregateInput = {
@@ -624,6 +709,10 @@ export type IssueMaxOrderByAggregateInput = {
   layer?: Prisma.SortOrder
   hasIndex?: Prisma.SortOrder
   inspectedAt?: Prisma.SortOrder
+  readingState?: Prisma.SortOrder
+  readingAttempts?: Prisma.SortOrder
+  readingError?: Prisma.SortOrder
+  readAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -644,6 +733,10 @@ export type IssueMinOrderByAggregateInput = {
   layer?: Prisma.SortOrder
   hasIndex?: Prisma.SortOrder
   inspectedAt?: Prisma.SortOrder
+  readingState?: Prisma.SortOrder
+  readingAttempts?: Prisma.SortOrder
+  readingError?: Prisma.SortOrder
+  readAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -652,6 +745,7 @@ export type IssueSumOrderByAggregateInput = {
   sourceId?: Prisma.SortOrder
   inspectionAttempts?: Prisma.SortOrder
   pages?: Prisma.SortOrder
+  readingAttempts?: Prisma.SortOrder
 }
 
 export type IssueScalarRelationFilter = {
@@ -718,6 +812,10 @@ export type IssueCreateWithoutPagesInput = {
   layer?: string | null
   hasIndex?: boolean | null
   inspectedAt?: Date | string | null
+  readingState?: string
+  readingAttempts?: number
+  readingError?: string | null
+  readAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -739,6 +837,10 @@ export type IssueUncheckedCreateWithoutPagesInput = {
   layer?: string | null
   hasIndex?: boolean | null
   inspectedAt?: Date | string | null
+  readingState?: string
+  readingAttempts?: number
+  readingError?: string | null
+  readAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -776,6 +878,10 @@ export type IssueUpdateWithoutPagesInput = {
   layer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasIndex?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   inspectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingState?: Prisma.StringFieldUpdateOperationsInput | string
+  readingAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  readingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -797,6 +903,10 @@ export type IssueUncheckedUpdateWithoutPagesInput = {
   layer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasIndex?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   inspectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingState?: Prisma.StringFieldUpdateOperationsInput | string
+  readingAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  readingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -849,6 +959,10 @@ export type IssueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   layer?: boolean
   hasIndex?: boolean
   inspectedAt?: boolean
+  readingState?: boolean
+  readingAttempts?: boolean
+  readingError?: boolean
+  readAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   Pages?: boolean | Prisma.Issue$PagesArgs<ExtArgs>
@@ -872,6 +986,10 @@ export type IssueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   layer?: boolean
   hasIndex?: boolean
   inspectedAt?: boolean
+  readingState?: boolean
+  readingAttempts?: boolean
+  readingError?: boolean
+  readAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["issue"]>
@@ -893,6 +1011,10 @@ export type IssueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   layer?: boolean
   hasIndex?: boolean
   inspectedAt?: boolean
+  readingState?: boolean
+  readingAttempts?: boolean
+  readingError?: boolean
+  readAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["issue"]>
@@ -914,11 +1036,15 @@ export type IssueSelectScalar = {
   layer?: boolean
   hasIndex?: boolean
   inspectedAt?: boolean
+  readingState?: boolean
+  readingAttempts?: boolean
+  readingError?: boolean
+  readAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "sourceId" | "date" | "url" | "hash" | "seenAt" | "change" | "changedAt" | "inspectionState" | "inspectionAttempts" | "inspectionError" | "pages" | "layer" | "hasIndex" | "inspectedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["issue"]>
+export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "sourceId" | "date" | "url" | "hash" | "seenAt" | "change" | "changedAt" | "inspectionState" | "inspectionAttempts" | "inspectionError" | "pages" | "layer" | "hasIndex" | "inspectedAt" | "readingState" | "readingAttempts" | "readingError" | "readAt" | "createdAt" | "updatedAt", ExtArgs["result"]["issue"]>
 export type IssueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Pages?: boolean | Prisma.Issue$PagesArgs<ExtArgs>
   _count?: boolean | Prisma.IssueCountOutputTypeDefaultArgs<ExtArgs>
@@ -948,6 +1074,10 @@ export type $IssuePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     layer: string | null
     hasIndex: boolean | null
     inspectedAt: Date | null
+    readingState: string
+    readingAttempts: number
+    readingError: string | null
+    readAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["issue"]>
@@ -1390,6 +1520,10 @@ export interface IssueFieldRefs {
   readonly layer: Prisma.FieldRef<"Issue", 'String'>
   readonly hasIndex: Prisma.FieldRef<"Issue", 'Boolean'>
   readonly inspectedAt: Prisma.FieldRef<"Issue", 'DateTime'>
+  readonly readingState: Prisma.FieldRef<"Issue", 'String'>
+  readonly readingAttempts: Prisma.FieldRef<"Issue", 'Int'>
+  readonly readingError: Prisma.FieldRef<"Issue", 'String'>
+  readonly readAt: Prisma.FieldRef<"Issue", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Issue", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Issue", 'DateTime'>
 }

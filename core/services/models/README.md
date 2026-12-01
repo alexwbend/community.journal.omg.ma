@@ -7,7 +7,7 @@ credit pauses instead of crashing, and a run never spends more than `MODEL_BUDGE
 
 | File | What it holds |
 | --- | --- |
-| `index.ts` | `call`, `cached`, `submit`, `poll`: the cache, batch state, credit pauses and the budget. |
+| `index.ts` | `call`, `cached`, `latest`, `submit`, `poll`: the cache, batch state, credit pauses and the budget. |
 | `prices.ts` | The models core may call, their provider and their price (USD per MTok), with sources. |
 | `provider.ts` | The `Provider` interface, its errors, and the HTTP helper (retries, retry-after). |
 | `anthropic.ts`, `openrouter.ts` | The two providers, plain `fetch`. |
@@ -28,6 +28,11 @@ const page = await models.call({
     maxTokens: 8000,
 })
 page.text, page.stopReason, page.cached, page.costUsd
+
+// The newest answer filed under a purpose, subject and model whose stored request passes a test,
+// without the request's images: services/pages finds a page's transcription this way, without
+// rendering the page again.
+const read = await models.latest({ purpose: "page", subject: "ar/3000#p2", model }, (request) => request.prompt === prompt)
 
 // Bulk work through a Batch API (Anthropic): each run of the stage polls, uses what came back,
 // and submits what is still missing. Nothing in flight is submitted again.

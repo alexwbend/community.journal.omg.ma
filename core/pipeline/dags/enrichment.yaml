@@ -18,11 +18,11 @@ steps:
       - INSPECTION_ONCE: drain
     signal_on_stop: SIGTERM
 
-  # An enricher that needs another's output declares it, and runs after it:
-  #
-  # - id: next
-  #   command: bun run enrichers/next.ts
-  #   env:
-  #     - NEXT_ONCE: drain
-  #   signal_on_stop: SIGTERM
-  #   depends: [inspection]
+  # An enricher that needs another's output declares it, and runs after it.
+  - id: reading
+    description: Inspected pages → Page (text-layer lines in reading order, readable); never pays for vision
+    command: bun run enrichers/reading.ts
+    env:
+      - READING_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [inspection]

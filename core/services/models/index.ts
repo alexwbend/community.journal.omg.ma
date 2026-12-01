@@ -80,6 +80,14 @@ export interface Models {
     call(request: ModelRequest): Promise<ModelResult>
     // The cached answer to `request`, or null. Never calls a model.
     cached(request: ModelRequest): Promise<ModelResult | null>
+    // The newest cached answer filed under (purpose, subject, model) whose stored request (images by
+    // their hash, as in ModelCall.request) passes `match`, or null. Never calls a model. For requests
+    // whose images are derived from a source (a rendered PDF page): the image's bytes change with the
+    // renderer, not with the question, and the image need not be made to find the answer.
+    latest(
+        key: { purpose: string; subject: string; model: string },
+        match?: (request: Record<string, unknown>) => boolean,
+    ): Promise<ModelResult | null>
     // Sends the requests that are not answered, not in flight and not exhausted, in batches.
     submit(requests: ModelRequest[]): Promise<SubmitSummary>
     // Checks the submitted batches (of one purpose, or all) and collects those that ended.
@@ -580,9 +588,19 @@ export function createModels(options: ModelsOptions = {}): Models {
         return counts
     }
 
+    async function latest(
+        key: { purpose: string; subject: string; model: string },
+        match: (request: Record<string, unknown>) => boolean = () => true,
+    ): Promise<ModelResult | null> {
+        const rows = await db.modelCall.findMany({ where: key, orderBy: { createdAt: "desc" } })
+        const row = rows.find((row) => match(row.request as Record<string, unknown>))
+        return row ? result(row, true) : null
+    }
+
     return {
         call,
         cached: (request) => lookup(prepare(request)),
+        latest,
         submit,
         poll,
         get spent() {

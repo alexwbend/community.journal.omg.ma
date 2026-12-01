@@ -46,6 +46,9 @@ export type PageMinAggregateOutputType = {
   image: boolean | null
   printed: number | null
   header: string | null
+  readable: boolean | null
+  linesSource: string | null
+  readAt: Date | null
 }
 
 export type PageMaxAggregateOutputType = {
@@ -56,6 +59,9 @@ export type PageMaxAggregateOutputType = {
   image: boolean | null
   printed: number | null
   header: string | null
+  readable: boolean | null
+  linesSource: string | null
+  readAt: Date | null
 }
 
 export type PageCountAggregateOutputType = {
@@ -66,6 +72,10 @@ export type PageCountAggregateOutputType = {
   image: number
   printed: number
   header: number
+  readable: number
+  lines: number
+  linesSource: number
+  readAt: number
   _all: number
 }
 
@@ -90,6 +100,9 @@ export type PageMinAggregateInputType = {
   image?: true
   printed?: true
   header?: true
+  readable?: true
+  linesSource?: true
+  readAt?: true
 }
 
 export type PageMaxAggregateInputType = {
@@ -100,6 +113,9 @@ export type PageMaxAggregateInputType = {
   image?: true
   printed?: true
   header?: true
+  readable?: true
+  linesSource?: true
+  readAt?: true
 }
 
 export type PageCountAggregateInputType = {
@@ -110,6 +126,10 @@ export type PageCountAggregateInputType = {
   image?: true
   printed?: true
   header?: true
+  readable?: true
+  lines?: true
+  linesSource?: true
+  readAt?: true
   _all?: true
 }
 
@@ -207,6 +227,10 @@ export type PageGroupByOutputType = {
   image: boolean
   printed: number | null
   header: string | null
+  readable: boolean | null
+  lines: runtime.JsonValue | null
+  linesSource: string | null
+  readAt: Date | null
   _count: PageCountAggregateOutputType | null
   _avg: PageAvgAggregateOutputType | null
   _sum: PageSumAggregateOutputType | null
@@ -240,6 +264,10 @@ export type PageWhereInput = {
   image?: Prisma.BoolFilter<"Page"> | boolean
   printed?: Prisma.IntNullableFilter<"Page"> | number | null
   header?: Prisma.StringNullableFilter<"Page"> | string | null
+  readable?: Prisma.BoolNullableFilter<"Page"> | boolean | null
+  lines?: Prisma.JsonNullableFilter<"Page">
+  linesSource?: Prisma.StringNullableFilter<"Page"> | string | null
+  readAt?: Prisma.DateTimeNullableFilter<"Page"> | Date | string | null
   Issue?: Prisma.XOR<Prisma.IssueScalarRelationFilter, Prisma.IssueWhereInput>
 }
 
@@ -251,6 +279,10 @@ export type PageOrderByWithRelationInput = {
   image?: Prisma.SortOrder
   printed?: Prisma.SortOrderInput | Prisma.SortOrder
   header?: Prisma.SortOrderInput | Prisma.SortOrder
+  readable?: Prisma.SortOrderInput | Prisma.SortOrder
+  lines?: Prisma.SortOrderInput | Prisma.SortOrder
+  linesSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  readAt?: Prisma.SortOrderInput | Prisma.SortOrder
   Issue?: Prisma.IssueOrderByWithRelationInput
 }
 
@@ -266,6 +298,10 @@ export type PageWhereUniqueInput = Prisma.AtLeast<{
   image?: Prisma.BoolFilter<"Page"> | boolean
   printed?: Prisma.IntNullableFilter<"Page"> | number | null
   header?: Prisma.StringNullableFilter<"Page"> | string | null
+  readable?: Prisma.BoolNullableFilter<"Page"> | boolean | null
+  lines?: Prisma.JsonNullableFilter<"Page">
+  linesSource?: Prisma.StringNullableFilter<"Page"> | string | null
+  readAt?: Prisma.DateTimeNullableFilter<"Page"> | Date | string | null
   Issue?: Prisma.XOR<Prisma.IssueScalarRelationFilter, Prisma.IssueWhereInput>
 }, "language_number_index">
 
@@ -277,6 +313,10 @@ export type PageOrderByWithAggregationInput = {
   image?: Prisma.SortOrder
   printed?: Prisma.SortOrderInput | Prisma.SortOrder
   header?: Prisma.SortOrderInput | Prisma.SortOrder
+  readable?: Prisma.SortOrderInput | Prisma.SortOrder
+  lines?: Prisma.SortOrderInput | Prisma.SortOrder
+  linesSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  readAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PageCountOrderByAggregateInput
   _avg?: Prisma.PageAvgOrderByAggregateInput
   _max?: Prisma.PageMaxOrderByAggregateInput
@@ -295,6 +335,10 @@ export type PageScalarWhereWithAggregatesInput = {
   image?: Prisma.BoolWithAggregatesFilter<"Page"> | boolean
   printed?: Prisma.IntNullableWithAggregatesFilter<"Page"> | number | null
   header?: Prisma.StringNullableWithAggregatesFilter<"Page"> | string | null
+  readable?: Prisma.BoolNullableWithAggregatesFilter<"Page"> | boolean | null
+  lines?: Prisma.JsonNullableWithAggregatesFilter<"Page">
+  linesSource?: Prisma.StringNullableWithAggregatesFilter<"Page"> | string | null
+  readAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Page"> | Date | string | null
 }
 
 export type PageCreateInput = {
@@ -303,6 +347,10 @@ export type PageCreateInput = {
   image: boolean
   printed?: number | null
   header?: string | null
+  readable?: boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: string | null
+  readAt?: Date | string | null
   Issue: Prisma.IssueCreateNestedOneWithoutPagesInput
 }
 
@@ -314,6 +362,10 @@ export type PageUncheckedCreateInput = {
   image: boolean
   printed?: number | null
   header?: string | null
+  readable?: boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: string | null
+  readAt?: Date | string | null
 }
 
 export type PageUpdateInput = {
@@ -322,6 +374,10 @@ export type PageUpdateInput = {
   image?: Prisma.BoolFieldUpdateOperationsInput | boolean
   printed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   header?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   Issue?: Prisma.IssueUpdateOneRequiredWithoutPagesNestedInput
 }
 
@@ -333,6 +389,10 @@ export type PageUncheckedUpdateInput = {
   image?: Prisma.BoolFieldUpdateOperationsInput | boolean
   printed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   header?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PageCreateManyInput = {
@@ -343,6 +403,10 @@ export type PageCreateManyInput = {
   image: boolean
   printed?: number | null
   header?: string | null
+  readable?: boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: string | null
+  readAt?: Date | string | null
 }
 
 export type PageUpdateManyMutationInput = {
@@ -351,6 +415,10 @@ export type PageUpdateManyMutationInput = {
   image?: Prisma.BoolFieldUpdateOperationsInput | boolean
   printed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   header?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PageUncheckedUpdateManyInput = {
@@ -361,6 +429,10 @@ export type PageUncheckedUpdateManyInput = {
   image?: Prisma.BoolFieldUpdateOperationsInput | boolean
   printed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   header?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PageListRelationFilter = {
@@ -387,6 +459,10 @@ export type PageCountOrderByAggregateInput = {
   image?: Prisma.SortOrder
   printed?: Prisma.SortOrder
   header?: Prisma.SortOrder
+  readable?: Prisma.SortOrder
+  lines?: Prisma.SortOrder
+  linesSource?: Prisma.SortOrder
+  readAt?: Prisma.SortOrder
 }
 
 export type PageAvgOrderByAggregateInput = {
@@ -403,6 +479,9 @@ export type PageMaxOrderByAggregateInput = {
   image?: Prisma.SortOrder
   printed?: Prisma.SortOrder
   header?: Prisma.SortOrder
+  readable?: Prisma.SortOrder
+  linesSource?: Prisma.SortOrder
+  readAt?: Prisma.SortOrder
 }
 
 export type PageMinOrderByAggregateInput = {
@@ -413,6 +492,9 @@ export type PageMinOrderByAggregateInput = {
   image?: Prisma.SortOrder
   printed?: Prisma.SortOrder
   header?: Prisma.SortOrder
+  readable?: Prisma.SortOrder
+  linesSource?: Prisma.SortOrder
+  readAt?: Prisma.SortOrder
 }
 
 export type PageSumOrderByAggregateInput = {
@@ -473,6 +555,10 @@ export type PageCreateWithoutIssueInput = {
   image: boolean
   printed?: number | null
   header?: string | null
+  readable?: boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: string | null
+  readAt?: Date | string | null
 }
 
 export type PageUncheckedCreateWithoutIssueInput = {
@@ -481,6 +567,10 @@ export type PageUncheckedCreateWithoutIssueInput = {
   image: boolean
   printed?: number | null
   header?: string | null
+  readable?: boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: string | null
+  readAt?: Date | string | null
 }
 
 export type PageCreateOrConnectWithoutIssueInput = {
@@ -520,6 +610,10 @@ export type PageScalarWhereInput = {
   image?: Prisma.BoolFilter<"Page"> | boolean
   printed?: Prisma.IntNullableFilter<"Page"> | number | null
   header?: Prisma.StringNullableFilter<"Page"> | string | null
+  readable?: Prisma.BoolNullableFilter<"Page"> | boolean | null
+  lines?: Prisma.JsonNullableFilter<"Page">
+  linesSource?: Prisma.StringNullableFilter<"Page"> | string | null
+  readAt?: Prisma.DateTimeNullableFilter<"Page"> | Date | string | null
 }
 
 export type PageCreateManyIssueInput = {
@@ -528,6 +622,10 @@ export type PageCreateManyIssueInput = {
   image: boolean
   printed?: number | null
   header?: string | null
+  readable?: boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: string | null
+  readAt?: Date | string | null
 }
 
 export type PageUpdateWithoutIssueInput = {
@@ -536,6 +634,10 @@ export type PageUpdateWithoutIssueInput = {
   image?: Prisma.BoolFieldUpdateOperationsInput | boolean
   printed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   header?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PageUncheckedUpdateWithoutIssueInput = {
@@ -544,6 +646,10 @@ export type PageUncheckedUpdateWithoutIssueInput = {
   image?: Prisma.BoolFieldUpdateOperationsInput | boolean
   printed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   header?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PageUncheckedUpdateManyWithoutIssueInput = {
@@ -552,6 +658,10 @@ export type PageUncheckedUpdateManyWithoutIssueInput = {
   image?: Prisma.BoolFieldUpdateOperationsInput | boolean
   printed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   header?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  linesSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -564,6 +674,10 @@ export type PageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   image?: boolean
   printed?: boolean
   header?: boolean
+  readable?: boolean
+  lines?: boolean
+  linesSource?: boolean
+  readAt?: boolean
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["page"]>
 
@@ -575,6 +689,10 @@ export type PageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   image?: boolean
   printed?: boolean
   header?: boolean
+  readable?: boolean
+  lines?: boolean
+  linesSource?: boolean
+  readAt?: boolean
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["page"]>
 
@@ -586,6 +704,10 @@ export type PageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   image?: boolean
   printed?: boolean
   header?: boolean
+  readable?: boolean
+  lines?: boolean
+  linesSource?: boolean
+  readAt?: boolean
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["page"]>
 
@@ -597,9 +719,13 @@ export type PageSelectScalar = {
   image?: boolean
   printed?: boolean
   header?: boolean
+  readable?: boolean
+  lines?: boolean
+  linesSource?: boolean
+  readAt?: boolean
 }
 
-export type PageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "index" | "words" | "image" | "printed" | "header", ExtArgs["result"]["page"]>
+export type PageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "index" | "words" | "image" | "printed" | "header" | "readable" | "lines" | "linesSource" | "readAt", ExtArgs["result"]["page"]>
 export type PageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
 }
@@ -623,6 +749,10 @@ export type $PagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     image: boolean
     printed: number | null
     header: string | null
+    readable: boolean | null
+    lines: runtime.JsonValue | null
+    linesSource: string | null
+    readAt: Date | null
   }, ExtArgs["result"]["page"]>
   composites: {}
 }
@@ -1054,6 +1184,10 @@ export interface PageFieldRefs {
   readonly image: Prisma.FieldRef<"Page", 'Boolean'>
   readonly printed: Prisma.FieldRef<"Page", 'Int'>
   readonly header: Prisma.FieldRef<"Page", 'String'>
+  readonly readable: Prisma.FieldRef<"Page", 'Boolean'>
+  readonly lines: Prisma.FieldRef<"Page", 'Json'>
+  readonly linesSource: Prisma.FieldRef<"Page", 'String'>
+  readonly readAt: Prisma.FieldRef<"Page", 'DateTime'>
 }
     
 

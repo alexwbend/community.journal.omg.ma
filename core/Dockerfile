@@ -36,6 +36,8 @@ RUN bun install --frozen-lockfile --production
 # core's client only: the api's client (generator `api`) is generated into the application.
 COPY prisma.config.ts ./
 COPY services/database/schema.prisma services/database/schema.prisma
+# The config reads DATABASE_URL (process.env.url…replace); a placeholder is enough for generate.
+ENV DATABASE_URL=postgresql://postgres:postgres@localhost:5432/journal
 RUN bunx prisma generate --generator core
 
 COPY sources sources

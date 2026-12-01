@@ -217,6 +217,8 @@ model Text {
   vision   Boolean   @default(false)
   seededAt DateTime? // when the seed imported it
 
+  AknDocument AknDocument?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -312,6 +314,35 @@ model Historical {
 
   Document Document @relation(fields: [document], references: [identifier])
   document String @unique
+}
+
+// A text converted to its Akoma Ntoso 3.0 act, keyed like the text itself: the whole XML (the
+// conventions of services/akn — FRBR URIs, ara, the issuing page in <proprietary> — as
+// digits.solutions applied them), who converted it, and the mechanical gate that judged it:
+// `valid` against the OASIS schema (tooling.omg.ma's akomantoso30.xsd), and fidelity to the source
+// text both ways (% kept in order, % of the document that comes from the source). The seed
+// imported digits.solutions' conversions; a conversion of ours writes its own rows and never
+// touches another source's.
+model AknDocument {
+  language String
+  number   String
+  position Int
+
+  Text Text @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
+
+  xml         String
+  valid       Boolean
+  schemaError String?
+  fidelity    Decimal @db.Decimal(5, 1) // % of source words kept in order
+  precision   Decimal @db.Decimal(5, 1) // % of the document that comes from the source
+  source      String // "digits.solutions", or the model that converted it
+
+  seededAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([language, number, position])
 }
 
 // Paid model calls (services/models). Plain tables with a documented contract

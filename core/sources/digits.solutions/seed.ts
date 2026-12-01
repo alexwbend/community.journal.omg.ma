@@ -30,6 +30,7 @@ import db from "../../services/database"
 import { detections, record, type Subject } from "../../services/flags"
 import { verifyEntries, type EntryFacts, type Flag } from "../../services/index/verify"
 import { readCsv } from "./csv"
+import { seedAknDocuments } from "./akn"
 import { indexState, issueNumbers, printedRange, seedEntry, SOURCE, type SeedEntry } from "./map"
 import { seedVisionPages } from "./pages"
 import { seedTexts } from "./texts"
@@ -274,6 +275,7 @@ for (const [flag, count] of [...flagCounts].sort((a, b) => b[1] - a[1])) {
 }
 await seedTexts(folder, dry)
 await seedVisionPages(folder, dry)
+await seedAknDocuments(folder, dry)
 
 console.log(`\ndone in ${seconds()}`)
 process.exit(0)

@@ -63,6 +63,11 @@ export type Document = Prisma.DocumentModel
  */
 export type Historical = Prisma.HistoricalModel
 /**
+ * Model AknDocument
+ * 
+ */
+export type AknDocument = Prisma.AknDocumentModel
+/**
  * Model ModelCall
  * 
  */

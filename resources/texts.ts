@@ -51,6 +51,7 @@ const summary = {
     createdAt: true,
     updatedAt: true,
     Entry: entry,
+    AknDocument: { select: { valid: true, fidelity: true, precision: true, source: true } }, // its act: the gate's meta; the XML stays off the lists
 } as const;
 
 type Row = Prisma.TextGetPayload<{ select: typeof summary }>;
@@ -104,6 +105,21 @@ function resource(row: Row, lines?: string[]) {
         relationships: {
             entry: { data: { type: "entries", id }, links: { related: `/entries/${suffix(row)}` } },
             issue: { data: { type: "issues", id: `${row.language}/${row.number}` }, links: { related: issuePath(row) } },
+            // The text's converted act", collected as XML at `…/akn` (the way `…/body.txt` is plain text):
+            // its relationship meta carries the mechanical gate that judged it — validity against the OASIS
+            // schema, fidelity to the source text both ways — and who converted it.
+            ...(row.AknDocument && {
+                akn: {
+                    data: { type: "akn", id },
+                    meta: {
+                        valid: row.AknDocument.valid,
+                        fidelity: Number(row.AknDocument.fidelity),
+                        precision: Number(row.AknDocument.precision),
+                        source: row.AknDocument.source,
+                    },
+                    links: { related: `/texts/${suffix(row)}/akn` },
+                },
+            }),
         },
         links: { self: `/texts/${suffix(row)}`, body: `/texts/${suffix(row)}/body.txt` },
     };
@@ -192,6 +208,24 @@ router.get(
     handler(async (request, response) => {
         const row = await find(request);
         response.type("text/plain; charset=utf-8").send(texts(row.lines).join("\n"));
+    }),
+);
+
+// GET /texts/:language/:number/:position/akn: the text's Akoma Ntoso 3.0 act, exactly as stored
+// (invalid ones too — the resource's relationship meta says what the gate found wrong).
+router.get(
+    "/:language/:number/:position/akn",
+    handler(async (request, response) => {
+        const { language, number, position } = request.params as Record<string, string>;
+        if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`);
+        const row = /^\d+$/.test(position!)
+            ? await database.aknDocument.findUnique({
+                  where: { language_number_position: { language: language as Language, number: number!, position: Number(position) } },
+                  select: { xml: true },
+              })
+            : null;
+        if (!row) throw new ApiError(404, "Not found", `No act for text ${position} in issue ${number} of the ${language} edition.`);
+        response.type("application/akn+xml; charset=utf-8").send(row.xml);
     }),
 );
 

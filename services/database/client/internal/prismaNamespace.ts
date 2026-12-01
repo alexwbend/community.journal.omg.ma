@@ -406,6 +406,7 @@ export const ModelName = {
   FlagDecision: 'FlagDecision',
   Document: 'Document',
   Historical: 'Historical',
+  AknDocument: 'AknDocument',
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
@@ -425,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1095,6 +1096,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AknDocument: {
+      payload: Prisma.$AknDocumentPayload<ExtArgs>
+      fields: Prisma.AknDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AknDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AknDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.AknDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AknDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.AknDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.AknDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.AknDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AknDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.AknDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
+        }
+        update: {
+          args: Prisma.AknDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.AknDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AknDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AknDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.AknDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.AknDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAknDocument>
+        }
+        groupBy: {
+          args: Prisma.AknDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AknDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AknDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AknDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
     ModelCall: {
       payload: Prisma.$ModelCallPayload<ExtArgs>
       fields: Prisma.ModelCallFieldRefs
@@ -1604,6 +1679,24 @@ export const HistoricalScalarFieldEnum = {
 export type HistoricalScalarFieldEnum = (typeof HistoricalScalarFieldEnum)[keyof typeof HistoricalScalarFieldEnum]
 
 
+export const AknDocumentScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  xml: 'xml',
+  valid: 'valid',
+  schemaError: 'schemaError',
+  fidelity: 'fidelity',
+  precision: 'precision',
+  source: 'source',
+  seededAt: 'seededAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AknDocumentScalarFieldEnum = (typeof AknDocumentScalarFieldEnum)[keyof typeof AknDocumentScalarFieldEnum]
+
+
 export const ModelCallScalarFieldEnum = {
   purpose: 'purpose',
   subject: 'subject',
@@ -1987,6 +2080,7 @@ export type GlobalOmitConfig = {
   flagDecision?: Prisma.FlagDecisionOmit
   document?: Prisma.DocumentOmit
   historical?: Prisma.HistoricalOmit
+  aknDocument?: Prisma.AknDocumentOmit
   modelCall?: Prisma.ModelCallOmit
   modelBatch?: Prisma.ModelBatchOmit
   modelBatchItem?: Prisma.ModelBatchItemOmit

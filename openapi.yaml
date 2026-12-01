@@ -345,6 +345,27 @@ paths:
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
+  /texts/{language}/{number}/{position}/akn:
+    get:
+      tags: [texts]
+      operationId: getTextAkn
+      summary: The text's Akoma Ntoso act
+      description: The Akoma Ntoso 3.0 document exactly as stored, application/akn+xml. Not a JSON:API document, except on error.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - $ref: "#/components/parameters/position"
+      responses:
+        "200":
+          description: The act.
+          content:
+            application/akn+xml:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
   /openapi.yaml:
     get:
       operationId: getOpenApi
@@ -1082,6 +1103,40 @@ components:
                     related:
                       type: string
                       examples: [/issues/ar/6838-bis]
+            akn:
+              type: object
+              description: The text's converted Akoma Ntoso act, served as XML at `akn` (`.../akn`). Only texts with a stored act carry the relationship.
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: akn
+                    id:
+                      type: string
+                      examples: [ar/2315/14]
+                meta:
+                  type: object
+                  description: The mechanical gate that judged the act, and who converted it.
+                  properties:
+                    valid:
+                      type: boolean
+                      description: Validity against the OASIS Akoma Ntoso 3.0 schema.
+                    fidelity:
+                      type: number
+                      description: "The share of source words kept in the act, in order (%)."
+                    precision:
+                      type: number
+                      description: "The share of the act's words that come from the source (%)."
+                    source:
+                      type: string
+                      description: Who converted it — digits.solutions, or a model name.
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/texts/ar/2315/14/akn]
         links:
           type: object
           required: [self, body]

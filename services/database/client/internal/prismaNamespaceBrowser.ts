@@ -60,6 +60,7 @@ export const ModelName = {
   FlagDecision: 'FlagDecision',
   Document: 'Document',
   Historical: 'Historical',
+  AknDocument: 'AknDocument',
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
@@ -254,6 +255,24 @@ export const HistoricalScalarFieldEnum = {
 } as const
 
 export type HistoricalScalarFieldEnum = (typeof HistoricalScalarFieldEnum)[keyof typeof HistoricalScalarFieldEnum]
+
+
+export const AknDocumentScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  xml: 'xml',
+  valid: 'valid',
+  schemaError: 'schemaError',
+  fidelity: 'fidelity',
+  precision: 'precision',
+  source: 'source',
+  seededAt: 'seededAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AknDocumentScalarFieldEnum = (typeof AknDocumentScalarFieldEnum)[keyof typeof AknDocumentScalarFieldEnum]
 
 
 export const ModelCallScalarFieldEnum = {

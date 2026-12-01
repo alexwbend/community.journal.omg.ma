@@ -9,11 +9,13 @@
     "generate": "bunx prisma generate",
     "migrate:development": "bun --env-file=secrets/pipeline.development.env run prisma migrate dev",
     "listing:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/index.ts",
-    "archive:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/archive.ts"
+    "archive:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/archive.ts",
+    "inspection:development": "INSPECTION_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/inspection.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "pdfjs-dist": "6.5.438",
     "prisma": "7.10.1"
   },
   "devDependencies": {

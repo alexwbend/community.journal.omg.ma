@@ -399,8 +399,13 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Cursor: 'Cursor',
   Issue: 'Issue',
+  Page: 'Page',
   Document: 'Document',
-  Historical: 'Historical'
+  Historical: 'Historical',
+  ModelCall: 'ModelCall',
+  ModelBatch: 'ModelBatch',
+  ModelBatchItem: 'ModelBatchItem',
+  ModelPause: 'ModelPause'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "document" | "historical"
+    modelProps: "cursor" | "issue" | "page" | "document" | "historical" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -568,6 +573,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Page: {
+      payload: Prisma.$PagePayload<ExtArgs>
+      fields: Prisma.PageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        findFirst: {
+          args: Prisma.PageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        findMany: {
+          args: Prisma.PageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>[]
+        }
+        create: {
+          args: Prisma.PageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        createMany: {
+          args: Prisma.PageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>[]
+        }
+        delete: {
+          args: Prisma.PageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        update: {
+          args: Prisma.PageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        deleteMany: {
+          args: Prisma.PageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>[]
+        }
+        upsert: {
+          args: Prisma.PageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        aggregate: {
+          args: Prisma.PageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePage>
+        }
+        groupBy: {
+          args: Prisma.PageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PageCountAggregateOutputType> | number
+        }
+      }
+    }
     Document: {
       payload: Prisma.$DocumentPayload<ExtArgs>
       fields: Prisma.DocumentFieldRefs
@@ -716,6 +795,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ModelCall: {
+      payload: Prisma.$ModelCallPayload<ExtArgs>
+      fields: Prisma.ModelCallFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModelCallFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModelCallFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>
+        }
+        findFirst: {
+          args: Prisma.ModelCallFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModelCallFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>
+        }
+        findMany: {
+          args: Prisma.ModelCallFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>[]
+        }
+        create: {
+          args: Prisma.ModelCallCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>
+        }
+        createMany: {
+          args: Prisma.ModelCallCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ModelCallCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>[]
+        }
+        delete: {
+          args: Prisma.ModelCallDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>
+        }
+        update: {
+          args: Prisma.ModelCallUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>
+        }
+        deleteMany: {
+          args: Prisma.ModelCallDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModelCallUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ModelCallUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>[]
+        }
+        upsert: {
+          args: Prisma.ModelCallUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelCallPayload>
+        }
+        aggregate: {
+          args: Prisma.ModelCallAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModelCall>
+        }
+        groupBy: {
+          args: Prisma.ModelCallGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelCallGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModelCallCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelCallCountAggregateOutputType> | number
+        }
+      }
+    }
+    ModelBatch: {
+      payload: Prisma.$ModelBatchPayload<ExtArgs>
+      fields: Prisma.ModelBatchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModelBatchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModelBatchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>
+        }
+        findFirst: {
+          args: Prisma.ModelBatchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModelBatchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>
+        }
+        findMany: {
+          args: Prisma.ModelBatchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>[]
+        }
+        create: {
+          args: Prisma.ModelBatchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>
+        }
+        createMany: {
+          args: Prisma.ModelBatchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ModelBatchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>[]
+        }
+        delete: {
+          args: Prisma.ModelBatchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>
+        }
+        update: {
+          args: Prisma.ModelBatchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>
+        }
+        deleteMany: {
+          args: Prisma.ModelBatchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModelBatchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ModelBatchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>[]
+        }
+        upsert: {
+          args: Prisma.ModelBatchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchPayload>
+        }
+        aggregate: {
+          args: Prisma.ModelBatchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModelBatch>
+        }
+        groupBy: {
+          args: Prisma.ModelBatchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelBatchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModelBatchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelBatchCountAggregateOutputType> | number
+        }
+      }
+    }
+    ModelBatchItem: {
+      payload: Prisma.$ModelBatchItemPayload<ExtArgs>
+      fields: Prisma.ModelBatchItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModelBatchItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModelBatchItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>
+        }
+        findFirst: {
+          args: Prisma.ModelBatchItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModelBatchItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>
+        }
+        findMany: {
+          args: Prisma.ModelBatchItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>[]
+        }
+        create: {
+          args: Prisma.ModelBatchItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>
+        }
+        createMany: {
+          args: Prisma.ModelBatchItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ModelBatchItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>[]
+        }
+        delete: {
+          args: Prisma.ModelBatchItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>
+        }
+        update: {
+          args: Prisma.ModelBatchItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.ModelBatchItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModelBatchItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ModelBatchItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.ModelBatchItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelBatchItemPayload>
+        }
+        aggregate: {
+          args: Prisma.ModelBatchItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModelBatchItem>
+        }
+        groupBy: {
+          args: Prisma.ModelBatchItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelBatchItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModelBatchItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelBatchItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    ModelPause: {
+      payload: Prisma.$ModelPausePayload<ExtArgs>
+      fields: Prisma.ModelPauseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModelPauseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModelPauseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>
+        }
+        findFirst: {
+          args: Prisma.ModelPauseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModelPauseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>
+        }
+        findMany: {
+          args: Prisma.ModelPauseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>[]
+        }
+        create: {
+          args: Prisma.ModelPauseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>
+        }
+        createMany: {
+          args: Prisma.ModelPauseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ModelPauseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>[]
+        }
+        delete: {
+          args: Prisma.ModelPauseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>
+        }
+        update: {
+          args: Prisma.ModelPauseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>
+        }
+        deleteMany: {
+          args: Prisma.ModelPauseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModelPauseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ModelPauseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>[]
+        }
+        upsert: {
+          args: Prisma.ModelPauseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPausePayload>
+        }
+        aggregate: {
+          args: Prisma.ModelPauseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModelPause>
+        }
+        groupBy: {
+          args: Prisma.ModelPauseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelPauseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModelPauseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelPauseCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -774,11 +1149,31 @@ export const IssueScalarFieldEnum = {
   seenAt: 'seenAt',
   change: 'change',
   changedAt: 'changedAt',
+  inspectionState: 'inspectionState',
+  inspectionAttempts: 'inspectionAttempts',
+  inspectionError: 'inspectionError',
+  pages: 'pages',
+  layer: 'layer',
+  hasIndex: 'hasIndex',
+  inspectedAt: 'inspectedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type IssueScalarFieldEnum = (typeof IssueScalarFieldEnum)[keyof typeof IssueScalarFieldEnum]
+
+
+export const PageScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  index: 'index',
+  words: 'words',
+  image: 'image',
+  printed: 'printed',
+  header: 'header'
+} as const
+
+export type PageScalarFieldEnum = (typeof PageScalarFieldEnum)[keyof typeof PageScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {
@@ -797,6 +1192,71 @@ export const HistoricalScalarFieldEnum = {
 export type HistoricalScalarFieldEnum = (typeof HistoricalScalarFieldEnum)[keyof typeof HistoricalScalarFieldEnum]
 
 
+export const ModelCallScalarFieldEnum = {
+  purpose: 'purpose',
+  subject: 'subject',
+  model: 'model',
+  inputHash: 'inputHash',
+  provider: 'provider',
+  request: 'request',
+  response: 'response',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  costUsd: 'costUsd',
+  batchId: 'batchId',
+  createdAt: 'createdAt'
+} as const
+
+export type ModelCallScalarFieldEnum = (typeof ModelCallScalarFieldEnum)[keyof typeof ModelCallScalarFieldEnum]
+
+
+export const ModelBatchScalarFieldEnum = {
+  id: 'id',
+  provider: 'provider',
+  providerBatchId: 'providerBatchId',
+  purpose: 'purpose',
+  state: 'state',
+  items: 'items',
+  succeeded: 'succeeded',
+  errored: 'errored',
+  skipped: 'skipped',
+  costUsd: 'costUsd',
+  error: 'error',
+  createdAt: 'createdAt',
+  endedAt: 'endedAt'
+} as const
+
+export type ModelBatchScalarFieldEnum = (typeof ModelBatchScalarFieldEnum)[keyof typeof ModelBatchScalarFieldEnum]
+
+
+export const ModelBatchItemScalarFieldEnum = {
+  batchId: 'batchId',
+  customId: 'customId',
+  purpose: 'purpose',
+  subject: 'subject',
+  model: 'model',
+  inputHash: 'inputHash',
+  request: 'request',
+  state: 'state',
+  error: 'error',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ModelBatchItemScalarFieldEnum = (typeof ModelBatchItemScalarFieldEnum)[keyof typeof ModelBatchItemScalarFieldEnum]
+
+
+export const ModelPauseScalarFieldEnum = {
+  provider: 'provider',
+  reason: 'reason',
+  since: 'since',
+  lastProbeAt: 'lastProbeAt',
+  probes: 'probes'
+} as const
+
+export type ModelPauseScalarFieldEnum = (typeof ModelPauseScalarFieldEnum)[keyof typeof ModelPauseScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -811,6 +1271,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -911,6 +1378,27 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -1080,8 +1568,13 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   cursor?: Prisma.CursorOmit
   issue?: Prisma.IssueOmit
+  page?: Prisma.PageOmit
   document?: Prisma.DocumentOmit
   historical?: Prisma.HistoricalOmit
+  modelCall?: Prisma.ModelCallOmit
+  modelBatch?: Prisma.ModelBatchOmit
+  modelBatchItem?: Prisma.ModelBatchItemOmit
+  modelPause?: Prisma.ModelPauseOmit
 }
 
 /* Types for Logging */

@@ -53,8 +53,13 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Cursor: 'Cursor',
   Issue: 'Issue',
+  Page: 'Page',
   Document: 'Document',
-  Historical: 'Historical'
+  Historical: 'Historical',
+  ModelCall: 'ModelCall',
+  ModelBatch: 'ModelBatch',
+  ModelBatchItem: 'ModelBatchItem',
+  ModelPause: 'ModelPause'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -92,11 +97,31 @@ export const IssueScalarFieldEnum = {
   seenAt: 'seenAt',
   change: 'change',
   changedAt: 'changedAt',
+  inspectionState: 'inspectionState',
+  inspectionAttempts: 'inspectionAttempts',
+  inspectionError: 'inspectionError',
+  pages: 'pages',
+  layer: 'layer',
+  hasIndex: 'hasIndex',
+  inspectedAt: 'inspectedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type IssueScalarFieldEnum = (typeof IssueScalarFieldEnum)[keyof typeof IssueScalarFieldEnum]
+
+
+export const PageScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  index: 'index',
+  words: 'words',
+  image: 'image',
+  printed: 'printed',
+  header: 'header'
+} as const
+
+export type PageScalarFieldEnum = (typeof PageScalarFieldEnum)[keyof typeof PageScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {
@@ -115,6 +140,71 @@ export const HistoricalScalarFieldEnum = {
 export type HistoricalScalarFieldEnum = (typeof HistoricalScalarFieldEnum)[keyof typeof HistoricalScalarFieldEnum]
 
 
+export const ModelCallScalarFieldEnum = {
+  purpose: 'purpose',
+  subject: 'subject',
+  model: 'model',
+  inputHash: 'inputHash',
+  provider: 'provider',
+  request: 'request',
+  response: 'response',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  costUsd: 'costUsd',
+  batchId: 'batchId',
+  createdAt: 'createdAt'
+} as const
+
+export type ModelCallScalarFieldEnum = (typeof ModelCallScalarFieldEnum)[keyof typeof ModelCallScalarFieldEnum]
+
+
+export const ModelBatchScalarFieldEnum = {
+  id: 'id',
+  provider: 'provider',
+  providerBatchId: 'providerBatchId',
+  purpose: 'purpose',
+  state: 'state',
+  items: 'items',
+  succeeded: 'succeeded',
+  errored: 'errored',
+  skipped: 'skipped',
+  costUsd: 'costUsd',
+  error: 'error',
+  createdAt: 'createdAt',
+  endedAt: 'endedAt'
+} as const
+
+export type ModelBatchScalarFieldEnum = (typeof ModelBatchScalarFieldEnum)[keyof typeof ModelBatchScalarFieldEnum]
+
+
+export const ModelBatchItemScalarFieldEnum = {
+  batchId: 'batchId',
+  customId: 'customId',
+  purpose: 'purpose',
+  subject: 'subject',
+  model: 'model',
+  inputHash: 'inputHash',
+  request: 'request',
+  state: 'state',
+  error: 'error',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ModelBatchItemScalarFieldEnum = (typeof ModelBatchItemScalarFieldEnum)[keyof typeof ModelBatchItemScalarFieldEnum]
+
+
+export const ModelPauseScalarFieldEnum = {
+  provider: 'provider',
+  reason: 'reason',
+  since: 'since',
+  lastProbeAt: 'lastProbeAt',
+  probes: 'probes'
+} as const
+
+export type ModelPauseScalarFieldEnum = (typeof ModelPauseScalarFieldEnum)[keyof typeof ModelPauseScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -129,6 +219,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

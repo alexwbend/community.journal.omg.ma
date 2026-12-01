@@ -12,6 +12,21 @@ export function exists(key: string): Promise<boolean> {
     return storage.exists(key)
 }
 
+// The size of a stored object in bytes, without reading it.
+export async function size(key: string): Promise<number> {
+    return (await storage.file(key).stat()).size
+}
+
+// Bytes [start, end) of a stored object, in one range request.
+export function range(key: string, start: number, end: number): Promise<Uint8Array> {
+    return storage.file(key).slice(start, end).bytes()
+}
+
+// A whole stored object.
+export function read(key: string): Promise<Uint8Array> {
+    return storage.file(key).bytes()
+}
+
 export async function save(key: string, body: Uint8Array, type = "application/pdf"): Promise<void> {
     await storage.write(key, body, { type })
 }

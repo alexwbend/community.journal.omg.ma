@@ -24,3 +24,7 @@ env_passthrough:
 env_passthrough_prefixes:
   - R2_
   - SGG_
+  - INSPECTION_
+  - ANTHROPIC_
+  - OPENROUTER_
+  - MODEL_

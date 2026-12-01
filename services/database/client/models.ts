@@ -10,6 +10,11 @@
  */
 export type * from './models/Cursor.ts'
 export type * from './models/Issue.ts'
+export type * from './models/Page.ts'
 export type * from './models/Document.ts'
 export type * from './models/Historical.ts'
+export type * from './models/ModelCall.ts'
+export type * from './models/ModelBatch.ts'
+export type * from './models/ModelBatchItem.ts'
+export type * from './models/ModelPause.ts'
 export type * from './commonInputTypes.ts'

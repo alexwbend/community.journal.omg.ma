@@ -62,6 +62,11 @@ async function archive(language: Language): Promise<number> {
         try {
             if (await exists(target)) return
             await save(target, await download(new URL(issue.url, SITE).toString()))
+            // The inspection enricher set the issue to waiting while it had no PDF: queue it again.
+            await db.issue.update({
+                where: { language_number: { language, number: issue.number } },
+                data: { inspectionState: "pending" },
+            })
             uploaded++
             console.log(`sgg.gov.ma ${language}: archived ${target}`)
         } catch (error) {

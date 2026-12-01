@@ -46,12 +46,40 @@ model Issue {
   change    Json?
   changedAt DateTime?
 
+  // The inspection enricher (enrichers/inspection.ts): pending → ok | error, or waiting while
+  // the PDF is not in R2 (the archive pass sets it back to pending once it is).
+  inspectionState    String    @default("pending")
+  inspectionAttempts Int       @default(0)
+  inspectionError    String?
+  pages              Int? // pages in the PDF
+  layer              String? // text (every page has a text layer), scan (none has), mixed
+  hasIndex           Boolean? // فهرست / SOMMAIRE in the first pages; null when unknown (scans)
+  inspectedAt        DateTime?
+  Pages              Page[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@id([language, number])
   @@index([language, date])
   @@index([language, sourceId])
+  @@index([inspectionState])
+}
+
+// A page of an issue's PDF, as read by the inspection enricher.
+model Page {
+  language String
+  number   String
+  index    Int // 1-based position in the PDF
+
+  Issue Issue @relation(fields: [language, number], references: [language, number], onDelete: Cascade)
+
+  words   Int // words in the text layer
+  image   Boolean // fewer than 20 words: the page is printed as an image
+  printed Int? // the page number printed in its running header or footer; null when not found
+  header  String? // the running header line as read, at most 200 characters
+
+  @@id([language, number, index])
 }
 
 // Files uploaded through the api (resources/document.ts), from the application starter.
@@ -68,4 +96,94 @@ model Historical {
 
   Document Document @relation(fields: [document], references: [identifier])
   document String @unique
+}
+
+// Paid model calls (services/models). Plain tables with a documented contract
+// (services/models/README.md), so a stage in another language can read and write them too.
+
+// A model's answer to one exact request, kept so the same request is never paid for twice.
+// `inputHash` is the sha256 of the request as sent (model, system, prompt, the images' hashes,
+// max tokens, parameters); `request` is that request without the image bytes.
+model ModelCall {
+  purpose   String // "index", "transcription", "akn"
+  subject   String // what the call is about: "ar/7559", "ar/7559#p3"
+  model     String
+  inputHash String
+
+  provider     String
+  request      Json
+  response     Json // the provider's answer, as returned
+  inputTokens  Int // the whole prompt, cache reads and writes included
+  outputTokens Int
+  costUsd      Decimal @db.Decimal(16, 10)
+
+  batchId String? // the ModelBatch it came back in; null for a direct call
+  Batch   ModelBatch? @relation(fields: [batchId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@id([purpose, subject, model, inputHash])
+  @@index([batchId])
+}
+
+// A batch submitted to a provider's Batch API. `submitting` until the provider returns its id:
+// a batch left in that state was interrupted, and whether the provider has it is unknown
+// (README: stuck batches). `submitted` batches are polled, never sent again; `ended` once their
+// results are in ModelCall and ModelBatchItem.
+model ModelBatch {
+  id              String  @id @default(uuid())
+  provider        String
+  providerBatchId String? @unique
+  purpose         String
+  state           String  @default("submitting") // submitting | submitted | ended | failed
+
+  items     Int
+  succeeded Int     @default(0)
+  errored   Int     @default(0)
+  skipped   Int     @default(0)
+  costUsd   Decimal @default(0) @db.Decimal(16, 10)
+  error     String?
+
+  createdAt DateTime  @default(now())
+  endedAt   DateTime?
+
+  Items ModelBatchItem[]
+  Calls ModelCall[]
+
+  @@index([state])
+}
+
+// One request in one batch. An item retried in a later batch gets a new row, so the rows of a
+// request are its history, and its tries are its `errored` rows (MODEL_MAX_TRIES). `skipped`
+// (expired, canceled, refused for lack of credit) is not a try: the model never answered.
+model ModelBatchItem {
+  batchId  String
+  Batch    ModelBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  customId String // the provider's custom_id: sha256 of the cache key, hex
+
+  purpose   String
+  subject   String
+  model     String
+  inputHash String
+  request   Json // as in ModelCall: without image bytes
+
+  state String  @default("submitted") // submitted | succeeded | errored | skipped
+  error String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([batchId, customId])
+  @@index([purpose, subject, model, inputHash])
+}
+
+// A provider that refused to bill the account. The row exists while paused: stages wait, one of
+// them probes every MODEL_PROBE_MS (`lastProbeAt` is the claim), and the probe that succeeds
+// deletes it.
+model ModelPause {
+  provider    String   @id
+  reason      String
+  since       DateTime @default(now())
+  lastProbeAt DateTime @default(now())
+  probes      Int      @default(0)
 }

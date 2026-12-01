@@ -52,6 +52,11 @@ export type Cursor = Prisma.CursorModel
  */
 export type Issue = Prisma.IssueModel
 /**
+ * Model Page
+ * 
+ */
+export type Page = Prisma.PageModel
+/**
  * Model Document
  * 
  */
@@ -61,3 +66,23 @@ export type Document = Prisma.DocumentModel
  * 
  */
 export type Historical = Prisma.HistoricalModel
+/**
+ * Model ModelCall
+ * 
+ */
+export type ModelCall = Prisma.ModelCallModel
+/**
+ * Model ModelBatch
+ * 
+ */
+export type ModelBatch = Prisma.ModelBatchModel
+/**
+ * Model ModelBatchItem
+ * 
+ */
+export type ModelBatchItem = Prisma.ModelBatchItemModel
+/**
+ * Model ModelPause
+ * 
+ */
+export type ModelPause = Prisma.ModelPauseModel

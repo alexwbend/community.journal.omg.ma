@@ -1,0 +1,28 @@
+description: |
+  Enrichment. Each step runs one enricher in drain mode (<NAME>_ONCE=drain): it
+  processes batches until no issues are pending, then exits.
+tags: [enrichment]
+working_dir: /app
+schedule: "*/15 * * * *"
+# A tick that fires while a run is still draining is skipped, and after downtime only
+# the latest missed tick runs (Dagu otherwise replays up to 6 hours of ticks).
+overlap_policy: latest
+timeout_sec: 7200
+hist_retention_days: 14
+
+steps:
+  - id: inspection
+    description: Issue PDFs in R2 → Page (words, image, printed number), Issue (pages, layer, hasIndex)
+    command: bun run enrichers/inspection.ts
+    env:
+      - INSPECTION_ONCE: drain
+    signal_on_stop: SIGTERM
+
+  # An enricher that needs another's output declares it, and runs after it:
+  #
+  # - id: next
+  #   command: bun run enrichers/next.ts
+  #   env:
+  #     - NEXT_ONCE: drain
+  #   signal_on_stop: SIGTERM
+  #   depends: [inspection]

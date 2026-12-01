@@ -9,6 +9,9 @@ import ThemeProvider from "./services/theme";
 import Landing from "./features/landing";
 import ExplorerLayout from "./features/explorer/Layout";
 import Explorer from "./features/explorer";
+import ExplorerSearch from "./features/explorer/Search";
+import ExplorerIssue from "./features/explorer/Issue";
+import ExplorerText from "./features/explorer/Text";
 import BackofficeLayout from "./features/backoffice/Layout";
 import Guard from "./features/backoffice/Guard";
 import Backoffice from "./features/backoffice/Home";
@@ -27,6 +30,9 @@ function Application() {
       <Route path="/" element={<Landing />} />
       <Route path="/explorer" element={<ExplorerLayout />}>
         <Route index element={<Explorer />} />
+        <Route path="search" element={<ExplorerSearch />} />
+        <Route path=":language/:number" element={<ExplorerIssue />} />
+        <Route path=":language/:number/:position" element={<ExplorerText />} />
       </Route>
       <Route path="/backoffice" element={<Guard />}>
         <Route element={<BackofficeLayout />}>

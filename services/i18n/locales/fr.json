@@ -12,6 +12,28 @@
     "editions": {
       "ar": "العربية",
       "fr": "Français"
+    },
+    "types": {
+      "dahir": "Dahir",
+      "dahir-loi": "Dahir portant loi",
+      "loi": "Loi",
+      "loi organique": "Loi organique",
+      "loi-cadre": "Loi-cadre",
+      "décret": "Décret",
+      "décret-loi": "Décret-loi",
+      "arrêté": "Arrêté",
+      "arrêté conjoint": "Arrêté conjoint",
+      "décision": "Décision",
+      "décision conjointe": "Décision conjointe",
+      "circulaire": "Circulaire",
+      "avis": "Avis",
+      "erratum": "Erratum",
+      "communiqué": "Communiqué",
+      "convention": "Convention",
+      "accord": "Accord",
+      "protocole": "Protocole",
+      "report": "Rapport",
+      "other": "Autre"
     }
   },
   "landing": {
@@ -34,7 +56,25 @@
     }
   },
   "explorer": {
-    "comingSoon": "Bientôt : la liste des numéros."
+    "heading": "Bulletin officiel",
+    "lead": "Les numéros du Bulletin officiel du Royaume du Maroc et les textes qu'ils publient.",
+    "searchTexts": "Rechercher un texte par son intitulé",
+    "issueSearch": "Numéro du bulletin",
+    "issuesTotal": "{{total}} numéros",
+    "issueNumber": "BO n° {{number}}",
+    "textsCount": "{{total}} textes",
+    "page": "p. {{page}}",
+    "untitled": "Sans intitulé",
+    "notAvailable": "Texte pas encore disponible",
+    "unavailable": "Les numéros n'ont pas pu être chargés.",
+    "issueNotFound": "Ce numéro n'existe pas dans cette édition.",
+    "back": "Retour aux numéros",
+    "pdf": "PDF",
+    "plainText": "Texte brut",
+    "noContents": "Le sommaire de ce numéro n'a pas encore été lu. Le PDF est disponible.",
+    "textNotAvailable": "Ce texte n'est pas encore disponible.",
+    "search": "Recherche",
+    "results": "{{total}} résultats"
   },
   "notFound": {
     "message": "Cette page n'existe pas.",

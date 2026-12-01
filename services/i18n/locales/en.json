@@ -12,6 +12,28 @@
     "editions": {
       "ar": "العربية",
       "fr": "Français"
+    },
+    "types": {
+      "dahir": "Dahir",
+      "dahir-loi": "Dahir bearing law",
+      "loi": "Law",
+      "loi organique": "Organic law",
+      "loi-cadre": "Framework law",
+      "décret": "Decree",
+      "décret-loi": "Decree-law",
+      "arrêté": "Order",
+      "arrêté conjoint": "Joint order",
+      "décision": "Decision",
+      "décision conjointe": "Joint decision",
+      "circulaire": "Circular",
+      "avis": "Notice",
+      "erratum": "Erratum",
+      "communiqué": "Communiqué",
+      "convention": "Convention",
+      "accord": "Agreement",
+      "protocole": "Protocol",
+      "report": "Report",
+      "other": "Other"
     }
   },
   "landing": {
@@ -34,7 +56,25 @@
     }
   },
   "explorer": {
-    "comingSoon": "Coming soon: the list of issues."
+    "heading": "Bulletin officiel",
+    "lead": "The issues of Morocco's official gazette, and the texts they publish.",
+    "searchTexts": "Search the texts by title",
+    "issueSearch": "Issue number",
+    "issuesTotal": "{{total}} issues",
+    "issueNumber": "Issue {{number}}",
+    "textsCount": "{{total}} texts",
+    "page": "p. {{page}}",
+    "untitled": "Untitled",
+    "notAvailable": "Text not available yet",
+    "unavailable": "The issues could not be loaded.",
+    "issueNotFound": "This issue does not exist in this edition.",
+    "back": "Back to the issues",
+    "pdf": "PDF",
+    "plainText": "Plain text",
+    "noContents": "The contents of this issue have not been read yet. The PDF is available.",
+    "textNotAvailable": "This text is not available yet.",
+    "search": "Search",
+    "results": "{{total}} results"
   },
   "notFound": {
     "message": "This page does not exist.",

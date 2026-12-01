@@ -12,6 +12,28 @@
     "editions": {
       "ar": "العربية",
       "fr": "Français"
+    },
+    "types": {
+      "dahir": "ظهير شريف",
+      "dahir-loi": "ظهير شريف بمثابة قانون",
+      "loi": "قانون",
+      "loi organique": "قانون تنظيمي",
+      "loi-cadre": "قانون إطار",
+      "décret": "مرسوم",
+      "décret-loi": "مرسوم بقانون",
+      "arrêté": "قرار",
+      "arrêté conjoint": "قرار مشترك",
+      "décision": "مقرر",
+      "décision conjointe": "مقرر مشترك",
+      "circulaire": "منشور",
+      "avis": "إعلان",
+      "erratum": "استدراك",
+      "communiqué": "بلاغ",
+      "convention": "اتفاقية",
+      "accord": "اتفاق",
+      "protocole": "بروتوكول",
+      "report": "تقرير",
+      "other": "غير ذلك"
     }
   },
   "landing": {
@@ -34,7 +56,25 @@
     }
   },
   "explorer": {
-    "comingSoon": "قريبًا: قائمة الأعداد."
+    "heading": "الجريدة الرسمية",
+    "lead": "أعداد الجريدة الرسمية للمملكة المغربية والنصوص المنشورة فيها.",
+    "searchTexts": "ابحث عن نص بعنوانه",
+    "issueSearch": "رقم العدد",
+    "issuesTotal": "{{total}} عددًا",
+    "issueNumber": "عدد {{number}}",
+    "textsCount": "{{total}} نصًا",
+    "page": "ص. {{page}}",
+    "untitled": "بلا عنوان",
+    "notAvailable": "النص غير متاح بعد",
+    "unavailable": "تعذّر تحميل الأعداد.",
+    "issueNotFound": "هذا العدد غير موجود في هذه النشرة.",
+    "back": "العودة إلى الأعداد",
+    "pdf": "PDF",
+    "plainText": "نص خام",
+    "noContents": "لم يُقرأ فهرس هذا العدد بعد. ملف PDF متاح.",
+    "textNotAvailable": "هذا النص غير متاح بعد.",
+    "search": "بحث",
+    "results": "{{total}} نتيجة"
   },
   "notFound": {
     "message": "هذه الصفحة غير موجودة.",

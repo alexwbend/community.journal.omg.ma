@@ -19,6 +19,8 @@ paths:
         - $ref: "#/components/parameters/filterLanguage"
         - $ref: "#/components/parameters/filterNumber"
         - $ref: "#/components/parameters/filterStatus"
+        - $ref: "#/components/parameters/filterLayer"
+        - $ref: "#/components/parameters/filterIndex"
         - $ref: "#/components/parameters/pageNumber"
         - $ref: "#/components/parameters/pageSize"
         - $ref: "#/components/parameters/sort"
@@ -179,6 +181,20 @@ components:
       schema:
         type: string
         examples: [changed, "changed,unlisted"]
+    filterLayer:
+      name: filter[layer]
+      in: query
+      description: One or more (comma-separated) of `text`, `scan`, `mixed`. Issues not inspected yet match none.
+      schema:
+        type: string
+        examples: [scan, "scan,mixed"]
+    filterIndex:
+      name: filter[index]
+      in: query
+      description: One or more (comma-separated) index states, `pending`, `ok`, `none`, `review`, `error`.
+      schema:
+        type: string
+        examples: [review, "review,error"]
     pageNumber:
       name: page[number]
       in: query
@@ -229,7 +245,7 @@ components:
           const: "1.1"
     IssueAttributes:
       type: object
-      required: [language, number, date, sourceId, seenAt, status, change, changedAt, createdAt, updatedAt]
+      required: [language, number, date, sourceId, seenAt, status, change, changedAt, pages, layer, index, indexSource, entries, flaggedEntries, createdAt, updatedAt]
       properties:
         language:
           $ref: "#/components/schemas/Language"
@@ -253,6 +269,29 @@ components:
         changedAt:
           type: ["string", "null"]
           format: date-time
+        pages:
+          type: ["integer", "null"]
+          description: Pages of the PDF; null until the issue is inspected.
+        layer:
+          type: ["string", "null"]
+          enum: [text, scan, mixed, null]
+          description: |
+            Whether the PDF's pages have a text layer: `text` (all), `scan` (none), `mixed`. Null until inspected.
+        index:
+          type: string
+          enum: [pending, ok, none, review, error]
+          description: |
+            The state of the issue's index (its table of contents, one entry per published text): `pending` not
+            read yet, `ok` read, `none` the issue has no index, `review` read but to be checked, `error`.
+        indexSource:
+          type: ["string", "null"]
+          description: Where the index came from, e.g. `text` (the text layer), a model name, `digits.solutions`.
+        entries:
+          type: integer
+          description: Entries in the issue's index.
+        flaggedEntries:
+          type: integer
+          description: Entries that failed at least one verification rule.
         createdAt:
           type: string
           format: date-time

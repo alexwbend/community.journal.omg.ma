@@ -9,7 +9,10 @@
     "signOut": "تسجيل الخروج",
     "loading": "جارٍ التحميل…",
     "omg": "جزء من مبادرة الحكومة المغربية المفتوحة (omg.ma)",
-    "editions": { "ar": "العربية", "fr": "Français" }
+    "editions": {
+      "ar": "العربية",
+      "fr": "Français"
+    }
   },
   "landing": {
     "title": "التشريع المغربي في صيغة تقرؤها البرمجيات",
@@ -55,7 +58,34 @@
       "number": "الرقم",
       "date": "التاريخ",
       "pdf": "PDF",
-      "open": "فتح"
+      "open": "فتح",
+      "status": "الإدراج",
+      "seen": "آخر إدراج",
+      "changedHint": "يُدرج sgg.gov.ma الآن: {{change}}",
+      "pages": "الصفحات",
+      "layer": "الطبقة النصية",
+      "index": "الفهرس",
+      "entries": "المداخل",
+      "flagged": "{{count}} مُشار إليها",
+      "any": "الكل",
+      "notInspected": "لم يُفحص",
+      "layers": {
+        "text": "نص",
+        "scan": "ممسوح ضوئيًا",
+        "mixed": "مختلط"
+      },
+      "indexes": {
+        "pending": "لم يُقرأ",
+        "ok": "مقروء",
+        "none": "بلا فهرس",
+        "review": "للمراجعة",
+        "error": "خطأ"
+      },
+      "filters": {
+        "status": "الإدراج",
+        "layer": "الطبقة النصية",
+        "index": "الفهرس"
+      }
     },
     "documents": {
       "title": "الوثائق",
@@ -110,7 +140,11 @@
         "changed": "تغيّر في sgg.gov.ma"
       },
       "notArchived": "غير مؤرشف",
-      "statuses": { "listed": "مدرج", "changed": "متغيّر", "unlisted": "محذوف من القائمة" }
+      "statuses": {
+        "listed": "مدرج",
+        "changed": "متغيّر",
+        "unlisted": "محذوف من القائمة"
+      }
     }
   }
 }

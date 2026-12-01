@@ -9,7 +9,10 @@
     "signOut": "Se déconnecter",
     "loading": "Chargement…",
     "omg": "Fait partie d'Open Moroccan Government (omg.ma)",
-    "editions": { "ar": "العربية", "fr": "Français" }
+    "editions": {
+      "ar": "العربية",
+      "fr": "Français"
+    }
   },
   "landing": {
     "title": "La législation marocaine, lisible par les logiciels",
@@ -55,7 +58,34 @@
       "number": "Numéro",
       "date": "Date",
       "pdf": "PDF",
-      "open": "Ouvrir"
+      "open": "Ouvrir",
+      "status": "Relevé",
+      "seen": "Dernier relevé",
+      "changedHint": "sgg.gov.ma indique désormais : {{change}}",
+      "pages": "Pages",
+      "layer": "Couche texte",
+      "index": "Sommaire",
+      "entries": "Entrées",
+      "flagged": "{{count}} signalées",
+      "any": "tous",
+      "notInspected": "non inspecté",
+      "layers": {
+        "text": "texte",
+        "scan": "numérisé",
+        "mixed": "mixte"
+      },
+      "indexes": {
+        "pending": "non lu",
+        "ok": "lu",
+        "none": "sans sommaire",
+        "review": "à vérifier",
+        "error": "erreur"
+      },
+      "filters": {
+        "status": "Relevé",
+        "layer": "Couche texte",
+        "index": "Sommaire"
+      }
     },
     "documents": {
       "title": "Documents",
@@ -110,7 +140,11 @@
         "changed": "Modifié sur sgg.gov.ma"
       },
       "notArchived": "Non archivé",
-      "statuses": { "listed": "listé", "changed": "modifié", "unlisted": "retiré de la liste" }
+      "statuses": {
+        "listed": "listé",
+        "changed": "modifié",
+        "unlisted": "retiré de la liste"
+      }
     }
   }
 }

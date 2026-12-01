@@ -9,7 +9,10 @@
     "signOut": "Sign out",
     "loading": "Loading…",
     "omg": "Part of Open Moroccan Government (omg.ma)",
-    "editions": { "ar": "العربية", "fr": "Français" }
+    "editions": {
+      "ar": "العربية",
+      "fr": "Français"
+    }
   },
   "landing": {
     "title": "Morocco's legislation, readable by software",
@@ -55,7 +58,34 @@
       "number": "Number",
       "date": "Date",
       "pdf": "PDF",
-      "open": "Open"
+      "open": "Open",
+      "status": "Listing",
+      "seen": "Last listed",
+      "changedHint": "sgg.gov.ma now lists: {{change}}",
+      "pages": "Pages",
+      "layer": "Text layer",
+      "index": "Index",
+      "entries": "Entries",
+      "flagged": "{{count}} flagged",
+      "any": "any",
+      "notInspected": "not inspected",
+      "layers": {
+        "text": "text",
+        "scan": "scan",
+        "mixed": "mixed"
+      },
+      "indexes": {
+        "pending": "not read",
+        "ok": "read",
+        "none": "no index",
+        "review": "to review",
+        "error": "error"
+      },
+      "filters": {
+        "status": "Listing",
+        "layer": "Text layer",
+        "index": "Index"
+      }
     },
     "documents": {
       "title": "Documents",
@@ -110,7 +140,11 @@
         "changed": "Changed on sgg.gov.ma"
       },
       "notArchived": "Not archived",
-      "statuses": { "listed": "listed", "changed": "changed", "unlisted": "unlisted" }
+      "statuses": {
+        "listed": "listed",
+        "changed": "changed",
+        "unlisted": "unlisted"
+      }
     }
   }
 }

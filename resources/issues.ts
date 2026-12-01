@@ -15,6 +15,9 @@ const SOURCE = "https://www.sgg.gov.ma";
 const STATUSES = ["listed", "changed", "unlisted"] as const;
 type Status = (typeof STATUSES)[number];
 const SORTS = ["date", "number"] as const;
+// What core's pipeline recorded about an issue: its text layer (inspection) and its index (table of contents).
+const LAYERS = ["text", "scan", "mixed"] as const;
+const INDEXES = ["pending", "ok", "none", "review", "error"] as const;
 const DEFAULT_SIZE = 20;
 const MAX_SIZE = 100;
 
@@ -34,8 +37,23 @@ const badParameter = (parameter: string, detail: string) =>
 
 type Row = NonNullable<Awaited<ReturnType<typeof find>>>;
 
+// Every issue is read with the number of entries in its index.
+const include = { _count: { select: { Entries: true } } } as const;
+
 function find(language: Language, number: string) {
-    return database.issue.findUnique({ where: { language_number: { language, number } } });
+    return database.issue.findUnique({ where: { language_number: { language, number } }, include });
+}
+
+// How many entries of each issue carry a verification flag, by resource id.
+async function flagged(rows: Row[]): Promise<Record<string, number>> {
+    const indexed = rows.filter((row) => row._count.Entries > 0);
+    if (indexed.length === 0) return {};
+    const groups = await database.entry.groupBy({
+        by: ["language", "number"],
+        where: { OR: indexed.map((row) => ({ language: row.language, number: row.number })), flags: { isEmpty: false } },
+        _count: { _all: true },
+    });
+    return Object.fromEntries(groups.map((group) => [`${group.language}/${group.number}`, group._count._all]));
 }
 
 // An issue is "changed" when sgg.gov.ma changed its listing entry, "unlisted" when the latest listing of its
@@ -59,11 +77,12 @@ function path(language: string, number: string) {
     return `/issues/${encodeURIComponent(language)}/${encodeURIComponent(number)}`;
 }
 
-function resource(row: Row, newest: Record<string, Date | null>, archived?: boolean) {
+function resource(row: Row, newest: Record<string, Date | null>, flags: Record<string, number>, archived?: boolean) {
     const language = row.language as Language;
+    const id = `${row.language}/${row.number}`;
     return {
         type: "issues",
-        id: `${row.language}/${row.number}`,
+        id,
         attributes: {
             language: row.language,
             number: row.number,
@@ -73,6 +92,12 @@ function resource(row: Row, newest: Record<string, Date | null>, archived?: bool
             status: status(row, newest),
             change: row.change,
             changedAt: row.changedAt,
+            pages: row.pages,
+            layer: row.layer,
+            index: row.indexState,
+            indexSource: row.indexSource,
+            entries: row._count.Entries,
+            flaggedEntries: flags[id] ?? 0,
             createdAt: row.createdAt,
             updatedAt: row.updatedAt,
         },
@@ -174,10 +199,12 @@ router.get(
         const unknown = Object.keys(request.query).find((name) => !["filter", "page", "sort"].includes(name));
         if (unknown) throw badParameter(unknown, `Unknown query parameter "${unknown}"; expected filter[...], page[...] or sort.`);
 
-        const filter = group(request.query, "filter", ["language", "number", "status"]);
+        const filter = group(request.query, "filter", ["language", "number", "status", "layer", "index"]);
         const paging = group(request.query, "page", ["number", "size"]);
         const languages = filter.language ? list("filter[language]", filter.language, LANGUAGES) : LANGUAGES;
         const statuses = filter.status ? list("filter[status]", filter.status, STATUSES) : [];
+        const layers = filter.layer ? list("filter[layer]", filter.layer, LAYERS) : [];
+        const indexes = filter.index ? list("filter[index]", filter.index, INDEXES) : [];
         const number = integer("page[number]", paging.number, 1);
         const size = integer("page[size]", paging.size, DEFAULT_SIZE, MAX_SIZE);
 
@@ -195,6 +222,8 @@ router.get(
 
         const where: Prisma.IssueWhereInput = { language: { in: languages } };
         if (filter.number) where.number = { contains: filter.number };
+        if (layers.length > 0) where.layer = { in: layers };
+        if (indexes.length > 0) where.indexState = { in: indexes };
         if (statuses.length > 0 && statuses.length < STATUSES.length) {
             const unchanged = { change: { equals: Prisma.DbNull } };
             where.OR = statuses.flatMap((wanted): Prisma.IssueWhereInput[] => {
@@ -209,10 +238,11 @@ router.get(
         }
 
         const [rows, total] = await Promise.all([
-            database.issue.findMany({ where, orderBy, skip: (number - 1) * size, take: size }),
+            database.issue.findMany({ where, orderBy, skip: (number - 1) * size, take: size, include }),
             database.issue.count({ where }),
         ]);
 
+        const flags = await flagged(rows);
         const last = Math.max(1, Math.ceil(total / size));
         send(response, {
             meta: { total },
@@ -223,7 +253,7 @@ router.get(
                 next: number < last ? link(request.query, number + 1) : null,
                 last: link(request.query, last),
             },
-            data: rows.map((row) => resource(row, newest)),
+            data: rows.map((row) => resource(row, newest, flags)),
         });
     }),
 );
@@ -247,8 +277,8 @@ router.get(
     handler(async (request, response) => {
         const row = await issue(request);
         const language = row.language as Language;
-        const [newest, archived] = await Promise.all([latest([language]), exists(key(language, row.number))]);
-        send(response, { data: resource(row, newest, archived), links: { self: path(row.language, row.number) } });
+        const [newest, archived, flags] = await Promise.all([latest([language]), exists(key(language, row.number)), flagged([row])]);
+        send(response, { data: resource(row, newest, flags, archived), links: { self: path(row.language, row.number) } });
     }),
 );
 

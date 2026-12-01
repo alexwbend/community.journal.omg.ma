@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button, Result, Space, Spin, Tag } from "antd";
+import { Button, Result, Segmented, Space, Spin, Tag } from "antd";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
+import Act from "../../components/Act";
 import Center from "../../components/Center";
 import { API } from "../../services/api";
 import { useFormat } from "../../services/i18n/format";
@@ -18,6 +19,9 @@ export default function Text() {
     const typeName = useTypeName();
     const { language = "", number = "", position = "" } = useParams();
     const suffix = `${encodeURIComponent(language)}/${encodeURIComponent(number)}`;
+    // The act view lives in the URL (`?view=akn`), so a view is a shareable address — the
+    // fragment rides it, and any eId anchor the document carries (#art_3) lands where it names.
+    const [searchParameters, setSearchParameters] = useSearchParams();
 
     const text = useQuery({
         queryKey: ["explorer", "text", language, number, position],
@@ -48,6 +52,8 @@ export default function Text() {
 
     const { attributes, links } = text.data.data;
     const source = issue.data ? pdf(issue.data.data) : undefined;
+    const act = text.data.data.relationships?.akn ?? null;
+    const view = act && searchParameters.get("view") === "akn" ? "akn" : "text";
 
     return (
         <article className="max-w-3xl mx-auto flex flex-col gap-6">
@@ -77,6 +83,21 @@ export default function Text() {
                     </Button>
                 </Space>
             </header>
+            {act && (
+                <Segmented
+                    value={view}
+                    onChange={(value) => setSearchParameters(value === "akn" ? { view: "akn" } : {})}
+                    options={[
+                        { value: "text", label: t("act.text") },
+                        { value: "akn", label: t("act.akomaNtoso") },
+                    ]}
+                />
+            )}
+            {view === "akn" && act ? (
+                <div className="border-t border-neutral-200 pt-6" dir={language === "ar" ? "rtl" : "ltr"} lang={language}>
+                    <Act language={language} number={number} position={position} meta={act.meta} />
+                </div>
+            ) : (
             <div dir={language === "ar" ? "rtl" : "ltr"} lang={language} className="text-lg leading-9 border-t border-neutral-200 pt-6">
                 {attributes.lines.map((line, index) => {
                     const page = line.match(PAGE);
@@ -89,6 +110,7 @@ export default function Text() {
                     );
                 })}
             </div>
+            )}
         </article>
     );
 }

@@ -1,8 +1,9 @@
 import { API } from "../../../services/api";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Button, Descriptions, Result, Space, Spin, Tag } from "antd";
+import { Alert, Button, Descriptions, Result, Segmented, Space, Spin, Tag } from "antd";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
+import Act from "../../../components/Act";
 import Center from "../../../components/Center";
 import { useFormat } from "../../../services/i18n/format";
 import type { Text as Listed } from ".";
@@ -28,6 +29,8 @@ export default function Text() {
     const format = useFormat();
     const { language = "", number = "", position = "" } = useParams();
     const suffix = `${encodeURIComponent(language)}/${encodeURIComponent(number)}`;
+    // The act view is a shareable address (`?view=akn`, any eId anchor in the fragment).
+    const [searchParameters, setSearchParameters] = useSearchParams();
 
     const text = useQuery({
         queryKey: ["text", language, number, position],
@@ -52,6 +55,8 @@ export default function Text() {
     }
 
     const { attributes, links } = text.data;
+    const act = text.data.relationships?.akn ?? null;
+    const view = act && searchParameters.get("view") === "akn" ? "akn" : "text";
     const pdf = issue.data ? (issue.data.meta.archived ? issue.data.links.archive : issue.data.links.source) : undefined;
     const pages = attributes.pdfStart === null ? "–" : attributes.pdfEnd !== null && attributes.pdfEnd !== attributes.pdfStart ? `${attributes.pdfStart}–${attributes.pdfEnd}` : String(attributes.pdfStart);
 
@@ -109,7 +114,26 @@ export default function Text() {
                 ) : (
                     <Alert type="info" showIcon message={t("backoffice.texts.noPages")} />
                 )}
-                {attributes.lines.length === 0 ? (
+                {act && (
+                    <Segmented
+                        className="mb-2"
+                        value={view}
+                        onChange={(value) => setSearchParameters(value === "akn" ? { view: "akn" } : {})}
+                        options={[
+                            { value: "text", label: t("act.text") },
+                            { value: "akn", label: t("act.akomaNtoso") },
+                        ]}
+                    />
+                )}
+                {view === "akn" && act ? (
+                    <div
+                        dir={language === "ar" ? "rtl" : "ltr"}
+                        lang={language}
+                        className="h-full max-h-[80vh] overflow-auto border border-neutral-200"
+                    >
+                        <Act language={language} number={number} position={position} meta={act.meta} />
+                    </div>
+                ) : attributes.lines.length === 0 ? (
                     <Alert type="info" showIcon message={t(`backoffice.texts.empty.${attributes.state === "needs-vision" ? "vision" : "pending"}`)} />
                 ) : (
                     <div

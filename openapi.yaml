@@ -475,6 +475,27 @@ paths:
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
+  /akns/{language}/{number}/{position}/akn.html:
+    get:
+      tags: [akns]
+      operationId: getAknHtml
+      summary: The act rendered as HTML
+      description: The act rendered with the api's html.xsl, for display with the la-akoma-ntoso component — the same rendering the issue transform serves. Not a JSON:API document, except on error.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - $ref: "#/components/parameters/position"
+      responses:
+        "200":
+          description: The act as HTML.
+          content:
+            text/html:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
   /:
     get:
       operationId: getApiRoot

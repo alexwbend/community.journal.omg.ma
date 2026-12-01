@@ -309,5 +309,21 @@
         "other": "note libre"
       }
     }
+  },
+  "act": {
+    "text": "Texte",
+    "akomaNtoso": "Akoma Ntoso",
+    "share": "Partager",
+    "downloadXml": "XML",
+    "downloadHtml": "HTML",
+    "loadFailed": "Impossible d'afficher le document ({{status}}).",
+    "gate": {
+      "explains": "Le contrôle mécanique après conversion : validité par rapport au schéma OASIS Akoma Ntoso 3.0 et fidélité littérale au texte source dans les deux sens.",
+      "valid": "conforme au schéma",
+      "invalid": "non conforme au schéma",
+      "fidelity": "fidélité",
+      "precision": "précision",
+      "source": "converti par {{source}}"
+    }
   }
 }

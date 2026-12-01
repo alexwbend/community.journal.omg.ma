@@ -39,6 +39,14 @@ export interface Text {
         lines: string[];
     };
     links: { body: string };
+    relationships?: {
+        // The text's converted act, when one is stored: the gate's verdict and who converted it
+        // (the XML and rendering are the act's own at /akns/…/xml and …/akn.html).
+        akn?: {
+            data: { type: "akns"; id: string };
+            meta: { valid: boolean; fidelity: number; precision: number; source: string };
+        };
+    };
 }
 
 export interface Collection<T> {

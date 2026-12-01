@@ -33,6 +33,14 @@ export interface Text {
         source: string | null;
         vision: boolean;
     };
+    relationships?: {
+        // The text's converted act, when one is stored: the gate's verdict and who converted it
+        // (the document itself at /akns/…/xml, its rendering at …/akn.html).
+        akn?: {
+            data: { type: "akns"; id: string };
+            meta: { valid: boolean; fidelity: number; precision: number; source: string };
+        };
+    };
 }
 
 interface Page {

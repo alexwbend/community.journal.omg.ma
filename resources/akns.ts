@@ -4,6 +4,8 @@ import { Prisma } from "../services/database/client/client";
 // The editions are defined by core, which acquires the issues and extracts their texts.
 import { isLanguage, LANGUAGES, type Language } from "../core/sources/sgg.gov.ma/editions";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
+// The act's HTML rendering, for <la-akoma-ntoso> — the same stylesheet the issue transform serves.
+import render from "../services/akomantoso/render";
 
 // The acts the texts convert to, as JSON:API 1.1, described by /openapi.yaml. An act is an
 // Akoma Ntoso 3.0 document — the text's other code face, sharing its id — stored with the
@@ -148,6 +150,25 @@ router.get(
     handler(async (request, response) => {
         const document = resource(await find(request));
         send(response, { data: document, links: { self: document.links.self } });
+    }),
+);
+
+// GET /akns/:language/:number/:position/akn.html: the act rendered with html.xsl, for
+// <la-akoma-ntoso> (backoffice and explorer) — the same path the issue transform serves. Not a
+// JSON:API document, except on error.
+router.get(
+    "/:language/:number/:position/akn.html",
+    handler(async (request, response) => {
+        const { language, number, position } = request.params as Record<string, string>;
+        if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`);
+        const row = /^\d+$/.test(position!)
+            ? await database.aknDocument.findUnique({
+                  where: { language_number_position: { language: language as Language, number: number!, position: Number(position) } },
+                  select: { xml: true },
+              })
+            : null;
+        if (!row) throw new ApiError(404, "Not found", `No act ${position} in issue ${number} of the ${language} edition.`);
+        response.type("text/html; charset=utf-8").send(await render(row.xml, { lang: language, dir: language === "ar" ? "rtl" : "ltr" }));
     }),
 );
 

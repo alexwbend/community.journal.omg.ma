@@ -309,5 +309,21 @@
         "other": "free note"
       }
     }
+  },
+  "act": {
+    "text": "Text",
+    "akomaNtoso": "Akoma Ntoso",
+    "share": "Share",
+    "downloadXml": "XML",
+    "downloadHtml": "HTML",
+    "loadFailed": "The act could not be rendered ({{status}}).",
+    "gate": {
+      "explains": "The mechanical gate after conversion: validity against the OASIS Akoma Ntoso 3.0 schema, and word-for-word fidelity to the source text both ways.",
+      "valid": "schema valid",
+      "invalid": "schema invalid",
+      "fidelity": "fidelity",
+      "precision": "precision",
+      "source": "converted by {{source}}"
+    }
   }
 }

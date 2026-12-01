@@ -50,7 +50,8 @@
     "menu": {
       "gazette": "Gazette",
       "documents": "Documents",
-      "entries": "Entries"
+      "entries": "Entries",
+      "texts": "Texts"
     },
     "gazette": {
       "title": "Gazette",
@@ -199,6 +200,46 @@
         "page-backwards": "The start page is before the previous entry's.",
         "page-range": "The end page is before the start page.",
         "title-missing": "The entry has no title."
+      },
+      "text": "Text"
+    },
+    "texts": {
+      "heading": "Texts",
+      "total": "{{total}} texts",
+      "back": "Back to the texts",
+      "untitled": "Untitled",
+      "state": "State",
+      "check": "Checks",
+      "reading": "Reading",
+      "pdfPages": "PDF pages",
+      "lines": "Lines",
+      "articles": "Articles",
+      "imagePages": "Image pages",
+      "located": "Start found by",
+      "plain": "Plain text",
+      "noPages": "The pages of this text in the PDF are not known.",
+      "empty": {
+        "pending": "This text is located but not extracted yet.",
+        "vision": "This text is on pages without a readable text layer: it waits for a vision model."
+      },
+      "states": {
+        "pending": "not extracted",
+        "ok": "ok",
+        "review": "to review",
+        "needs-vision": "needs vision",
+        "error": "error"
+      },
+      "readings": {
+        "layer": "text layer",
+        "vision": "vision"
+      },
+      "checks": {
+        "closing-missing": "no closing formula",
+        "opening-unusual": "unusual opening",
+        "title-block-missing": "title block not found",
+        "image-pages": "image pages missing",
+        "pdf-pages-invalid": "invalid PDF pages",
+        "printed-pages-differ": "printed pages differ"
       }
     }
   }

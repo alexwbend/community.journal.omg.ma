@@ -50,7 +50,8 @@
     "menu": {
       "gazette": "Bulletin officiel",
       "documents": "Documents",
-      "entries": "Entrées"
+      "entries": "Entrées",
+      "texts": "Textes"
     },
     "gazette": {
       "title": "Bulletin officiel",
@@ -199,6 +200,46 @@
         "page-backwards": "La page de début précède celle de l'entrée précédente.",
         "page-range": "La page de fin précède la page de début.",
         "title-missing": "L'entrée n'a pas d'intitulé."
+      },
+      "text": "Texte"
+    },
+    "texts": {
+      "heading": "Textes",
+      "total": "{{total}} textes",
+      "back": "Retour aux textes",
+      "untitled": "Sans intitulé",
+      "state": "État",
+      "check": "Contrôles",
+      "reading": "Lecture",
+      "pdfPages": "Pages du PDF",
+      "lines": "Lignes",
+      "articles": "Articles",
+      "imagePages": "Pages en image",
+      "located": "Début repéré par",
+      "plain": "Texte brut",
+      "noPages": "Les pages de ce texte dans le PDF ne sont pas connues.",
+      "empty": {
+        "pending": "Ce texte est repéré mais pas encore extrait.",
+        "vision": "Ce texte se trouve sur des pages sans couche texte lisible : il attend un modèle de vision."
+      },
+      "states": {
+        "pending": "non extrait",
+        "ok": "correct",
+        "review": "à vérifier",
+        "needs-vision": "vision requise",
+        "error": "erreur"
+      },
+      "readings": {
+        "layer": "couche texte",
+        "vision": "vision"
+      },
+      "checks": {
+        "closing-missing": "sans formule finale",
+        "opening-unusual": "début inhabituel",
+        "title-block-missing": "bloc de titre introuvable",
+        "image-pages": "pages en image manquantes",
+        "pdf-pages-invalid": "pages du PDF invalides",
+        "printed-pages-differ": "pages imprimées différentes"
       }
     }
   }

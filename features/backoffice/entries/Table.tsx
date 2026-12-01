@@ -4,6 +4,7 @@ import { Descriptions, Table, Tag, Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useFormat } from "../../../services/i18n/format";
+import StateTag, { type State } from "../texts/state";
 
 // The verification rules an entry can fail (core/services/index/verify.ts).
 export const FLAGS = [
@@ -43,6 +44,8 @@ export interface Entry {
         source: string;
         flags: Flag[];
     };
+    // The text the entry announces, once core has located or extracted it.
+    relationships: { text: { data: { id: string } | null; meta?: { state: State } } };
 }
 
 interface Page {
@@ -162,6 +165,17 @@ export default function Entries(properties: Properties) {
                             {attributes.printedEnd !== null && attributes.printedEnd !== attributes.printedStart ? `–${attributes.printedEnd}` : ""}
                         </span>
                     ),
+                },
+                {
+                    title: t("backoffice.entries.text"),
+                    render: (_, { attributes, relationships }) =>
+                        relationships.text.data && relationships.text.meta ? (
+                            <Link to={`/backoffice/texts/${attributes.language}/${encodeURIComponent(attributes.issue)}/${attributes.position}`}>
+                                <StateTag state={relationships.text.meta.state} />
+                            </Link>
+                        ) : (
+                            "–"
+                        ),
                 },
                 {
                     title: t("backoffice.entries.flags"),

@@ -13,6 +13,9 @@ export default function Layout() {
                 <Link to="/backoffice/entries">
                     {t("backoffice.menu.entries")}
                 </Link>
+                <Link to="/backoffice/texts">
+                    {t("backoffice.menu.texts")}
+                </Link>
                 <Link to="/backoffice/documents">
                     {t("backoffice.menu.documents")}
                 </Link>

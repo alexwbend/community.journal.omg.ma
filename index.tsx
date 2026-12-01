@@ -17,6 +17,8 @@ import Document from "./features/backoffice/documents/document";
 import Gazette from "./features/backoffice/gazette";
 import Issue from "./features/backoffice/gazette/issue";
 import Entries from "./features/backoffice/entries";
+import Texts from "./features/backoffice/texts";
+import Text from "./features/backoffice/texts/Text";
 import NotFound from "./features/NotFound";
 
 function Application() {
@@ -33,6 +35,8 @@ function Application() {
           <Route path="documents/:identifier" element={<Document />} />
           <Route path="gazette" element={<Gazette />} />
           <Route path="entries" element={<Entries />} />
+          <Route path="texts" element={<Texts />} />
+          <Route path="texts/:language/:number/:position" element={<Text />} />
           {/* An issue is identified by its edition and number: some exist in one edition only. */}
           <Route path="gazette/:language/:number" element={<Issue />} />
           <Route path="gazette/:number" element={<ArabicIssue />} />

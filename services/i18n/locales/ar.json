@@ -50,7 +50,8 @@
     "menu": {
       "gazette": "الجريدة الرسمية",
       "documents": "الوثائق",
-      "entries": "المداخل"
+      "entries": "المداخل",
+      "texts": "النصوص"
     },
     "gazette": {
       "title": "الجريدة الرسمية",
@@ -199,6 +200,46 @@
         "page-backwards": "صفحة البداية تسبق صفحة المدخل السابق.",
         "page-range": "صفحة النهاية تسبق صفحة البداية.",
         "title-missing": "المدخل بلا عنوان."
+      },
+      "text": "النص"
+    },
+    "texts": {
+      "heading": "النصوص",
+      "total": "{{total}} نصًا",
+      "back": "العودة إلى النصوص",
+      "untitled": "بلا عنوان",
+      "state": "الحالة",
+      "check": "الفحوص",
+      "reading": "القراءة",
+      "pdfPages": "صفحات PDF",
+      "lines": "الأسطر",
+      "articles": "المواد",
+      "imagePages": "صفحات مصوّرة",
+      "located": "طريقة تحديد البداية",
+      "plain": "نص خام",
+      "noPages": "صفحات هذا النص في ملف PDF غير معروفة.",
+      "empty": {
+        "pending": "حُدّد موضع هذا النص ولم يُستخرج بعد.",
+        "vision": "يقع هذا النص في صفحات بلا طبقة نصية مقروءة: ينتظر نموذج رؤية."
+      },
+      "states": {
+        "pending": "لم يُستخرج",
+        "ok": "سليم",
+        "review": "للمراجعة",
+        "needs-vision": "يحتاج إلى رؤية",
+        "error": "خطأ"
+      },
+      "readings": {
+        "layer": "الطبقة النصية",
+        "vision": "رؤية"
+      },
+      "checks": {
+        "closing-missing": "بلا صيغة ختامية",
+        "opening-unusual": "بداية غير مألوفة",
+        "title-block-missing": "لم يُعثر على العنوان",
+        "image-pages": "صفحات مصوّرة ناقصة",
+        "pdf-pages-invalid": "صفحات PDF غير صالحة",
+        "printed-pages-differ": "الصفحات المطبوعة مختلفة"
       }
     }
   }

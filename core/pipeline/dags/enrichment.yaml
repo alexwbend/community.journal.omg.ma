@@ -44,6 +44,14 @@ steps:
     signal_on_stop: SIGTERM
     depends: [reading, index]
 
+  - id: texts
+    description: Read pages → Text bodies cut to their entry's range, with the opening/closing checks; free, unreadable pages leave needs-vision
+    command: bun run enrichers/texts.ts
+    env:
+      - TEXTS_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [location]
+
   - id: review
     description: The backoffice's flag decisions (dismiss / reopen) waiting in FlagDecision → applied to their flag
     command: bun run enrichers/review.ts

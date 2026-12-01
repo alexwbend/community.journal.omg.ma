@@ -27,6 +27,7 @@ env_passthrough_prefixes:
   - INSPECTION_
   - READING_
   - INDEX_
+  - TEXTS_
   - LOCATION_
   - REVIEW_
   - PAGES_

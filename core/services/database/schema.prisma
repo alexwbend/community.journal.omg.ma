@@ -120,7 +120,7 @@ model Page {
   // edition's language (false for image pages, and for text layers that read as noise); such pages
   // are read by a vision model on demand, and that reading stays in ModelCall (purpose "page",
   // subject "ar/3000#p2"), not here. `lines`: the readable page's lines in reading order,
-  // [{ text, source, confidence, title, top, column }]; `linesSource` is "text", or "text:shifted"
+  // [{ text, source, confidence, title, bold, top, column }]; `linesSource` is "text", or "text:shifted"
   // for the old French layer once decoded.
   readable    Boolean?
   lines       Json?

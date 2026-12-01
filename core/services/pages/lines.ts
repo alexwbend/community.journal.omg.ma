@@ -28,6 +28,7 @@ export interface Line {
     confidence: number // 0 to 1: see confidence() below, and vision.ts
     title: boolean // a heading: the bold title font (text layer), marked "## " by the model (vision)
     // Text layer only, as hints: never needed to read the page.
+    bold?: boolean // more than half of the line's glyphs are (a font the PDF draws as) bold
     top?: number // the baseline's distance from the top of the page (turned upright for rotated text), as a fraction of its height
     column?: "right" | "left" | "full"
 }
@@ -72,6 +73,7 @@ export function linesOf(layer: Layer, language: Language, source = "text"): Line
                 source,
                 confidence: segment.confidence,
                 title: segment.title,
+                bold: segment.bold,
                 top: round(segment.baseline / height),
                 column: segment.column,
             }))

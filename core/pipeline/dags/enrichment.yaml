@@ -27,13 +27,22 @@ steps:
     signal_on_stop: SIGTERM
     depends: [inspection]
 
+  # An enricher that needs another's output declares it, and runs after it.
+  - id: index
+    description: Read pages → Entry (the index: one per published text, with the verify flags); vision paid per page
+    command: bun run enrichers/index.ts
+    env:
+      - INDEX_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [reading]
+
   - id: location
     description: Read pages and index entries → Text (pdfStart, pdfEnd, located, startLine), the page-unconfirmed flag; free
     command: bun run enrichers/location.ts
     env:
       - LOCATION_ONCE: drain
     signal_on_stop: SIGTERM
-    depends: [reading]
+    depends: [reading, index]
 
   - id: review
     description: The backoffice's flag decisions (dismiss / reopen) waiting in FlagDecision → applied to their flag

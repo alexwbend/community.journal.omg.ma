@@ -26,6 +26,7 @@ env_passthrough_prefixes:
   - SGG_
   - INSPECTION_
   - READING_
+  - INDEX_
   - LOCATION_
   - REVIEW_
   - PAGES_

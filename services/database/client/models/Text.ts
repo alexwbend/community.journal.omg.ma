@@ -30,6 +30,7 @@ export type TextAvgAggregateOutputType = {
   position: number | null
   pdfStart: number | null
   pdfEnd: number | null
+  startLine: number | null
   chars: number | null
   lineCount: number | null
   articles: number | null
@@ -41,6 +42,7 @@ export type TextSumAggregateOutputType = {
   position: number | null
   pdfStart: number | null
   pdfEnd: number | null
+  startLine: number | null
   chars: number | null
   lineCount: number | null
   articles: number | null
@@ -55,6 +57,7 @@ export type TextMinAggregateOutputType = {
   pdfStart: number | null
   pdfEnd: number | null
   located: string | null
+  startLine: number | null
   chars: number | null
   lineCount: number | null
   articles: number | null
@@ -78,6 +81,7 @@ export type TextMaxAggregateOutputType = {
   pdfStart: number | null
   pdfEnd: number | null
   located: string | null
+  startLine: number | null
   chars: number | null
   lineCount: number | null
   articles: number | null
@@ -101,6 +105,7 @@ export type TextCountAggregateOutputType = {
   pdfStart: number
   pdfEnd: number
   located: number
+  startLine: number
   lines: number
   chars: number
   lineCount: number
@@ -125,6 +130,7 @@ export type TextAvgAggregateInputType = {
   position?: true
   pdfStart?: true
   pdfEnd?: true
+  startLine?: true
   chars?: true
   lineCount?: true
   articles?: true
@@ -136,6 +142,7 @@ export type TextSumAggregateInputType = {
   position?: true
   pdfStart?: true
   pdfEnd?: true
+  startLine?: true
   chars?: true
   lineCount?: true
   articles?: true
@@ -150,6 +157,7 @@ export type TextMinAggregateInputType = {
   pdfStart?: true
   pdfEnd?: true
   located?: true
+  startLine?: true
   chars?: true
   lineCount?: true
   articles?: true
@@ -173,6 +181,7 @@ export type TextMaxAggregateInputType = {
   pdfStart?: true
   pdfEnd?: true
   located?: true
+  startLine?: true
   chars?: true
   lineCount?: true
   articles?: true
@@ -196,6 +205,7 @@ export type TextCountAggregateInputType = {
   pdfStart?: true
   pdfEnd?: true
   located?: true
+  startLine?: true
   lines?: true
   chars?: true
   lineCount?: true
@@ -308,6 +318,7 @@ export type TextGroupByOutputType = {
   pdfStart: number | null
   pdfEnd: number | null
   located: string | null
+  startLine: number | null
   lines: runtime.JsonValue | null
   chars: number | null
   lineCount: number | null
@@ -356,6 +367,7 @@ export type TextWhereInput = {
   pdfStart?: Prisma.IntNullableFilter<"Text"> | number | null
   pdfEnd?: Prisma.IntNullableFilter<"Text"> | number | null
   located?: Prisma.StringNullableFilter<"Text"> | string | null
+  startLine?: Prisma.IntNullableFilter<"Text"> | number | null
   lines?: Prisma.JsonNullableFilter<"Text">
   chars?: Prisma.IntNullableFilter<"Text"> | number | null
   lineCount?: Prisma.IntNullableFilter<"Text"> | number | null
@@ -383,6 +395,7 @@ export type TextOrderByWithRelationInput = {
   pdfStart?: Prisma.SortOrderInput | Prisma.SortOrder
   pdfEnd?: Prisma.SortOrderInput | Prisma.SortOrder
   located?: Prisma.SortOrderInput | Prisma.SortOrder
+  startLine?: Prisma.SortOrderInput | Prisma.SortOrder
   lines?: Prisma.SortOrderInput | Prisma.SortOrder
   chars?: Prisma.SortOrderInput | Prisma.SortOrder
   lineCount?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -414,6 +427,7 @@ export type TextWhereUniqueInput = Prisma.AtLeast<{
   pdfStart?: Prisma.IntNullableFilter<"Text"> | number | null
   pdfEnd?: Prisma.IntNullableFilter<"Text"> | number | null
   located?: Prisma.StringNullableFilter<"Text"> | string | null
+  startLine?: Prisma.IntNullableFilter<"Text"> | number | null
   lines?: Prisma.JsonNullableFilter<"Text">
   chars?: Prisma.IntNullableFilter<"Text"> | number | null
   lineCount?: Prisma.IntNullableFilter<"Text"> | number | null
@@ -441,6 +455,7 @@ export type TextOrderByWithAggregationInput = {
   pdfStart?: Prisma.SortOrderInput | Prisma.SortOrder
   pdfEnd?: Prisma.SortOrderInput | Prisma.SortOrder
   located?: Prisma.SortOrderInput | Prisma.SortOrder
+  startLine?: Prisma.SortOrderInput | Prisma.SortOrder
   lines?: Prisma.SortOrderInput | Prisma.SortOrder
   chars?: Prisma.SortOrderInput | Prisma.SortOrder
   lineCount?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -474,6 +489,7 @@ export type TextScalarWhereWithAggregatesInput = {
   pdfStart?: Prisma.IntNullableWithAggregatesFilter<"Text"> | number | null
   pdfEnd?: Prisma.IntNullableWithAggregatesFilter<"Text"> | number | null
   located?: Prisma.StringNullableWithAggregatesFilter<"Text"> | string | null
+  startLine?: Prisma.IntNullableWithAggregatesFilter<"Text"> | number | null
   lines?: Prisma.JsonNullableWithAggregatesFilter<"Text">
   chars?: Prisma.IntNullableWithAggregatesFilter<"Text"> | number | null
   lineCount?: Prisma.IntNullableWithAggregatesFilter<"Text"> | number | null
@@ -496,6 +512,7 @@ export type TextCreateInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
   located?: string | null
+  startLine?: number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: number | null
   lineCount?: number | null
@@ -523,6 +540,7 @@ export type TextUncheckedCreateInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
   located?: string | null
+  startLine?: number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: number | null
   lineCount?: number | null
@@ -545,6 +563,7 @@ export type TextUpdateInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -572,6 +591,7 @@ export type TextUncheckedUpdateInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -597,6 +617,7 @@ export type TextCreateManyInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
   located?: string | null
+  startLine?: number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: number | null
   lineCount?: number | null
@@ -619,6 +640,7 @@ export type TextUpdateManyMutationInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -644,6 +666,7 @@ export type TextUncheckedUpdateManyInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -690,6 +713,7 @@ export type TextCountOrderByAggregateInput = {
   pdfStart?: Prisma.SortOrder
   pdfEnd?: Prisma.SortOrder
   located?: Prisma.SortOrder
+  startLine?: Prisma.SortOrder
   lines?: Prisma.SortOrder
   chars?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
@@ -712,6 +736,7 @@ export type TextAvgOrderByAggregateInput = {
   position?: Prisma.SortOrder
   pdfStart?: Prisma.SortOrder
   pdfEnd?: Prisma.SortOrder
+  startLine?: Prisma.SortOrder
   chars?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
   articles?: Prisma.SortOrder
@@ -726,6 +751,7 @@ export type TextMaxOrderByAggregateInput = {
   pdfStart?: Prisma.SortOrder
   pdfEnd?: Prisma.SortOrder
   located?: Prisma.SortOrder
+  startLine?: Prisma.SortOrder
   chars?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
   articles?: Prisma.SortOrder
@@ -749,6 +775,7 @@ export type TextMinOrderByAggregateInput = {
   pdfStart?: Prisma.SortOrder
   pdfEnd?: Prisma.SortOrder
   located?: Prisma.SortOrder
+  startLine?: Prisma.SortOrder
   chars?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
   articles?: Prisma.SortOrder
@@ -769,6 +796,7 @@ export type TextSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
   pdfStart?: Prisma.SortOrder
   pdfEnd?: Prisma.SortOrder
+  startLine?: Prisma.SortOrder
   chars?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
   articles?: Prisma.SortOrder
@@ -863,6 +891,7 @@ export type TextCreateWithoutIssueInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
   located?: string | null
+  startLine?: number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: number | null
   lineCount?: number | null
@@ -887,6 +916,7 @@ export type TextUncheckedCreateWithoutIssueInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
   located?: string | null
+  startLine?: number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: number | null
   lineCount?: number | null
@@ -941,6 +971,7 @@ export type TextScalarWhereInput = {
   pdfStart?: Prisma.IntNullableFilter<"Text"> | number | null
   pdfEnd?: Prisma.IntNullableFilter<"Text"> | number | null
   located?: Prisma.StringNullableFilter<"Text"> | string | null
+  startLine?: Prisma.IntNullableFilter<"Text"> | number | null
   lines?: Prisma.JsonNullableFilter<"Text">
   chars?: Prisma.IntNullableFilter<"Text"> | number | null
   lineCount?: Prisma.IntNullableFilter<"Text"> | number | null
@@ -963,6 +994,7 @@ export type TextCreateWithoutEntryInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
   located?: string | null
+  startLine?: number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: number | null
   lineCount?: number | null
@@ -986,6 +1018,7 @@ export type TextUncheckedCreateWithoutEntryInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
   located?: string | null
+  startLine?: number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: number | null
   lineCount?: number | null
@@ -1024,6 +1057,7 @@ export type TextUpdateWithoutEntryInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1047,6 +1081,7 @@ export type TextUncheckedUpdateWithoutEntryInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1070,6 +1105,7 @@ export type TextCreateManyIssueInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
   located?: string | null
+  startLine?: number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: number | null
   lineCount?: number | null
@@ -1092,6 +1128,7 @@ export type TextUpdateWithoutIssueInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1116,6 +1153,7 @@ export type TextUncheckedUpdateWithoutIssueInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1139,6 +1177,7 @@ export type TextUncheckedUpdateManyWithoutIssueInput = {
   pdfStart?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pdfEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   located?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startLine?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lines?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   chars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1166,6 +1205,7 @@ export type TextSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   pdfStart?: boolean
   pdfEnd?: boolean
   located?: boolean
+  startLine?: boolean
   lines?: boolean
   chars?: boolean
   lineCount?: boolean
@@ -1193,6 +1233,7 @@ export type TextSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   pdfStart?: boolean
   pdfEnd?: boolean
   located?: boolean
+  startLine?: boolean
   lines?: boolean
   chars?: boolean
   lineCount?: boolean
@@ -1220,6 +1261,7 @@ export type TextSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   pdfStart?: boolean
   pdfEnd?: boolean
   located?: boolean
+  startLine?: boolean
   lines?: boolean
   chars?: boolean
   lineCount?: boolean
@@ -1247,6 +1289,7 @@ export type TextSelectScalar = {
   pdfStart?: boolean
   pdfEnd?: boolean
   located?: boolean
+  startLine?: boolean
   lines?: boolean
   chars?: boolean
   lineCount?: boolean
@@ -1265,7 +1308,7 @@ export type TextSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "pdfStart" | "pdfEnd" | "located" | "lines" | "chars" | "lineCount" | "articles" | "imagePages" | "opening" | "closing" | "checks" | "state" | "attempts" | "error" | "source" | "vision" | "seededAt" | "createdAt" | "updatedAt", ExtArgs["result"]["text"]>
+export type TextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "pdfStart" | "pdfEnd" | "located" | "startLine" | "lines" | "chars" | "lineCount" | "articles" | "imagePages" | "opening" | "closing" | "checks" | "state" | "attempts" | "error" | "source" | "vision" | "seededAt" | "createdAt" | "updatedAt", ExtArgs["result"]["text"]>
 export type TextInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Entry?: boolean | Prisma.EntryDefaultArgs<ExtArgs>
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
@@ -1292,6 +1335,7 @@ export type $TextPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     pdfStart: number | null
     pdfEnd: number | null
     located: string | null
+    startLine: number | null
     lines: runtime.JsonValue | null
     chars: number | null
     lineCount: number | null
@@ -1739,6 +1783,7 @@ export interface TextFieldRefs {
   readonly pdfStart: Prisma.FieldRef<"Text", 'Int'>
   readonly pdfEnd: Prisma.FieldRef<"Text", 'Int'>
   readonly located: Prisma.FieldRef<"Text", 'String'>
+  readonly startLine: Prisma.FieldRef<"Text", 'Int'>
   readonly lines: Prisma.FieldRef<"Text", 'Json'>
   readonly chars: Prisma.FieldRef<"Text", 'Int'>
   readonly lineCount: Prisma.FieldRef<"Text", 'Int'>

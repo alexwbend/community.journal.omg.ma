@@ -117,6 +117,10 @@ export const IssueScalarFieldEnum = {
   indexedAt: 'indexedAt',
   printedFirst: 'printedFirst',
   printedLast: 'printedLast',
+  locationState: 'locationState',
+  locationAttempts: 'locationAttempts',
+  locationError: 'locationError',
+  locatedAt: 'locatedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -173,6 +177,7 @@ export const TextScalarFieldEnum = {
   pdfStart: 'pdfStart',
   pdfEnd: 'pdfEnd',
   located: 'located',
+  startLine: 'startLine',
   lines: 'lines',
   chars: 'chars',
   lineCount: 'lineCount',

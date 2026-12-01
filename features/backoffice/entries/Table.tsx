@@ -19,6 +19,7 @@ export const FLAGS = [
     "page-backwards",
     "page-range",
     "title-missing",
+    "page-unconfirmed",
 ] as const;
 
 export type Flag = (typeof FLAGS)[number];

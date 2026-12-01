@@ -16,9 +16,17 @@
 //   page-backwards    the start page is before the previous entry's: the index is in body order
 //   page-range        the end page is before the start page
 //   title-missing     the index line has no title
+//   page-unconfirmed  the start page reads as text but shows no heading for the entry: no title
+//                     block there names its number, matches its title or falls to it by rank
+//                     (services/location). Not an index rule: entryFlags and verifyEntries never
+//                     produce it; the location enricher (enrichers/location.ts) adds and removes
+//                     it, and leaves the other flags as they are. A start page that cannot be read
+//                     (an image, a layer that reads as noise) proves nothing and never sets it.
 //
 // The year and the page of an entry are what a misread digit shows in, which is why they are
-// checked against the entry's date and its neighbours.
+// checked against the entry's date and its neighbours. A start page misread into another page of
+// the issue passes them all (6838-bis#1, first read as 11195 for 11086): page-unconfirmed is what
+// catches it, from the body.
 import { isKnownType } from "./types"
 
 export const FLAGS = [
@@ -33,9 +41,13 @@ export const FLAGS = [
     "page-backwards",
     "page-range",
     "title-missing",
+    "page-unconfirmed",
 ] as const
 
 export type Flag = (typeof FLAGS)[number]
+
+// The one flag the location enricher owns (see above).
+export const LOCATION_FLAG = "page-unconfirmed" satisfies Flag
 
 // What verification reads of an Entry, and of its Issue. Dates are calendar days.
 export type EntryFacts = {

@@ -226,7 +226,8 @@
         "page-outside": "page hors numéro",
         "page-backwards": "page en arrière",
         "page-range": "plage de pages",
-        "title-missing": "sans intitulé"
+        "title-missing": "sans intitulé",
+        "page-unconfirmed": "page non confirmée"
       },
       "flagHints": {
         "type-unknown": "Le type est vide ou absent du vocabulaire.",
@@ -239,7 +240,8 @@
         "page-outside": "La page de début est hors des pages imprimées du numéro.",
         "page-backwards": "La page de début précède celle de l'entrée précédente.",
         "page-range": "La page de fin précède la page de début.",
-        "title-missing": "L'entrée n'a pas d'intitulé."
+        "title-missing": "L'entrée n'a pas d'intitulé.",
+        "page-unconfirmed": "La page indiquée par le sommaire ne présente aucun titre pour ce texte."
       },
       "text": "Texte"
     },

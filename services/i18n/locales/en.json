@@ -226,7 +226,8 @@
         "page-outside": "page outside",
         "page-backwards": "page backwards",
         "page-range": "page range",
-        "title-missing": "no title"
+        "title-missing": "no title",
+        "page-unconfirmed": "page unconfirmed"
       },
       "flagHints": {
         "type-unknown": "The type is empty or not in the vocabulary.",
@@ -239,7 +240,8 @@
         "page-outside": "The start page is outside the issue's printed pages.",
         "page-backwards": "The start page is before the previous entry's.",
         "page-range": "The end page is before the start page.",
-        "title-missing": "The entry has no title."
+        "title-missing": "The entry has no title.",
+        "page-unconfirmed": "The page the index gives shows no heading for this text."
       },
       "text": "Text"
     },

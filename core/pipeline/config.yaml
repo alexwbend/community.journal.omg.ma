@@ -26,6 +26,7 @@ env_passthrough_prefixes:
   - SGG_
   - INSPECTION_
   - READING_
+  - LOCATION_
   - PAGES_
   - ANTHROPIC_
   - OPENROUTER_

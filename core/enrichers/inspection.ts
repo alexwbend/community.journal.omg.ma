@@ -12,10 +12,14 @@
 // Picks issues whose inspectionState is pending (or error, with attempts left), newest first.
 // An issue whose PDF is not in R2 yet is set to waiting, which takes it out of the queue so a
 // drain run ends; the archive pass sets it back to pending once the PDF is stored. Its run
-// mode comes from INSPECTION_ONCE (see services/stage).
+// mode comes from INSPECTION_ONCE (see services/stage). Given issues as arguments, it inspects
+// exactly those, whatever their state and INSPECTION_ONCE, one at a time (services/stage/targets):
+//
+//   bun --env-file=secrets/pipeline.development.env enrichers/inspection.ts ar/6922 ar/7073-bis
 import db from "../services/database"
 import { readText, type Page as PdfPage } from "../services/pdf"
 import { runStage } from "../services/stage"
+import { targets } from "../services/stage/targets"
 import { exists } from "../services/storage"
 import { key, type Language } from "../sources/sgg.gov.ma/editions"
 
@@ -152,6 +156,60 @@ function offsets(pages: Inspection["pages"]): string {
     return runs.map((run) => `${run.offset >= 0 ? "+" : ""}${run.offset} ×${run.count}`).join(", ") || "none"
 }
 
+// Inspects one issue's PDF and records the outcome on the issue (one opening of the PDF).
+export async function inspectIssue(language: Language, number: string): Promise<void> {
+    const where = { language_number: { language, number } }
+    const target = key(language, number)
+    try {
+        if (!(await exists(target))) {
+            await db.issue.update({ where, data: { inspectionState: "waiting" } })
+            console.log(`inspection: ${target}: not in R2, waiting for the archive pass`)
+            return
+        }
+
+        const started = Date.now()
+        const reading = await readText(target)
+        const { pages, layer, hasIndex } = inspect(reading.pages, language)
+        await db.$transaction([
+            db.page.deleteMany({ where: { language, number } }),
+            db.page.createMany({ data: pages.map((page) => ({ language, number, ...page })) }),
+            db.issue.update({
+                where,
+                data: {
+                    inspectionState: "ok",
+                    inspectionError: null,
+                    pages: pages.length,
+                    layer,
+                    hasIndex,
+                    inspectedAt: new Date(),
+                    // The pages are new: their text layer is to be read again.
+                    readingState: "pending",
+                    readingAttempts: 0,
+                    readingError: null,
+                },
+            }),
+        ])
+
+        const printed = pages.filter((page) => page.printed !== null).length
+        console.log(
+            `inspection: ${target}: ${pages.length} pages, ${layer}, index ${hasIndex ?? "unknown"}, ` +
+                `printed numbers on ${printed} (offsets ${offsets(pages)}); ` +
+                `${reading.mode} read, ${reading.fetched} of ${reading.size} bytes in ${reading.requests} ` +
+                `request(s), ${Date.now() - started} ms`,
+        )
+    } catch (error) {
+        console.error(`inspection: ${target}: ${(error as Error).message}`)
+        await db.issue.update({
+            where,
+            data: {
+                inspectionState: "error",
+                inspectionAttempts: { increment: 1 },
+                inspectionError: String(error).slice(0, 200),
+            },
+        })
+    }
+}
+
 async function batch(): Promise<number> {
     const issues = await db.issue.findMany({
         where: {
@@ -165,63 +223,14 @@ async function batch(): Promise<number> {
         select: { language: true, number: true },
     })
 
-    for (const { language, number } of issues) {
-        const where = { language_number: { language, number } }
-        const target = key(language as Language, number)
-        try {
-            if (!(await exists(target))) {
-                await db.issue.update({ where, data: { inspectionState: "waiting" } })
-                console.log(`inspection: ${target}: not in R2, waiting for the archive pass`)
-                continue
-            }
-
-            const started = Date.now()
-            const reading = await readText(target)
-            const { pages, layer, hasIndex } = inspect(reading.pages, language)
-            await db.$transaction([
-                db.page.deleteMany({ where: { language, number } }),
-                db.page.createMany({ data: pages.map((page) => ({ language, number, ...page })) }),
-                db.issue.update({
-                    where,
-                    data: {
-                        inspectionState: "ok",
-                        inspectionError: null,
-                        pages: pages.length,
-                        layer,
-                        hasIndex,
-                        inspectedAt: new Date(),
-                        // The pages are new: their text layer is to be read again.
-                        readingState: "pending",
-                        readingAttempts: 0,
-                        readingError: null,
-                    },
-                }),
-            ])
-
-            const printed = pages.filter((page) => page.printed !== null).length
-            console.log(
-                `inspection: ${target}: ${pages.length} pages, ${layer}, index ${hasIndex ?? "unknown"}, ` +
-                    `printed numbers on ${printed} (offsets ${offsets(pages)}); ` +
-                    `${reading.mode} read, ${reading.fetched} of ${reading.size} bytes in ${reading.requests} ` +
-                    `request(s), ${Date.now() - started} ms`,
-            )
-        } catch (error) {
-            console.error(`inspection: ${target}: ${(error as Error).message}`)
-            await db.issue.update({
-                where,
-                data: {
-                    inspectionState: "error",
-                    inspectionAttempts: { increment: 1 },
-                    inspectionError: String(error).slice(0, 200),
-                },
-            })
-        }
-    }
+    for (const { language, number } of issues) await inspectIssue(language as Language, number)
     return issues.length
 }
 
 // Run as a stage only when started directly, so `inspect` can be imported to try it on a file.
 if (import.meta.main) {
-    await runStage("INSPECTION", batch)
+    const named = targets()
+    if (named.length) for (const { language, number } of named) await inspectIssue(language, number)
+    else await runStage("INSPECTION", batch)
     await db.$disconnect()
 }

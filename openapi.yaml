@@ -608,13 +608,14 @@ components:
               type: string
     Flag:
       type: string
-      enum: [type-unknown, number-missing, number-shape, number-year, date-missing, date-after-issue, date-too-old, page-outside, page-backwards, page-range, title-missing]
+      enum: [type-unknown, number-missing, number-shape, number-year, date-missing, date-after-issue, date-too-old, page-outside, page-backwards, page-range, title-missing, page-unconfirmed]
       description: |
         A verification rule the entry failed: its type is not in the vocabulary; a numbered type has no number,
         or one not shaped as its type, or one whose year is far from the text's date; a numbered type has no
         date, or one after its issue, or more than three years before it; its start page is outside the issue,
-        or before the previous entry's, or after its own end page; it has no title. A signal to review, not
-        necessarily an error.
+        or before the previous entry's, or after its own end page; it has no title; the page the index gives
+        shows no heading for it (`page-unconfirmed`, set when the text is located in the issue's body). A
+        signal to review, not necessarily an error.
     EntryAttributes:
       type: object
       required: [language, issue, position, section, type, issuer, textNumber, date, hijriDate, title, printedStart, printedEnd, pageNote, raw, source, flags, createdAt, updatedAt]
@@ -807,7 +808,10 @@ components:
           description: The page it ends on, inclusive.
         located:
           type: ["string", "null"]
-          description: How the start of the text was found on its page, e.g. `number`, `rank`, `vision`, `no`.
+          description: |
+            How the start of the text was found on its page: by its `number`, its `title`, its `rank` among
+            the texts starting there; `unconfirmed` when no heading was found, `needs-vision` when the page
+            has no readable text layer. Texts seeded from digits.solutions also carry `vision` and `no`.
         chars:
           type: ["integer", "null"]
         lineCount:

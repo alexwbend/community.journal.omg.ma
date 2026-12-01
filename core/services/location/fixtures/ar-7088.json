@@ -1,0 +1,16 @@
+{
+  "issue": "ar/7088",
+  "read": "2026-12-01, by enrichers/reading.ts",
+  "count": 42,
+  "language": "ar",
+  "printedFirst": 2763,
+  "printedLast": 2804,
+  "entries": [
+    {"position": 33, "type": "summary", "textNumber": "2022/03", "title": "الصادر في 7 أبريل 2022 بشأن إدراج أسماء أشخاص ذاتيين وكيانات في القائمة المحلية", "printedStart": 2801}
+  ],
+  "pages": [
+    {"index": 39, "printed": null, "image": false, "readable": true, "lines": [
+        {"text": "إعلانات وبلاغات", "title": true, "top": 0.1129, "column": "full", "source": "text", "confidence": 0.958}
+    ]}
+  ]
+}

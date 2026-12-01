@@ -26,3 +26,11 @@ steps:
       - READING_ONCE: drain
     signal_on_stop: SIGTERM
     depends: [inspection]
+
+  - id: location
+    description: Read pages and index entries → Text (pdfStart, pdfEnd, located, startLine), the page-unconfirmed flag; free
+    command: bun run enrichers/location.ts
+    env:
+      - LOCATION_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [reading]

@@ -81,6 +81,16 @@ model Issue {
   Entries       Entry[]
   Texts         Text[]
 
+  // The location enricher (enrichers/location.ts): each entry's printed pages as PDF pages, and
+  // whether a text heading sits at the start page (Text: pdfStart, pdfEnd, located, startLine; the
+  // `page-unconfirmed` flag on Entry). pending → ok (every entry confirmed) | partial (some entries
+  // need vision or showed no heading) | waiting (no index or no read pages yet; reading sets it back
+  // to pending) | error. Reading sets it back to pending when it reads the issue again.
+  locationState    String    @default("pending")
+  locationAttempts Int       @default(0)
+  locationError    String?
+  locatedAt        DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -90,6 +100,7 @@ model Issue {
   @@index([inspectionState])
   @@index([readingState])
   @@index([indexState])
+  @@index([locationState])
 }
 
 // A page of an issue's PDF, as read by the inspection enricher, then by services/pages.
@@ -163,9 +174,14 @@ model Entry {
 // `lines` are the printed lines in order, compatible with the page reader's Line
 // (services/pages: { text, source, confidence, title, top, column }); the seed stores { text }
 // only, and keeps digits.solutions' "[page N]" break markers as lines of their own.
-// `pdfStart`/`pdfEnd` are 1-based PDF pages, inclusive. `located` is how the start was found
-// ("number", "rank", "no" when not; "vision" for a text read from images; our enricher's own
-// values later). `opening`/`closing` are the first and last words, for a quick look.
+// `pdfStart`/`pdfEnd` are 1-based PDF pages, inclusive. `located` is how the start was found:
+// digits.solutions' "number", "rank", "no" when not, "vision" for a text read from images; the
+// location enricher's (enrichers/location.ts) "number", "title", "rank" (the title block that names
+// the text's number, its title, or its rank on the page), "unconfirmed" (the start page reads as text
+// but shows no heading for it) and "needs-vision" (the start page is an image or does not read as
+// text). `startLine` is the index in the start page's Page.lines of the line after the title block
+// (the page's line count when the body starts on the next page). The enricher never writes a seeded
+// row. `opening`/`closing` are the first and last words, for a quick look.
 // `checks` are short codes of what looked wrong (sources/digits.solutions/texts-map.ts lists
 // digits.solutions'); the state follows: pending → ok | review | needs-vision | error.
 // `source` is "text" (the text layer), a model name, or "digits.solutions"; `vision` is true when
@@ -182,6 +198,7 @@ model Text {
   pdfStart   Int?
   pdfEnd     Int?
   located    String?
+  startLine  Int? // where the body starts in the start page's Page.lines: the line after the title block
   lines      Json?
   chars      Int?
   lineCount  Int?

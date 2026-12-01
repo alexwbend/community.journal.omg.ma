@@ -9,11 +9,18 @@
 //
 // Picks issues whose inspection is done (inspectionState ok) and whose readingState is pending (or
 // error, with attempts left), newest first. Inspection sets readingState back to pending when it
-// inspects an issue again. Its run mode comes from READING_ONCE (see services/stage). readIssue reads
-// a single issue, for trying it on one.
+// inspects an issue again. Its run mode comes from READING_ONCE (see services/stage). Given issues as
+// arguments, it reads exactly those, whatever their state and READING_ONCE, one at a time
+// (services/stage/targets):
+//
+//   bun --env-file=secrets/pipeline.development.env enrichers/reading.ts ar/6922 ar/7073-bis
+//
+// An issue read again goes back to the location enricher's queue (locationState pending): its lines
+// are new.
 import db from "../services/database"
 import pages from "../services/pages"
 import { runStage } from "../services/stage"
+import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
 
 const BATCH = Number(process.env.READING_BATCH ?? 10)
@@ -26,7 +33,18 @@ export async function readIssue(language: Language, number: string): Promise<voi
     try {
         const started = Date.now()
         const summary = await pages.readText(language, number)
-        await db.issue.update({ where, data: { readingState: "ok", readingError: null, readAt: new Date() } })
+        await db.issue.update({
+            where,
+            data: {
+                readingState: "ok",
+                readingError: null,
+                readAt: new Date(),
+                // The lines are new: where the texts start is to be found again.
+                locationState: "pending",
+                locationAttempts: 0,
+                locationError: null,
+            },
+        })
         const unreadable = summary.read - summary.readable
         console.log(
             `reading: ${label}: ${summary.read} text layers read, ${summary.readable} readable` +
@@ -62,6 +80,8 @@ async function batch(): Promise<number> {
 }
 
 if (import.meta.main) {
-    await runStage("READING", batch)
+    const named = targets()
+    if (named.length) for (const { language, number } of named) await readIssue(language, number)
+    else await runStage("READING", batch)
     await db.$disconnect()
 }

@@ -16,12 +16,15 @@
 //     it could not read (needs OCR, no entries) stays pending. Its printed page range, when it
 //     read one, goes to printedFirst/printedLast.
 //   - Every entry is verified (services/index/verify.ts) against our issue's date and printed
-//     pages as it is written, and its flags are stored with it.
+//     pages as it is written, and its flags are stored with it. `page-unconfirmed` is the location
+//     enricher's (enrichers/location.ts): kept as it is, and not counted as a difference.
+//   - An issue whose entries or printed pages change goes back to the location enricher's queue
+//     (locationState pending): where its texts start has to be found again.
 //   - Running it again changes nothing: a row is written only when a field differs, so
 //     updatedAt, seededAt and indexedAt stay where they were.
 import { join } from "node:path"
 import db from "../../services/database"
-import { verifyEntries, type EntryFacts, type Flag } from "../../services/index/verify"
+import { LOCATION_FLAG, verifyEntries, type EntryFacts, type Flag } from "../../services/index/verify"
 import { readCsv } from "./csv"
 import { indexState, issueNumbers, printedRange, seedEntry, SOURCE, type SeedEntry } from "./map"
 import { seedTexts } from "./texts"
@@ -94,6 +97,7 @@ if (!dry) {
                 "indexSource" = CASE WHEN v.state IS NULL THEN i."indexSource" ELSE '${SOURCE}' END,
                 "indexedAt" = CASE WHEN v.state IS NULL THEN i."indexedAt" ELSE now() END,
                 "printedFirst" = v.first::int, "printedLast" = v.last::int,
+                "locationState" = 'pending', "locationAttempts" = 0, "locationError" = NULL,
                 "updatedAt" = now()
             FROM unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::text[]) AS v(language, number, state, first, last)
             WHERE i.language = v.language AND i.number = v.number
@@ -144,7 +148,7 @@ async function write(batch: Written[]): Promise<void> {
         const value = pick(e)
         return value === null ? null : String(value)
     })
-    const rows = await db.$queryRawUnsafe<{ inserted: boolean }[]>(
+    const rows = await db.$queryRawUnsafe<{ inserted: boolean; language: string; number: string }[]>(
         `INSERT INTO "Entry" (language, number, position, section, type, issuer, "textNumber", date, "hijriDate",
                 title, "printedStart", "printedEnd", "pageNote", raw, flags, source, "seededAt", "updatedAt")
         SELECT v.language, v.number, v.position::int, v.section, v.type, v.issuer, v.textnumber, v.date::date, v.hijri,
@@ -156,21 +160,31 @@ async function write(batch: Written[]): Promise<void> {
             section = EXCLUDED.section, type = EXCLUDED.type, issuer = EXCLUDED.issuer, "textNumber" = EXCLUDED."textNumber",
             date = EXCLUDED.date, "hijriDate" = EXCLUDED."hijriDate", title = EXCLUDED.title,
             "printedStart" = EXCLUDED."printedStart", "printedEnd" = EXCLUDED."printedEnd", "pageNote" = EXCLUDED."pageNote",
-            raw = EXCLUDED.raw, flags = EXCLUDED.flags, "seededAt" = EXCLUDED."seededAt", "updatedAt" = EXCLUDED."updatedAt"
+            raw = EXCLUDED.raw, "seededAt" = EXCLUDED."seededAt", "updatedAt" = EXCLUDED."updatedAt",
+            flags = EXCLUDED.flags || CASE WHEN '${LOCATION_FLAG}' = ANY("Entry".flags) THEN ARRAY['${LOCATION_FLAG}'] ELSE '{}'::text[] END
         WHERE "Entry".source = '${SOURCE}' AND (
             "Entry".section, "Entry".type, "Entry".issuer, "Entry"."textNumber", "Entry".date, "Entry"."hijriDate", "Entry".title,
-            "Entry"."printedStart", "Entry"."printedEnd", "Entry"."pageNote", "Entry".raw, "Entry".flags
+            "Entry"."printedStart", "Entry"."printedEnd", "Entry"."pageNote", "Entry".raw, array_remove("Entry".flags, '${LOCATION_FLAG}')
         ) IS DISTINCT FROM (
             EXCLUDED.section, EXCLUDED.type, EXCLUDED.issuer, EXCLUDED."textNumber", EXCLUDED.date, EXCLUDED."hijriDate", EXCLUDED.title,
             EXCLUDED."printedStart", EXCLUDED."printedEnd", EXCLUDED."pageNote", EXCLUDED.raw, EXCLUDED.flags
         )
-        RETURNING (xmax = 0) AS inserted`,
+        RETURNING (xmax = 0) AS inserted, language, number`,
         text((e) => e.language), text((e) => e.number), text((e) => e.position), text((e) => e.section),
         text((e) => e.type), text((e) => e.issuer), text((e) => e.textNumber), text((e) => e.date),
         text((e) => e.hijriDate), text((e) => e.title), text((e) => e.printedStart), text((e) => e.printedEnd),
         text((e) => e.pageNote), text((e) => e.raw), text((e) => e.flags.join(",")),
     )
     for (const row of rows) row.inserted ? stats.inserted++ : stats.updated++
+    // Where the texts of these issues start has to be found again.
+    const changed = [...new Set(rows.map((row) => `${row.language}/${row.number}`))]
+    if (changed.length) {
+        await db.$executeRawUnsafe(
+            `UPDATE "Issue" SET "locationState" = 'pending', "locationAttempts" = 0, "locationError" = NULL
+            WHERE language || '/' || number = ANY($1::text[]) AND "locationState" <> 'pending'`,
+            changed,
+        )
+    }
 }
 
 const seedable = new Map(issueSeeds.map((s) => [`${s.language}/${s.number}`, s]))

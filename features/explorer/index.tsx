@@ -1,3 +1,6 @@
+import { useTranslation } from "react-i18next";
+
 export default function Explorer() {
-    return <p>coming soon: the list of issues</p>;
+    const { t } = useTranslation();
+    return <p>{t("explorer.comingSoon")}</p>;
 }

@@ -2,7 +2,9 @@ import { API } from "../../../services/api";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Input, Segmented, Table } from "antd";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
+import { useFormat } from "../../../services/i18n/format";
 
 // An issue as the api serves it (JSON:API resource, see openapi.yaml), reduced to what the table shows.
 interface Issue {
@@ -16,10 +18,10 @@ interface Page {
     meta: { total: number };
 }
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
-
 // Bulletin officiel issues of one edition, acquired by core from sgg.gov.ma.
 export default function Gazette() {
+    const { t } = useTranslation();
+    const format = useFormat();
     const [parameters, setParameters] = useSearchParams();
     const page = Number(parameters.get("page")) || 1;
     const size = Number(parameters.get("size")) || 20;
@@ -56,21 +58,21 @@ export default function Gazette() {
 
     return (
         <div className="h-full flex flex-col gap-8">
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                    <h1 className="text-xl">gazette</h1>
+                    <h1 className="text-xl">{t("backoffice.gazette.title")}</h1>
                     <Segmented
                         value={language}
                         options={[
-                            { label: "العربية", value: "ar" },
-                            { label: "français", value: "fr" },
+                            { label: t("common.editions.ar"), value: "ar" },
+                            { label: t("common.editions.fr"), value: "fr" },
                         ]}
                         onChange={(value) => update({ language: value, page: 1 })}
                     />
                 </div>
                 <Input.Search
                     className="max-w-xs"
-                    placeholder="issue number"
+                    placeholder={t("backoffice.gazette.searchPlaceholder")}
                     allowClear
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
@@ -87,13 +89,13 @@ export default function Gazette() {
                     pageSize: size,
                     total: query.data?.meta.total,
                     showSizeChanger: true,
-                    showTotal: (total) => `${total} issues`,
+                    showTotal: (total) => t("backoffice.gazette.total", { total: format.number(total) }),
                     onChange: (nextPage, nextSize) =>
                         update({ page: nextSize !== size ? 1 : nextPage, size: nextSize }),
                 }}
                 columns={[
                     {
-                        title: "number",
+                        title: t("backoffice.gazette.number"),
                         width: 140,
                         render: (_, issue) => (
                             <Link to={`/backoffice/gazette/${language}/${encodeURIComponent(issue.attributes.number)}`}>
@@ -102,15 +104,15 @@ export default function Gazette() {
                         ),
                     },
                     {
-                        title: "date",
-                        render: (_, issue) => dateFormat.format(new Date(issue.attributes.date)),
+                        title: t("backoffice.gazette.date"),
+                        render: (_, issue) => format.day(issue.attributes.date),
                     },
                     {
-                        title: "pdf",
+                        title: t("backoffice.gazette.pdf"),
                         width: 100,
                         render: (_, issue) => (
                             <a href={issue.links.source} target="_blank" rel="noopener noreferrer">
-                                open
+                                {t("backoffice.gazette.open")}
                             </a>
                         ),
                     },

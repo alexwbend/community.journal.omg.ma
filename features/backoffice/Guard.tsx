@@ -1,5 +1,6 @@
-import { Button, Result, Spin } from "antd";
+import { Button, Result, Space, Spin } from "antd";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, Outlet } from "react-router";
 import Center from "../../components/Center";
 import { useSession } from "../../services/identity";
@@ -7,6 +8,7 @@ import { useSession } from "../../services/identity";
 // Wraps /backoffice/*: spinner while the session is checked, sign-in when there is none (back to the
 // requested URL), 403 without the backoffice role.
 export default function Guard() {
+    const { t } = useTranslation();
     const { client, checking, signedIn, backoffice } = useSession();
     const signedOut = !checking && !signedIn;
 
@@ -17,18 +19,18 @@ export default function Guard() {
     }, [signedOut, client]);
 
     if (checking || signedOut) {
-        return <Center><Spin size="large" /></Center>;
+        return <Center><Space><Spin size="large" />{t("common.loading")}</Space></Center>;
     }
     if (!backoffice) {
         return (
             <Result
                 status="403"
                 title="403"
-                subTitle="Your account does not have access to the backoffice."
+                subTitle={t("backoffice.guard.forbidden")}
                 extra={[
-                    <Link key="home" to="/"><Button type="primary">Home</Button></Link>,
+                    <Link key="home" to="/"><Button type="primary">{t("backoffice.guard.home")}</Button></Link>,
                     <Button key="out" onClick={() => client.logout({ redirectUri: window.location.origin })}>
-                        Sign out
+                        {t("backoffice.guard.signOut")}
                     </Button>,
                 ]}
             />

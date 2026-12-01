@@ -67,6 +67,27 @@ The role must exist in the Keycloak realm and be assigned to the users who may u
 `/backoffice` answers 403 to everyone. The client also needs `/*` of the app's origin as a valid redirect URI
 (sign-in returns to the requested page, and `silent-check-sso.html` is loaded in an iframe).
 
+## Internationalisation
+
+The SPA is available in Arabic (`ar`, right to left), French (`fr`) and English (`en`), with i18next and
+react-i18next (`services/i18n`).
+
+- Translations are JSON files, one per language: `services/i18n/locales/{ar,fr,en}.json`, nested by area
+  (`common`, `landing`, `explorer`, `notFound`, `backoffice`). To add a string: add the same key to the three files,
+  then `const { t } = useTranslation(); t("landing.explore.title")`. A key missing from a language is shown in
+  French (the fallback); values may use `{{variables}}`.
+- The language is the saved choice (`localStorage`, key `language`, written by the switcher only), else the
+  browser's languages, else Arabic.
+- `components/LanguageSwitcher` (landing page, explorer header, backoffice sidebar) changes and saves the language.
+- On every change `<html lang dir>` is updated (`services/i18n`), and `services/theme` gives antd's `ConfigProvider`
+  its locale (`ar_EG`, `fr_FR`, `en_US`) and `direction` (`rtl` for Arabic). Use logical utilities in layouts
+  (`ms-`, `me-`, `ps-`, `pe-`, `start`, `end`), not `left`/`right`.
+- Dates and numbers: `useFormat()` (`services/i18n/format`), with `ar-MA`, `fr-MA` and `en`; days are read in UTC.
+- There is no language prefix in URLs (one URL per page whatever the language). That can be revisited for SEO
+  (`/ar/...`, `/fr/...`, with `hreflang`), which would also need server-side rendering or prerendering.
+- Not translated: data (issue numbers, XML, API messages), the documents' contents, and the names of the editions
+  (each is written in its own language).
+
 ## Deploy
 
 `docker-compose.yml` builds both images on the host from the `Dockerfile`; no image is pushed.

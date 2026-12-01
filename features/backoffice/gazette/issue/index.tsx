@@ -1,7 +1,9 @@
 import { API } from "../../../../services/api";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Descriptions, Result, Space, Spin, Tabs, Tag } from "antd";
+import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
+import { useFormat } from "../../../../services/i18n/format";
 import Center from "../../../../components/Center";
 import AkomaNtoso from "./AkomaNtoso";
 import Read from "./Read";
@@ -25,9 +27,6 @@ export interface Issue {
 
 const STATUS_COLORS = { listed: "success", changed: "warning", unlisted: "default" } as const;
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
-const timeFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
-
 async function request(path: string): Promise<Issue> {
     const response = await fetch(new URL(path, API), { headers: { Accept: "application/vnd.api+json" } });
     const body = await response.json().catch(() => ({}));
@@ -37,6 +36,8 @@ async function request(path: string): Promise<Issue> {
 
 // A Bulletin officiel issue: its PDF (the R2 copy, or sgg.gov.ma until core archives it) and its readings.
 export default function Issue() {
+    const { t } = useTranslation();
+    const format = useFormat();
     const { language = "", number = "" } = useParams();
     const identifier = `${language}/${number}`;
 
@@ -57,9 +58,9 @@ export default function Issue() {
         return (
             <Result
                 status="404"
-                title={`BO ${number} (${language})`}
+                title={`${t("backoffice.issue.issueNumber", { number })} (${language})`}
                 subTitle={query.error.message}
-                extra={<Link to="/backoffice/gazette">back to gazette</Link>}
+                extra={<Link to="/backoffice/gazette">{t("backoffice.issue.back")}</Link>}
             />
         );
     }
@@ -74,11 +75,11 @@ export default function Issue() {
             <header className="flex items-center justify-between gap-4">
                 <div className="flex flex-col">
                     <Link to="/backoffice/gazette" className="text-xs text-neutral-500">
-                        gazette
+                        {t("backoffice.issue.gazette")}
                     </Link>
                     <h1 className="text-xl">
-                        BO {attributes.number} <Tag>{language === "fr" ? "français" : "العربية"}</Tag>{" "}
-                        <span className="text-neutral-500 text-base">{dateFormat.format(new Date(attributes.date))}</span>
+                        {t("backoffice.issue.issueNumber", { number: attributes.number })} <Tag>{t(`common.editions.${language === "fr" ? "fr" : "ar"}`)}</Tag>{" "}
+                        <span className="text-neutral-500 text-base">{format.day(attributes.date)}</span>
                     </h1>
                 </div>
                 <Space>
@@ -91,7 +92,7 @@ export default function Issue() {
                         rel="noopener noreferrer"
                         disabled={!archived}
                     >
-                        archived copy
+                        {t("backoffice.issue.archivedCopy")}
                     </Button>
                 </Space>
             </header>
@@ -99,20 +100,20 @@ export default function Issue() {
                 items={[
                     {
                         key: "preview",
-                        label: "preview",
+                        label: t("backoffice.issue.preview"),
                         children: (
                             <div className="flex flex-col gap-2 h-[calc(100vh-10rem)]">
                                 {!archived && (
                                     <Alert
                                         type="warning"
                                         showIcon
-                                        message="Not archived yet: showing the PDF on sgg.gov.ma."
+                                        message={t("backoffice.issue.notArchivedPreview")}
                                     />
                                 )}
                                 <iframe
                                     key={preview}
                                     src={preview}
-                                    title={`BO ${attributes.number}`}
+                                    title={t("backoffice.issue.issueNumber", { number: attributes.number })}
                                     className="w-full grow border-none"
                                 />
                             </div>
@@ -120,40 +121,40 @@ export default function Issue() {
                     },
                     {
                         key: "read",
-                        label: "read",
+                        label: t("backoffice.issue.read"),
                         children: language !== "ar" ? (
-                            <Alert type="info" showIcon message="The transform reads the Arabic edition only." />
+                            <Alert type="info" showIcon message={t("backoffice.issue.arabicOnly")} />
                         ) : archived ? (
                             <Read language={language} number={attributes.number} />
                         ) : (
-                            <Alert type="info" showIcon message="Not archived yet: the transform reads the archived PDF, which core stores on its next pass." />
+                            <Alert type="info" showIcon message={t("backoffice.issue.notArchivedTransform")} />
                         ),
                     },
                     {
                         key: "akn",
-                        label: "akoma ntoso",
+                        label: t("backoffice.issue.akn"),
                         children: language !== "ar" ? (
-                            <Alert type="info" showIcon message="The transform reads the Arabic edition only." />
+                            <Alert type="info" showIcon message={t("backoffice.issue.arabicOnly")} />
                         ) : archived ? (
                             <AkomaNtoso language={language} number={attributes.number} />
                         ) : (
-                            <Alert type="info" showIcon message="Not archived yet: the transform reads the archived PDF, which core stores on its next pass." />
+                            <Alert type="info" showIcon message={t("backoffice.issue.notArchivedTransform")} />
                         ),
                     },
                     {
                         key: "details",
-                        label: "details",
+                        label: t("backoffice.issue.details"),
                         children: (
                             <Descriptions
                                 bordered
                                 column={1}
                                 items={[
-                                    { key: "number", label: "number", children: attributes.number },
-                                    { key: "date", label: "date", children: dateFormat.format(new Date(attributes.date)) },
-                                    { key: "id", label: "sgg.gov.ma id", children: attributes.sourceId },
+                                    { key: "number", label: t("backoffice.issue.fields.number"), children: attributes.number },
+                                    { key: "date", label: t("backoffice.issue.fields.date"), children: format.day(attributes.date) },
+                                    { key: "id", label: t("backoffice.issue.fields.sourceId"), children: attributes.sourceId },
                                     {
                                         key: "source",
-                                        label: "source",
+                                        label: t("backoffice.issue.fields.source"),
                                         children: (
                                             <a href={links.source} target="_blank" rel="noopener noreferrer">
                                                 {links.source}
@@ -162,20 +163,20 @@ export default function Issue() {
                                     },
                                     {
                                         key: "archive",
-                                        label: "archive",
+                                        label: t("backoffice.issue.fields.archive"),
                                         children: archived ? (
                                             <a href={links.archive} target="_blank" rel="noopener noreferrer">
                                                 {links.archive}
                                             </a>
                                         ) : (
-                                            <Tag color="warning">not archived</Tag>
+                                            <Tag color="warning">{t("backoffice.issue.notArchived")}</Tag>
                                         ),
                                     },
-                                    { key: "status", label: "status", children: <Tag color={STATUS_COLORS[attributes.status]}>{attributes.status}</Tag> },
-                                    { key: "created", label: "first synced", children: timeFormat.format(new Date(attributes.createdAt)) },
-                                    { key: "seen", label: "last listed", children: timeFormat.format(new Date(attributes.seenAt)) },
+                                    { key: "status", label: t("backoffice.issue.fields.status"), children: <Tag color={STATUS_COLORS[attributes.status]}>{t(`backoffice.issue.statuses.${attributes.status}`)}</Tag> },
+                                    { key: "created", label: t("backoffice.issue.fields.created"), children: format.moment(attributes.createdAt) },
+                                    { key: "seen", label: t("backoffice.issue.fields.seen"), children: format.moment(attributes.seenAt) },
                                     ...(attributes.changedAt
-                                        ? [{ key: "changed", label: "changed on sgg.gov.ma", children: <Tag color="warning">{timeFormat.format(new Date(attributes.changedAt))}</Tag> }]
+                                        ? [{ key: "changed", label: t("backoffice.issue.fields.changed"), children: <Tag color="warning">{format.moment(attributes.changedAt)}</Tag> }]
                                         : []),
                                 ]}
                             />

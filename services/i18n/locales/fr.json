@@ -1,0 +1,116 @@
+{
+  "common": {
+    "language": "Langue",
+    "home": "Accueil",
+    "explorer": "Explorateur",
+    "apiDocumentation": "Documentation de l'API",
+    "backoffice": "Back-office",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "loading": "Chargement…",
+    "omg": "Fait partie d'Open Moroccan Government (omg.ma)",
+    "editions": { "ar": "العربية", "fr": "Français" }
+  },
+  "landing": {
+    "title": "La législation marocaine, lisible par les logiciels",
+    "summary": "journal.omg.ma transforme le Bulletin officiel (الجريدة الرسمية) en législation structurée et lisible par machine : tous les textes publiés par le Bulletin officiel depuis 1912, en arabe et en français, sous forme de documents dont les parties (articles, visas, dates, signataires) sont lisibles par les logiciels, avec des références qui relient chaque texte à ceux qu'il cite. Les documents suivent Akoma Ntoso, la norme internationale pour les textes juridiques.",
+    "explore": {
+      "title": "Explorer",
+      "text": "Lire, parcourir et rechercher la législation marocaine : dahirs, décrets, arrêtés et tous les autres textes du Bulletin officiel.",
+      "action": "Ouvrir l'explorateur"
+    },
+    "build": {
+      "title": "Développer",
+      "text": "L'API met les mêmes documents à la disposition de vos propres logiciels. Des clés permettent un usage programmatique, et l'API est documentée avec OpenAPI.",
+      "action": "Documentation de l'API"
+    },
+    "corpus": {
+      "title": "Le corpus",
+      "text": "Les éditions arabe et française du Bulletin officiel sont récupérées chaque jour sur sgg.gov.ma, le site du Secrétariat général du gouvernement.",
+      "count": "{{formattedCount}} numéros en {{edition}}"
+    }
+  },
+  "explorer": {
+    "comingSoon": "Bientôt : la liste des numéros."
+  },
+  "notFound": {
+    "message": "Cette page n'existe pas.",
+    "home": "Accueil"
+  },
+  "backoffice": {
+    "title": "Back-office",
+    "guard": {
+      "forbidden": "Votre compte n'a pas accès au back-office.",
+      "home": "Accueil",
+      "signOut": "Se déconnecter"
+    },
+    "menu": {
+      "gazette": "Bulletin officiel",
+      "documents": "Documents"
+    },
+    "gazette": {
+      "title": "Bulletin officiel",
+      "searchPlaceholder": "Numéro du bulletin",
+      "total": "{{total}} numéros",
+      "number": "Numéro",
+      "date": "Date",
+      "pdf": "PDF",
+      "open": "Ouvrir"
+    },
+    "documents": {
+      "title": "Documents",
+      "create": "Créer",
+      "createTitle": "Créer un document",
+      "upload": "Téléverser",
+      "selectFile": "Choisir un fichier",
+      "uploaded": "Document téléversé",
+      "uploadFailed": "Échec du téléversement",
+      "digitize": "Numériser",
+      "preview": "Aperçu",
+      "xml": "XML",
+      "details": "Détails",
+      "previewTitle": "Aperçu du PDF du document"
+    },
+    "issue": {
+      "back": "Retour au Bulletin officiel",
+      "gazette": "Bulletin officiel",
+      "issueNumber": "BO {{number}}",
+      "archivedCopy": "Copie archivée",
+      "preview": "Aperçu",
+      "read": "Lecture",
+      "akn": "Akoma Ntoso",
+      "details": "Détails",
+      "notArchivedPreview": "Pas encore archivé : affichage du PDF de sgg.gov.ma.",
+      "arabicOnly": "La transformation ne lit que l'édition arabe.",
+      "notArchivedTransform": "Pas encore archivé : la transformation lit le PDF archivé, que core enregistrera à son prochain passage.",
+      "transforming": "Transformation du numéro…",
+      "searchTexts": "Rechercher dans les textes",
+      "transformAgain": "Transformer à nouveau",
+      "xmlButton": "XML",
+      "warnings": "{{count}} avertissements",
+      "report": {
+        "pages": "Pages",
+        "index": "Index",
+        "indexValue": "{{entries}} entrées sur {{pages}} pages",
+        "texts": "Textes",
+        "textsValue": "{{total}} ({{paragraphs}} paragraphes)",
+        "located": "Repérés par",
+        "locatedValue": "numéro {{number}} · page {{page}} · ordre {{order}}",
+        "time": "Durée"
+      },
+      "fields": {
+        "number": "Numéro",
+        "date": "Date",
+        "sourceId": "Identifiant sgg.gov.ma",
+        "source": "Source",
+        "archive": "Archive",
+        "status": "Statut",
+        "created": "Première synchronisation",
+        "seen": "Dernier relevé",
+        "changed": "Modifié sur sgg.gov.ma"
+      },
+      "notArchived": "Non archivé",
+      "statuses": { "listed": "listé", "changed": "modifié", "unlisted": "retiré de la liste" }
+    }
+  }
+}

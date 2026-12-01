@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button, Modal, Upload, message } from "antd";
 import type { UploadFile } from "antd";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 async function uploadDocument(file: File): Promise<{ url: string }> {
     const body = new FormData();
@@ -14,6 +15,7 @@ async function uploadDocument(file: File): Promise<{ url: string }> {
 }
 
 export default function Create() {
+    const { t } = useTranslation();
     const [open, setOpen] = useState(false);
     const [fileList, setFileList] = useState<UploadFile[]>([]);
     const queryClient = useQueryClient();
@@ -21,12 +23,12 @@ export default function Create() {
     const { mutate, isPending } = useMutation({
         mutationFn: (file: File) => uploadDocument(file),
         onSuccess: () => {
-            message.success("Document uploaded");
+            message.success(t("backoffice.documents.uploaded"));
             setFileList([]);
             setOpen(false);
             queryClient.invalidateQueries({ queryKey: ["documents"] });
         },
-        onError: () => message.error("Upload failed"),
+        onError: () => message.error(t("backoffice.documents.uploadFailed")),
     });
 
     function handleOk() {
@@ -39,10 +41,10 @@ export default function Create() {
             <Modal
                 open={open}
                 onCancel={() => setOpen(false)}
-                title="create document"
+                title={t("backoffice.documents.createTitle")}
                 centered
                 onOk={handleOk}
-                okText="upload"
+                okText={t("backoffice.documents.upload")}
                 confirmLoading={isPending}
                 okButtonProps={{ disabled: fileList.length === 0 }}
             >
@@ -52,7 +54,7 @@ export default function Create() {
                     onChange={({ fileList: next }) => setFileList(next.slice(-1))}
                     maxCount={1}
                 >
-                    <Button icon={<UploadOutlined />}>select file</Button>
+                    <Button icon={<UploadOutlined />}>{t("backoffice.documents.selectFile")}</Button>
                 </Upload>
             </Modal>
             <Button
@@ -61,7 +63,7 @@ export default function Create() {
                 icon={<PlusOutlined />}
                 onClick={() => setOpen(true)}
             >
-                create
+                {t("backoffice.documents.create")}
             </Button>
         </div>
     );

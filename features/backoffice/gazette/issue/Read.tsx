@@ -2,6 +2,7 @@ import { defineCustomElement as defineAkomaNtoso } from "@lawsafrica/law-widgets
 import { defineCustomElement as defineTableOfContents } from "@lawsafrica/law-widgets/dist/components/la-table-of-contents";
 import { Alert, Input, Space, Spin } from "antd";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Center from "../../../../components/Center";
 import { useAkn } from "./akn";
 import type { TOCItem } from "./law-widgets";
@@ -23,6 +24,7 @@ function contents(html: string): TOCItem[] {
 
 // The issue as a document: its texts listed beside it, rendered from Akoma Ntoso with <la-akoma-ntoso>.
 export default function Read(properties: { language: string; number: string }) {
+    const { t } = useTranslation();
     const query = useAkn(properties.language, properties.number);
     const [filter, setFilter] = useState("");
     const items = useMemo(() => (query.data ? contents(query.data.html) : []), [query.data]);
@@ -36,7 +38,7 @@ export default function Read(properties: { language: string; number: string }) {
             <Center>
                 <Space>
                     <Spin />
-                    transforming the issue…
+                    {t("backoffice.issue.transforming")}
                 </Space>
             </Center>
         );
@@ -47,7 +49,7 @@ export default function Read(properties: { language: string; number: string }) {
         <div className="flex gap-6 h-[calc(100vh-10rem)]" dir="rtl">
             <aside className="w-80 shrink-0 flex flex-col gap-3">
                 <Input.Search
-                    placeholder="بحث في النصوص"
+                    placeholder={t("backoffice.issue.searchTexts")}
                     allowClear
                     value={filter}
                     onChange={(event) => setFilter(event.target.value)}

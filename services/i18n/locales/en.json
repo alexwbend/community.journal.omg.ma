@@ -1,0 +1,116 @@
+{
+  "common": {
+    "language": "Language",
+    "home": "Home",
+    "explorer": "Explorer",
+    "apiDocumentation": "API documentation",
+    "backoffice": "Backoffice",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "omg": "Part of Open Moroccan Government (omg.ma)",
+    "editions": { "ar": "العربية", "fr": "Français" }
+  },
+  "landing": {
+    "title": "Morocco's legislation, readable by software",
+    "summary": "journal.omg.ma turns the Bulletin officiel (الجريدة الرسمية) into structured, machine-readable legislation: every text the gazette has published since 1912, in Arabic and French, as documents whose parts (articles, citations, dates, signatories) software can read, with references linking each text to the texts it cites. The documents follow Akoma Ntoso, the international standard for legal texts.",
+    "explore": {
+      "title": "Explore",
+      "text": "Read, navigate and search Moroccan legislation: dahirs, decrees, orders and every other text of the Bulletin officiel.",
+      "action": "Open the explorer"
+    },
+    "build": {
+      "title": "Build",
+      "text": "The API serves the same documents to your own software. Keys allow programmatic use, and the API is documented with OpenAPI.",
+      "action": "API documentation"
+    },
+    "corpus": {
+      "title": "The corpus",
+      "text": "The Arabic and French editions of the Bulletin officiel are acquired every day from sgg.gov.ma, the website of the General Secretariat of the Government.",
+      "count": "{{formattedCount}} issues in {{edition}}"
+    }
+  },
+  "explorer": {
+    "comingSoon": "Coming soon: the list of issues."
+  },
+  "notFound": {
+    "message": "This page does not exist.",
+    "home": "Home"
+  },
+  "backoffice": {
+    "title": "Backoffice",
+    "guard": {
+      "forbidden": "Your account does not have access to the backoffice.",
+      "home": "Home",
+      "signOut": "Sign out"
+    },
+    "menu": {
+      "gazette": "Gazette",
+      "documents": "Documents"
+    },
+    "gazette": {
+      "title": "Gazette",
+      "searchPlaceholder": "Issue number",
+      "total": "{{total}} issues",
+      "number": "Number",
+      "date": "Date",
+      "pdf": "PDF",
+      "open": "Open"
+    },
+    "documents": {
+      "title": "Documents",
+      "create": "Create",
+      "createTitle": "Create a document",
+      "upload": "Upload",
+      "selectFile": "Select a file",
+      "uploaded": "Document uploaded",
+      "uploadFailed": "Upload failed",
+      "digitize": "Digitize",
+      "preview": "Preview",
+      "xml": "XML",
+      "details": "Details",
+      "previewTitle": "Document PDF preview"
+    },
+    "issue": {
+      "back": "Back to the gazette",
+      "gazette": "Gazette",
+      "issueNumber": "Official Bulletin {{number}}",
+      "archivedCopy": "Archived copy",
+      "preview": "Preview",
+      "read": "Read",
+      "akn": "Akoma Ntoso",
+      "details": "Details",
+      "notArchivedPreview": "Not archived yet: showing the PDF on sgg.gov.ma.",
+      "arabicOnly": "The transform reads the Arabic edition only.",
+      "notArchivedTransform": "Not archived yet: the transform reads the archived PDF, which core stores on its next pass.",
+      "transforming": "Transforming the issue…",
+      "searchTexts": "Search the texts",
+      "transformAgain": "Transform again",
+      "xmlButton": "XML",
+      "warnings": "{{count}} warnings",
+      "report": {
+        "pages": "Pages",
+        "index": "Index",
+        "indexValue": "{{entries}} entries on {{pages}} pages",
+        "texts": "Texts",
+        "textsValue": "{{total}} ({{paragraphs}} paragraphs)",
+        "located": "Located by",
+        "locatedValue": "number {{number}} · page {{page}} · order {{order}}",
+        "time": "Time"
+      },
+      "fields": {
+        "number": "Number",
+        "date": "Date",
+        "sourceId": "sgg.gov.ma identifier",
+        "source": "Source",
+        "archive": "Archive",
+        "status": "Status",
+        "created": "First synced",
+        "seen": "Last listed",
+        "changed": "Changed on sgg.gov.ma"
+      },
+      "notArchived": "Not archived",
+      "statuses": { "listed": "listed", "changed": "changed", "unlisted": "unlisted" }
+    }
+  }
+}

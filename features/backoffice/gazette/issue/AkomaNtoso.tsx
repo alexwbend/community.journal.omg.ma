@@ -1,9 +1,11 @@
 import { Alert, Button, Descriptions, Space, Spin } from "antd";
+import { useTranslation } from "react-i18next";
 import Center from "../../../../components/Center";
 import { aknUrl, useAkn } from "./akn";
 
 // The issue in Akoma Ntoso (services/akomantoso), transformed by the API when first shown.
 export default function AkomaNtoso(properties: { language: string; number: string }) {
+    const { t } = useTranslation();
     const query = useAkn(properties.language, properties.number);
 
     if (query.isPending) {
@@ -11,7 +13,7 @@ export default function AkomaNtoso(properties: { language: string; number: strin
             <Center>
                 <Space>
                     <Spin />
-                    transforming the issue…
+                    {t("backoffice.issue.transforming")}
                 </Space>
             </Center>
         );
@@ -27,27 +29,27 @@ export default function AkomaNtoso(properties: { language: string; number: strin
                     size="small"
                     column={3}
                     items={[
-                        { key: "pages", label: "pages", children: report.pages },
-                        { key: "index", label: "index", children: `${report.index.entries} entries on ${report.index.pages.length} pages` },
-                        { key: "texts", label: "texts", children: `${report.texts.total} (${report.texts.paragraphs} paragraphs)` },
+                        { key: "pages", label: t("backoffice.issue.report.pages"), children: report.pages },
+                        { key: "index", label: t("backoffice.issue.report.index"), children: t("backoffice.issue.report.indexValue", { entries: report.index.entries, pages: report.index.pages.length }) },
+                        { key: "texts", label: t("backoffice.issue.report.texts"), children: t("backoffice.issue.report.textsValue", { total: report.texts.total, paragraphs: report.texts.paragraphs }) },
                         {
                             key: "located",
-                            label: "located by",
-                            children: `number ${located.number} · page ${located.page} · order ${located.order}`,
+                            label: t("backoffice.issue.report.located"),
+                            children: t("backoffice.issue.report.locatedValue", { number: located.number, page: located.page, order: located.order }),
                         },
                         {
                             key: "time",
-                            label: "time",
+                            label: t("backoffice.issue.report.time"),
                             children: `${Object.values(report.durations).reduce((sum, value) => sum + value, 0)} ms`,
                         },
                     ]}
                 />
                 <Space>
                     <Button onClick={() => query.refetch()} loading={query.isFetching}>
-                        transform again
+                        {t("backoffice.issue.transformAgain")}
                     </Button>
                     <Button type="primary" href={aknUrl(properties.language, properties.number, ".xml")} target="_blank" rel="noopener noreferrer">
-                        xml
+                        {t("backoffice.issue.xmlButton")}
                     </Button>
                 </Space>
             </div>
@@ -55,7 +57,7 @@ export default function AkomaNtoso(properties: { language: string; number: strin
                 <Alert
                     type="warning"
                     showIcon
-                    message={`${report.warnings.length} warnings`}
+                    message={t("backoffice.issue.warnings", { count: report.warnings.length })}
                     description={
                         <ul className="list-disc ps-4">
                             {report.warnings.map((warning, index) => (

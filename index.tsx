@@ -3,6 +3,7 @@ import { AuthenticationProvider } from "integration.identity.mathematikoi.co";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Routes, Route, useLocation, useParams } from "react-router";
 import "./index.css";
+import "./services/i18n";
 
 import ThemeProvider from "./services/theme";
 import Landing from "./features/landing";

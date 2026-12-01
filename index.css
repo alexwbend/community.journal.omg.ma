@@ -1,3 +1,7 @@
 html, body, #application {
     height: 100%;
 }
+
+html[lang="ar"] body {
+    font-family: "Noto Naskh Arabic", serif;
+}

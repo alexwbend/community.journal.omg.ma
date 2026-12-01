@@ -1,17 +1,21 @@
+import { useTranslation } from "react-i18next";
 import { Link, Outlet } from "react-router";
+import LanguageSwitcher from "../../components/LanguageSwitcher";
 
 export default function Layout() {
+    const { t } = useTranslation();
     return (
         <div className="flex h-screen">
-            <div className="w-64 bg-neutral-100 flex flex-col gap-4 justify-center p-4">
+            <div className="w-64 shrink-0 bg-neutral-100 flex flex-col gap-4 justify-center p-4">
                 <Link to="/backoffice/gazette">
-                    gazette
+                    {t("backoffice.menu.gazette")}
                 </Link>
                 <Link to="/backoffice/documents">
-                    documents
+                    {t("backoffice.menu.documents")}
                 </Link>
+                <LanguageSwitcher />
             </div>
-            <div className="p-4 grow">
+            <div className="p-4 grow min-w-0 overflow-auto">
                 <Outlet />
             </div>
         </div>

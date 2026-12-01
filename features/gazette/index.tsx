@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Input, Table } from "antd";
+import { Input, Segmented, Table } from "antd";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
@@ -19,19 +19,20 @@ interface Page {
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
 
-// Bulletin officiel issues, synced from sgg.gov.ma by the API (services/sgg.gov.ma).
+// Bulletin officiel issues of one edition, acquired by core from sgg.gov.ma.
 export default function Gazette() {
     const [parameters, setParameters] = useSearchParams();
     const page = Number(parameters.get("page")) || 1;
     const size = Number(parameters.get("size")) || 20;
     const search = parameters.get("search") ?? "";
+    const language = parameters.get("language") === "fr" ? "fr" : "ar";
     const [draft, setDraft] = useState(search);
 
     const query = useQuery({
-        queryKey: ["issues", page, size, search],
+        queryKey: ["issues", language, page, size, search],
         queryFn: async (): Promise<Page> => {
             const url = new URL("/issue", "http://localhost:3001");
-            url.search = new URLSearchParams({ page: String(page), size: String(size), search }).toString();
+            url.search = new URLSearchParams({ language, page: String(page), size: String(size), search }).toString();
             const response = await fetch(url);
             if (!response.ok) throw new Error(`Failed to load issues: ${response.status}`);
             return response.json();
@@ -39,9 +40,10 @@ export default function Gazette() {
         placeholderData: keepPreviousData,
     });
 
-    function update(next: { page?: number; size?: number; search?: string }) {
-        const merged = { page, size, search, ...next };
+    function update(next: { language?: string; page?: number; size?: number; search?: string }) {
+        const merged = { language, page, size, search, ...next };
         const result = new URLSearchParams();
+        if (merged.language !== "ar") result.set("language", merged.language);
         if (merged.page > 1) result.set("page", String(merged.page));
         if (merged.size !== 20) result.set("size", String(merged.size));
         if (merged.search) result.set("search", merged.search);
@@ -51,7 +53,17 @@ export default function Gazette() {
     return (
         <div className="h-full flex flex-col gap-8">
             <div className="flex items-center justify-between gap-4">
-                <h1 className="text-xl">gazette</h1>
+                <div className="flex items-center gap-4">
+                    <h1 className="text-xl">gazette</h1>
+                    <Segmented
+                        value={language}
+                        options={[
+                            { label: "العربية", value: "ar" },
+                            { label: "français", value: "fr" },
+                        ]}
+                        onChange={(value) => update({ language: value, page: 1 })}
+                    />
+                </div>
                 <Input.Search
                     className="max-w-xs"
                     placeholder="issue number"
@@ -80,7 +92,7 @@ export default function Gazette() {
                         title: "number",
                         dataIndex: "number",
                         width: 140,
-                        render: (value: string) => <Link to={`/gazette/${encodeURIComponent(value)}`}>{value}</Link>,
+                        render: (value: string) => <Link to={`/gazette/${language}/${encodeURIComponent(value)}`}>{value}</Link>,
                     },
                     {
                         title: "date",

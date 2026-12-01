@@ -29,11 +29,12 @@ async function request(path: string): Promise<Issue> {
 
 // A Bulletin officiel issue: its PDF (the R2 copy, or sgg.gov.ma until core archives it) and its readings.
 export default function Issue() {
-    const { identifier = "" } = useParams();
+    const { language = "", number = "" } = useParams();
+    const identifier = `${language}/${number}`;
 
     const query = useQuery({
         queryKey: ["issue", identifier],
-        queryFn: () => request(`/issue/${encodeURIComponent(identifier)}`),
+        queryFn: () => request(`/issue/${encodeURIComponent(number)}?language=${encodeURIComponent(language)}`),
     });
 
     if (query.isPending) {
@@ -48,7 +49,7 @@ export default function Issue() {
         return (
             <Result
                 status="404"
-                title={`BO ${identifier}`}
+                title={`BO ${number} (${language})`}
                 subTitle={query.error.message}
                 extra={<Link to="/gazette">back to gazette</Link>}
             />
@@ -66,7 +67,7 @@ export default function Issue() {
                         gazette
                     </Link>
                     <h1 className="text-xl">
-                        BO {issue.number}{" "}
+                        BO {issue.number} <Tag>{language === "fr" ? "français" : "العربية"}</Tag>{" "}
                         <span className="text-neutral-500 text-base">{dateFormat.format(new Date(issue.date))}</span>
                     </h1>
                 </div>
@@ -110,7 +111,9 @@ export default function Issue() {
                     {
                         key: "read",
                         label: "read",
-                        children: issue.archive.stored ? (
+                        children: language !== "ar" ? (
+                            <Alert type="info" showIcon message="The transform reads the Arabic edition only." />
+                        ) : issue.archive.stored ? (
                             <Read number={issue.number} />
                         ) : (
                             <Alert type="info" showIcon message="Not archived yet: the transform reads the archived PDF, which core stores on its next pass." />
@@ -119,7 +122,9 @@ export default function Issue() {
                     {
                         key: "akn",
                         label: "akoma ntoso",
-                        children: issue.archive.stored ? (
+                        children: language !== "ar" ? (
+                            <Alert type="info" showIcon message="The transform reads the Arabic edition only." />
+                        ) : issue.archive.stored ? (
                             <AkomaNtoso number={issue.number} />
                         ) : (
                             <Alert type="info" showIcon message="Not archived yet: the transform reads the archived PDF, which core stores on its next pass." />

@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthenticationProvider } from "integration.identity.mathematikoi.co";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Navigate, Routes, Route, useParams } from "react-router";
 import "./index.css";
 
 import ThemeProvider from "./services/theme";
@@ -19,10 +19,18 @@ function Application() {
         <Route path="/documents" element={<Documents />} />
         <Route path="/documents/:identifier" element={<Document />} />
         <Route path="/gazette" element={<Gazette />} />
-        <Route path="/gazette/:identifier" element={<Issue />} />
+        {/* An issue is identified by its edition and number: some exist in one edition only. */}
+        <Route path="/gazette/:language/:number" element={<Issue />} />
+        <Route path="/gazette/:number" element={<ArabicIssue />} />
       </Route>
     </Routes>
   );
+}
+
+// Links from before issues were routed per edition (/gazette/7559) open the Arabic edition.
+function ArabicIssue() {
+  const { number = "" } = useParams();
+  return <Navigate replace to={`/gazette/ar/${encodeURIComponent(number)}`} />;
 }
 
 const client = new QueryClient();

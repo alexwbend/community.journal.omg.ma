@@ -1,6 +1,6 @@
 import { useAuthentication } from "integration.identity.mathematikoi.co";
 
-export const BACKOFFICE_ROLE: string = import.meta.env.VITE_BACKOFFICE_ROLE || "backoffice";
+export const BACKOFFICE_ROLE: string = import.meta.env.VITE_BACKOFFICE_ROLE || "administrator";
 
 // Session state, read from the identity package's keycloak-js instance.
 // `checking`: the silent session check has not finished; `backoffice`: the user holds BACKOFFICE_ROLE,

@@ -61,7 +61,7 @@ The SPA reads these from `.env.application.development` (`application:developmen
 |----------|---------|
 | `VITE_IDENTITY_URL`, `VITE_IDENTITY_REALM`, `VITE_IDENTITY_CLIENT_ID` | Keycloak server, realm and client (one for the whole app) |
 | `VITE_API_URL` | api base URL (default `http://localhost:3001`; production `https://api.journal.omg.ma`) |
-| `VITE_BACKOFFICE_ROLE` | role required for `/backoffice` (default `backoffice`), a realm role or a role of the app's client |
+| `VITE_BACKOFFICE_ROLE` | role required for `/backoffice` (default `administrator`), a realm role or a role of the app's client |
 
 The role must exist in the Keycloak realm and be assigned to the users who may use the backoffice; until it does,
 `/backoffice` answers 403 to everyone. The client also needs `/*` of the app's origin as a valid redirect URI

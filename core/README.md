@@ -12,9 +12,9 @@ the primer in [pipeline/README.md](pipeline/README.md) first.
 
 | Path | What lives there |
 | --- | --- |
-| `sources/` | Ingestion. One folder per source; `sources/sgg.gov.ma/` acquires the Bulletin officiel: the listing pass (`index.ts`) and the archive pass (`archive.ts`). |
+| `sources/` | Ingestion. One folder per source; `sources/sgg.gov.ma/` acquires the Bulletin officiel: the listing pass (`index.ts`) and the archive pass (`archive.ts`). `sources/digits.solutions/` is a one-off seed: it imports digits.solutions' index results (entries and issue status) into `Entry` and the issues' index columns (`seed.ts`). |
 | `enrichers/` | One file per enricher. `inspection.ts` reads each archived PDF's text layer: pages, words and printed page number per page, text or scan, whether it has an index. `reading.ts` then reads every inspected page's text layer into lines in reading order, and whether it is readable (free; never calls a model). |
-| `services/` | Shared modules: `database` (Prisma client + `schema.prisma`), `stage` (the run modes every enricher uses), `storage` (R2), `pdf` (a PDF's text layer, read from R2 with range requests, through pdf.js), `models` (paid model calls: cache, batches, credit; see [services/models/README.md](services/models/README.md)), `pages` (the page reader: any page as its lines in reading order, from the text layer, or read by a vision model on demand when the page is a scan or its layer reads as noise; see the top of `services/pages/index.ts`). |
+| `services/` | Shared modules: `database` (Prisma client + `schema.prisma`), `stage` (the run modes every enricher uses), `storage` (R2), `pdf` (a PDF's text layer, read from R2 with range requests, through pdf.js), `models` (paid model calls: cache, batches, credit; see [services/models/README.md](services/models/README.md)), `pages` (the page reader: any page as its lines in reading order, from the text layer, or read by a vision model on demand when the page is a scan or its layer reads as noise; see the top of `services/pages/index.ts`), `index` (the vocabulary of an entry's type and the verification of entries, which flags what a misread digit shows in; see the top of `services/index/verify.ts`). |
 | `pipeline/` | Dagu's config and DAGs: which stage runs when, and after what. |
 | `secrets/` | Environment files, encrypted with git-crypt. |
 
@@ -40,6 +40,7 @@ npm run listing:development -- [ar|fr]   # one listing pass, both editions when 
 npm run archive:development -- [ar|fr]   # one archive pass
 npm run inspection:development           # inspects pending issues until none is left (drain)
 npm run reading:development              # reads the text layer of inspected issues (drain)
+npm run seed:development -- <corpus folder>   # imports digits.solutions' index results (idempotent; --dry-run writes nothing)
 ```
 
 ## Secrets

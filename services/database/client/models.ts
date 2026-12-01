@@ -11,6 +11,7 @@
 export type * from './models/Cursor.ts'
 export type * from './models/Issue.ts'
 export type * from './models/Page.ts'
+export type * from './models/Entry.ts'
 export type * from './models/Document.ts'
 export type * from './models/Historical.ts'
 export type * from './models/ModelCall.ts'

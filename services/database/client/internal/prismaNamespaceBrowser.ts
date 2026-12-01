@@ -54,6 +54,7 @@ export const ModelName = {
   Cursor: 'Cursor',
   Issue: 'Issue',
   Page: 'Page',
+  Entry: 'Entry',
   Document: 'Document',
   Historical: 'Historical',
   ModelCall: 'ModelCall',
@@ -108,6 +109,13 @@ export const IssueScalarFieldEnum = {
   readingAttempts: 'readingAttempts',
   readingError: 'readingError',
   readAt: 'readAt',
+  indexState: 'indexState',
+  indexAttempts: 'indexAttempts',
+  indexError: 'indexError',
+  indexSource: 'indexSource',
+  indexedAt: 'indexedAt',
+  printedFirst: 'printedFirst',
+  printedLast: 'printedLast',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -130,6 +138,31 @@ export const PageScalarFieldEnum = {
 } as const
 
 export type PageScalarFieldEnum = (typeof PageScalarFieldEnum)[keyof typeof PageScalarFieldEnum]
+
+
+export const EntryScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  section: 'section',
+  type: 'type',
+  issuer: 'issuer',
+  textNumber: 'textNumber',
+  date: 'date',
+  hijriDate: 'hijriDate',
+  title: 'title',
+  printedStart: 'printedStart',
+  printedEnd: 'printedEnd',
+  pageNote: 'pageNote',
+  raw: 'raw',
+  source: 'source',
+  seededAt: 'seededAt',
+  flags: 'flags',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EntryScalarFieldEnum = (typeof EntryScalarFieldEnum)[keyof typeof EntryScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {

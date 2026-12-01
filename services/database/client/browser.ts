@@ -33,6 +33,11 @@ export type Issue = Prisma.IssueModel
  */
 export type Page = Prisma.PageModel
 /**
+ * Model Entry
+ * 
+ */
+export type Entry = Prisma.EntryModel
+/**
  * Model Document
  * 
  */

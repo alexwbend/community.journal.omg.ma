@@ -3,14 +3,15 @@ info:
   title: journal.omg.ma api
   version: 1.0.0
   description: |
-    The Bulletin officiel issues acquired by core from sgg.gov.ma, and the entries of their indexes (one per
-    published text), as JSON:API 1.1 (https://jsonapi.org/format/).
+    The Bulletin officiel issues acquired by core from sgg.gov.ma, the entries of their indexes (one per
+    published text) and the texts themselves, as JSON:API 1.1 (https://jsonapi.org/format/).
     Responses are `application/vnd.api+json` documents, except the three Akoma Ntoso routes.
 servers:
   - url: http://localhost:3001
 tags:
   - name: issues
   - name: entries
+  - name: texts
 paths:
   /issues:
     get:
@@ -212,13 +213,7 @@ paths:
       parameters:
         - $ref: "#/components/parameters/language"
         - $ref: "#/components/parameters/number"
-        - name: position
-          in: path
-          required: true
-          description: The entry's position in its issue's index, from 1.
-          schema:
-            type: integer
-            minimum: 1
+        - $ref: "#/components/parameters/position"
       responses:
         "200":
           description: The entry.
@@ -226,6 +221,120 @@ paths:
             application/vnd.api+json:
               schema:
                 $ref: "#/components/schemas/EntryDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /texts:
+    get:
+      tags: [texts]
+      operationId: listTexts
+      summary: List the texts the issues publish
+      description: |
+        A text is the body of what an entry announces, and shares the entry's id. Lists describe the texts;
+        the lines come with a single text. Not every entry has a text yet.
+      parameters:
+        - $ref: "#/components/parameters/filterLanguage"
+        - name: filter[issue]
+          in: query
+          description: The issue's number, exactly.
+          schema:
+            type: string
+        - name: filter[state]
+          in: query
+          description: One or more (comma-separated) of `pending`, `ok`, `review`, `needs-vision`, `error`.
+          schema:
+            type: string
+            examples: [review, "ok,review"]
+        - name: filter[check]
+          in: query
+          description: Texts that failed at least one of these (comma-separated) checks, e.g. `closing-missing`.
+          schema:
+            type: string
+        - name: filter[source]
+          in: query
+          description: Where the body came from, exactly, e.g. `text`, `digits.solutions`.
+          schema:
+            type: string
+        - name: filter[vision]
+          in: query
+          description: "`true` for bodies transcribed by a vision model, `false` for those read from the PDF's text layer."
+          schema:
+            type: string
+            enum: ["true", "false"]
+        - name: filter[type]
+          in: query
+          description: One or more (comma-separated) types of the text's entry, e.g. `dahir`, `décret`.
+          schema:
+            type: string
+        - name: filter[title]
+          in: query
+          description: Substring of the title, case-insensitive.
+          schema:
+            type: string
+        - name: filter[textNumber]
+          in: query
+          description: Substring of the text's own number, e.g. `1.19.125`.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: |
+            Comma-separated `issue` (the issue's date, then its number), `position` (within the issue), `chars`
+            (the length of the body), each optionally prefixed by `-` for descending.
+          schema:
+            type: string
+            default: "-issue,position"
+      responses:
+        "200":
+          description: A page of texts, without their lines.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/TextCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /texts/{language}/{number}/{position}:
+    get:
+      tags: [texts]
+      operationId: getText
+      summary: Get one text, with its lines
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - $ref: "#/components/parameters/position"
+      responses:
+        "200":
+          description: The text; `attributes.lines` holds its body.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/TextDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /texts/{language}/{number}/{position}/body.txt:
+    get:
+      tags: [texts]
+      operationId: getTextBody
+      summary: The text as plain text
+      description: One printed line per line. Not a JSON:API document, except on error.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - $ref: "#/components/parameters/position"
+      responses:
+        "200":
+          description: The body.
+          content:
+            text/plain:
+              schema:
+                type: string
         "404":
           $ref: "#/components/responses/Error"
         "500":
@@ -258,6 +367,14 @@ components:
       schema:
         type: string
         examples: ["7559", "7554-bis"]
+    position:
+      name: position
+      in: path
+      required: true
+      description: The entry's position in its issue's index, from 1.
+      schema:
+        type: integer
+        minimum: 1
     filterLanguage:
       name: filter[language]
       in: query
@@ -570,8 +687,32 @@ components:
           $ref: "#/components/schemas/EntryAttributes"
         relationships:
           type: object
-          required: [issue]
+          required: [issue, text]
           properties:
+            text:
+              type: object
+              description: The text the entry announces; `data` is null until core has located or extracted it.
+              required: [data]
+              properties:
+                data:
+                  type: ["object", "null"]
+                  properties:
+                    type:
+                      const: texts
+                    id:
+                      type: string
+                      examples: [ar/7559/1]
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/texts/ar/7559/1]
+                meta:
+                  type: object
+                  properties:
+                    state:
+                      $ref: "#/components/schemas/TextState"
             issue:
               type: object
               properties:
@@ -626,6 +767,178 @@ components:
             total:
               type: integer
               description: Entries matching the filters, over all pages.
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    TextState:
+      type: string
+      enum: [pending, ok, review, needs-vision, error]
+      description: |
+        `pending` located but not extracted yet; `ok` extracted and passing its checks; `review` extracted with
+        failed checks; `needs-vision` on pages without a readable text layer, waiting for a vision model;
+        `error`.
+    TextAttributes:
+      type: object
+      required: [language, issue, position, type, textNumber, date, title, pdfStart, pdfEnd, located, chars, lineCount, articles, imagePages, opening, closing, checks, state, source, vision, createdAt, updatedAt]
+      properties:
+        language:
+          $ref: "#/components/schemas/Language"
+        issue:
+          type: string
+          description: The number of the issue that publishes the text.
+        position:
+          type: integer
+          description: Position of the text's entry in the issue's index, from 1.
+        type:
+          type: string
+          description: The entry's type, e.g. `dahir`, `décret`, `arrêté`.
+        textNumber:
+          type: ["string", "null"]
+          description: The text's own number, e.g. `1.19.125`.
+        date:
+          type: ["string", "null"]
+          format: date
+        title:
+          type: ["string", "null"]
+        pdfStart:
+          type: ["integer", "null"]
+          description: The page of the issue's PDF the text starts on, from 1.
+        pdfEnd:
+          type: ["integer", "null"]
+          description: The page it ends on, inclusive.
+        located:
+          type: ["string", "null"]
+          description: How the start of the text was found on its page, e.g. `number`, `rank`, `vision`, `no`.
+        chars:
+          type: ["integer", "null"]
+        lineCount:
+          type: ["integer", "null"]
+        articles:
+          type: ["integer", "null"]
+          description: Article headings counted in the body.
+        imagePages:
+          type: ["integer", "null"]
+          description: Pages of the range printed as images, whose content is missing from a body read from the text layer.
+        opening:
+          type: ["string", "null"]
+          description: The first words of the body.
+        closing:
+          type: ["string", "null"]
+          description: The last words of the body.
+        checks:
+          type: array
+          description: |
+            Checks the body failed, e.g. `closing-missing`, `opening-unusual`, `title-block-missing`,
+            `image-pages`; `other:<note>` for a free note. A signal to review, not necessarily an error.
+          items:
+            type: string
+        state:
+          $ref: "#/components/schemas/TextState"
+        source:
+          type: ["string", "null"]
+          description: Where the body came from, `text` (the PDF's text layer), a model name, or `digits.solutions`.
+        vision:
+          type: boolean
+          description: Whether the body was transcribed by a vision model.
+        lines:
+          type: array
+          description: The body, one printed line per item. Only on the single resource.
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Text:
+      type: object
+      required: [type, id, attributes, relationships, links]
+      properties:
+        type:
+          const: texts
+        id:
+          type: string
+          description: "The id of the text's entry: `<language>/<issue number>/<position>`."
+          examples: [ar/6838-bis/1]
+        attributes:
+          $ref: "#/components/schemas/TextAttributes"
+        relationships:
+          type: object
+          required: [entry, issue]
+          properties:
+            entry:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: entries
+                    id:
+                      type: string
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/entries/ar/6838-bis/1]
+            issue:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: issues
+                    id:
+                      type: string
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/issues/ar/6838-bis]
+        links:
+          type: object
+          required: [self, body]
+          properties:
+            self:
+              type: string
+              examples: [/texts/ar/6838-bis/1]
+            body:
+              type: string
+              description: The text as plain text.
+              examples: [/texts/ar/6838-bis/1/body.txt]
+    TextDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Text"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    TextCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Text"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+              description: Texts matching the filters, over all pages.
         links:
           $ref: "#/components/schemas/IssueCollection/properties/links"
     Error:

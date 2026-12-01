@@ -22,6 +22,10 @@ import entries from "./resources/entries";
 
 api.use("/entries", entries);
 
+import texts from "./resources/texts";
+
+api.use("/texts", texts);
+
 // The OpenAPI description of the api, copied next to index.ts in the image.
 api.get("/openapi.yaml", (_request, response) => {
   response.type("application/yaml").sendFile(path.join(import.meta.dirname, "openapi.yaml"));

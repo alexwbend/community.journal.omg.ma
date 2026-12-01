@@ -15,8 +15,11 @@ const SORTS = ["issue", "position", "date"] as const;
 
 type Row = NonNullable<Awaited<ReturnType<typeof find>>>;
 
+// Every entry is read with the state of its text, when core has one for it.
+const include = { Text: { select: { state: true } } } as const;
+
 function find(language: Language, number: string, position: number) {
-    return database.entry.findUnique({ where: { language_number_position: { language, number, position } } });
+    return database.entry.findUnique({ where: { language_number_position: { language, number, position } }, include });
 }
 
 function issuePath(language: string, number: string) {
@@ -28,9 +31,10 @@ function path(row: Row) {
 }
 
 function resource(row: Row) {
+    const id = `${row.language}/${row.number}/${row.position}`;
     return {
         type: "entries",
-        id: `${row.language}/${row.number}/${row.position}`,
+        id,
         attributes: {
             language: row.language,
             issue: row.number,
@@ -56,6 +60,10 @@ function resource(row: Row) {
                 data: { type: "issues", id: `${row.language}/${row.number}` },
                 links: { related: issuePath(row.language, row.number) },
             },
+            // The text the entry announces: null until core has located or extracted it.
+            text: row.Text
+                ? { data: { type: "texts", id }, links: { related: `/texts/${path(row).slice("/entries/".length)}` }, meta: { state: row.Text.state } }
+                : { data: null },
         },
         links: { self: path(row) },
     };
@@ -97,7 +105,7 @@ router.get(
         );
 
         const [rows, total] = await Promise.all([
-            database.entry.findMany({ where, orderBy, skip: (number - 1) * size, take: size }),
+            database.entry.findMany({ where, orderBy, skip: (number - 1) * size, take: size, include }),
             database.entry.count({ where }),
         ]);
 

@@ -65,7 +65,7 @@ export async function transform(issue: { number: string; date: Date; pdf: string
 if (import.meta.main) {
     const { default: database } = await import("../database");
     const { url } = await import("../storage");
-    const { key } = await import("../sgg.gov.ma");
+    const { key } = await import("../../core/sources/sgg.gov.ma/editions");
 
     const number = process.argv[2];
     const issue = number ? await database.issue.findUnique({ where: { language_number: { language: "ar", number } } }) : null;

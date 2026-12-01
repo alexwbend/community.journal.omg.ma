@@ -23,11 +23,6 @@ export * from './enums.ts';
  */
 export type Cursor = Prisma.CursorModel
 /**
- * Model Item
- * 
- */
-export type Item = Prisma.ItemModel
-/**
  * Model Issue
  * 
  */

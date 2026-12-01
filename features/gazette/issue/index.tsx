@@ -1,17 +1,18 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Button, Descriptions, Result, Space, Spin, Tabs, Tag, message as messages } from "antd";
+import { useQuery } from "@tanstack/react-query";
+import { Alert, Button, Descriptions, Result, Space, Spin, Tabs, Tag } from "antd";
 import { Link, useParams } from "react-router";
 import Center from "../../../components/Center";
 import AkomaNtoso from "./AkomaNtoso";
 import Read from "./Read";
 
 export interface Issue {
-    id: number;
+    sourceId: number;
     number: string;
     date: string;
     url: string;
     createdAt: string;
-    updatedAt: string;
+    seenAt: string;
+    changedAt: string | null;
     archive: { url: string; stored: boolean };
 }
 
@@ -19,31 +20,20 @@ const API = "http://localhost:3001";
 const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
 const timeFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
 
-async function request(path: string, init?: RequestInit): Promise<Issue> {
-    const response = await fetch(new URL(path, API), init);
+async function request(path: string): Promise<Issue> {
+    const response = await fetch(new URL(path, API));
     const body = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(body.error ?? `Request failed: ${response.status}`);
     return body;
 }
 
-// A Bulletin officiel issue: its PDF (the R2 copy, or sgg.gov.ma until it is archived) and operations on it.
+// A Bulletin officiel issue: its PDF (the R2 copy, or sgg.gov.ma until core archives it) and its readings.
 export default function Issue() {
     const { identifier = "" } = useParams();
-    const client = useQueryClient();
-    const [message, messageHolder] = messages.useMessage();
 
     const query = useQuery({
         queryKey: ["issue", identifier],
         queryFn: () => request(`/issue/${encodeURIComponent(identifier)}`),
-    });
-
-    const archive = useMutation({
-        mutationFn: () => request(`/issue/${encodeURIComponent(identifier)}/archive`, { method: "POST" }),
-        onSuccess: (issue) => {
-            client.setQueryData(["issue", identifier], issue);
-            message.success(`BO ${issue.number} archived`);
-        },
-        onError: (error) => message.error(error.message),
     });
 
     if (query.isPending) {
@@ -70,7 +60,6 @@ export default function Issue() {
 
     return (
         <div className="h-full flex flex-col gap-4">
-            {messageHolder}
             <header className="flex items-center justify-between gap-4">
                 <div className="flex flex-col">
                     <Link to="/gazette" className="text-xs text-neutral-500">
@@ -92,9 +81,6 @@ export default function Issue() {
                         disabled={!issue.archive.stored}
                     >
                         archived copy
-                    </Button>
-                    <Button type="primary" loading={archive.isPending} onClick={() => archive.mutate()}>
-                        {issue.archive.stored ? "archive again" : "archive"}
                     </Button>
                 </Space>
             </header>
@@ -127,7 +113,7 @@ export default function Issue() {
                         children: issue.archive.stored ? (
                             <Read number={issue.number} />
                         ) : (
-                            <Alert type="info" showIcon message="Archive the issue first: the transform reads the archived PDF." />
+                            <Alert type="info" showIcon message="Not archived yet: the transform reads the archived PDF, which core stores on its next pass." />
                         ),
                     },
                     {
@@ -136,7 +122,7 @@ export default function Issue() {
                         children: issue.archive.stored ? (
                             <AkomaNtoso number={issue.number} />
                         ) : (
-                            <Alert type="info" showIcon message="Archive the issue first: the transform reads the archived PDF." />
+                            <Alert type="info" showIcon message="Not archived yet: the transform reads the archived PDF, which core stores on its next pass." />
                         ),
                     },
                     {
@@ -149,7 +135,7 @@ export default function Issue() {
                                 items={[
                                     { key: "number", label: "number", children: issue.number },
                                     { key: "date", label: "date", children: dateFormat.format(new Date(issue.date)) },
-                                    { key: "id", label: "sgg.gov.ma id", children: issue.id },
+                                    { key: "id", label: "sgg.gov.ma id", children: issue.sourceId },
                                     {
                                         key: "source",
                                         label: "source",
@@ -171,7 +157,10 @@ export default function Issue() {
                                         ),
                                     },
                                     { key: "created", label: "first synced", children: timeFormat.format(new Date(issue.createdAt)) },
-                                    { key: "updated", label: "last synced", children: timeFormat.format(new Date(issue.updatedAt)) },
+                                    { key: "seen", label: "last listed", children: timeFormat.format(new Date(issue.seenAt)) },
+                                    ...(issue.changedAt
+                                        ? [{ key: "changed", label: "changed on sgg.gov.ma", children: <Tag color="warning">{timeFormat.format(new Date(issue.changedAt))}</Tag> }]
+                                        : []),
                                 ]}
                             />
                         ),

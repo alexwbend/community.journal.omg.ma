@@ -52,7 +52,6 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Cursor: 'Cursor',
-  Item: 'Item',
   Issue: 'Issue',
   Document: 'Document',
   Historical: 'Historical'
@@ -83,26 +82,18 @@ export const CursorScalarFieldEnum = {
 export type CursorScalarFieldEnum = (typeof CursorScalarFieldEnum)[keyof typeof CursorScalarFieldEnum]
 
 
-export const ItemScalarFieldEnum = {
-  id: 'id',
-  createdAt: 'createdAt',
-  exampleState: 'exampleState',
-  exampleAttempts: 'exampleAttempts',
-  exampleError: 'exampleError',
-  exampleValue: 'exampleValue'
-} as const
-
-export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
-
-
 export const IssueScalarFieldEnum = {
-  id: 'id',
   language: 'language',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
   number: 'number',
+  sourceId: 'sourceId',
   date: 'date',
-  url: 'url'
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type IssueScalarFieldEnum = (typeof IssueScalarFieldEnum)[keyof typeof IssueScalarFieldEnum]
@@ -132,12 +123,29 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {

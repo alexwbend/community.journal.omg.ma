@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 interface Issue {
-    id: number;
+    sourceId: number;
     number: string;
     date: string;
     url: string;
@@ -62,7 +62,7 @@ export default function Gazette() {
                 />
             </div>
             <Table<Issue>
-                rowKey="id"
+                rowKey="number"
                 loading={query.isFetching}
                 dataSource={query.data?.items}
                 locale={query.isError ? { emptyText: (query.error as Error).message } : undefined}

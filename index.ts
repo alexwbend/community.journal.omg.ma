@@ -17,7 +17,3 @@ api.use("/issue", issue);
 api.listen(process.env.PORT, () => {
   console.log(`api server running on port ${process.env.PORT}`);
 });
-
-import sgg from "./services/sgg.gov.ma";
-
-sgg()

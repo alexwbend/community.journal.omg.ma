@@ -12,8 +12,8 @@ the primer in [pipeline/README.md](pipeline/README.md) first.
 
 | Path | What lives there |
 | --- | --- |
-| `sources/` | Ingestion. One folder per source; `sources/example/` stores numbered items. |
-| `enrichers/` | One file per enricher; `enrichers/example.ts` labels each item even or odd. |
+| `sources/` | Ingestion. One folder per source; `sources/sgg.gov.ma/` acquires the Bulletin officiel: the listing pass (`index.ts`) and the archive pass (`archive.ts`). |
+| `enrichers/` | One file per enricher (none yet: index and text extraction will go here). |
 | `services/` | Shared modules: `database` (Prisma client + `schema.prisma`), `stage` (the run modes every enricher uses). |
 | `pipeline/` | Dagu's config and DAGs: which stage runs when, and after what. |
 | `secrets/` | Environment files, encrypted with git-crypt. |
@@ -28,15 +28,15 @@ npm run development:stop
 ```
 
 Log in with `PIPELINE_USERNAME` / `PIPELINE_PASSWORD` from
-`secrets/pipeline.development.env`. The `source` DAG starts at once and stores a batch
-of items every minute. The `enrichment` DAG runs every 15 minutes; start it from the UI
-to see it straight away.
+`secrets/pipeline.development.env`. The `sgg.gov.ma` DAG runs daily at 04:00
+(Africa/Casablanca): the listing pass, then the archive pass. Start it from the UI to run
+it straight away.
 
 A single stage can also run on the machine, against the same settings:
 
 ```bash
-npm run source:development       # one pass of the example source
-npm run enrichment:development   # the example enricher, in drain mode
+npm run listing:development -- [ar|fr]   # one listing pass, both editions when omitted
+npm run archive:development -- [ar|fr]   # one archive pass
 ```
 
 ## Secrets

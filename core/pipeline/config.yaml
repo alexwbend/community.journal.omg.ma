@@ -22,5 +22,5 @@ queues:
 env_passthrough:
   - DATABASE_URL
 env_passthrough_prefixes:
-  - SOURCE_
-  - EXAMPLE_
+  - R2_
+  - SGG_

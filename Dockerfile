@@ -27,4 +27,5 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY package.json tsconfig.json instrumentation.ts index.ts ./
 COPY resources ./resources
 COPY services ./services
+COPY core/sources/sgg.gov.ma/editions.ts ./core/sources/sgg.gov.ma/editions.ts
 CMD ["node", "--import", "tsx", "--import", "./instrumentation.ts", "index.ts"]

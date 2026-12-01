@@ -27,36 +27,31 @@ model Cursor {
   updatedAt DateTime @updatedAt
 }
 
-// What the example source produces; replaced by the project's own sources and enrichers.
-// Each enricher owns a group of columns. Its `<enricher>State` column is its work
-// queue: pending → ok, or error (retried until `<enricher>Attempts` reaches the limit).
-model Item {
-  id        BigInt   @id
-  createdAt DateTime @default(now())
-
-  exampleState    String  @default("pending")
-  exampleAttempts Int     @default(0)
-  exampleError    String?
-  exampleValue    String?
-
-  @@index([exampleState])
-}
-
-// An issue of the Bulletin officiel, as listed by sgg.gov.ma (services/sgg.gov.ma), in one of its editions:
-// `ar` (the Arabic general edition) or `fr` (the French official translation). `id` is sgg.gov.ma's BoId,
-// unique within an edition only; so is the issue number.
+// An issue of the Bulletin officiel in one of its editions: `ar` (the Arabic general edition) or
+// `fr` (the French official translation), as listed by sgg.gov.ma (sources/sgg.gov.ma). The issue
+// number ("7559", "7554-bis") identifies it within its edition.
 model Issue {
-  id        Int
-  language  String   @default("ar")
+  language String
+  number   String
+
+  sourceId Int // sgg.gov.ma's BoId
+  date     DateTime
+  url      String // the PDF on sgg.gov.ma, absolute or relative to the site
+
+  hash   String // of the listing entry the fields above come from
+  seenAt DateTime // the last listing pass that included the issue
+
+  // sgg.gov.ma's entry, when it no longer matches `hash`: { hash, sourceId, number, date, url }.
+  // The fields above are kept as they are, for the backoffice to review the change.
+  change    Json?
+  changedAt DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  number String
-  date   DateTime
-  url    String
-
-  @@id([language, id])
-  @@unique([language, number])
+  @@id([language, number])
+  @@index([language, date])
+  @@index([language, sourceId])
 }
 
 // Files uploaded through the api (resources/document.ts), from the application starter.

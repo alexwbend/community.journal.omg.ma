@@ -1,0 +1,24 @@
+description: |
+  Acquisition of the Bulletin officiel from sgg.gov.ma, both editions. The listing pass
+  reconciles each edition's listing with the stored issues (new ones created, changed ones
+  flagged); the archive pass then stores every PDF not yet in R2.
+tags: [ingestion]
+working_dir: /app
+schedule: "0 4 * * *"
+# A tick that fires while a run is still going is skipped, and after downtime only the latest
+# missed tick runs.
+overlap_policy: latest
+timeout_sec: 21600
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: sgg.gov.ma listing → Issue (new, unchanged, changed)
+    command: bun run sources/sgg.gov.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: Issue PDFs not yet in R2 → R2 (<language>/<number>.pdf)
+    command: bun run sources/sgg.gov.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]

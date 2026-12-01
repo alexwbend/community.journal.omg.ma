@@ -8,8 +8,8 @@
     "development:stop": "docker compose --env-file secrets/pipeline.development.env down",
     "generate": "bunx prisma generate",
     "migrate:development": "bun --env-file=secrets/pipeline.development.env run prisma migrate dev",
-    "source:development": "bun --env-file=secrets/pipeline.development.env sources/example/index.ts",
-    "enrichment:development": "EXAMPLE_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/example.ts"
+    "listing:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/index.ts",
+    "archive:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/archive.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

@@ -1,7 +1,8 @@
 import express from "express";
 import database from "../services/database";
 import { exists, url } from "../services/storage";
-import { archive, key, isLanguage, type Language } from "../services/sgg.gov.ma";
+// The editions and the R2 layout of their PDFs are defined by core, which acquires and archives the issues.
+import { key, isLanguage, type Language } from "../core/sources/sgg.gov.ma/editions";
 import { MEDIA_TYPE, transform } from "../services/akomantoso";
 import render from "../services/akomantoso/render";
 
@@ -16,7 +17,7 @@ function find(language: Language, number: string) {
     return database.issue.findUnique({ where: { language_number: { language, number } } });
 }
 
-// Bulletin officiel issues synced from sgg.gov.ma, newest first.
+// Bulletin officiel issues acquired by core from sgg.gov.ma, newest first.
 // Query: language (ar, fr), page (1-based), size (max 100), search (matches the issue number).
 router.get("/", async (request, response, next) => {
     try {
@@ -29,7 +30,7 @@ router.get("/", async (request, response, next) => {
         const [items, total] = await Promise.all([
             database.issue.findMany({
                 where,
-                orderBy: [{ date: "desc" }, { id: "desc" }],
+                orderBy: [{ date: "desc" }, { number: "desc" }],
                 skip: (page - 1) * size,
                 take: size,
             }),
@@ -60,21 +61,6 @@ router.get("/:number", async (request, response, next) => {
             return;
         }
         response.json(issue);
-    } catch (error) {
-        next(error);
-    }
-});
-
-// Downloads the issue's PDF from sgg.gov.ma again and replaces the copy in R2.
-router.post("/:number/archive", async (request, response, next) => {
-    try {
-        const issue = await find(edition(request.query), request.params.number);
-        if (!issue) {
-            response.status(404).json({ error: "Issue not found" });
-            return;
-        }
-        await archive(issue, true);
-        response.json(await detail(edition(request.query), issue.number));
     } catch (error) {
         next(error);
     }

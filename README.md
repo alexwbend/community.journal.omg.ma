@@ -12,8 +12,8 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
 
 ## Gazette archive
 
-The API acquires the Bulletin officiel from sgg.gov.ma (`services/sgg.gov.ma`) once a day, in two editions,
-and keeps every issue's PDF in the R2 bucket (`R2_BUCKET_NAME`):
+core acquires the Bulletin officiel from sgg.gov.ma (`core/sources/sgg.gov.ma`, DAG `sgg.gov.ma`) once a day,
+in two editions, and keeps every issue's PDF in the R2 bucket (`R2_BUCKET_NAME`):
 
 | key | edition | sgg.gov.ma module |
 |-----|---------|-------------------|
@@ -22,13 +22,16 @@ and keeps every issue's PDF in the R2 bucket (`R2_BUCKET_NAME`):
 
 `<number>` is the issue number as sgg.gov.ma lists it, e.g. `7559` or `7554-bis`; numbers are shared across
 editions. This layout is what other projects (digits.solutions) read the gazette through. A few issues listed
-by sgg.gov.ma have no PDF there (404, or a corrupt file) and are missing from the bucket; the daily sync retries
-them.
+by sgg.gov.ma have no PDF there (404, or a corrupt file) and are missing from the bucket; the daily archive
+pass retries them. An issue whose listing entry changes on sgg.gov.ma is flagged (`change`, `changedAt`), not
+overwritten.
 
-Backfill or resync one edition by hand, skipping PDFs already stored:
+Run the listing or the archive pass by hand, for one edition or both:
 
 ```bash
-node --env-file=secrets/api.development.env --import tsx services/sgg.gov.ma/index.ts <ar|fr> [limit]
+cd core
+npm run listing:development -- [ar|fr]
+npm run archive:development -- [ar|fr]
 ```
 
 ## Run

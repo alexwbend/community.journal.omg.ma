@@ -11,28 +11,20 @@ CREATE TABLE "Cursor" (
 );
 
 -- CreateTable
-CREATE TABLE "Item" (
-    "id" BIGINT NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "exampleState" TEXT NOT NULL DEFAULT 'pending',
-    "exampleAttempts" INTEGER NOT NULL DEFAULT 0,
-    "exampleError" TEXT,
-    "exampleValue" TEXT,
-
-    CONSTRAINT "Item_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
 CREATE TABLE "Issue" (
-    "id" INTEGER NOT NULL,
-    "language" TEXT NOT NULL DEFAULT 'ar',
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "language" TEXT NOT NULL,
     "number" TEXT NOT NULL,
+    "sourceId" INTEGER NOT NULL,
     "date" TIMESTAMP(3) NOT NULL,
     "url" TEXT NOT NULL,
+    "hash" TEXT NOT NULL,
+    "seenAt" TIMESTAMP(3) NOT NULL,
+    "change" JSONB,
+    "changedAt" TIMESTAMP(3),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    CONSTRAINT "Issue_pkey" PRIMARY KEY ("language","id")
+    CONSTRAINT "Issue_pkey" PRIMARY KEY ("language","number")
 );
 
 -- CreateTable
@@ -52,10 +44,10 @@ CREATE TABLE "Historical" (
 );
 
 -- CreateIndex
-CREATE INDEX "Item_exampleState_idx" ON "Item"("exampleState");
+CREATE INDEX "Issue_language_date_idx" ON "Issue"("language", "date");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Issue_language_number_key" ON "Issue"("language", "number");
+CREATE INDEX "Issue_language_sourceId_idx" ON "Issue"("language", "sourceId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Historical_document_key" ON "Historical"("document");

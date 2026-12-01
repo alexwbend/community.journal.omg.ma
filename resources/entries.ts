@@ -3,7 +3,10 @@ import database from "../services/database";
 import { Prisma } from "../services/database/client/client";
 // The editions, and the rules entries are verified against, are defined by core, which reads the indexes.
 import { isLanguage, LANGUAGES, type Language } from "../core/sources/sgg.gov.ma/editions";
-import { FLAGS } from "../core/services/index/verify";
+// The codes come from core's rules table: what an entry can be flagged with.
+import { codes } from "../core/services/flags/rules";
+// Open flags as the entries and texts rows carry them, worst first.
+import { openFlags } from "./flags";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
 
 // The entries of the issues' indexes as JSON:API 1.1, described by /openapi.yaml. An entry is one text listed
@@ -15,8 +18,13 @@ const SORTS = ["issue", "position", "date"] as const;
 
 type Row = NonNullable<Awaited<ReturnType<typeof find>>>;
 
-// Every entry is read with the state of its text, when core has one for it.
-const include = { Text: { select: { state: true } } } as const;
+// Every entry is read with the state of its text, when core has one for it, and with the flags
+// a stage raised on it that still stand (open: core/services/flags). Resolved and dismissed
+// ones live on in the Flag model, listed at /flags; backoffice rows carry what a person reviews.
+const include = {
+    Text: { select: { state: true } },
+    Flags: { where: { state: "open" }, select: { code: true, severity: true, detail: true } },
+} as const;
 
 function find(language: Language, number: string, position: number) {
     return database.entry.findUnique({ where: { language_number_position: { language, number, position } }, include });
@@ -51,7 +59,7 @@ function resource(row: Row) {
             pageNote: row.pageNote,
             raw: row.raw,
             source: row.source,
-            flags: row.flags,
+            flags: openFlags(row.Flags),
             createdAt: row.createdAt,
             updatedAt: row.updatedAt,
         },
@@ -79,7 +87,8 @@ router.get(
         const filter = group(request.query, "filter", ["language", "issue", "type", "flag", "flagged", "title", "textNumber", "source"]);
         const page = group(request.query, "page", ["number", "size"]);
         const languages = filter.language ? list("filter[language]", filter.language, LANGUAGES) : LANGUAGES;
-        const flags = filter.flag ? list("filter[flag]", filter.flag, FLAGS) : [];
+        const FLAG_CODES = codes("entry");
+        const flags = filter.flag ? list("filter[flag]", filter.flag, FLAG_CODES) : [];
         const number = integer("page[number]", page.number, 1);
         const size = integer("page[size]", page.size, DEFAULT_SIZE, MAX_SIZE);
         if (filter.flagged !== undefined && !["true", "false"].includes(filter.flagged)) {
@@ -93,8 +102,9 @@ router.get(
         if (filter.source) where.source = filter.source;
         if (filter.title) where.title = { contains: filter.title, mode: "insensitive" };
         if (filter.textNumber) where.textNumber = { contains: filter.textNumber };
-        if (flags.length > 0) where.flags = { hasSome: flags };
-        else if (filter.flagged !== undefined) where.flags = { isEmpty: filter.flagged === "false" };
+        // Flagging is about open flags: resolved and dismissed ones are reviewed history (/flags).
+        if (flags.length > 0) where.Flags = { some: { state: "open", code: { in: flags } } };
+        else if (filter.flagged !== undefined) where.Flags = filter.flagged === "true" ? { some: { state: "open" } } : { none: { state: "open" } };
 
         const orderBy = sorting(request.query, SORTS, "-issue,position").flatMap(
             ([field, direction]): Prisma.EntryOrderByWithRelationInput[] => {

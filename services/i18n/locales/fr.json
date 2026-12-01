@@ -91,7 +91,8 @@
       "gazette": "Bulletin officiel",
       "documents": "Documents",
       "entries": "Entrées",
-      "texts": "Textes"
+      "texts": "Textes",
+      "flags": "Signalements"
     },
     "gazette": {
       "title": "Bulletin officiel",
@@ -215,34 +216,6 @@
         "pageNote": "Note de page",
         "source": "Source"
       },
-      "flagNames": {
-        "type-unknown": "type inconnu",
-        "number-missing": "sans numéro",
-        "number-shape": "forme du numéro",
-        "number-year": "année du numéro",
-        "date-missing": "sans date",
-        "date-after-issue": "daté après le numéro",
-        "date-too-old": "date ancienne",
-        "page-outside": "page hors numéro",
-        "page-backwards": "page en arrière",
-        "page-range": "plage de pages",
-        "title-missing": "sans intitulé",
-        "page-unconfirmed": "page non confirmée"
-      },
-      "flagHints": {
-        "type-unknown": "Le type est vide ou absent du vocabulaire.",
-        "number-missing": "Un texte de ce type devrait porter un numéro.",
-        "number-shape": "Le numéro n'a pas la forme des numéros de ce type.",
-        "number-year": "L'année du numéro s'écarte de plus d'un an de la date du texte.",
-        "date-missing": "Un texte de ce type devrait porter une date.",
-        "date-after-issue": "Le texte est daté après le numéro qui le publie.",
-        "date-too-old": "Le texte est daté de plus de trois ans avant son numéro.",
-        "page-outside": "La page de début est hors des pages imprimées du numéro.",
-        "page-backwards": "La page de début précède celle de l'entrée précédente.",
-        "page-range": "La page de fin précède la page de début.",
-        "title-missing": "L'entrée n'a pas d'intitulé.",
-        "page-unconfirmed": "La page indiquée par le sommaire ne présente aucun titre pour ce texte."
-      },
       "text": "Texte"
     },
     "texts": {
@@ -274,14 +247,66 @@
       "readings": {
         "layer": "couche texte",
         "vision": "vision"
+      }
+    },
+    "flags": {
+      "heading": "Signalements",
+      "queue": "Levés par les étapes de core ; les décisions s'appliquent à la prochaine passe de relecture.",
+      "total": "{{total}} signalements",
+      "any": "Tous",
+      "state": "État",
+      "severity": "Gravité",
+      "rule": "Règle",
+      "detail": "Détail",
+      "raised": "Levé",
+      "detected": "Dernière détection : {{when}}",
+      "reopened": "Relevé {{count}} fois",
+      "decide": "Décision",
+      "dismiss": "Rejeter",
+      "reopen": "Réouvrir",
+      "dismissTitle": "Rejeter ce signalement",
+      "dismissNote": "Le rejet l'efface ici et sur son entrée et son texte, et les prochaines passes de core le laissent rejeté.",
+      "reopenConfirm": "L'étape de relecture de core rouvrira le signalement.",
+      "note": "Pourquoi (facultatif)",
+      "subjects": {
+        "entry": "entrée",
+        "text": "texte"
       },
-      "checks": {
-        "closing-missing": "sans formule finale",
-        "opening-unusual": "début inhabituel",
+      "states": {
+        "open": "ouvert",
+        "resolved": "résolu",
+        "dismissed": "rejeté"
+      },
+      "severities": {
+        "serious": "grave",
+        "warning": "avertissement",
+        "note": "note"
+      },
+      "codes": {
+        "type-unknown": "type inconnu",
+        "number-missing": "sans numéro",
+        "number-shape": "forme du numéro",
+        "number-year": "année du numéro",
+        "date-missing": "sans date",
+        "date-after-issue": "daté après le numéro",
+        "date-too-old": "date ancienne",
+        "page-outside": "page hors numéro",
+        "page-backwards": "page en arrière",
+        "page-range": "plage de pages",
+        "title-missing": "sans intitulé",
+        "page-unconfirmed": "page de début non confirmée",
+        "page-unknown": "début inconnu",
+        "page-outside-pdf": "page hors du PDF",
+        "offset": "décalage incertain",
+        "start-on-previous-page": "démarre à la page suivante",
+        "heading-on-page": "titre sur une autre page",
         "title-block-missing": "bloc de titre introuvable",
+        "opening-unusual": "début inhabituel",
+        "closing-missing": "sans formule finale",
         "image-pages": "pages en image manquantes",
         "pdf-pages-invalid": "pages du PDF invalides",
-        "printed-pages-differ": "pages imprimées différentes"
+        "printed-pages-differ": "pages imprimées différentes",
+        "other": "note libre"
       }
     }
   }

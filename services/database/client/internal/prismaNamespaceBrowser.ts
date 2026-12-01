@@ -56,6 +56,8 @@ export const ModelName = {
   Page: 'Page',
   Entry: 'Entry',
   Text: 'Text',
+  Flag: 'Flag',
+  FlagDecision: 'FlagDecision',
   Document: 'Document',
   Historical: 'Historical',
   ModelCall: 'ModelCall',
@@ -162,7 +164,6 @@ export const EntryScalarFieldEnum = {
   raw: 'raw',
   source: 'source',
   seededAt: 'seededAt',
-  flags: 'flags',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -185,7 +186,6 @@ export const TextScalarFieldEnum = {
   imagePages: 'imagePages',
   opening: 'opening',
   closing: 'closing',
-  checks: 'checks',
   state: 'state',
   attempts: 'attempts',
   error: 'error',
@@ -197,6 +197,47 @@ export const TextScalarFieldEnum = {
 } as const
 
 export type TextScalarFieldEnum = (typeof TextScalarFieldEnum)[keyof typeof TextScalarFieldEnum]
+
+
+export const FlagScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  subject: 'subject',
+  code: 'code',
+  stage: 'stage',
+  severity: 'severity',
+  detail: 'detail',
+  state: 'state',
+  resolutions: 'resolutions',
+  detectedAt: 'detectedAt',
+  raisedAt: 'raisedAt',
+  resolvedAt: 'resolvedAt',
+  dismissedAt: 'dismissedAt',
+  dismissedBy: 'dismissedBy',
+  dismissalNote: 'dismissalNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FlagScalarFieldEnum = (typeof FlagScalarFieldEnum)[keyof typeof FlagScalarFieldEnum]
+
+
+export const FlagDecisionScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  subject: 'subject',
+  code: 'code',
+  action: 'action',
+  note: 'note',
+  by: 'by',
+  createdAt: 'createdAt'
+} as const
+
+export type FlagDecisionScalarFieldEnum = (typeof FlagDecisionScalarFieldEnum)[keyof typeof FlagDecisionScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {

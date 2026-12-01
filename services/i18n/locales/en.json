@@ -91,7 +91,8 @@
       "gazette": "Gazette",
       "documents": "Documents",
       "entries": "Entries",
-      "texts": "Texts"
+      "texts": "Texts",
+      "flags": "Flags"
     },
     "gazette": {
       "title": "Gazette",
@@ -215,34 +216,6 @@
         "pageNote": "Page note",
         "source": "Source"
       },
-      "flagNames": {
-        "type-unknown": "unknown type",
-        "number-missing": "no number",
-        "number-shape": "number shape",
-        "number-year": "number year",
-        "date-missing": "no date",
-        "date-after-issue": "dated after issue",
-        "date-too-old": "old date",
-        "page-outside": "page outside",
-        "page-backwards": "page backwards",
-        "page-range": "page range",
-        "title-missing": "no title",
-        "page-unconfirmed": "page unconfirmed"
-      },
-      "flagHints": {
-        "type-unknown": "The type is empty or not in the vocabulary.",
-        "number-missing": "A text of this type should carry a number.",
-        "number-shape": "The number is not shaped as this type's numbers are.",
-        "number-year": "The year in the number is more than a year from the text's date.",
-        "date-missing": "A text of this type should carry a date.",
-        "date-after-issue": "The text is dated after the issue that publishes it.",
-        "date-too-old": "The text is dated more than three years before its issue.",
-        "page-outside": "The start page is outside the issue's printed pages.",
-        "page-backwards": "The start page is before the previous entry's.",
-        "page-range": "The end page is before the start page.",
-        "title-missing": "The entry has no title.",
-        "page-unconfirmed": "The page the index gives shows no heading for this text."
-      },
       "text": "Text"
     },
     "texts": {
@@ -274,14 +247,66 @@
       "readings": {
         "layer": "text layer",
         "vision": "vision"
+      }
+    },
+    "flags": {
+      "heading": "Flags",
+      "queue": "Raised by core's stages; decisions are applied by the review stage, at its next run.",
+      "total": "{{total}} flags",
+      "any": "All",
+      "state": "State",
+      "severity": "Severity",
+      "rule": "Rule",
+      "detail": "Detail",
+      "raised": "Raised",
+      "detected": "Last detected {{when}}",
+      "reopened": "Re-raised {{count}} times",
+      "decide": "Decide",
+      "dismiss": "Dismiss",
+      "reopen": "Reopen",
+      "dismissTitle": "Dismiss this flag",
+      "dismissNote": "Dismissing hides it here and on its entry and text, and core's later runs keep it hidden.",
+      "reopenConfirm": "Core's review stage will open the flag again.",
+      "note": "A note on why (optional)",
+      "subjects": {
+        "entry": "Entry",
+        "text": "Text"
       },
-      "checks": {
-        "closing-missing": "no closing formula",
+      "states": {
+        "open": "open",
+        "resolved": "resolved",
+        "dismissed": "dismissed"
+      },
+      "severities": {
+        "serious": "serious",
+        "warning": "warning",
+        "note": "note"
+      },
+      "codes": {
+        "type-unknown": "unknown type",
+        "number-missing": "no number",
+        "number-shape": "number shape",
+        "number-year": "number year",
+        "date-missing": "no date",
+        "date-after-issue": "dated after the issue",
+        "date-too-old": "old date",
+        "page-outside": "page outside",
+        "page-backwards": "page backwards",
+        "page-range": "page range",
+        "title-missing": "no title",
+        "page-unconfirmed": "start page unconfirmed",
+        "page-unknown": "start unknown",
+        "page-outside-pdf": "page outside the PDF",
+        "offset": "uncertain offset",
+        "start-on-previous-page": "starts on the next page",
+        "heading-on-page": "heading on another page",
+        "title-block-missing": "title block missing",
         "opening-unusual": "unusual opening",
-        "title-block-missing": "title block not found",
+        "closing-missing": "no closing formula",
         "image-pages": "image pages missing",
         "pdf-pages-invalid": "invalid PDF pages",
-        "printed-pages-differ": "printed pages differ"
+        "printed-pages-differ": "printed pages differ",
+        "other": "free note"
       }
     }
   }

@@ -6,7 +6,8 @@ import { Link, useParams } from "react-router";
 import Center from "../../../components/Center";
 import { useFormat } from "../../../services/i18n/format";
 import type { Text as Listed } from ".";
-import StateTag, { CheckTag } from "./state";
+import StateTag from "./state";
+import FlagTag from "../flags/tags";
 
 // A text with its lines (the single resource of the api, see openapi.yaml).
 interface Text extends Listed {
@@ -74,8 +75,8 @@ export default function Text() {
                         {attributes.textNumber && <span dir="ltr">{attributes.textNumber}</span>}
                         {attributes.date && <span className="text-neutral-500">{format.day(attributes.date)}</span>}
                         <StateTag state={attributes.state} />
-                        {attributes.checks.map((check) => (
-                            <CheckTag key={check} check={check} />
+                        {attributes.checks.map((flag, index) => (
+                            <FlagTag key={`${flag.code}-${index}`} flag={flag} />
                         ))}
                     </div>
                 </div>

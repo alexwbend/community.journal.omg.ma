@@ -402,6 +402,8 @@ export const ModelName = {
   Page: 'Page',
   Entry: 'Entry',
   Text: 'Text',
+  Flag: 'Flag',
+  FlagDecision: 'FlagDecision',
   Document: 'Document',
   Historical: 'Historical',
   ModelCall: 'ModelCall',
@@ -423,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "document" | "historical" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -794,6 +796,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TextCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TextCountAggregateOutputType> | number
+        }
+      }
+    }
+    Flag: {
+      payload: Prisma.$FlagPayload<ExtArgs>
+      fields: Prisma.FlagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FlagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FlagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>
+        }
+        findFirst: {
+          args: Prisma.FlagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FlagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>
+        }
+        findMany: {
+          args: Prisma.FlagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>[]
+        }
+        create: {
+          args: Prisma.FlagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>
+        }
+        createMany: {
+          args: Prisma.FlagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FlagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>[]
+        }
+        delete: {
+          args: Prisma.FlagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>
+        }
+        update: {
+          args: Prisma.FlagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>
+        }
+        deleteMany: {
+          args: Prisma.FlagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FlagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FlagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>[]
+        }
+        upsert: {
+          args: Prisma.FlagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagPayload>
+        }
+        aggregate: {
+          args: Prisma.FlagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFlag>
+        }
+        groupBy: {
+          args: Prisma.FlagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FlagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlagCountAggregateOutputType> | number
+        }
+      }
+    }
+    FlagDecision: {
+      payload: Prisma.$FlagDecisionPayload<ExtArgs>
+      fields: Prisma.FlagDecisionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FlagDecisionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FlagDecisionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>
+        }
+        findFirst: {
+          args: Prisma.FlagDecisionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FlagDecisionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>
+        }
+        findMany: {
+          args: Prisma.FlagDecisionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>[]
+        }
+        create: {
+          args: Prisma.FlagDecisionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>
+        }
+        createMany: {
+          args: Prisma.FlagDecisionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FlagDecisionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>[]
+        }
+        delete: {
+          args: Prisma.FlagDecisionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>
+        }
+        update: {
+          args: Prisma.FlagDecisionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>
+        }
+        deleteMany: {
+          args: Prisma.FlagDecisionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FlagDecisionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FlagDecisionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>[]
+        }
+        upsert: {
+          args: Prisma.FlagDecisionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlagDecisionPayload>
+        }
+        aggregate: {
+          args: Prisma.FlagDecisionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFlagDecision>
+        }
+        groupBy: {
+          args: Prisma.FlagDecisionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlagDecisionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FlagDecisionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlagDecisionCountAggregateOutputType> | number
         }
       }
     }
@@ -1362,7 +1512,6 @@ export const EntryScalarFieldEnum = {
   raw: 'raw',
   source: 'source',
   seededAt: 'seededAt',
-  flags: 'flags',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1385,7 +1534,6 @@ export const TextScalarFieldEnum = {
   imagePages: 'imagePages',
   opening: 'opening',
   closing: 'closing',
-  checks: 'checks',
   state: 'state',
   attempts: 'attempts',
   error: 'error',
@@ -1397,6 +1545,47 @@ export const TextScalarFieldEnum = {
 } as const
 
 export type TextScalarFieldEnum = (typeof TextScalarFieldEnum)[keyof typeof TextScalarFieldEnum]
+
+
+export const FlagScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  subject: 'subject',
+  code: 'code',
+  stage: 'stage',
+  severity: 'severity',
+  detail: 'detail',
+  state: 'state',
+  resolutions: 'resolutions',
+  detectedAt: 'detectedAt',
+  raisedAt: 'raisedAt',
+  resolvedAt: 'resolvedAt',
+  dismissedAt: 'dismissedAt',
+  dismissedBy: 'dismissedBy',
+  dismissalNote: 'dismissalNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FlagScalarFieldEnum = (typeof FlagScalarFieldEnum)[keyof typeof FlagScalarFieldEnum]
+
+
+export const FlagDecisionScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  subject: 'subject',
+  code: 'code',
+  action: 'action',
+  note: 'note',
+  by: 'by',
+  createdAt: 'createdAt'
+} as const
+
+export type FlagDecisionScalarFieldEnum = (typeof FlagDecisionScalarFieldEnum)[keyof typeof FlagDecisionScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {
@@ -1794,6 +1983,8 @@ export type GlobalOmitConfig = {
   page?: Prisma.PageOmit
   entry?: Prisma.EntryOmit
   text?: Prisma.TextOmit
+  flag?: Prisma.FlagOmit
+  flagDecision?: Prisma.FlagDecisionOmit
   document?: Prisma.DocumentOmit
   historical?: Prisma.HistoricalOmit
   modelCall?: Prisma.ModelCallOmit

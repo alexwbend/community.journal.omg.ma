@@ -79,34 +79,40 @@ export async function seedTexts(folder: string, dry: boolean): Promise<void> {
         })
         const result = await db.$queryRawUnsafe<{ inserted: boolean }[]>(
             `INSERT INTO "Text" (language, number, position, "pdfStart", "pdfEnd", located, lines, chars, "lineCount", articles,
-                    "imagePages", opening, closing, checks, state, source, vision, "seededAt", "updatedAt")
+                    "imagePages", opening, closing, state, source, vision, "seededAt", "updatedAt")
             SELECT v.language, v.number, v.position::int, v.pdfstart::int, v.pdfend::int, v.located, v.lines::jsonb, v.chars::int,
-                    v.linecount::int, v.articles::int, v.imagepages::int, v.opening, v.closing,
-                    ARRAY(SELECT jsonb_array_elements_text(v.checks::jsonb)), v.state, '${SOURCE}', v.vision::boolean, now(), now()
+                    v.linecount::int, v.articles::int, v.imagepages::int, v.opening, v.closing, v.state,
+                    '${SOURCE}', v.vision::boolean, now(), now()
             FROM unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::text[], $7::text[], $8::text[],
-                    $9::text[], $10::text[], $11::text[], $12::text[], $13::text[], $14::text[], $15::text[], $16::text[])
+                    $9::text[], $10::text[], $11::text[], $12::text[], $13::text[], $14::text[], $15::text[])
                 AS v(language, number, position, pdfstart, pdfend, located, lines, chars, linecount, articles, imagepages,
-                    opening, closing, checks, state, vision)
+                    opening, closing, state, vision)
             ON CONFLICT (language, number, position) DO UPDATE SET
                 "pdfStart" = EXCLUDED."pdfStart", "pdfEnd" = EXCLUDED."pdfEnd", located = EXCLUDED.located, lines = EXCLUDED.lines,
                 chars = EXCLUDED.chars, "lineCount" = EXCLUDED."lineCount", articles = EXCLUDED.articles,
                 "imagePages" = EXCLUDED."imagePages", opening = EXCLUDED.opening, closing = EXCLUDED.closing,
-                checks = EXCLUDED.checks, state = EXCLUDED.state, vision = EXCLUDED.vision,
+                state = EXCLUDED.state, vision = EXCLUDED.vision,
                 "seededAt" = EXCLUDED."seededAt", "updatedAt" = EXCLUDED."updatedAt"
             WHERE "Text".source = '${SOURCE}' AND (
                 "Text"."pdfStart", "Text"."pdfEnd", "Text".located, "Text".lines, "Text".chars, "Text"."lineCount", "Text".articles,
-                "Text"."imagePages", "Text".opening, "Text".closing, "Text".checks, "Text".state, "Text".vision
+                "Text"."imagePages", "Text".opening, "Text".closing, "Text".state, "Text".vision
             ) IS DISTINCT FROM (
                 EXCLUDED."pdfStart", EXCLUDED."pdfEnd", EXCLUDED.located, EXCLUDED.lines, EXCLUDED.chars, EXCLUDED."lineCount", EXCLUDED.articles,
-                EXCLUDED."imagePages", EXCLUDED.opening, EXCLUDED.closing, EXCLUDED.checks, EXCLUDED.state, EXCLUDED.vision
+                EXCLUDED."imagePages", EXCLUDED.opening, EXCLUDED.closing, EXCLUDED.state, EXCLUDED.vision
             )
             RETURNING (xmax = 0) AS inserted`,
             text((t) => t.language), text((t) => t.number), text((t) => t.position), text((t) => t.pdfStart), text((t) => t.pdfEnd),
             text((t) => t.located), text((t) => t.lines), text((t) => t.chars), text((t) => t.lineCount), text((t) => t.articles),
-            text((t) => t.imagePages), text((t) => t.opening), text((t) => t.closing), text((t) => JSON.stringify(t.checks)),
+            text((t) => t.imagePages), text((t) => t.opening), text((t) => t.closing),
             text((t) => t.state), text((t) => t.vision),
         )
         for (const row of result) row.inserted ? inserted++ : updated++
+        // digits.solutions' checks, as flags of stage `texts` (services/flags): what the seed
+        // now raises is upserted, and the rest of this stage's open flags on these texts is
+        // resolved. Our own reading of a text is another row's (the seed skips texts it owns),
+        // and the location stage's flags are another stage's, so neither is touched here.
+        const subjects = part.map<Subject>((t) => ({ subject: "text", language: t.language, number: t.number, position: t.position }))
+        for (const write of record(db, "texts", subjects, part.map((t) => splitChecks(t.checks)))) await write
     }
 
     for (const row of rows) {

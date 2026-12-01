@@ -1,28 +1,11 @@
 import { API } from "../../../services/api";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Descriptions, Table, Tag, Tooltip } from "antd";
+import { Descriptions, Table, Tag } from "antd";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useFormat } from "../../../services/i18n/format";
 import StateTag, { type State } from "../texts/state";
-
-// The verification rules an entry can fail (core/services/index/verify.ts).
-export const FLAGS = [
-    "type-unknown",
-    "number-missing",
-    "number-shape",
-    "number-year",
-    "date-missing",
-    "date-after-issue",
-    "date-too-old",
-    "page-outside",
-    "page-backwards",
-    "page-range",
-    "title-missing",
-    "page-unconfirmed",
-] as const;
-
-export type Flag = (typeof FLAGS)[number];
+import FlagTag, { type OpenFlag } from "../flags/tags";
 
 // An entry as the api serves it (JSON:API resource, see openapi.yaml).
 export interface Entry {
@@ -43,7 +26,7 @@ export interface Entry {
         pageNote: string | null;
         raw: string | null;
         source: string;
-        flags: Flag[];
+        flags: OpenFlag[];
     };
     // The text the entry announces, once core has located or extracted it.
     relationships: { text: { data: { id: string } | null; meta?: { state: State } } };
@@ -64,8 +47,9 @@ interface Properties {
     issue?: boolean;
 }
 
-// Entries of the issues' indexes: one row per text listed in a table of contents, with the verification
-// flags it carries. The row expands to what the index line said beyond the columns.
+// Entries of the issues' indexes: one row per text listed in a table of contents, with the open
+// flags it carries (which rule failed, how badly, and what was observed). The row expands to what
+// the index line said beyond the columns.
 export default function Entries(properties: Properties) {
     const { t } = useTranslation();
     const format = useFormat();
@@ -181,13 +165,9 @@ export default function Entries(properties: Properties) {
                 {
                     title: t("backoffice.entries.flags"),
                     render: (_, { attributes }) => (
-                        <div className="flex flex-wrap gap-1">
-                            {attributes.flags.map((flag) => (
-                                <Tooltip key={flag} title={t(`backoffice.entries.flagHints.${flag}`)}>
-                                    <Tag color="warning" className="me-0">
-                                        {t(`backoffice.entries.flagNames.${flag}`)}
-                                    </Tag>
-                                </Tooltip>
+                        <div className="flex flex-wrap gap-1 max-w-xs">
+                            {attributes.flags.map((flag, index) => (
+                                <FlagTag key={`${flag.code}-${index}`} flag={flag} />
                             ))}
                         </div>
                     ),

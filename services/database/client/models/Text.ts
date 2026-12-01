@@ -113,7 +113,6 @@ export type TextCountAggregateOutputType = {
   imagePages: number
   opening: number
   closing: number
-  checks: number
   state: number
   attempts: number
   error: number
@@ -213,7 +212,6 @@ export type TextCountAggregateInputType = {
   imagePages?: true
   opening?: true
   closing?: true
-  checks?: true
   state?: true
   attempts?: true
   error?: true
@@ -326,7 +324,6 @@ export type TextGroupByOutputType = {
   imagePages: number | null
   opening: string | null
   closing: string | null
-  checks: string[]
   state: string
   attempts: number
   error: string | null
@@ -375,7 +372,6 @@ export type TextWhereInput = {
   imagePages?: Prisma.IntNullableFilter<"Text"> | number | null
   opening?: Prisma.StringNullableFilter<"Text"> | string | null
   closing?: Prisma.StringNullableFilter<"Text"> | string | null
-  checks?: Prisma.StringNullableListFilter<"Text">
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
@@ -403,7 +399,6 @@ export type TextOrderByWithRelationInput = {
   imagePages?: Prisma.SortOrderInput | Prisma.SortOrder
   opening?: Prisma.SortOrderInput | Prisma.SortOrder
   closing?: Prisma.SortOrderInput | Prisma.SortOrder
-  checks?: Prisma.SortOrder
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -435,7 +430,6 @@ export type TextWhereUniqueInput = Prisma.AtLeast<{
   imagePages?: Prisma.IntNullableFilter<"Text"> | number | null
   opening?: Prisma.StringNullableFilter<"Text"> | string | null
   closing?: Prisma.StringNullableFilter<"Text"> | string | null
-  checks?: Prisma.StringNullableListFilter<"Text">
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
@@ -463,7 +457,6 @@ export type TextOrderByWithAggregationInput = {
   imagePages?: Prisma.SortOrderInput | Prisma.SortOrder
   opening?: Prisma.SortOrderInput | Prisma.SortOrder
   closing?: Prisma.SortOrderInput | Prisma.SortOrder
-  checks?: Prisma.SortOrder
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -497,7 +490,6 @@ export type TextScalarWhereWithAggregatesInput = {
   imagePages?: Prisma.IntNullableWithAggregatesFilter<"Text"> | number | null
   opening?: Prisma.StringNullableWithAggregatesFilter<"Text"> | string | null
   closing?: Prisma.StringNullableWithAggregatesFilter<"Text"> | string | null
-  checks?: Prisma.StringNullableListFilter<"Text">
   state?: Prisma.StringWithAggregatesFilter<"Text"> | string
   attempts?: Prisma.IntWithAggregatesFilter<"Text"> | number
   error?: Prisma.StringNullableWithAggregatesFilter<"Text"> | string | null
@@ -520,7 +512,6 @@ export type TextCreateInput = {
   imagePages?: number | null
   opening?: string | null
   closing?: string | null
-  checks?: Prisma.TextCreatechecksInput | string[]
   state?: string
   attempts?: number
   error?: string | null
@@ -548,7 +539,6 @@ export type TextUncheckedCreateInput = {
   imagePages?: number | null
   opening?: string | null
   closing?: string | null
-  checks?: Prisma.TextCreatechecksInput | string[]
   state?: string
   attempts?: number
   error?: string | null
@@ -571,7 +561,6 @@ export type TextUpdateInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -599,7 +588,6 @@ export type TextUncheckedUpdateInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -625,7 +613,6 @@ export type TextCreateManyInput = {
   imagePages?: number | null
   opening?: string | null
   closing?: string | null
-  checks?: Prisma.TextCreatechecksInput | string[]
   state?: string
   attempts?: number
   error?: string | null
@@ -648,7 +635,6 @@ export type TextUpdateManyMutationInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -674,7 +660,6 @@ export type TextUncheckedUpdateManyInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -721,7 +706,6 @@ export type TextCountOrderByAggregateInput = {
   imagePages?: Prisma.SortOrder
   opening?: Prisma.SortOrder
   closing?: Prisma.SortOrder
-  checks?: Prisma.SortOrder
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrder
@@ -878,15 +862,6 @@ export type TextUncheckedUpdateOneWithoutEntryNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TextUpdateToOneWithWhereWithoutEntryInput, Prisma.TextUpdateWithoutEntryInput>, Prisma.TextUncheckedUpdateWithoutEntryInput>
 }
 
-export type TextCreatechecksInput = {
-  set: string[]
-}
-
-export type TextUpdatechecksInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
 export type TextCreateWithoutIssueInput = {
   pdfStart?: number | null
   pdfEnd?: number | null
@@ -899,7 +874,6 @@ export type TextCreateWithoutIssueInput = {
   imagePages?: number | null
   opening?: string | null
   closing?: string | null
-  checks?: Prisma.TextCreatechecksInput | string[]
   state?: string
   attempts?: number
   error?: string | null
@@ -924,7 +898,6 @@ export type TextUncheckedCreateWithoutIssueInput = {
   imagePages?: number | null
   opening?: string | null
   closing?: string | null
-  checks?: Prisma.TextCreatechecksInput | string[]
   state?: string
   attempts?: number
   error?: string | null
@@ -979,7 +952,6 @@ export type TextScalarWhereInput = {
   imagePages?: Prisma.IntNullableFilter<"Text"> | number | null
   opening?: Prisma.StringNullableFilter<"Text"> | string | null
   closing?: Prisma.StringNullableFilter<"Text"> | string | null
-  checks?: Prisma.StringNullableListFilter<"Text">
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
@@ -1002,7 +974,6 @@ export type TextCreateWithoutEntryInput = {
   imagePages?: number | null
   opening?: string | null
   closing?: string | null
-  checks?: Prisma.TextCreatechecksInput | string[]
   state?: string
   attempts?: number
   error?: string | null
@@ -1026,7 +997,6 @@ export type TextUncheckedCreateWithoutEntryInput = {
   imagePages?: number | null
   opening?: string | null
   closing?: string | null
-  checks?: Prisma.TextCreatechecksInput | string[]
   state?: string
   attempts?: number
   error?: string | null
@@ -1065,7 +1035,6 @@ export type TextUpdateWithoutEntryInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1089,7 +1058,6 @@ export type TextUncheckedUpdateWithoutEntryInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1113,7 +1081,6 @@ export type TextCreateManyIssueInput = {
   imagePages?: number | null
   opening?: string | null
   closing?: string | null
-  checks?: Prisma.TextCreatechecksInput | string[]
   state?: string
   attempts?: number
   error?: string | null
@@ -1136,7 +1103,6 @@ export type TextUpdateWithoutIssueInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1161,7 +1127,6 @@ export type TextUncheckedUpdateWithoutIssueInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1185,7 +1150,6 @@ export type TextUncheckedUpdateManyWithoutIssueInput = {
   imagePages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   opening?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checks?: Prisma.TextUpdatechecksInput | string[]
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1213,7 +1177,6 @@ export type TextSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   imagePages?: boolean
   opening?: boolean
   closing?: boolean
-  checks?: boolean
   state?: boolean
   attempts?: boolean
   error?: boolean
@@ -1241,7 +1204,6 @@ export type TextSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   imagePages?: boolean
   opening?: boolean
   closing?: boolean
-  checks?: boolean
   state?: boolean
   attempts?: boolean
   error?: boolean
@@ -1269,7 +1231,6 @@ export type TextSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   imagePages?: boolean
   opening?: boolean
   closing?: boolean
-  checks?: boolean
   state?: boolean
   attempts?: boolean
   error?: boolean
@@ -1297,7 +1258,6 @@ export type TextSelectScalar = {
   imagePages?: boolean
   opening?: boolean
   closing?: boolean
-  checks?: boolean
   state?: boolean
   attempts?: boolean
   error?: boolean
@@ -1308,7 +1268,7 @@ export type TextSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "pdfStart" | "pdfEnd" | "located" | "startLine" | "lines" | "chars" | "lineCount" | "articles" | "imagePages" | "opening" | "closing" | "checks" | "state" | "attempts" | "error" | "source" | "vision" | "seededAt" | "createdAt" | "updatedAt", ExtArgs["result"]["text"]>
+export type TextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "pdfStart" | "pdfEnd" | "located" | "startLine" | "lines" | "chars" | "lineCount" | "articles" | "imagePages" | "opening" | "closing" | "state" | "attempts" | "error" | "source" | "vision" | "seededAt" | "createdAt" | "updatedAt", ExtArgs["result"]["text"]>
 export type TextInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Entry?: boolean | Prisma.EntryDefaultArgs<ExtArgs>
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
@@ -1343,7 +1303,6 @@ export type $TextPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     imagePages: number | null
     opening: string | null
     closing: string | null
-    checks: string[]
     state: string
     attempts: number
     error: string | null
@@ -1791,7 +1750,6 @@ export interface TextFieldRefs {
   readonly imagePages: Prisma.FieldRef<"Text", 'Int'>
   readonly opening: Prisma.FieldRef<"Text", 'String'>
   readonly closing: Prisma.FieldRef<"Text", 'String'>
-  readonly checks: Prisma.FieldRef<"Text", 'String[]'>
   readonly state: Prisma.FieldRef<"Text", 'String'>
   readonly attempts: Prisma.FieldRef<"Text", 'Int'>
   readonly error: Prisma.FieldRef<"Text", 'String'>

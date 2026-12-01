@@ -91,7 +91,8 @@
       "gazette": "الجريدة الرسمية",
       "documents": "الوثائق",
       "entries": "المداخل",
-      "texts": "النصوص"
+      "texts": "النصوص",
+      "flags": "الإشارات"
     },
     "gazette": {
       "title": "الجريدة الرسمية",
@@ -215,34 +216,6 @@
         "pageNote": "ملاحظة الصفحة",
         "source": "المصدر"
       },
-      "flagNames": {
-        "type-unknown": "نوع غير معروف",
-        "number-missing": "بلا رقم",
-        "number-shape": "صيغة الرقم",
-        "number-year": "سنة الرقم",
-        "date-missing": "بلا تاريخ",
-        "date-after-issue": "مؤرخ بعد العدد",
-        "date-too-old": "تاريخ قديم",
-        "page-outside": "صفحة خارج العدد",
-        "page-backwards": "صفحة متراجعة",
-        "page-range": "نطاق الصفحات",
-        "title-missing": "بلا عنوان",
-        "page-unconfirmed": "صفحة غير مؤكدة"
-      },
-      "flagHints": {
-        "type-unknown": "النوع فارغ أو غير وارد في المعجم.",
-        "number-missing": "يُفترض أن يحمل نص من هذا النوع رقمًا.",
-        "number-shape": "صيغة الرقم لا توافق صيغة أرقام هذا النوع.",
-        "number-year": "السنة الواردة في الرقم تبعد أكثر من سنة عن تاريخ النص.",
-        "date-missing": "يُفترض أن يحمل نص من هذا النوع تاريخًا.",
-        "date-after-issue": "النص مؤرخ بعد العدد الذي نشره.",
-        "date-too-old": "النص مؤرخ قبل عدده بأكثر من ثلاث سنوات.",
-        "page-outside": "صفحة البداية خارج الصفحات المطبوعة للعدد.",
-        "page-backwards": "صفحة البداية تسبق صفحة المدخل السابق.",
-        "page-range": "صفحة النهاية تسبق صفحة البداية.",
-        "title-missing": "المدخل بلا عنوان.",
-        "page-unconfirmed": "الصفحة التي يشير إليها الفهرس لا تتضمن عنوانًا لهذا النص."
-      },
       "text": "النص"
     },
     "texts": {
@@ -274,14 +247,66 @@
       "readings": {
         "layer": "الطبقة النصية",
         "vision": "رؤية"
+      }
+    },
+    "flags": {
+      "heading": "الإشارات",
+      "queue": "ترفعها مراحل core، وتُطبَّق القرارات مع الجولة المقبلة لمرحلة المراجعة.",
+      "total": "{{total}} إشارة",
+      "any": "الكل",
+      "state": "الحالة",
+      "severity": "الخطورة",
+      "rule": "القاعدة",
+      "detail": "التفصيل",
+      "raised": "متى رُفعت",
+      "detected": "آخر كشف: {{when}}",
+      "reopened": "أُعيد رفعها {{count}} مرات",
+      "decide": "القرار",
+      "dismiss": "الرفض",
+      "reopen": "إعادة الفتح",
+      "dismissTitle": "رفض هذه الإشارة",
+      "dismissNote": "الرفض يحجبها هنا وعلى مدخلها ونصّها، وتبقى محجوبة في جولات core المقبلة.",
+      "reopenConfirm": "ستفتح مرحلة المراجعة الإشارة من جديد.",
+      "note": "سبب الرفض (اختياري)",
+      "subjects": {
+        "entry": "مدخل",
+        "text": "نص"
       },
-      "checks": {
-        "closing-missing": "بلا صيغة ختامية",
-        "opening-unusual": "بداية غير مألوفة",
+      "states": {
+        "open": "مفتوحة",
+        "resolved": "محلولة",
+        "dismissed": "مرفوضة"
+      },
+      "severities": {
+        "serious": "خطيرة",
+        "warning": "تحذير",
+        "note": "ملاحظة"
+      },
+      "codes": {
+        "type-unknown": "نوع غير معروف",
+        "number-missing": "بلا رقم",
+        "number-shape": "صيغة الرقم",
+        "number-year": "سنة الرقم",
+        "date-missing": "بلا تاريخ",
+        "date-after-issue": "مؤرخ بعد العدد",
+        "date-too-old": "تاريخ قديم",
+        "page-outside": "صفحة خارج العدد",
+        "page-backwards": "صفحة متراجعة",
+        "page-range": "نطاق الصفحات",
+        "title-missing": "بلا عنوان",
+        "page-unconfirmed": "صفحة البداية غير مؤكدة",
+        "page-unknown": "موقع البداية مجهول",
+        "page-outside-pdf": "صفحة خارج ملف PDF",
+        "offset": "إزاحة غير مؤكدة",
+        "start-on-previous-page": "البداية في الصفحة الموالية",
+        "heading-on-page": "العنوان في صفحة أخرى",
         "title-block-missing": "لم يُعثر على العنوان",
+        "opening-unusual": "بداية غير مألوفة",
+        "closing-missing": "بلا صيغة ختامية",
         "image-pages": "صفحات مصوّرة ناقصة",
         "pdf-pages-invalid": "صفحات PDF غير صالحة",
-        "printed-pages-differ": "الصفحات المطبوعة مختلفة"
+        "printed-pages-differ": "الصفحات المطبوعة مختلفة",
+        "other": "ملاحظة حرة"
       }
     }
   }

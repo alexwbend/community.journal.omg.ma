@@ -134,7 +134,8 @@ model Page {
 // Pages are the printed numbers (they run on through the year), not positions in the PDF.
 // `type` is one of the vocabulary in services/index/types.ts (French words, whatever the edition:
 // dahir, décret, arrêté, décision, avis, erratum, other...); "" when the index line gave none.
-// `flags` are the verification failures of services/index/verify.ts: empty when the entry is fine.
+// The entry's failures are Flag rows (services/flags): what verification (services/index/verify.ts)
+// found wrong with the entry's line, and what the location stage found wrong with where it starts.
 model Entry {
   language String
   number   String // the issue's number
@@ -156,9 +157,9 @@ model Entry {
 
   source   String // "text" (the text layer), a model name, or "digits.solutions"
   seededAt DateTime? // when the seed imported it
-  flags    String[]
 
-  Text Text?
+  Text  Text?
+  Flags Flag[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -182,8 +183,9 @@ model Entry {
 // text). `startLine` is the index in the start page's Page.lines of the line after the title block
 // (the page's line count when the body starts on the next page). The enricher never writes a seeded
 // row. `opening`/`closing` are the first and last words, for a quick look.
-// `checks` are short codes of what looked wrong (sources/digits.solutions/texts-map.ts lists
-// digits.solutions'); the state follows: pending → ok | review | needs-vision | error.
+// The checks are Flag rows (services/flags) — the texts seed imports digits.solutions' as they were
+// (sources/digits.solutions/texts-map.ts lists them), the location enricher records its own — and
+// the state follows: pending → ok | review | needs-vision | error.
 // `source` is "text" (the text layer), a model name, or "digits.solutions"; `vision` is true when
 // the body came from a paid vision read, whoever paid: our own later reading replaces a text-layer
 // body, never a vision one.
@@ -206,7 +208,6 @@ model Text {
   imagePages Int?
   opening    String?
   closing    String?
-  checks     String[]
 
   state    String  @default("pending")
   attempts Int     @default(0)
@@ -223,6 +224,78 @@ model Text {
   @@index([language, number])
   @@index([state])
   @@index([source])
+}
+
+// An instance of a rule that failed, on a subject: an entry of an issue's index (its face of the
+// (language, number, position) key: what verification found wrong with its line) or the text it
+// announces (what a check found wrong with the extraction). One row per rule called per subject.
+// The rules are data too (services/flags/rules.ts): each code with its stage, severity and meaning;
+// `stage`/`severity` are copied to the row as they are re-read, so a severity the rule table later
+// changes converges onto the rows.
+// A stage maintains its flags whole (services/flags record): what it no longer detects on a
+// subject is resolved — by the stage, on the spot — while a dismissed flag (a person judged it
+// fine: dismissalNote, dismissedBy) stays dismissed across re-runs; a resolved one it detects
+// again re-opens (`resolutions` counts the cycles).
+model Flag {
+  id String @id @default(uuid())
+
+  language String
+  number   String
+  position Int
+
+  Entry Entry @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
+
+  subject String // "entry" | "text": which face of the key the flag is on
+  code    String // the rule: services/flags/rules.ts
+  stage   String // the stage whose rule raised it: index, texts, location
+  severity String // the rule's: serious | warning | note
+  detail  Json? // what was observed and what was expected, as data
+
+  state       String  @default("open") // open | resolved | dismissed
+  resolutions Int     @default(0) // how often it re-Opened after a resolution
+  detectedAt  DateTime // the stage's last detection
+  raisedAt    DateTime // its first
+  resolvedAt  DateTime? // the stage's last resolution null when none
+  dismissedAt DateTime? // the person's, with note and account
+  dismissedBy String?
+  dismissalNote String?
+
+  Decisions FlagDecision[] // the review stage's queue (see FlagDecision)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([language, number, position, subject, code])
+  @@index([language, number])
+  @@index([subject, state])
+  @@index([code])
+  @@index([stage])
+}
+
+// The backoffice's first write path: how core, the only writer, hears a person out on a flag
+// (the api inserts a pending row; the review enricher applies it to the flag and deletes it).
+// Keyed by the flag's natural key, not id: the flag may be deleted while the decision waits, in
+// which case the decision is dropped when the review picks it up. Pending `dismiss` orders the
+// flag dismissed (with note and account; a resolved one is dismissed then reopened by detection);
+// `reopen` un-dismisses and re-opens. Redundant orders coalesce on application.
+model FlagDecision {
+  id String @id @default(uuid())
+
+  language String
+  number   String
+  position Int
+  subject  String
+  code     String
+
+  action String // dismiss | reopen
+  note   String?
+  by     String? // the account, as the backoffice claims it (identity is client-side)
+
+  createdAt DateTime @default(now())
+
+  Flag Flag @relation(fields: [language, number, position, subject, code], references: [language, number, position, subject, code], onDelete: Cascade)
+
+  @@index([createdAt])
 }
 
 // Files uploaded through the api (resources/document.ts), from the application starter.

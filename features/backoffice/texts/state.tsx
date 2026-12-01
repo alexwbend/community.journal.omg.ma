@@ -18,18 +18,5 @@ export default function StateTag(properties: { state: State }) {
     );
 }
 
-// The checks core runs on a body (core/sources/digits.solutions/texts-map.ts, and the texts enricher);
-// "other:<note>" carries a free note.
-export const CHECKS = ["closing-missing", "opening-unusual", "title-block-missing", "image-pages", "pdf-pages-invalid", "printed-pages-differ"] as const;
-
-// A check as a tag: a known code in the current language, a free note as written.
-export function CheckTag(properties: { check: string }) {
-    const { t } = useTranslation();
-    const { check } = properties;
-    const known = (CHECKS as readonly string[]).includes(check);
-    return (
-        <Tag color="warning" className="me-0 whitespace-normal">
-            {known ? t(`backoffice.texts.checks.${check as (typeof CHECKS)[number]}`) : check.replace(/^other:/, "")}
-        </Tag>
-    );
-}
+// The open flags a text carries (attributes.checks — what the checks core ran on its body came to
+// be) are rendered by FlagTag (../flags/tags): the rule's name, coloured by its severity.}

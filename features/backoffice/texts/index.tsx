@@ -5,7 +5,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import { useFormat } from "../../../services/i18n/format";
-import StateTag, { CHECKS, CheckTag, STATES, type State } from "./state";
+import StateTag, { STATES, type State } from "./state";
+import FlagTag, { type OpenFlag, SEVERITY_ORDER, useRules } from "../flags/tags";
 
 // A text as the api lists it (JSON:API resource without its lines, see openapi.yaml).
 export interface Text {
@@ -27,7 +28,7 @@ export interface Text {
         imagePages: number | null;
         opening: string | null;
         closing: string | null;
-        checks: string[];
+        checks: OpenFlag[];
         state: State;
         source: string | null;
         vision: boolean;
@@ -48,12 +49,18 @@ export function textPath(language: string, issue: string, position: number) {
 export default function Texts() {
     const { t } = useTranslation();
     const format = useFormat();
+    const { rules } = useRules();
+    // The text rules (a subject's rules, worst rule first), as the check select offers them.
+    const textRules = rules
+        ?.filter((rule) => rule.subject === "text")
+        .sort((left, right) => (SEVERITY_ORDER[left.severity] ?? 9) - (SEVERITY_ORDER[right.severity] ?? 9) || left.code.localeCompare(right.code));
     const [parameters, setParameters] = useSearchParams();
     const page = Number(parameters.get("page")) || 1;
     const size = Number(parameters.get("size")) || 20;
     const language = parameters.get("language") === "fr" ? "fr" : "ar";
     const state = (STATES as readonly string[]).includes(parameters.get("state") ?? "") ? (parameters.get("state") as State) : undefined;
-    const check = (CHECKS as readonly string[]).includes(parameters.get("check") ?? "") ? (parameters.get("check") as string) : undefined;
+    const requested = parameters.get("check");
+    const check = requested && (textRules === undefined || textRules.some((rule) => rule.code === requested)) ? requested : undefined;
     const vision = ["true", "false"].includes(parameters.get("vision") ?? "") ? (parameters.get("vision") as string) : undefined;
     const title = parameters.get("title") ?? "";
     const [draft, setDraft] = useState(title);
@@ -122,7 +129,7 @@ export default function Texts() {
                         allowClear
                         placeholder={t("backoffice.texts.check")}
                         value={check}
-                        options={CHECKS.map((value) => ({ value, label: t(`backoffice.texts.checks.${value}`) }))}
+                        options={(textRules ?? []).map((rule) => ({ value: rule.code, label: t(`backoffice.flags.codes.${rule.code}`) }))}
                         onChange={(value) => update({ check: value, page: 1 })}
                     />
                     <Select<string>
@@ -211,8 +218,8 @@ export default function Texts() {
                         title: t("backoffice.texts.check"),
                         render: (_, { attributes }) => (
                             <div className="flex flex-wrap gap-1 max-w-xs">
-                                {attributes.checks.map((entry) => (
-                                    <CheckTag key={entry} check={entry} />
+                                {attributes.checks.map((flag, index) => (
+                                    <FlagTag key={`${flag.code}-${index}`} flag={flag} />
                                 ))}
                             </div>
                         ),

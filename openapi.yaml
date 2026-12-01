@@ -12,6 +12,7 @@ tags:
   - name: issues
   - name: entries
   - name: texts
+  - name: flags
 paths:
   /issues:
     get:
@@ -159,13 +160,15 @@ paths:
             examples: [dahir, "décret,arrêté"]
         - name: filter[flag]
           in: query
-          description: Entries carrying at least one of these (comma-separated) verification flags.
+          description: |
+            Entries carrying at least one of these (comma-separated) rules' flags, open ones only. The
+            codes are served by /flags/rules, with the rules' meaning.
           schema:
             type: string
             examples: [page-backwards, "number-shape,number-year"]
         - name: filter[flagged]
           in: query
-          description: "`true` for entries with at least one flag, `false` for entries with none. Ignored when `filter[flag]` is given."
+          description: "`true` for entries with at least one open flag, `false` for entries with none. Ignored when `filter[flag]` is given."
           schema:
             type: string
             enum: ["true", "false"]
@@ -248,9 +251,12 @@ paths:
             examples: [review, "ok,review"]
         - name: filter[check]
           in: query
-          description: Texts that failed at least one of these (comma-separated) checks, e.g. `closing-missing`.
+          description: |
+            Texts failing at least one of these (comma-separated) checks, their open flags only. The codes
+            are those /flags/rules lists with `subject` `text`, e.g. `closing-missing`, `heading-on-page`.
           schema:
             type: string
+            examples: [closing-missing, "offset,heading-on-page"]
         - name: filter[source]
           in: query
           description: Where the body came from, exactly, e.g. `text`, `digits.solutions`.
@@ -350,6 +356,138 @@ paths:
             application/yaml:
               schema:
                 type: string
+  /flags:
+    get:
+      tags: [flags]
+      operationId: listFlags
+      summary: List the flags core's stages raised
+      description: |
+        One flag is one rule one stage failed on one subject — an entry of an issue's index, or the text the
+        entry announces. A flag's state is core's own: `open` (the stage still detects it), `resolved` (it
+        stopped detecting it), `dismissed` (a person ordered it hidden, and later runs keep that). Codes,
+        stages and severities come from core's rules table, served at /flags/rules. This api reads flags and
+        never writes them: dismissals and reopenings go through POST /flags/{id}/decisions as orders for
+        core's review stage, the sole writer of a flag's state.
+      parameters:
+        - $ref: "#/components/parameters/filterLanguage"
+        - name: filter[issue]
+          in: query
+          description: The issue's number, exactly.
+          schema:
+            type: string
+        - name: filter[subject]
+          in: query
+          description: One or more (comma-separated) of `entry`, `text`.
+          schema:
+            type: string
+            examples: [text, "entry,text"]
+        - name: filter[state]
+          in: query
+          description: One or more (comma-separated) of `open`, `resolved`, `dismissed`. Omitted means any.
+          schema:
+            type: string
+            examples: [open, "resolved,dismissed"]
+        - name: filter[severity]
+          in: query
+          description: One or more (comma-separated) of `serious`, `warning`, `note`.
+          schema:
+            type: string
+            examples: [serious, "serious,warning"]
+        - name: filter[code]
+          in: query
+          description: One or more (comma-separated) rule codes, as /flags/rules lists them.
+          schema:
+            type: string
+            examples: [page-outside, "offset,heading-on-page"]
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: |
+            Comma-separated `raised` (when the flag first stood), `detected` (its last detection), `resolved`,
+            `code`, `issue` (the issue's number, then the subject's position), `position`, each optionally
+            prefixed by `-` for descending.
+          schema:
+            type: string
+            default: "-raised"
+      responses:
+        "200":
+          description: A page of flags.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/FlagCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /flags/rules:
+    get:
+      tags: [flags]
+      operationId: listFlagRules
+      summary: The rules core's stages raise flags by
+      description: |
+        Core's rules table (core/services/flags/rules.ts): one entry per rule — its code as the id, the
+        kind of subject it is raised on (`entry`, `text`), the stage that raises it (`index`, `texts`,
+        `location`), its severity, and its meaning. Small and static: no paging.
+      responses:
+        "200":
+          description: The rules table.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/RuleCollection"
+        "500":
+          $ref: "#/components/responses/Error"
+  /flags/{id}:
+    get:
+      tags: [flags]
+      operationId: getFlag
+      summary: Get one flag
+      parameters:
+        - $ref: "#/components/parameters/flagId"
+      responses:
+        "200":
+          description: The flag.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/FlagDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /flags/{id}/decisions:
+    post:
+      tags: [flags]
+      operationId: decideFlag
+      summary: Order a flag dismissed or reopened
+      description: |
+        A person's word on a flag, taken as an order for core's review stage: this api only queues the
+        decision; core applies the oldest decisions first and is the sole writer of a flag's state. A
+        dismissal survives later runs of the stage that raised it; a reopening out-ranks a stage's
+        resolution and a prior dismissal.
+      parameters:
+        - $ref: "#/components/parameters/flagId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecisionInput"
+      responses:
+        "201":
+          description: The decision, queued for core's review stage.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/DecisionDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
 components:
   parameters:
     language:
@@ -375,6 +513,15 @@ components:
       schema:
         type: integer
         minimum: 1
+    flagId:
+      name: id
+      in: path
+      required: true
+      description: The flag's id, as /flags lists it.
+      schema:
+        type: string
+        format: uuid
+        examples: [06b4560d-7eca-44e2-b0ab-1871cd2b8b57]
     filterLanguage:
       name: filter[language]
       in: query
@@ -506,7 +653,7 @@ components:
           description: Entries in the issue's index.
         flaggedEntries:
           type: integer
-          description: Entries that failed at least one verification rule.
+          description: Entries carrying at least one open flag.
         createdAt:
           type: string
           format: date-time
@@ -606,16 +753,44 @@ components:
               type: ["string", "null"]
             last:
               type: string
-    Flag:
+    FlagSeverity:
       type: string
-      enum: [type-unknown, number-missing, number-shape, number-year, date-missing, date-after-issue, date-too-old, page-outside, page-backwards, page-range, title-missing, page-unconfirmed]
+      enum: [serious, warning, note]
       description: |
-        A verification rule the entry failed: its type is not in the vocabulary; a numbered type has no number,
-        or one not shaped as its type, or one whose year is far from the text's date; a numbered type has no
-        date, or one after its issue, or more than three years before it; its start page is outside the issue,
-        or before the previous entry's, or after its own end page; it has no title; the page the index gives
-        shows no heading for it (`page-unconfirmed`, set when the text is located in the issue's body). A
-        signal to review, not necessarily an error.
+        How bad a rule's failure is: `serious` would break a reader if it stood (a page outside its issue);
+        `warning` something in the entry is off (a date, a missing title); `note` the sign points at the
+        processing, not the text (extrapolated years, pages of images).
+    FlagSubject:
+      type: string
+      enum: [entry, text]
+      description: "What a flag is about: an entry of an issue's index, or the text the entry announces."
+    FlagState:
+      type: string
+      enum: [open, resolved, dismissed]
+      description: |
+        Core's word on a flag: `open` the stage still detects it; `resolved` the stage stopped detecting it
+        (it re-opens, with `resolutions` counted, if it is detected again); `dismissed` a person ordered it
+        hidden, which later runs of the stage keep.
+    FlagCode:
+      type: string
+      description: |
+        A rule's code, as /flags/rules lists it — not repeated here, for the table is data. For entries:
+        `type-unknown`, `number-missing`, `number-shape`, `number-year`, `date-missing`, `date-after-issue`,
+        `date-too-old`, `page-outside`, `page-backwards`, `page-range`, `title-missing`, `page-unconfirmed`.
+        For texts: `title-block-missing`, `opening-unusual`, `closing-missing`, `image-pages`,
+        `pdf-pages-invalid`, `printed-pages-differ`, `page-unknown`, `page-outside-pdf`, `offset`,
+        `start-on-previous-page`, `heading-on-page`, `other`.
+    OpenFlag:
+      type: object
+      required: [code, severity]
+      properties:
+        code:
+          $ref: "#/components/schemas/FlagCode"
+        severity:
+          $ref: "#/components/schemas/FlagSeverity"
+        detail:
+          type: ["object", "string", "number", "integer", "boolean", "null"]
+          description: What the stage observed, as data (a page number, an offset's kind, a note); null when the code says it all.
     EntryAttributes:
       type: object
       required: [language, issue, position, section, type, issuer, textNumber, date, hijriDate, title, printedStart, printedEnd, pageNote, raw, source, flags, createdAt, updatedAt]
@@ -666,8 +841,12 @@ components:
           description: Where the entry came from, `text` (the PDF's text layer), a model name, or `digits.solutions`.
         flags:
           type: array
+          description: |
+            The open flags on the entry, from core's rules table (/flags/rules), worst first: serious before
+            warnings before notes. A signal to review, not necessarily an error; dismissed flags are hidden,
+            and what core resolved and re-raised is history at /flags.
           items:
-            $ref: "#/components/schemas/Flag"
+            $ref: "#/components/schemas/OpenFlag"
         createdAt:
           type: string
           format: date-time
@@ -831,10 +1010,11 @@ components:
         checks:
           type: array
           description: |
-            Checks the body failed, e.g. `closing-missing`, `opening-unusual`, `title-block-missing`,
-            `image-pages`; `other:<note>` for a free note. A signal to review, not necessarily an error.
+            The open checks the text fails, from core's rules table (/flags/rules), worst first: serious
+            before warnings before notes. e.g. `closing-missing`, `opening-unusual`, `heading-on-page` (its
+            detail names the page). A signal to review, not necessarily an error.
           items:
-            type: string
+            $ref: "#/components/schemas/OpenFlag"
         state:
           $ref: "#/components/schemas/TextState"
         source:
@@ -945,6 +1125,279 @@ components:
               description: Texts matching the filters, over all pages.
         links:
           $ref: "#/components/schemas/IssueCollection/properties/links"
+    FlagAttributes:
+      type: object
+      required: [language, issue, position, subject, code, stage, severity, state, detail, resolutions, title, textNumber, detectedAt, raisedAt, resolvedAt, dismissedAt, dismissedBy, dismissalNote, createdAt, updatedAt]
+      properties:
+        language:
+          $ref: "#/components/schemas/Language"
+        issue:
+          type: string
+          description: The number of the issue the flag's subject belongs to.
+        position:
+          type: integer
+          description: The subject's position in its issue's index, from 1; it identifies the entry, and the text is its other face.
+        subject:
+          $ref: "#/components/schemas/FlagSubject"
+        code:
+          $ref: "#/components/schemas/FlagCode"
+        stage:
+          type: string
+          enum: [index, texts, location]
+          description: "The stage that raised the flag: the index's seed (`index`), the texts' extraction (`texts`), the locating in the issue's PDF (`location`)."
+        severity:
+          $ref: "#/components/schemas/FlagSeverity"
+        state:
+          $ref: "#/components/schemas/FlagState"
+        detail:
+          type: ["object", "string", "number", "integer", "boolean", "null"]
+          description: What the stage observed, as data; null when the code says it all.
+        resolutions:
+          type: integer
+          description: How many times the flag was resolved then re-detected.
+        title:
+          type: ["string", "null"]
+          description: The subject's title — the index line, for an entry and its text carry the same one.
+        textNumber:
+          type: ["string", "null"]
+          description: The subject's own text number, e.g. `1.19.125`.
+        detectedAt:
+          type: string
+          format: date-time
+          description: When the stage last detected it.
+        raisedAt:
+          type: string
+          format: date-time
+          description: When the flag first stood.
+        resolvedAt:
+          type: ["string", "null"]
+          format: date-time
+        dismissedAt:
+          type: ["string", "null"]
+          format: date-time
+        dismissedBy:
+          type: ["string", "null"]
+        dismissalNote:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Flag:
+      type: object
+      required: [type, id, attributes, relationships, links]
+      properties:
+        type:
+          const: flags
+        id:
+          type: string
+          format: uuid
+          description: "The flag's id, as decisions take it."
+        attributes:
+          $ref: "#/components/schemas/FlagAttributes"
+        relationships:
+          type: object
+          required: [entry, text, issue]
+          properties:
+            entry:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: entries
+                    id:
+                      type: string
+                      examples: [ar/7088/7]
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/entries/ar/7088/7]
+            text:
+              type: object
+              description: The text a `text` flag can still wait for; `data` is null until core has located or extracted it.
+              required: [data]
+              properties:
+                data:
+                  type: ["object", "null"]
+                  properties:
+                    type:
+                      const: texts
+                    id:
+                      type: string
+                meta:
+                  type: object
+                  properties:
+                    state:
+                      $ref: "#/components/schemas/TextState"
+            issue:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: issues
+                    id:
+                      type: string
+                      examples: [ar/7088]
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/issues/ar/7088]
+        links:
+          type: object
+          required: [self, subject]
+          properties:
+            self:
+              type: string
+              examples: [/flags/06b4560d-7eca-44e2-b0ab-1871cd2b8b57]
+            subject:
+              type: string
+              description: "The subject's path: its entry, or its text."
+              examples: [/texts/ar/7088/7]
+    FlagDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Flag"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    FlagCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Flag"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+              description: Flags matching the filters, over all pages.
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    Rule:
+      type: object
+      required: [type, id, attributes]
+      properties:
+        type:
+          const: rules
+        id:
+          type: string
+          description: The rule's code.
+        attributes:
+          type: object
+          required: [subject, stage, severity, meaning]
+          properties:
+            subject:
+              $ref: "#/components/schemas/FlagSubject"
+            stage:
+              type: string
+              enum: [index, texts, location]
+            severity:
+              $ref: "#/components/schemas/FlagSeverity"
+            meaning:
+              type: string
+              description: What failing the rule means, in one line.
+    RuleCollection:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Rule"
+    DecisionInput:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [dismiss, reopen]
+          description: "The order for core's review stage: hide the flag, or bring it back."
+        note:
+          type: ["string", "null"]
+          description: Why; shown with the dismissed flag.
+        by:
+          type: ["string", "null"]
+          description: Who decided, as the review queue names them.
+    Decision:
+      type: object
+      required: [type, id, attributes, relationships, links]
+      properties:
+        type:
+          const: decisions
+        id:
+          type: string
+          format: uuid
+        attributes:
+          type: object
+          required: [action, note, by, createdAt]
+          properties:
+            action:
+              type: string
+              enum: [dismiss, reopen]
+            note:
+              type: ["string", "null"]
+            by:
+              type: ["string", "null"]
+            createdAt:
+              type: string
+              format: date-time
+        relationships:
+          type: object
+          required: [flag]
+          properties:
+            flag:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: flags
+                    id:
+                      type: string
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+        links:
+          type: object
+          required: [self]
+          properties:
+            self:
+              type: string
+    DecisionDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Decision"
     Error:
       type: object
       required: [status, title, detail]

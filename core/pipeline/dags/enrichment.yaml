@@ -34,3 +34,10 @@ steps:
       - LOCATION_ONCE: drain
     signal_on_stop: SIGTERM
     depends: [reading]
+
+  - id: review
+    description: The backoffice's flag decisions (dismiss / reopen) waiting in FlagDecision → applied to their flag
+    command: bun run enrichers/review.ts
+    env:
+      - REVIEW_ONCE: drain
+    signal_on_stop: SIGTERM

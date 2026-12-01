@@ -5,13 +5,16 @@
 // Per issue, in one transaction:
 //
 //   - Text, one row per entry: pdfStart, pdfEnd, located (number | title | rank | unconfirmed |
-//     needs-vision), startLine, checks, and the state the texts enricher starts from: pending
+//     needs-vision), startLine, and the state the texts enricher starts from: pending
 //     (confirmed), needs-vision (the start page cannot be read for free) or review (unconfirmed).
-//     The body is not read here (source stays null). A row seeded from digits.solutions is never
-//     written: its pages are compared with ours and the comparison is logged;
-//   - Entry.flags: `page-unconfirmed` added where the start page the index gives reads as text but
-//     shows no heading for the entry (even when the heading was then found on the page before),
-//     removed elsewhere; the other flags are left as they are;
+//     The body is not read here (source stays null); its checks are flags of this stage
+//     (services/flags), recorded with the Text row. A row seeded from digits.solutions
+//     is never written: its checks are digits.solutions' (stage `texts`), and its pages are
+//     compared with ours and the comparison is logged;
+//   - Flags (services/flags): `page-unconfirmed` (an entry flag) recorded where the start page
+//     the index gives reads as text but shows no heading for the entry, and resolved where it
+//     does not (where the page cannot be read the rule proves nothing and never sets it); each
+//     text's checks recorded (or resolved when gone). What other stages raise is not touched;
 //   - Issue.locationState: ok (every entry confirmed), partial (some need vision or are
 //     unconfirmed), waiting (no index, or pages not read yet: reading sets it back to pending once it
 //     has read the issue), error (with locationAttempts and locationError).
@@ -25,6 +28,8 @@
 //   bun --env-file=secrets/pipeline.development.env enrichers/location.ts ar/6838-bis fr/7552
 import db from "../services/database"
 import { Prisma } from "../services/database/client/client"
+import type { TransactionClient } from "../services/database/client/client"
+import { detections, record, splitChecks, type Detection, type Subject } from "../services/flags"
 import { LOCATION_FLAG } from "../services/index/verify"
 import { locate, type EntryInput, type Location, type PageInput } from "../services/location"
 import type { Line } from "../services/pages"
@@ -65,7 +70,7 @@ export async function locateIssue(language: Language, number: string, write = tr
     const entries = await db.entry.findMany({
         where: { language, number },
         orderBy: { position: "asc" },
-        select: { position: true, type: true, textNumber: true, title: true, printedStart: true, flags: true },
+        select: { position: true, type: true, textNumber: true, title: true, printedStart: true },
     })
     const pages = await db.page.findMany({
         where: { language, number },
@@ -105,7 +110,9 @@ export async function locateIssue(language: Language, number: string, write = tr
 
     const located: Record<string, number> = {}
     const seeded: Outcome["seeded"] = []
-    const writes: Prisma.PrismaPromise<unknown>[] = []
+    const subjects: Subject[] = [] // this run's look: each entry's two subjects, entry then text
+    const found: (readonly Detection[] | null)[] = []
+    const textWrites: ((client: TransactionClient) => Prisma.PrismaPromise<unknown>)[] = []
     let flagged = 0
     for (const location of locations) {
         located[location.located] = (located[location.located] ?? 0) + 1
@@ -118,12 +125,22 @@ export async function locateIssue(language: Language, number: string, write = tr
         }
         const text = texts.get(position)
         const key = { language_number_position: { language, number, position } }
+        // Every entry is looked at (and every text we own or will write); what this stage does
+        // not raise on one is resolved, what other stages raised is left alone (record below).
+        const unconfirmed = location.indexPage === false
+        if (unconfirmed) flagged++
+        subjects.push({ subject: "entry", language, number, position })
+        found.push(unconfirmed ? detections([LOCATION_FLAG]) : [])
         if (text?.source === SEED) {
             seeded.push({ position, ours: [location.pdfStart, location.pdfEnd], theirs: [text.pdfStart, text.pdfEnd], located: text.located })
-        } else if (!text || text.source === null) {
+            continue
+        }
+        subjects.push({ subject: "text", language, number, position })
+        found.push(splitChecks(location.checks))
+        if (!text || text.source === null) {
             // Ours, body not read yet: the location is all there is.
-            const data = { ...fields, checks: location.checks, state: textState(location), attempts: 0, error: null }
-            writes.push(db.text.upsert({ where: key, create: { language, number, position, ...data }, update: data }))
+            const data = { ...fields, state: textState(location), attempts: 0, error: null }
+            textWrites.push((client) => client.text.upsert({ where: key, create: { language, number, position, ...data }, update: data }))
         } else if (
             text.pdfStart !== fields.pdfStart ||
             text.pdfEnd !== fields.pdfEnd ||
@@ -131,25 +148,20 @@ export async function locateIssue(language: Language, number: string, write = tr
             text.startLine !== fields.startLine
         ) {
             // A body read by the texts enricher from other pages: to be read again.
-            writes.push(db.text.update({ where: key, data: { ...fields, state: "pending", attempts: 0, error: null } }))
-        }
-
-        const entry = entries.find((entry) => entry.position === position)!
-        const flag = location.indexPage === false
-        if (flag) flagged++
-        const flags = entry.flags.filter((other) => other !== LOCATION_FLAG)
-        if (flag) flags.push(LOCATION_FLAG)
-        if (flags.length !== entry.flags.length || flags.some((other, at) => other !== entry.flags[at])) {
-            writes.push(db.entry.update({ where: key, data: { flags } }))
+            textWrites.push((client) => client.text.update({ where: key, data: { ...fields, state: "pending", attempts: 0, error: null } }))
         }
     }
 
     const state = locations.every((location) => CONFIRMED.has(location.located)) ? "ok" : "partial"
     if (write) {
-        writes.push(
-            db.issue.update({ where, data: { locationState: state, locationError: null, locatedAt: new Date() } }),
+        await db.$transaction(
+            async (tx) => {
+                for (const textWrite of textWrites) await textWrite(tx)
+                for (const flagWrite of record(tx, "location", subjects, found)) await flagWrite
+                await tx.issue.update({ where, data: { locationState: state, locationError: null, locatedAt: new Date() } })
+            },
+            { timeout: 60_000, maxWait: 10_000 },
         )
-        await db.$transaction(writes)
     }
     return { state, locations, located, flagged, seeded, orphans }
 }

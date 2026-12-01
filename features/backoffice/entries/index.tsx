@@ -2,7 +2,8 @@ import { Input, Segmented, Select } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
-import Entries, { FLAGS, type Flag } from "./Table";
+import Entries from "./Table";
+import { SEVERITY_ORDER, useRules } from "../flags/tags";
 
 // The types most entries carry (core/services/index/types.ts holds the whole vocabulary). They are French
 // words whatever the edition, and shown as stored.
@@ -16,12 +17,17 @@ const ANY = "any";
 export default function Index() {
     const { t } = useTranslation();
     const [parameters, setParameters] = useSearchParams();
+    const { rules } = useRules();
+    // The entry rules (a subject's rules, worst rule first), as the flag select offers them.
+    const entryRules = rules
+        ?.filter((rule) => rule.subject === "entry")
+        .sort((left, right) => (SEVERITY_ORDER[left.severity] ?? 9) - (SEVERITY_ORDER[right.severity] ?? 9) || left.code.localeCompare(right.code));
+    const requested = parameters.get("flag");
+    const flag = requested === ANY || (entryRules?.some((rule) => rule.code === requested) ?? false) ? (requested as string) : undefined;
     const page = Number(parameters.get("page")) || 1;
     const size = Number(parameters.get("size")) || 20;
     const language = parameters.get("language") === "fr" ? "fr" : "ar";
     const type = parameters.get("type") ?? undefined;
-    const requested = parameters.get("flag");
-    const flag = requested === ANY || (FLAGS as readonly string[]).includes(requested ?? "") ? (requested as Flag | typeof ANY) : undefined;
     const title = parameters.get("title") ?? "";
     const number = parameters.get("number") ?? "";
     const [titleDraft, setTitleDraft] = useState(title);
@@ -72,7 +78,7 @@ export default function Index() {
                         value={flag}
                         options={[
                             { value: ANY, label: t("backoffice.entries.anyFlag") },
-                            ...FLAGS.map((value) => ({ value, label: t(`backoffice.entries.flagNames.${value}`) })),
+                            ...(entryRules ?? []).map((rule) => ({ value: rule.code, label: t(`backoffice.flags.codes.${rule.code}`) })),
                         ]}
                         onChange={(value) => update({ flag: value, page: 1 })}
                     />

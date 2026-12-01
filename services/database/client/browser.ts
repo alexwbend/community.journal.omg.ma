@@ -43,6 +43,16 @@ export type Entry = Prisma.EntryModel
  */
 export type Text = Prisma.TextModel
 /**
+ * Model Flag
+ * 
+ */
+export type Flag = Prisma.FlagModel
+/**
+ * Model FlagDecision
+ * 
+ */
+export type FlagDecision = Prisma.FlagDecisionModel
+/**
  * Model Document
  * 
  */

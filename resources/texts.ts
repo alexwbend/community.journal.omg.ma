@@ -3,6 +3,10 @@ import database from "../services/database";
 import { Prisma } from "../services/database/client/client";
 // The editions are defined by core, which acquires the issues and extracts their texts.
 import { isLanguage, LANGUAGES, type Language } from "../core/sources/sgg.gov.ma/editions";
+// The codes are core's rules table: what a text can be flagged with.
+import { codes } from "../core/services/flags/rules";
+// Open flags as the entries and texts rows carry them, worst first.
+import { openFlags } from "./flags";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
 
 // The texts the issues publish, as JSON:API 1.1, described by /openapi.yaml. A text is the body of what an
@@ -14,8 +18,18 @@ const STATES = ["pending", "ok", "review", "needs-vision", "error"] as const;
 // `issue` orders by the issue (its date, then its number); `chars` by the length of the body.
 const SORTS = ["issue", "position", "chars"] as const;
 
-// What the entry says of the text, repeated on the text so that a list of texts reads on its own.
-const entry = { select: { type: true, textNumber: true, date: true, title: true } } as const;
+// What the entry says of the text (its line of the issue's index), repeated on the text so that a
+// list of texts reads on its own, and with the text's own open flags: a text is a key's other face,
+// so its Flag rows ride on the entry (core/services/flags).
+const entry = {
+    select: {
+        type: true,
+        textNumber: true,
+        date: true,
+        title: true,
+        Flags: { where: { subject: "text", state: "open" }, select: { code: true, severity: true, detail: true } },
+    },
+} as const;
 
 // The columns of a text besides its lines.
 const summary = {
@@ -31,7 +45,6 @@ const summary = {
     imagePages: true,
     opening: true,
     closing: true,
-    checks: true,
     state: true,
     source: true,
     vision: true,
@@ -78,7 +91,9 @@ function resource(row: Row, lines?: string[]) {
             imagePages: row.imagePages,
             opening: row.opening,
             closing: row.closing,
-            checks: row.checks,
+            // The text's own open flags (/flags lists them with state and history); a free note is
+            // the rule "other" with the note in detail.
+            checks: openFlags(row.Entry.Flags),
             state: row.state,
             source: row.source,
             vision: row.vision,
@@ -111,6 +126,9 @@ router.get(
         const page = group(request.query, "page", ["number", "size"]);
         const languages = filter.language ? list("filter[language]", filter.language, LANGUAGES) : LANGUAGES;
         const states = filter.state ? list("filter[state]", filter.state, STATES) : [];
+        // Checks are the codes of the text's open flags, core's rules table; matches find the codes as
+        // they are listed. Resolved and dismissed ones are reviewed history (/flags).
+        const checks = filter.check ? list("filter[check]", filter.check, codes("text")) : [];
         const vision = boolean("filter[vision]", filter.vision);
         const number = integer("page[number]", page.number, 1);
         const size = integer("page[size]", page.size, DEFAULT_SIZE, MAX_SIZE);
@@ -118,14 +136,13 @@ router.get(
         const where: Prisma.TextWhereInput = { language: { in: languages } };
         if (filter.issue) where.number = filter.issue;
         if (states.length > 0) where.state = { in: states };
-        // Checks are matched as given: their codes are core's, and a few are free notes ("other:...").
-        if (filter.check !== undefined) where.checks = { hasSome: filter.check.split(",").map((check) => check.trim()) };
         if (filter.source) where.source = filter.source;
         if (vision !== undefined) where.vision = vision;
         const about: Prisma.EntryWhereInput = {};
         if (filter.type !== undefined) about.type = { in: filter.type.split(",").map((type) => type.trim()) };
         if (filter.title) about.title = { contains: filter.title, mode: "insensitive" };
         if (filter.textNumber) about.textNumber = { contains: filter.textNumber };
+        if (checks.length > 0) about.Flags = { some: { subject: "text", state: "open", code: { in: checks } } };
         if (Object.keys(about).length > 0) where.Entry = about;
 
         const orderBy = sorting(request.query, SORTS, "-issue,position").flatMap(

@@ -29,13 +29,14 @@ function find(language: Language, number: string) {
     return database.issue.findUnique({ where: { language_number: { language, number } }, include });
 }
 
-// How many entries of each issue carry a verification flag, by resource id.
+// How many entries of each issue carry a flag that still stands (open: dismissal and resolution
+// are reviewed history), by resource id.
 async function flagged(rows: Row[]): Promise<Record<string, number>> {
     const indexed = rows.filter((row) => row._count.Entries > 0);
     if (indexed.length === 0) return {};
     const groups = await database.entry.groupBy({
         by: ["language", "number"],
-        where: { OR: indexed.map((row) => ({ language: row.language, number: row.number })), flags: { isEmpty: false } },
+        where: { OR: indexed.map((row) => ({ language: row.language, number: row.number })), Flags: { some: { state: "open" } } },
         _count: { _all: true },
     });
     return Object.fromEntries(groups.map((group) => [`${group.language}/${group.number}`, group._count._all]));

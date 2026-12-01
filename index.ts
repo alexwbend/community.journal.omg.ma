@@ -35,6 +35,42 @@ api.get("/openapi.yaml", (_request, response) => {
   response.type("application/yaml").sendFile(path.join(import.meta.dirname, "openapi.yaml"));
 });
 
+// The api documentation, Swagger UI over the description at /openapi.yaml: a page (a CDN copy of
+// the bundle, integrity checked) whose requests go back to whichever origin served it — localhost
+// or api.journal.openmoroccangovernment.site. The api root sends people there.
+const DOCS = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>journal.omg.ma — api</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.29.4/swagger-ui.css"
+        integrity="sha384-++DMKo1369T5pxDNqojF1F91bYxYiT1N7b1M15a7oCzEodfljztKlApQoH6eQSKI"
+        crossorigin="anonymous">
+</head>
+<body>
+    <div id="swagger"></div>
+    <script src="https://unpkg.com/swagger-ui-dist@5.29.4/swagger-ui-bundle.js"
+        integrity="sha384-eGAqzBSdqmAnsjFjrz0Ua2nJFnpAzDMmRg4mr6jwRwzcjSmL9FMmXAhMwX+mTFfs"
+        crossorigin="anonymous"></script>
+    <script>
+        window.onload = () => SwaggerUIBundle({
+            url: "/openapi.yaml",
+            dom_id: "#swagger",
+            docExpansion: "list",
+            tryItOutEnabled: true,
+        });
+    </script>
+</body>
+</html>`;
+api.get("/docs", (_request, response) => {
+  response.type("text/html; charset=utf-8").send(DOCS);
+});
+
+api.get("/", (_request, response) => {
+  response.redirect("/docs");
+});
+
 api.listen(process.env.PORT, () => {
   console.log(`api server running on port ${process.env.PORT}`);
 });

@@ -7,7 +7,8 @@ info:
     published text) and the texts themselves, as JSON:API 1.1 (https://jsonapi.org/format/).
     Responses are `application/vnd.api+json` documents, except the three Akoma Ntoso routes.
 servers:
-  - url: http://localhost:3001
+  - url: /
+    description: The api this document is served from, wherever that is.
 tags:
   - name: issues
   - name: entries
@@ -366,6 +367,25 @@ paths:
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
+  /:
+    get:
+      operationId: getApiRoot
+      summary: The api documentation
+      responses:
+        "302":
+          description: Swagger UI, at /docs.
+  /docs:
+    get:
+      operationId: getDocs
+      summary: The api documentation, Swagger UI
+      description: The page over the description at /openapi.yaml, served by the api itself, sending its requests back to the origin it was loaded from.
+      responses:
+        "200":
+          description: The documentation page.
+          content:
+            text/html:
+              schema:
+                type: string
   /openapi.yaml:
     get:
       operationId: getOpenApi

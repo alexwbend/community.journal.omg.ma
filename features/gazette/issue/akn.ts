@@ -1,0 +1,37 @@
+import { useQuery } from "@tanstack/react-query";
+
+const API = "http://localhost:3001";
+
+export interface Report {
+    pages: number;
+    index: { pages: number[]; entries: number };
+    texts: { total: number; located: { number: number; page: number; order: number }; paragraphs: number };
+    warnings: string[];
+    durations: Record<string, number>;
+}
+
+export interface Akn {
+    report: Report;
+    xml: string; // Akoma Ntoso
+    html: string; // its rendering for <la-akoma-ntoso> (services/akomantoso/html.xsl)
+}
+
+export function aknUrl(number: string, format: "" | ".xml" | ".html" = ""): string {
+    return new URL(`/issue/${encodeURIComponent(number)}/akn${format}`, API).toString();
+}
+
+// The issue in Akoma Ntoso, transformed by the API from its archived PDF. Shared by the read and akoma ntoso
+// tabs, so the issue is transformed once.
+export function useAkn(number: string) {
+    return useQuery({
+        queryKey: ["issue", number, "akn"],
+        queryFn: async (): Promise<Akn> => {
+            const response = await fetch(aknUrl(number));
+            const body = await response.json();
+            if (!response.ok) throw new Error(body.error ?? `Transform failed: ${response.status}`);
+            return body;
+        },
+        staleTime: Number.POSITIVE_INFINITY,
+        retry: false,
+    });
+}

@@ -26,3 +26,29 @@ model Historical {
   Document Document @relation(fields: [document], references: [identifier])
   document String @unique
 }
+
+// An issue of the Bulletin officiel, as listed by sgg.gov.ma (services/sgg.gov.ma), in one of its editions:
+// `ar` (the Arabic general edition) or `fr` (the French official translation). `id` is sgg.gov.ma's BoId,
+// unique within an edition only; so is the issue number.
+model Issue {
+  id        Int
+  language  String   @default("ar")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  number String
+  date   DateTime
+  url    String
+
+  @@id([language, id])
+  @@unique([language, number])
+}
+
+model Index {
+  Issue Issue @relation(fields: [issueLanguage, issueId], references: [language, id])
+  issueLanguage String
+}
+
+model Document {
+  content String
+}

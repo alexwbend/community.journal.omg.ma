@@ -52,7 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Document: 'Document',
-  Historical: 'Historical'
+  Historical: 'Historical',
+  Issue: 'Issue'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,6 +83,19 @@ export const HistoricalScalarFieldEnum = {
 } as const
 
 export type HistoricalScalarFieldEnum = (typeof HistoricalScalarFieldEnum)[keyof typeof HistoricalScalarFieldEnum]
+
+
+export const IssueScalarFieldEnum = {
+  language: 'language',
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  number: 'number',
+  date: 'date',
+  url: 'url'
+} as const
+
+export type IssueScalarFieldEnum = (typeof IssueScalarFieldEnum)[keyof typeof IssueScalarFieldEnum]
 
 
 export const SortOrder = {

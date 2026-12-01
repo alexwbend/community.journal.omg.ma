@@ -1,0 +1,110 @@
+/*
+ * Gazette reading styles on top of <la-akoma-ntoso> (@lawsafrica/law-widgets), whose own styles assume
+ * left-to-right text: indented containers are mirrored for right-to-left documents, and the elements the
+ * transform produces for a gazette (index, components, long titles, page markers) are given their look.
+ */
+
+la-akoma-ntoso .akn-akomaNtoso[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Sakkal Majalla", "Traditional Arabic", serif;
+  font-size: 17px;
+  line-height: 1.9;
+  text-align: justify;
+}
+
+/* The widget sets a Latin serif on headings: keep the document's Arabic font. */
+la-akoma-ntoso [dir="rtl"] :is(h1, h2, h3, h4, h5, h6, .akn-heading, .akn-subheading, .akn-longTitle) {
+  font-family: inherit;
+}
+
+/* Right to left: containers indent on the right, their numbers hang into the right margin. */
+la-akoma-ntoso [dir="rtl"] :is(.akn-blockList > .akn-item, .akn-ol, .akn-alinea, .akn-indent, .akn-level, .akn-list,
+    .akn-paragraph, .akn-point, .akn-proviso, .akn-rule, .akn-sublist, .akn-subparagraph, .akn-subrule,
+    .akn-subsection, .akn-transitional) {
+  padding-left: 0;
+  padding-right: 3em;
+}
+la-akoma-ntoso [dir="rtl"] :is(.akn-alinea, .akn-indent, .akn-level, .akn-list, .akn-paragraph, .akn-point,
+    .akn-proviso, .akn-rule, .akn-sublist, .akn-subparagraph, .akn-subrule, .akn-subsection,
+    .akn-transitional).akn--no-indent {
+  padding-right: 0;
+}
+la-akoma-ntoso [dir="rtl"] :is(.akn-blockList > .akn-item, .akn-alinea, .akn-indent, .akn-level, .akn-list,
+    .akn-paragraph, .akn-point, .akn-proviso, .akn-rule, .akn-sublist, .akn-subparagraph, .akn-subrule,
+    .akn-subsection, .akn-transitional) > .akn-num {
+  float: right;
+  margin-left: 0.25em;
+  margin-right: -3em;
+}
+la-akoma-ntoso [dir="rtl"] .akn-from {
+  float: right;
+}
+
+/* The issue's index. */
+la-akoma-ntoso .akn-coverPage {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+la-akoma-ntoso .akn-coverPage ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+la-akoma-ntoso .akn-tocItem a {
+  display: block;
+  padding: 0.3em 0;
+  color: inherit;
+  text-decoration: none;
+}
+la-akoma-ntoso .akn-tocItem a:hover {
+  text-decoration: underline;
+}
+
+/* One section per published text. */
+la-akoma-ntoso .akn-component {
+  margin: 3rem 0;
+  scroll-margin-top: 1rem;
+}
+la-akoma-ntoso .akn-longTitle {
+  margin: 0 0 1.25em;
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: center;
+}
+la-akoma-ntoso .akn-p {
+  margin: 0 0 0.6em;
+}
+la-akoma-ntoso .akn-p.heading {
+  font-weight: 700;
+}
+
+/* Where a gazette page begins: a rule carrying its number. */
+la-akoma-ntoso .journal-page {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 1.5em 0 0.75em;
+  color: #9ca3af;
+  font-size: 12px;
+  line-height: 1;
+}
+la-akoma-ntoso .journal-page::before {
+  content: "صفحة";
+}
+la-akoma-ntoso .journal-page::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed #d4d4d4;
+}
+
+/* The table of contents beside the document. */
+.gazette-toc {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.gazette-toc la-toc-item a {
+  display: block;
+  margin-bottom: 0.6em;
+  color: inherit;
+}

@@ -9,8 +9,8 @@ export default function Layout(properties: PropsWithChildren) {
                 <Link to="/documents">
                     documents
                 </Link>
-                <Link to="/documents">
-                    documents
+                <Link to="/gazette">
+                    gazette
                 </Link>
                 <Link to="/documents">
                     documents

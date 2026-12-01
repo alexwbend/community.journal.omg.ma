@@ -27,3 +27,8 @@ export type Document = Prisma.DocumentModel
  * 
  */
 export type Historical = Prisma.HistoricalModel
+/**
+ * Model Issue
+ * 
+ */
+export type Issue = Prisma.IssueModel

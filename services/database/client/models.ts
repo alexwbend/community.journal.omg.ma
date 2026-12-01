@@ -10,4 +10,5 @@
  */
 export type * from './models/Document.ts'
 export type * from './models/Historical.ts'
+export type * from './models/Issue.ts'
 export type * from './commonInputTypes.ts'

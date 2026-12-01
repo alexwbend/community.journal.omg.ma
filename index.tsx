@@ -8,6 +8,8 @@ import ThemeProvider from "./services/theme";
 import Layout from "./features/layout";
 import Documents from "./features/documents";
 import Document from "./features/documents/document";
+import Gazette from "./features/gazette";
+import Issue from "./features/gazette/issue";
 
 function Application() {
   return (
@@ -16,6 +18,8 @@ function Application() {
         <Route path="/" element={<></>} />
         <Route path="/documents" element={<Documents />} />
         <Route path="/documents/:identifier" element={<Document />} />
+        <Route path="/gazette" element={<Gazette />} />
+        <Route path="/gazette/:identifier" element={<Issue />} />
       </Route>
     </Routes>
   );

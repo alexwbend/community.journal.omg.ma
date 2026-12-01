@@ -7,6 +7,27 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
 - `index.ts`, `resources/`, `services/`: the API (Express, run with Node through tsx; Bun cannot load
   `better-sqlite3`), with Prisma on SQLite (`services/database`) and object storage (`services/storage`).
 
+## Gazette archive
+
+The API acquires the Bulletin officiel from sgg.gov.ma (`services/sgg.gov.ma`) once a day, in two editions,
+and keeps every issue's PDF in the R2 bucket (`R2_BUCKET_NAME`):
+
+| key | edition | sgg.gov.ma module |
+|-----|---------|-------------------|
+| `ar/<number>.pdf` | Arabic, general edition (النشرة العامة), 1913– | 3111 |
+| `fr/<number>.pdf` | French, official translation (Édition de traduction officielle), 1912– | 2873 |
+
+`<number>` is the issue number as sgg.gov.ma lists it, e.g. `7559` or `7554-bis`; numbers are shared across
+editions. This layout is what other projects (digits.solutions) read the gazette through. A few issues listed
+by sgg.gov.ma have no PDF there (404, or a corrupt file) and are missing from the bucket; the daily sync retries
+them.
+
+Backfill or resync one edition by hand, skipping PDFs already stored:
+
+```bash
+node --env-file=secrets/api.development.env --import tsx services/sgg.gov.ma/index.ts <ar|fr> [limit]
+```
+
 ## Run
 
 ```bash

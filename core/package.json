@@ -27,6 +27,8 @@
     "prisma": "7.10.1"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "fflate": "^0.8.3",
+    "rdfxml-streaming-parser": "^3.3.0"
   }
 }

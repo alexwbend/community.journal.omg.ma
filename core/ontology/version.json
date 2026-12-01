@@ -1,0 +1,8 @@
+{
+  "vocabulary": "eurovoc",
+  "version": "4.24",
+  "released": "2026-07-09",
+  "source": "https://op.europa.eu/o/opportal-service/euvoc-download-handler?cellarURI=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcellar%2F9f2bd600-ae7b-11e7-837e-01aa75ed71a1.0001.10%2FDOC_1&fileName=eurovoc_skos.zip",
+  "license": "CC-BY 4.0, Publications Office of the European Union",
+  "concepts": 7652
+}

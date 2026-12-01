@@ -15,6 +15,7 @@ tags:
   - name: entries
   - name: texts
   - name: akns
+  - name: ontology
   - name: flags
 paths:
   /issues:
@@ -494,6 +495,22 @@ paths:
                 type: string
         "404":
           $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /ontology/eurovoc:
+    get:
+      tags: [ontology]
+      operationId: getOntologyEurovoc
+      summary: The corpus's concept vocabulary
+      description: |
+        EuroVoc — the Publications Office of the European Union's multilingual thesaurus — adopted whole as the concept vocabulary: every concept and relation of the current release, plain SKOS (RDF/Turtle), labels in English and French. The acts' TLCConcept references live in this scheme's IRIs (http://eurovoc.europa.eu/…). Not a JSON:API document.
+      responses:
+        "200":
+          description: The whole scheme, as turtle.
+          content:
+            text/turtle:
+              schema:
+                type: string
         "500":
           $ref: "#/components/responses/Error"
   /:

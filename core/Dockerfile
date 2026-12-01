@@ -40,6 +40,7 @@ COPY services/database/schema.prisma services/database/schema.prisma
 ENV DATABASE_URL=postgresql://postgres:postgres@localhost:5432/journal
 RUN bunx prisma generate --generator core
 
+COPY ontology ontology
 COPY sources sources
 COPY enrichers enrichers
 COPY services services

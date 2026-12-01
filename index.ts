@@ -30,6 +30,10 @@ import akns from "./resources/akns";
 
 api.use("/akns", akns);
 
+import ontology from "./resources/ontology";
+
+api.use("/ontology", ontology);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);

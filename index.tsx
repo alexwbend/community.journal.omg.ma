@@ -7,6 +7,7 @@ import "./services/i18n";
 
 import ThemeProvider from "./services/theme";
 import Landing from "./features/landing";
+import Research from "./features/research";
 import ExplorerLayout from "./features/explorer/Layout";
 import Explorer from "./features/explorer";
 import ExplorerSearch from "./features/explorer/Search";
@@ -24,12 +25,14 @@ import Texts from "./features/backoffice/texts";
 import Akns from "./features/backoffice/akns";
 import Text from "./features/backoffice/texts/Text";
 import Flags from "./features/backoffice/flags";
+import ResearchProjects from "./features/backoffice/research";
 import NotFound from "./features/NotFound";
 
 function Application() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/research" element={<Research />} />
       <Route path="/explorer" element={<ExplorerLayout />}>
         <Route index element={<Explorer />} />
         <Route path="search" element={<ExplorerSearch />} />
@@ -47,6 +50,7 @@ function Application() {
           <Route path="akns" element={<Akns />} />
           <Route path="texts/:language/:number/:position" element={<Text />} />
           <Route path="flags" element={<Flags />} />
+          <Route path="research" element={<ResearchProjects />} />
           {/* An issue is identified by its edition and number: some exist in one edition only. */}
           <Route path="gazette/:language/:number" element={<Issue />} />
           <Route path="gazette/:number" element={<ArabicIssue />} />

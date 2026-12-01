@@ -3,6 +3,7 @@
     "language": "Language",
     "home": "Home",
     "explorer": "Explorer",
+    "research": "Research",
     "apiDocumentation": "API documentation",
     "backoffice": "Backoffice",
     "signIn": "Sign in",
@@ -55,6 +56,13 @@
       "count": "{{formattedCount}} issues in {{edition}}"
     }
   },
+  "research": {
+    "heading": "Research",
+    "lead": "The research projects journal.omg.ma carries out itself, and what each one is after.",
+    "more": "Learn more",
+    "none": "No research project is active right now.",
+    "unavailable": "The research projects could not be loaded."
+  },
   "explorer": {
     "heading": "Bulletin officiel",
     "lead": "The issues of Morocco's official gazette, and the texts they publish.",
@@ -103,7 +111,8 @@
       "entries": "Entries",
       "texts": "Texts",
       "flags": "Flags",
-      "akns": "Akoma Ntoso documents"
+      "akns": "Akoma Ntoso documents",
+      "research": "Research projects"
     },
     "gazette": {
       "title": "Gazette",
@@ -319,6 +328,33 @@
         "printed-pages-differ": "printed pages differ",
         "other": "free note"
       }
+    },
+    "research": {
+      "heading": "Research projects",
+      "note": "What the research page lists; maintained here.",
+      "total": "{{total}} research projects",
+      "order": "Order",
+      "up": "Move up",
+      "down": "Move down",
+      "title": "Title",
+      "titleRequired": "A research project needs a title.",
+      "description": "Description",
+      "url": "Link",
+      "urlInvalid": "The link must be an http(s) URL.",
+      "active": "Active",
+      "state": "State",
+      "states": {
+        "active": "active",
+        "inactive": "inactive"
+      },
+      "updated": "Updated",
+      "add": "Add a project",
+      "save": "Save",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this research project? The research page stops listing it.",
+      "createTitle": "New research project",
+      "editTitle": "Edit the research project"
     }
   },
   "act": {

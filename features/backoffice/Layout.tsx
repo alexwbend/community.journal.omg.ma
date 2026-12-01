@@ -25,6 +25,9 @@ export default function Layout() {
                 <Link to="/backoffice/documents">
                     {t("backoffice.menu.documents")}
                 </Link>
+                <Link to="/backoffice/research">
+                    {t("backoffice.menu.research")}
+                </Link>
                 <LanguageSwitcher />
             </div>
             <div className="p-4 grow min-w-0 overflow-auto">

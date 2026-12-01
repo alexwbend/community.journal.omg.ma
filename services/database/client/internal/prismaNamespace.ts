@@ -407,6 +407,7 @@ export const ModelName = {
   Document: 'Document',
   Historical: 'Historical',
   AknDocument: 'AknDocument',
+  ResearchProject: 'ResearchProject',
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "researchProject" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1170,6 +1171,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ResearchProject: {
+      payload: Prisma.$ResearchProjectPayload<ExtArgs>
+      fields: Prisma.ResearchProjectFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResearchProjectFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResearchProjectFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>
+        }
+        findFirst: {
+          args: Prisma.ResearchProjectFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResearchProjectFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>
+        }
+        findMany: {
+          args: Prisma.ResearchProjectFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>[]
+        }
+        create: {
+          args: Prisma.ResearchProjectCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>
+        }
+        createMany: {
+          args: Prisma.ResearchProjectCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResearchProjectCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>[]
+        }
+        delete: {
+          args: Prisma.ResearchProjectDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>
+        }
+        update: {
+          args: Prisma.ResearchProjectUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResearchProjectDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResearchProjectUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResearchProjectUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResearchProjectUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResearchProjectPayload>
+        }
+        aggregate: {
+          args: Prisma.ResearchProjectAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResearchProject>
+        }
+        groupBy: {
+          args: Prisma.ResearchProjectGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResearchProjectGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResearchProjectCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResearchProjectCountAggregateOutputType> | number
+        }
+      }
+    }
     ModelCall: {
       payload: Prisma.$ModelCallPayload<ExtArgs>
       fields: Prisma.ModelCallFieldRefs
@@ -1697,6 +1772,20 @@ export const AknDocumentScalarFieldEnum = {
 export type AknDocumentScalarFieldEnum = (typeof AknDocumentScalarFieldEnum)[keyof typeof AknDocumentScalarFieldEnum]
 
 
+export const ResearchProjectScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  url: 'url',
+  active: 'active',
+  position: 'position',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResearchProjectScalarFieldEnum = (typeof ResearchProjectScalarFieldEnum)[keyof typeof ResearchProjectScalarFieldEnum]
+
+
 export const ModelCallScalarFieldEnum = {
   purpose: 'purpose',
   subject: 'subject',
@@ -2081,6 +2170,7 @@ export type GlobalOmitConfig = {
   document?: Prisma.DocumentOmit
   historical?: Prisma.HistoricalOmit
   aknDocument?: Prisma.AknDocumentOmit
+  researchProject?: Prisma.ResearchProjectOmit
   modelCall?: Prisma.ModelCallOmit
   modelBatch?: Prisma.ModelBatchOmit
   modelBatchItem?: Prisma.ModelBatchItemOmit

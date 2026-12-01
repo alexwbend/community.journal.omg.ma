@@ -61,6 +61,7 @@ export const ModelName = {
   Document: 'Document',
   Historical: 'Historical',
   AknDocument: 'AknDocument',
+  ResearchProject: 'ResearchProject',
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
@@ -273,6 +274,20 @@ export const AknDocumentScalarFieldEnum = {
 } as const
 
 export type AknDocumentScalarFieldEnum = (typeof AknDocumentScalarFieldEnum)[keyof typeof AknDocumentScalarFieldEnum]
+
+
+export const ResearchProjectScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  url: 'url',
+  active: 'active',
+  position: 'position',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResearchProjectScalarFieldEnum = (typeof ResearchProjectScalarFieldEnum)[keyof typeof ResearchProjectScalarFieldEnum]
 
 
 export const ModelCallScalarFieldEnum = {

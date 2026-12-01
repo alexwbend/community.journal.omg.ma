@@ -3,6 +3,7 @@
     "language": "Langue",
     "home": "Accueil",
     "explorer": "Explorateur",
+    "research": "Recherche",
     "apiDocumentation": "Documentation de l'API",
     "backoffice": "Back-office",
     "signIn": "Se connecter",
@@ -55,6 +56,13 @@
       "count": "{{formattedCount}} numéros en {{edition}}"
     }
   },
+  "research": {
+    "heading": "Recherche",
+    "lead": "Les projets de recherche que journal.omg.ma mène lui-même, et ce que chacun poursuit.",
+    "more": "En savoir plus",
+    "none": "Aucun projet de recherche n'est actif pour le moment.",
+    "unavailable": "Impossible de charger les projets de recherche."
+  },
   "explorer": {
     "heading": "Bulletin officiel",
     "lead": "Les numéros du Bulletin officiel du Royaume du Maroc et les textes qu'ils publient.",
@@ -103,7 +111,8 @@
       "entries": "Entrées",
       "texts": "Textes",
       "flags": "Signalements",
-      "akns": "Documents Akoma Ntoso"
+      "akns": "Documents Akoma Ntoso",
+      "research": "Projets de recherche"
     },
     "gazette": {
       "title": "Bulletin officiel",
@@ -319,6 +328,33 @@
         "printed-pages-differ": "pages imprimées différentes",
         "other": "note libre"
       }
+    },
+    "research": {
+      "heading": "Projets de recherche",
+      "note": "Ce que la page Recherche affiche ; entretenu ici.",
+      "total": "{{total}} projets de recherche",
+      "order": "Ordre",
+      "up": "Monter",
+      "down": "Descendre",
+      "title": "Titre",
+      "titleRequired": "Un projet de recherche a besoin d'un titre.",
+      "description": "Description",
+      "url": "Lien",
+      "urlInvalid": "Le lien doit être une URL http(s).",
+      "active": "Actif",
+      "state": "État",
+      "states": {
+        "active": "actif",
+        "inactive": "inactif"
+      },
+      "updated": "Modifié",
+      "add": "Ajouter un projet",
+      "save": "Enregistrer",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer ce projet de recherche ? La page Recherche ne l'affichera plus.",
+      "createTitle": "Nouveau projet de recherche",
+      "editTitle": "Modifier le projet de recherche"
     }
   },
   "act": {

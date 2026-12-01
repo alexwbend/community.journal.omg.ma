@@ -8,7 +8,8 @@ const api = express();
 api.set("query parser", "extended");
 
 api.use(cors());
-api.use(express.json());
+// JSON:API 1.1 documents come as application/vnd.api+json; plain application/json is taken too.
+api.use(express.json({ type: ["application/json", "application/vnd.api+json"] }));
 
 import document from "./resources/document";
 
@@ -37,6 +38,10 @@ api.use("/ontology", ontology);
 import flags from "./resources/flags";
 
 api.use("/flags", flags);
+
+import research from "./resources/research";
+
+api.use("/research-projects", research);
 
 // The OpenAPI description of the api, copied next to index.ts in the image.
 api.get("/openapi.yaml", (_request, response) => {

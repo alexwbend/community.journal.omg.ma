@@ -345,6 +345,27 @@ model AknDocument {
   @@id([language, number, position])
 }
 
+// The site's research projects: what journal.omg.ma itself researches (the ontology, the citation
+// graph, ...), maintained from the backoffice. Not corpus — core's stages never touch them; the
+// api is their writer for the backoffice, the only writer besides the application — see
+// resources/research.ts. `position` orders the research page, `active` decides whether the page
+// shows the project at all.
+model ResearchProject {
+  id String @id @default(uuid())
+
+  title       String
+  description String? // what the project is after, a paragraph
+  url         String? // a link to more about it, when there is one
+
+  active   Boolean @default(true)
+  position Int     @default(1)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([active, position])
+}
+
 // Paid model calls (services/models). Plain tables with a documented contract
 // (services/models/README.md), so a stage in another language can read and write them too.
 

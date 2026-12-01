@@ -92,6 +92,11 @@ export type Historical = Prisma.HistoricalModel
  */
 export type AknDocument = Prisma.AknDocumentModel
 /**
+ * Model ResearchProject
+ * 
+ */
+export type ResearchProject = Prisma.ResearchProjectModel
+/**
  * Model ModelCall
  * 
  */

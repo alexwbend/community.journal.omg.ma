@@ -6,7 +6,9 @@ info:
     The Bulletin officiel issues acquired by core from sgg.gov.ma, the entries of their indexes (one per
     published text), the texts themselves, and the acts they convert to (Akoma Ntoso 3.0 documents, stored
     with the gate's verdict), as JSON:API 1.1 (https://jsonapi.org/format/). Responses are
-    `application/vnd.api+json` documents, except the Akoma Ntoso routes, which serve the XML.
+    `application/vnd.api+json` documents, except the Akoma Ntoso routes, which serve the XML. It also
+    carries the site's research projects — what journal.omg.ma itself researches — which the backoffice
+    maintains through it and the research page reads.
 servers:
   - url: /
     description: The api this document is served from, wherever that is.
@@ -17,6 +19,7 @@ tags:
   - name: akns
   - name: ontology
   - name: flags
+  - name: research
 paths:
   /issues:
     get:
@@ -513,6 +516,42 @@ paths:
                 type: string
         "500":
           $ref: "#/components/responses/Error"
+  /ontology/eurovoc.json:
+    get:
+      tags: [ontology]
+      operationId: getOntologyEurovocJson
+      summary: The vocabulary as its machine digest
+      description: |
+        The concepts, their labels (en and fr), alt-labels and the tree — the file the browsers
+        read (`eurovoc.json` of core/ontology). Not a JSON:API document.
+      responses:
+        "200":
+          description: The scheme, as JSON.
+          content:
+            application/json:
+              schema:
+                type: object
+        "500":
+          $ref: "#/components/responses/Error"
+  /ontology/eurovoc/corpus:
+    get:
+      tags: [ontology]
+      operationId: getOntologyEurovocCorpus
+      summary: The vocabulary's corpus metadata
+      description: |
+        The links between the concepts and the acts: how many acts of the corpus carry each
+        concept (rolled up the tree), which acts carry each, how many acts are annotated at all.
+        Parsed from the stored acts' own references, so the counts are true to the corpus at any
+        moment — today honestly zero, until the annotation pass writes them. Not a JSON:API document.
+      responses:
+        "200":
+          description: Coverage and per-concept links.
+          content:
+            application/json:
+              schema:
+                type: object
+        "500":
+          $ref: "#/components/responses/Error"
   /:
     get:
       operationId: getApiRoot
@@ -675,6 +714,135 @@ paths:
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
+  /research-projects:
+    get:
+      tags: [research]
+      operationId: listResearchProjects
+      summary: List the site's research projects
+      description: |
+        A research project is what journal.omg.ma itself researches (the ontology, the citation graph,
+        ...), maintained from the backoffice; the public research page shows the active ones, in their
+        order. Unlike the corpus, served read-only, these rows are site content the api writes itself
+        for the backoffice — the writes below maintain the page's list. Until the api authenticates on
+        its own (the keys and authentication workload), the application is the guard: /backoffice checks
+        its users, the api trusts the requests that reach it.
+      parameters:
+        - name: filter[active]
+          in: query
+          description: "`true` for what the research page shows, `false` for the retired ones. Omitted means both."
+          schema:
+            type: string
+            enum: ["true", "false"]
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: Comma-separated `position`, optionally prefixed by `-` for descending.
+          schema:
+            type: string
+            default: position
+      responses:
+        "200":
+          description: A page of research projects.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ResearchProjectCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [research]
+      operationId: createResearchProject
+      summary: Add a research project
+      description: |
+        Creates a research project; the research page lists it once `active` (the default). A new project
+        takes the last place in the page's order, unless the document says where. For the backoffice.
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  $ref: "#/components/schemas/ResearchProjectCreate"
+      responses:
+        "201":
+          description: The research project, with its place in the page's order.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ResearchProjectDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /research-projects/{id}:
+    get:
+      tags: [research]
+      operationId: getResearchProject
+      summary: Get one research project
+      parameters:
+        - $ref: "#/components/parameters/researchProjectId"
+      responses:
+        "200":
+          description: The research project.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ResearchProjectDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+    patch:
+      tags: [research]
+      operationId: updateResearchProject
+      summary: Change a research project
+      description: |
+        Changes any of the writeable attributes: the wording (`title`, `description`), the `url` to more
+        about it, `active` (whether the research page lists it), `position` (its place in the page's order,
+        as the backoffice's arrows trade them). Whatever the document omits stays as the row has it.
+      parameters:
+        - $ref: "#/components/parameters/researchProjectId"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  $ref: "#/components/schemas/ResearchProjectUpdate"
+      responses:
+        "200":
+          description: The research project as it stands now.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ResearchProjectDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+    delete:
+      tags: [research]
+      operationId: deleteResearchProject
+      summary: Delete a research project
+      description: Deactivating (PATCH `active`) only hides it from the page; deleting erases it for good.
+      parameters:
+        - $ref: "#/components/parameters/researchProjectId"
+      responses:
+        "204":
+          description: Gone; the research page and the backoffice no longer list it.
+        "404":
+          $ref: "#/components/responses/Error"
 components:
   parameters:
     language:
@@ -709,6 +877,14 @@ components:
         type: string
         format: uuid
         examples: [06b4560d-7eca-44e2-b0ab-1871cd2b8b57]
+    researchProjectId:
+      name: id
+      in: path
+      required: true
+      description: The research project's id, as /research-projects lists it.
+      schema:
+        type: string
+        format: uuid
     filterLanguage:
       name: filter[language]
       in: query
@@ -1771,6 +1947,135 @@ components:
           $ref: "#/components/schemas/JsonApi"
         data:
           $ref: "#/components/schemas/Decision"
+    ResearchProjectAttributes:
+      type: object
+      required: [title, description, url, active, position, createdAt, updatedAt]
+      properties:
+        title:
+          type: string
+          description: What the research project is called.
+        description:
+          type: ["string", "null"]
+          description: What it is after, a paragraph; null when the title says it all.
+        url:
+          type: ["string", "null"]
+          format: uri
+          description: A link to more about it (http or https); null when there is none.
+        active:
+          type: boolean
+          description: Whether the research page lists it.
+        position:
+          type: integer
+          minimum: 1
+          description: Its place in the page's order, from 1.
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    ResearchProject:
+      type: object
+      required: [type, id, attributes, links]
+      properties:
+        type:
+          const: research-projects
+        id:
+          type: string
+          format: uuid
+        attributes:
+          $ref: "#/components/schemas/ResearchProjectAttributes"
+        links:
+          type: object
+          required: [self]
+          properties:
+            self:
+              type: string
+              examples: [/research-projects/06b4560d-7eca-44e2-b0ab-1871cd2b8b57]
+    ResearchProjectDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/ResearchProject"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    ResearchProjectCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/ResearchProject"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+              description: Research projects matching the filters, over all pages.
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    ResearchProjectCreate:
+      type: object
+      required: [type, attributes]
+      properties:
+        type:
+          const: research-projects
+        attributes:
+          type: object
+          required: [title]
+          properties:
+            title:
+              type: string
+              description: What the research project is called.
+            description:
+              type: ["string", "null"]
+              description: What it is after, a paragraph.
+            url:
+              type: ["string", "null"]
+              description: A link to more about it.
+            active:
+              type: boolean
+              default: true
+            position:
+              type: integer
+              minimum: 1
+              description: The last place in the page's order, unless given.
+    ResearchProjectUpdate:
+      type: object
+      required: [id, type, attributes]
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          const: research-projects
+        attributes:
+          type: object
+          minProperties: 1
+          description: Whichever it carries; the rest stays as the row has it.
+          properties:
+            title:
+              type: string
+              description: Never null — a research project keeps a title.
+            description:
+              type: ["string", "null"]
+            url:
+              type: ["string", "null"]
+            active:
+              type: boolean
+            position:
+              type: integer
+              minimum: 1
     Error:
       type: object
       required: [status, title, detail]

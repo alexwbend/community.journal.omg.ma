@@ -1,0 +1,31 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// How far each source has got. A source reads its row when it starts and advances it
+// together with what it stores, so a restart resumes instead of starting over.
+model Cursor {
+  source    String   @id
+  position  BigInt
+  updatedAt DateTime @updatedAt
+}
+
+// What the example source produces; rename and reshape for the project.
+// Each enricher owns a group of columns. Its `<enricher>State` column is its work
+// queue: pending → ok, or error (retried until `<enricher>Attempts` reaches the limit).
+model Item {
+  id        BigInt   @id
+  createdAt DateTime @default(now())
+
+  exampleState    String  @default("pending")
+  exampleAttempts Int     @default(0)
+  exampleError    String?
+  exampleValue    String?
+
+  @@index([exampleState])
+}

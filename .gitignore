@@ -1,0 +1,22 @@
+# dependencies
+node_modules
+
+# output
+out
+dist
+
+# logs
+logs
+*.log
+
+# environment: settings live in secrets/ (git-crypt), never in a root .env
+.env
+.env.*
+
+# caches
+.cache
+*.tsbuildinfo
+
+# editors and OS
+.idea
+.DS_Store

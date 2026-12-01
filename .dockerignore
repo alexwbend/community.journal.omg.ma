@@ -1,0 +1,7 @@
+# Only the code and the pipeline's Dagu config/DAGs go into the image.
+# Secrets are never baked in: the container gets them from its env_file.
+node_modules
+.git
+.git-crypt
+secrets
+**/*.md

@@ -1,0 +1,22 @@
+{
+  "name": "pipeline.boilerplates.mathematikoi.agency",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "development": "docker compose --env-file secrets/pipeline.development.env up -d --wait postgres && docker compose --env-file secrets/pipeline.development.env run --rm --no-deps --build pipeline bunx prisma db push && docker compose --env-file secrets/pipeline.development.env up -d && echo \"pipeline → http://$(docker compose --env-file secrets/pipeline.development.env port pipeline 8080) (PIPELINE_USERNAME / PIPELINE_PASSWORD in secrets/pipeline.development.env)\"",
+    "development:stop": "docker compose --env-file secrets/pipeline.development.env down",
+    "source:development": "bun --env-file=secrets/pipeline.development.env sources/example/index.ts",
+    "enrichment:development": "EXAMPLE_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/example.ts"
+  },
+  "prisma": {
+    "schema": "services/database/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.18.0",
+    "prisma": "^6.18.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

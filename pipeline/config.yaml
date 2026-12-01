@@ -1,0 +1,26 @@
+# Dagu configuration for the pipeline container. DAGU_HOME points here, so the server
+# and the dagu CLI inside the container both pick it up without --config.
+# DAGs ship in the image; run history and logs go to /var/lib/dagu (a volume).
+host: 0.0.0.0
+port: 8080
+dags_dir: /app/pipeline/dags
+data_dir: /var/lib/dagu/data
+log_dir: /var/lib/dagu/logs
+tz: Africa/Casablanca
+
+# Login: DAGU_AUTH_BASIC_USERNAME / DAGU_AUTH_BASIC_PASSWORD from the environment.
+auth:
+  mode: basic
+
+# Required for restart_policy (the source DAG). Each DAG gets its own queue by
+# default, so this only switches the queue system on.
+queues:
+  enabled: true
+
+# Steps only see the variables listed here, so the container's other settings (the
+# admin password, for one) never reach project code. Add each new stage's prefix.
+env_passthrough:
+  - DATABASE_URL
+env_passthrough_prefixes:
+  - SOURCE_
+  - EXAMPLE_

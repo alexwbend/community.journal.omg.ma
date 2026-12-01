@@ -21,6 +21,7 @@ import Gazette from "./features/backoffice/gazette";
 import Issue from "./features/backoffice/gazette/issue";
 import Entries from "./features/backoffice/entries";
 import Texts from "./features/backoffice/texts";
+import Akns from "./features/backoffice/akns";
 import Text from "./features/backoffice/texts/Text";
 import Flags from "./features/backoffice/flags";
 import NotFound from "./features/NotFound";
@@ -43,6 +44,7 @@ function Application() {
           <Route path="gazette" element={<Gazette />} />
           <Route path="entries" element={<Entries />} />
           <Route path="texts" element={<Texts />} />
+          <Route path="akns" element={<Akns />} />
           <Route path="texts/:language/:number/:position" element={<Text />} />
           <Route path="flags" element={<Flags />} />
           {/* An issue is identified by its edition and number: some exist in one edition only. */}

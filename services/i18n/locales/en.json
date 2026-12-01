@@ -81,6 +81,16 @@
     "home": "Home"
   },
   "backoffice": {
+    "akns": {
+      "heading": "Akoma Ntoso documents",
+      "validity": "validity",
+      "order": "order",
+      "fidelityAscending": "fidelity first",
+      "fidelityDescending": "weakest fidelity first",
+      "gate": "gate",
+      "convertedBy": "converted by",
+      "total": "{{total}} acts"
+    },
     "title": "Backoffice",
     "guard": {
       "forbidden": "Your account does not have access to the backoffice.",
@@ -92,7 +102,8 @@
       "documents": "Documents",
       "entries": "Entries",
       "texts": "Texts",
-      "flags": "Flags"
+      "flags": "Flags",
+      "akns": "Akoma Ntoso documents"
     },
     "gazette": {
       "title": "Gazette",

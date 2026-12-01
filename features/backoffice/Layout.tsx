@@ -16,6 +16,9 @@ export default function Layout() {
                 <Link to="/backoffice/texts">
                     {t("backoffice.menu.texts")}
                 </Link>
+                <Link to="/backoffice/akns">
+                    {t("backoffice.menu.akns")}
+                </Link>
                 <Link to="/backoffice/flags">
                     {t("backoffice.menu.flags")}
                 </Link>

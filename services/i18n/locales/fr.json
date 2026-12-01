@@ -81,6 +81,16 @@
     "home": "Accueil"
   },
   "backoffice": {
+    "akns": {
+      "heading": "Documents Akoma Ntoso",
+      "validity": "conformité",
+      "order": "ordre",
+      "fidelityAscending": "fidélité d'abord",
+      "fidelityDescending": "fidélité la plus faible d'abord",
+      "gate": "contrôle",
+      "convertedBy": "converti par",
+      "total": "{{total}} documents"
+    },
     "title": "Back-office",
     "guard": {
       "forbidden": "Votre compte n'a pas accès au back-office.",
@@ -92,7 +102,8 @@
       "documents": "Documents",
       "entries": "Entrées",
       "texts": "Textes",
-      "flags": "Signalements"
+      "flags": "Signalements",
+      "akns": "Documents Akoma Ntoso"
     },
     "gazette": {
       "title": "Bulletin officiel",

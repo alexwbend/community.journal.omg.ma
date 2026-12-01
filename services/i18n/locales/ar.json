@@ -81,6 +81,16 @@
     "home": "الرئيسية"
   },
   "backoffice": {
+    "akns": {
+      "heading": "وثائق أكوما نتوسو",
+      "validity": "المطابقة للمخطط",
+      "order": "الترتيب",
+      "fidelityAscending": "الأمانة أولاً",
+      "fidelityDescending": "أضعف الأمانة أولاً",
+      "gate": "الفحص",
+      "convertedBy": "الحوّل",
+      "total": "{{total}} وثيقة"
+    },
     "title": "لوحة الإدارة",
     "guard": {
       "forbidden": "ليس لحسابك حق الولوج إلى لوحة الإدارة.",
@@ -92,7 +102,8 @@
       "documents": "الوثائق",
       "entries": "المداخل",
       "texts": "النصوص",
-      "flags": "الإشارات"
+      "flags": "الإشارات",
+      "akns": "أكوما نتوسو"
     },
     "gazette": {
       "title": "الجريدة الرسمية",

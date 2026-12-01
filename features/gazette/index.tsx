@@ -3,18 +3,16 @@ import { Input, Segmented, Table } from "antd";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
+// An issue as the api serves it (JSON:API resource, see openapi.yaml), reduced to what the table shows.
 interface Issue {
-    sourceId: number;
-    number: string;
-    date: string;
-    url: string;
+    id: string;
+    attributes: { language: string; number: string; date: string };
+    links: { source: string };
 }
 
 interface Page {
-    items: Issue[];
-    total: number;
-    page: number;
-    size: number;
+    data: Issue[];
+    meta: { total: number };
 }
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
@@ -31,9 +29,14 @@ export default function Gazette() {
     const query = useQuery({
         queryKey: ["issues", language, page, size, search],
         queryFn: async (): Promise<Page> => {
-            const url = new URL("/issue", "http://localhost:3001");
-            url.search = new URLSearchParams({ language, page: String(page), size: String(size), search }).toString();
-            const response = await fetch(url);
+            const url = new URL("/issues", "http://localhost:3001");
+            url.search = new URLSearchParams({
+                "filter[language]": language,
+                ...(search ? { "filter[number]": search } : {}),
+                "page[number]": String(page),
+                "page[size]": String(size),
+            }).toString();
+            const response = await fetch(url, { headers: { Accept: "application/vnd.api+json" } });
             if (!response.ok) throw new Error(`Failed to load issues: ${response.status}`);
             return response.json();
         },
@@ -74,14 +77,14 @@ export default function Gazette() {
                 />
             </div>
             <Table<Issue>
-                rowKey="number"
+                rowKey="id"
                 loading={query.isFetching}
-                dataSource={query.data?.items}
+                dataSource={query.data?.data}
                 locale={query.isError ? { emptyText: (query.error as Error).message } : undefined}
                 pagination={{
                     current: page,
                     pageSize: size,
-                    total: query.data?.total,
+                    total: query.data?.meta.total,
                     showSizeChanger: true,
                     showTotal: (total) => `${total} issues`,
                     onChange: (nextPage, nextSize) =>
@@ -90,21 +93,22 @@ export default function Gazette() {
                 columns={[
                     {
                         title: "number",
-                        dataIndex: "number",
                         width: 140,
-                        render: (value: string) => <Link to={`/gazette/${language}/${encodeURIComponent(value)}`}>{value}</Link>,
+                        render: (_, issue) => (
+                            <Link to={`/gazette/${language}/${encodeURIComponent(issue.attributes.number)}`}>
+                                {issue.attributes.number}
+                            </Link>
+                        ),
                     },
                     {
                         title: "date",
-                        dataIndex: "date",
-                        render: (value: string) => dateFormat.format(new Date(value)),
+                        render: (_, issue) => dateFormat.format(new Date(issue.attributes.date)),
                     },
                     {
                         title: "pdf",
-                        dataIndex: "url",
                         width: 100,
-                        render: (value: string) => (
-                            <a href={value} target="_blank" rel="noopener noreferrer">
+                        render: (_, issue) => (
+                            <a href={issue.links.source} target="_blank" rel="noopener noreferrer">
                                 open
                             </a>
                         ),

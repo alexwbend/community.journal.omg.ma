@@ -1,0 +1,367 @@
+openapi: 3.1.0
+info:
+  title: journal.omg.ma api
+  version: 1.0.0
+  description: |
+    The Bulletin officiel issues acquired by core from sgg.gov.ma, as JSON:API 1.1 (https://jsonapi.org/format/).
+    Responses are `application/vnd.api+json` documents, except the three Akoma Ntoso routes.
+servers:
+  - url: http://localhost:3001
+tags:
+  - name: issues
+paths:
+  /issues:
+    get:
+      tags: [issues]
+      operationId: listIssues
+      summary: List issues
+      parameters:
+        - $ref: "#/components/parameters/filterLanguage"
+        - $ref: "#/components/parameters/filterNumber"
+        - $ref: "#/components/parameters/filterStatus"
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - $ref: "#/components/parameters/sort"
+      responses:
+        "200":
+          description: A page of issues.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/IssueCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /issues/{language}/{number}:
+    get:
+      tags: [issues]
+      operationId: getIssue
+      summary: Get one issue
+      description: Adds `meta.archived`, whether the PDF is stored in R2 yet (not asked on lists).
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+      responses:
+        "200":
+          description: The issue.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/IssueDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /issues/{language}/{number}/akn:
+    get:
+      tags: [issues]
+      operationId: getIssueAkn
+      summary: Akoma Ntoso transform report with the document and its HTML rendering
+      description: Not a JSON:API document. Arabic edition only.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+      responses:
+        "200":
+          description: The transform result.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [report, xml, html]
+                properties:
+                  report:
+                    type: object
+                    additionalProperties: true
+                  xml:
+                    type: string
+                    description: The issue in Akoma Ntoso.
+                  html:
+                    type: string
+                    description: Its HTML rendering for la-akoma-ntoso.
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "422":
+          $ref: "#/components/responses/Error"
+  /issues/{language}/{number}/akn.xml:
+    get:
+      tags: [issues]
+      operationId: getIssueAknXml
+      summary: The issue as an Akoma Ntoso document
+      description: Arabic edition only.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+      responses:
+        "200":
+          description: The Akoma Ntoso document.
+          content:
+            application/akn+xml:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /issues/{language}/{number}/akn.html:
+    get:
+      tags: [issues]
+      operationId: getIssueAknHtml
+      summary: The issue as HTML rendered from Akoma Ntoso
+      description: Arabic edition only.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+      responses:
+        "200":
+          description: The HTML rendering.
+          content:
+            text/html:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /openapi.yaml:
+    get:
+      operationId: getOpenApi
+      summary: This document
+      responses:
+        "200":
+          description: The OpenAPI description of the api.
+          content:
+            application/yaml:
+              schema:
+                type: string
+components:
+  parameters:
+    language:
+      name: language
+      in: path
+      required: true
+      description: The edition, Arabic general edition or French official translation.
+      schema:
+        $ref: "#/components/schemas/Language"
+    number:
+      name: number
+      in: path
+      required: true
+      description: The issue number as sgg.gov.ma lists it, e.g. `7559` or `7554-bis`.
+      schema:
+        type: string
+        examples: ["7559", "7554-bis"]
+    filterLanguage:
+      name: filter[language]
+      in: query
+      description: Edition or comma-separated editions. Omitted means both.
+      schema:
+        type: string
+        examples: [ar, "ar,fr"]
+    filterNumber:
+      name: filter[number]
+      in: query
+      description: Substring of the issue number.
+      schema:
+        type: string
+    filterStatus:
+      name: filter[status]
+      in: query
+      description: |
+        One or more (comma-separated) of `listed`, `changed`, `unlisted`. Omitted means any.
+      schema:
+        type: string
+        examples: [changed, "changed,unlisted"]
+    pageNumber:
+      name: page[number]
+      in: query
+      description: 1-based page number.
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    pageSize:
+      name: page[size]
+      in: query
+      description: Resources per page.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    sort:
+      name: sort
+      in: query
+      description: Comma-separated `date`, `number`, each optionally prefixed by `-` for descending.
+      schema:
+        type: string
+        default: "-date,-number"
+        examples: ["date", "-date,-number"]
+  responses:
+    Error:
+      description: Error document.
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: "#/components/schemas/ErrorDocument"
+  schemas:
+    Language:
+      type: string
+      enum: [ar, fr]
+    Status:
+      type: string
+      enum: [listed, changed, unlisted]
+      description: |
+        `changed` when sgg.gov.ma changed the issue's listing entry (`change` is set); otherwise `unlisted` when
+        the issue was not seen by the latest listing of its edition; otherwise `listed`.
+    JsonApi:
+      type: object
+      required: [version]
+      properties:
+        version:
+          const: "1.1"
+    IssueAttributes:
+      type: object
+      required: [language, number, date, sourceId, seenAt, status, change, changedAt, createdAt, updatedAt]
+      properties:
+        language:
+          $ref: "#/components/schemas/Language"
+        number:
+          type: string
+        date:
+          type: string
+          format: date-time
+        sourceId:
+          type: integer
+          description: Identifier of the issue on sgg.gov.ma.
+        seenAt:
+          type: string
+          format: date-time
+          description: When the issue was last in the sgg.gov.ma listing.
+        status:
+          $ref: "#/components/schemas/Status"
+        change:
+          description: What changed in the listing entry, when it did.
+          type: ["object", "array", "string", "number", "boolean", "null"]
+        changedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    IssueLinks:
+      type: object
+      required: [self, source, archive]
+      properties:
+        self:
+          type: string
+          examples: [/issues/ar/7559]
+        source:
+          type: string
+          format: uri
+          description: The PDF on sgg.gov.ma.
+        archive:
+          type: string
+          format: uri
+          description: The PDF in the R2 bucket (present once archived, see `meta.archived`).
+    Issue:
+      type: object
+      required: [type, id, attributes, links]
+      properties:
+        type:
+          const: issues
+        id:
+          type: string
+          description: "`<language>/<number>`."
+          examples: [ar/7559]
+        attributes:
+          $ref: "#/components/schemas/IssueAttributes"
+        links:
+          $ref: "#/components/schemas/IssueLinks"
+        meta:
+          type: object
+          description: Only on the single resource.
+          required: [archived]
+          properties:
+            archived:
+              type: boolean
+    IssueDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Issue"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    IssueCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Issue"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+              description: Issues matching the filters, over all pages.
+        links:
+          type: object
+          required: [self, first, prev, next, last]
+          properties:
+            self:
+              type: string
+            first:
+              type: string
+            prev:
+              type: ["string", "null"]
+            next:
+              type: ["string", "null"]
+            last:
+              type: string
+    Error:
+      type: object
+      required: [status, title, detail]
+      properties:
+        status:
+          type: string
+          examples: ["404"]
+        title:
+          type: string
+        detail:
+          type: string
+        source:
+          type: object
+          properties:
+            parameter:
+              type: string
+    ErrorDocument:
+      type: object
+      required: [jsonapi, errors]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/Error"

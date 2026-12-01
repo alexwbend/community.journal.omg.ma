@@ -24,7 +24,7 @@ FROM node:24-alpine AS api
 RUN apk add --no-cache qpdf libxslt
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
-COPY package.json tsconfig.json instrumentation.ts index.ts ./
+COPY package.json tsconfig.json instrumentation.ts index.ts openapi.yaml ./
 COPY resources ./resources
 COPY services ./services
 COPY core/sources/sgg.gov.ma/editions.ts ./core/sources/sgg.gov.ma/editions.ts

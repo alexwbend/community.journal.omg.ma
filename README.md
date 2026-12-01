@@ -26,6 +26,8 @@ by sgg.gov.ma have no PDF there (404, or a corrupt file) and are missing from th
 pass retries them. An issue whose listing entry changes on sgg.gov.ma is flagged (`change`, `changedAt`), not
 overwritten.
 
+The api serves the issues as JSON:API 1.1 under `/issues` (`/issues/<language>/<number>`, plus `/akn`, `/akn.xml`, `/akn.html` for Akoma Ntoso); the OpenAPI description is `openapi.yaml`, served at `GET /openapi.yaml`.
+
 Run the listing or the archive pass by hand, for one edition or both:
 
 ```bash

@@ -22,8 +22,8 @@ function contents(html: string): TOCItem[] {
 }
 
 // The issue as a document: its texts listed beside it, rendered from Akoma Ntoso with <la-akoma-ntoso>.
-export default function Read(properties: { number: string }) {
-    const query = useAkn(properties.number);
+export default function Read(properties: { language: string; number: string }) {
+    const query = useAkn(properties.language, properties.number);
     const [filter, setFilter] = useState("");
     const items = useMemo(() => (query.data ? contents(query.data.html) : []), [query.data]);
     const expression = useMemo(

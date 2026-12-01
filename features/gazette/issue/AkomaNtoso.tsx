@@ -3,8 +3,8 @@ import Center from "../../../components/Center";
 import { aknUrl, useAkn } from "./akn";
 
 // The issue in Akoma Ntoso (services/akomantoso), transformed by the API when first shown.
-export default function AkomaNtoso(properties: { number: string }) {
-    const query = useAkn(properties.number);
+export default function AkomaNtoso(properties: { language: string; number: string }) {
+    const query = useAkn(properties.language, properties.number);
 
     if (query.isPending) {
         return (
@@ -46,7 +46,7 @@ export default function AkomaNtoso(properties: { number: string }) {
                     <Button onClick={() => query.refetch()} loading={query.isFetching}>
                         transform again
                     </Button>
-                    <Button type="primary" href={aknUrl(properties.number, ".xml")} target="_blank" rel="noopener noreferrer">
+                    <Button type="primary" href={aknUrl(properties.language, properties.number, ".xml")} target="_blank" rel="noopener noreferrer">
                         xml
                     </Button>
                 </Space>

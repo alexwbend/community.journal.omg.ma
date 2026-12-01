@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:bo="https://digits.solutions/ns/bo">
+<act name="dahir">
+<meta>
+<identification source="#digits">
+<FRBRWork>
+<FRBRthis value="/akn/ma/act/dahir/2014-08-22/1-14-146/!main"/>
+<FRBRuri value="/akn/ma/act/dahir/2014-08-22/1-14-146"/>
+<FRBRdate date="2014-08-22" name="Generation"/>
+<FRBRauthor href="#roi" as="#author"/>
+<FRBRcountry value="ma"/>
+</FRBRWork>
+<FRBRExpression>
+<FRBRthis value="/akn/ma/act/dahir/2014-08-22/1-14-146/ara@2014-09-15/!main"/>
+<FRBRuri value="/akn/ma/act/dahir/2014-08-22/1-14-146/ara@2014-09-15"/>
+<FRBRdate date="2014-09-15" name="Publication"/>
+<FRBRauthor href="#roi" as="#author"/>
+<FRBRlanguage language="ara"/>
+</FRBRExpression>
+<FRBRManifestation>
+<FRBRthis value="/akn/ma/act/dahir/2014-08-22/1-14-146/ara@2014-09-15.akn/!main.xml"/>
+<FRBRuri value="/akn/ma/act/dahir/2014-08-22/1-14-146/ara@2014-09-15.akn"/>
+<FRBRdate date="2026-11-21" name="Transform"/>
+<FRBRauthor href="#digits" as="#author"/>
+</FRBRManifestation>
+</identification>
+<publication date="2014-09-15" name="الجريدة الرسمية" showAs="الجريدة الرسمية" number="6291"/>
+<references source="#digits"><TLCOrganization eId="digits" href="/ontology/organization/digits.solutions" showAs="digits.solutions"/>
+<TLCPerson eId="roi" href="/ontology/organization/ma/roi" showAs="محمد بن الحسن بن محمد بن يوسف"/>
+<TLCOrganization eId="parlement" href="/ontology/organization/ma/parlement" showAs="مجلس النواب ومجلس المستشارين"/>
+<TLCPerson eId="chef" href="/ontology/person/ma/abdelilah-benkirane" showAs="عبد الإله ابن كيران"/>
+</references>
+<proprietary source="#digits"><bo:page>6882</bo:page></proprietary>
+</meta>
+<preface><longTitle><p><docType>ظهير شريف</docType> <docNumber>رقم 1.14.146</docNumber> <docDate date="2014-08-22">25 من شوال 1435 (22 أغسطس 2014)</docDate> <docTitle>بتنفيذ القانون رقم 81.14 الرامي إلى تغيير وتتميم عنوان الكتاب الخامس والمادة 546 من القانون رقم 15.95 المتعلق بمدونة التجارة الصادر بتنفيذه الظهير الشريف رقم 1.96.83 بتاريخ 15 من ربيع الأول 1417 (فاتح أغسطس 1996)</docTitle></p></longTitle></preface>
+<preamble>
+<p>الحمد لله وحده،</p>
+<p>الطابع الشريف - بداخله :</p>
+<p>(محمد بن الحسن بن محمد بن يوسف الله وليه)</p>
+<p>يعلم من ظهيرنا الشريف هذا، أسماه الله وأعز أمره أننا :</p>
+<citations>
+<citation eId="cit_1"><p>بناء على الدستور ولا سيما الفصلين 42 و50 منه،</p></citation>
+</citations>
+<formula eId="formula_1" name="enactingFormula"><p>أصدرنا أمرنا الشريف بما يلي :</p></formula>
+</preamble>
+<body>
+<article eId="art_1"><content>
+<p>ينفذ وينشر بالجريدة الرسمية، عقب ظهيرنا الشريف هذا، <ref href="/akn/ma/act/loi/81-14">القانون رقم 81.14</ref> الرامي إلى تغيير وتتميم عنوان الكتاب الخامس والمادة 546 من <ref href="/akn/ma/act/loi/15-95">القانون رقم 15.95</ref> المتعلق بمدونة التجارة الصادر بتنفيذه <ref href="/akn/ma/act/dahir/1-96-83">الظهير الشريف رقم 1.96.83</ref> بتاريخ 15 من ربيع الأول 1417 (فاتح أغسطس 1996)، كما وافق عليه مجلس النواب ومجلس المستشارين.</p>
+</content></article>
+</body>
+<conclusions>
+<p>وحرر بالحسيمة في 25 من شوال 1435 (22 أغسطس 2014).</p>
+<p>وقعه بالعطف :</p>
+<p>رئيس الحكومة،</p>
+<p>الإمضاء : <signature><person refersTo="#chef" as="#author">عبد الإله ابن كيران.</person></signature></p>
+</conclusions>
+<attachments>
+<attachment eId="att_1">
+<act name="loi">
+<meta>
+<identification source="#digits">
+<FRBRWork>
+<FRBRthis value="/akn/ma/act/loi/2014-08-22/81-14/!main"/>
+<FRBRuri value="/akn/ma/act/loi/2014-08-22/81-14"/>
+<FRBRdate date="2014-08-22" name="Generation"/>
+<FRBRauthor href="#parlement" as="#author"/>
+<FRBRcountry value="ma"/>
+</FRBRWork>
+<FRBRExpression>
+<FRBRthis value="/akn/ma/act/loi/2014-08-22/81-14/ara@2014-09-15/!main"/>
+<FRBRuri value="/akn/ma/act/loi/2014-08-22/81-14/ara@2014-09-15"/>
+<FRBRdate date="2014-09-15" name="Publication"/>
+<FRBRauthor href="#parlement" as="#author"/>
+<FRBRlanguage language="ara"/>
+</FRBRExpression>
+<FRBRManifestation>
+<FRBRthis value="/akn/ma/act/loi/2014-08-22/81-14/ara@2014-09-15.akn/!main.xml"/>
+<FRBRuri value="/akn/ma/act/loi/2014-08-22/81-14/ara@2014-09-15.akn"/>
+<FRBRdate date="2026-11-21" name="Transform"/>
+<FRBRauthor href="#digits" as="#author"/>
+</FRBRManifestation>
+</identification>
+</meta>
+<preface><longTitle><p><docType>قانون</docType> <docNumber>رقم 81.14</docNumber> <docTitle>يرمي إلى تغيير وتتميم عنوان الكتاب الخامس والمادة 546 من القانون رقم 15.95 المتعلق بمدونة التجارة الصادر بتنفيذه الظهير الشريف رقم 1.96.83 بتاريخ 15 من ربيع الأول 1417 (فاتح أغسطس 1996)</docTitle></p></longTitle></preface>
+<preamble>
+<p>قانون رقم 81.14</p>
+<p>يرمي إلى تغيير وتتميم عنوان الكتاب الخامس والمادة 546 من <ref href="/akn/ma/act/loi/15-95">القانون رقم 15.95</ref> المتعلق بمدونة التجارة الصادر بتنفيذه <ref href="/akn/ma/act/dahir/1-96-83">الظهير الشريف رقم 1.96.83</ref> بتاريخ 15 من ربيع الأول 1417 (فاتح أغسطس 1996)</p>
+</preamble>
+<body>
+<article eId="att_1__art_1"><content>
+<p><mod eId="att_1__art_1__mod_1"><quotedStructure eId="att_1__art_1__mod_1__qstr_1">
+<book eId="att_1__art_1__mod_1__qstr_1__book_5"><num>«الكتاب الخامس</num><heading>«إجراءات الوقاية والمعالجة من صعوبات المقاولة</heading>
+<article eId="att_1__art_1__mod_1__qstr_1__art_545"><num>«المادة 545.</num><content><p>- ........................................</p></content></article>
+<title eId="att_1__art_1__mod_1__qstr_1__title_1"><num>«القسم الأول</num><heading>«مساطر الوقاية من الصعوبات</heading>
+<chapter eId="att_1__art_1__mod_1__qstr_1__title_1__chp_1"><num>«الباب الأول</num><heading>«الوقاية الداخلية</heading>
+<article eId="att_1__art_1__mod_1__qstr_1__art_546"><num>«المادة 546.</num>
+<paragraph eId="att_1__art_1__mod_1__qstr_1__art_546__para_1"><content><p>- إذا لم يعمل رئيس المقاولة تلقائيا على تصحيح «الإخلال الذي من شأنه أن يؤثر سلبا على استغلالها، يبلغ إليه «مراقب الحسابات، إن وجد أو أي شريك في الشركة، الوقائع التي «من شأنها الإخلال باستمرارية استغلالها، داخل ثمانية أيام من «اكتشافه لها برسالة مضمونة مع الإشعار بالتوصل تتضمن الدعوة «إلى تصحيح ذلك الإخلال.</p></content></paragraph>
+<paragraph eId="att_1__art_1__mod_1__qstr_1__art_546__para_2"><content><p>«إذا لم يستجب رئيس المقاولة لذلك خلال خمسة عشر يوما من «التوصل أو لم يصل شخصيا أو بعد تداول مجلس الإدارة أو مجلس «المراقبة، حسب الأحوال، إلى نتيجة مفيدة، وجب عليه العمل على تداول «الجمعية العامة المقبلة في شأن ذلك بعد سماعها لتقرير المراقب.»</p></content></paragraph>
+</article>
+</chapter>
+</title>
+</book>
+</quotedStructure></mod></p>
+</content></article>
+</body>
+</act>
+</attachment>
+</attachments>
+</act>
+</akomaNtoso>

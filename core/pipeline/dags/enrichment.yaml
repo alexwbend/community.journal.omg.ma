@@ -52,6 +52,14 @@ steps:
     signal_on_stop: SIGTERM
     depends: [location]
 
+  - id: akn
+    description: Parsed bodies → AknDocument (each text an Akoma Ntoso act, gated on the schema and fidelity; Sonnet, then Opus with the check's findings; ANTHROPIC_API_KEY, budget-capped)
+    command: bun run enrichers/akn.ts
+    env:
+      - AKN_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [texts]
+
   - id: review
     description: The backoffice's flag decisions (dismiss / reopen) waiting in FlagDecision → applied to their flag
     command: bun run enrichers/review.ts

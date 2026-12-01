@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:bo="https://digits.solutions/ns/bo">
+<act name="decret">
+<meta>
+<identification source="#digits">
+<FRBRWork>
+<FRBRthis value="/akn/ma/act/decret/2022-04-01/2-22-208/!main" />
+<FRBRuri value="/akn/ma/act/decret/2022-04-01/2-22-208" />
+<FRBRdate date="2022-04-01" name="Generation" />
+<FRBRauthor href="#pm" as="#author" />
+<FRBRcountry value="ma" />
+</FRBRWork>
+<FRBRExpression>
+<FRBRthis value="/akn/ma/act/decret/2022-04-01/2-22-208/ara@2022-04-14/!main" />
+<FRBRuri value="/akn/ma/act/decret/2022-04-01/2-22-208/ara@2022-04-14" />
+<FRBRdate date="2022-04-14" name="Publication" />
+<FRBRauthor href="#pm" as="#author" />
+<FRBRlanguage language="ara" />
+</FRBRExpression>
+<FRBRManifestation>
+<FRBRthis value="/akn/ma/act/decret/2022-04-01/2-22-208/ara@2022-04-14.akn/!main.xml" />
+<FRBRuri value="/akn/ma/act/decret/2022-04-01/2-22-208/ara@2022-04-14.akn" />
+<FRBRdate date="2026-11-20" name="Transform" />
+<FRBRauthor href="#digits" as="#author" />
+</FRBRManifestation>
+</identification>
+<publication date="2022-04-14" name="الجريدة الرسمية" showAs="الجريدة الرسمية" number="7082" />
+<references source="#digits"><TLCOrganization eId="digits" href="/ontology/organization/digits.solutions" showAs="digits.solutions" />
+<TLCPerson eId="pm" href="/ontology/organization/ma/chef-gouvernement" showAs="رئيس الحكومة" />
+<TLCPerson eId="health" href="/ontology/organization/ma/ministre-sante-protection-sociale" showAs="وزير الصحة والحماية الاجتماعية" />
+<TLCPerson eId="inclusion" href="/ontology/organization/ma/ministre-insertion-economique-petite-entreprise-emploi-competences" showAs="وزير الإدماج الاقتصادي والمقاولة الصغرى والتشغيل والكفاءات" />
+<TLCPerson eId="budget" href="/ontology/organization/ma/ministre-delegue-budget" showAs="الوزير المنتدب لدى وزيرة الاقتصاد والمالية المكلف بالميزانية" />
+</references>
+<proprietary source="#digits"><bo:page>2498</bo:page></proprietary>
+</meta>
+<preface><longTitle><p><docType>مرسوم</docType> <docNumber>رقم 2.22.208</docNumber> <docDate date="2022-04-01">فاتح أبريل 2022</docDate> <docTitle>بتغيير وتتميم المرسوم رقم 2.21.928 بتاريخ 23 من ربيع الآخر 1443 (29 نوفمبر 2021) بتطبيق القانون رقم 98.15 المتعلق بنظام التأمين الإجباري الأساسي عن المرض والقانون رقم 99.15 بإحداث نظام للمعاشات، الخاصين بفئات المهنيين والعمال المستقلين والأشخاص غير الأجراء الذين يزاولون نشاطا خاصا، وكذا المادة 73 III من المدونة العامة للضرائب، فيما يتعلق بالمقاولين الذاتيين</docTitle></p></longTitle></preface>
+<preamble>
+<p>رئيس الحكومة،</p>
+<citations>
+<citation eId="cit_1"><p>بعد الاطلاع على <ref href="/akn/ma/act/decret/2-21-928">المرسوم رقم 2.21.928</ref> الصادر في 23 من ربيع الآخر 1443 (29 نوفمبر 2021) بتطبيق <ref href="/akn/ma/act/loi/98-15">القانون رقم 98.15</ref> المتعلق بنظام التأمين الإجباري الأساضي عن المرض و<ref href="/akn/ma/act/loi/99-15">القانون رقم 99.15</ref> بإحداث نظام للمعاشات، الخاصين بفئات المهنيين والعمال المستقلين والأشخاص غير الأجراء الذين يزاولون نشاطا خاصا، وكذا المادة 73 III من المدونة العامة للضرائب، فيما يتعلق بالمقاولين الذاتيين ؛</p></citation>
+<citation eId="cit_2"><p>وبعد المداولة في مجلس الحكومة المنعقد بتاريخ 14 من شعبان 1443 (17 مارس 2022)،</p></citation>
+</citations>
+<formula eId="formula_1" name="enactingFormula"><p>رسم ما يلي :</p></formula>
+</preamble>
+<body>
+<article eId="art_1"><num>المادة الأولى</num><content>
+<p>تغير وتتمم، على النحو التالي، مقتضيات المادة الثانية من المرسوم المشار إليه أعلاه رقم <ref href="/akn/ma/act/decret/2-21-928">2.21.928</ref> الصادر في 23 من ربيع الآخر 1443 (29 نوفمبر 2021) :</p>
+<p>«المادة الثانية. - تطبيقا لأحكام المادة 8 من <ref href="/akn/ma/act/loi/98-15">القانون رقم 98.15</ref> «السالف الذكر، يسري أثر التسجيل ابتداء من فاتح الشهر الموالي «للشهر الذي ينبغي أن يدلي فيه المقاول الذاتي بأول تصريح برقم «أعماله وفق النصوص التشريعية الجاري بها العمل.</p>
+<p>«غير أن أثر التسجيل، بالنسبة للمقاولين الذاتيين المسجلين في «السجل الوطني للمقاول الذاتي إلى غاية 31 ديسمبر 2021، يسري «ابتداء من فاتح فبراير 2022.»</p>
+</content></article>
+<article eId="art_2"><num>المادة الثانية</num><content>
+<p>يسند تنفيذ هذا المرسوم، الذي ينشر بالجريدة الرسمية، إلى وزير الصحة والحماية الاجتماعية ووزير الإدماج الاقتصادي والمقاولة الصغرى والتشغيل والكفاءات والوزير المنتدب لدى وزيرة الاقتصاد والمالية المكلف بالميزانية، كل واحد منهم فيما يخصه.</p>
+</content></article>
+</body>
+<conclusions>
+<p>وحرر بالرباط في 29 من شعبان 1443 (فاتح أبريل 2022).</p>
+<p>الإمضاء : <signature><person refersTo="#pm" as="#author">عزيز أخنوش.</person></signature></p>
+<p>وقعه بالعطف :</p>
+<p>وزير الصحة والحماية الاجتماعية،</p>
+<p>الإمضاء : <signature><person refersTo="#health" as="#author">خالد ايت طالب.</person></signature></p>
+<p>وزير الإدماج الاقتصادي والمقاولة الصغرى والتشغيل والكفاءات،</p>
+<p>الإمضاء : <signature><person refersTo="#inclusion" as="#author">يونس السكوري وبحسو.</person></signature></p>
+<p>الوزير المنتدب لدى وزيرة الاقتصاد والمالية المكلف بالميزانية،</p>
+<p>الإمضاء : <signature><person refersTo="#budget" as="#author">فوزي لقجع.</person></signature></p>
+</conclusions>
+</act>
+</akomaNtoso>

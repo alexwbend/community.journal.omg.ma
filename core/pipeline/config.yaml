@@ -28,6 +28,7 @@ env_passthrough_prefixes:
   - READING_
   - INDEX_
   - TEXTS_
+  - AKN_
   - LOCATION_
   - REVIEW_
   - PAGES_

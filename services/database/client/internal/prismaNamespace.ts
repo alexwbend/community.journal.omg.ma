@@ -401,6 +401,7 @@ export const ModelName = {
   Issue: 'Issue',
   Page: 'Page',
   Entry: 'Entry',
+  Text: 'Text',
   Document: 'Document',
   Historical: 'Historical',
   ModelCall: 'ModelCall',
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "page" | "entry" | "document" | "historical" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "document" | "historical" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -719,6 +720,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.EntryCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.EntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    Text: {
+      payload: Prisma.$TextPayload<ExtArgs>
+      fields: Prisma.TextFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TextFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TextFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>
+        }
+        findFirst: {
+          args: Prisma.TextFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TextFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>
+        }
+        findMany: {
+          args: Prisma.TextFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>[]
+        }
+        create: {
+          args: Prisma.TextCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>
+        }
+        createMany: {
+          args: Prisma.TextCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TextCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>[]
+        }
+        delete: {
+          args: Prisma.TextDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>
+        }
+        update: {
+          args: Prisma.TextUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>
+        }
+        deleteMany: {
+          args: Prisma.TextDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TextUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TextUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>[]
+        }
+        upsert: {
+          args: Prisma.TextUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextPayload>
+        }
+        aggregate: {
+          args: Prisma.TextAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateText>
+        }
+        groupBy: {
+          args: Prisma.TextGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TextGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TextCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TextCountAggregateOutputType> | number
         }
       }
     }
@@ -1291,6 +1366,34 @@ export const EntryScalarFieldEnum = {
 export type EntryScalarFieldEnum = (typeof EntryScalarFieldEnum)[keyof typeof EntryScalarFieldEnum]
 
 
+export const TextScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  pdfStart: 'pdfStart',
+  pdfEnd: 'pdfEnd',
+  located: 'located',
+  lines: 'lines',
+  chars: 'chars',
+  lineCount: 'lineCount',
+  articles: 'articles',
+  imagePages: 'imagePages',
+  opening: 'opening',
+  closing: 'closing',
+  checks: 'checks',
+  state: 'state',
+  attempts: 'attempts',
+  error: 'error',
+  source: 'source',
+  vision: 'vision',
+  seededAt: 'seededAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TextScalarFieldEnum = (typeof TextScalarFieldEnum)[keyof typeof TextScalarFieldEnum]
+
+
 export const DocumentScalarFieldEnum = {
   identifier: 'identifier',
   url: 'url'
@@ -1685,6 +1788,7 @@ export type GlobalOmitConfig = {
   issue?: Prisma.IssueOmit
   page?: Prisma.PageOmit
   entry?: Prisma.EntryOmit
+  text?: Prisma.TextOmit
   document?: Prisma.DocumentOmit
   historical?: Prisma.HistoricalOmit
   modelCall?: Prisma.ModelCallOmit

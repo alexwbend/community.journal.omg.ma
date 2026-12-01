@@ -333,6 +333,7 @@ export type EntryWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Entry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Entry"> | Date | string
   Issue?: Prisma.XOR<Prisma.IssueScalarRelationFilter, Prisma.IssueWhereInput>
+  Text?: Prisma.XOR<Prisma.TextNullableScalarRelationFilter, Prisma.TextWhereInput> | null
 }
 
 export type EntryOrderByWithRelationInput = {
@@ -356,6 +357,7 @@ export type EntryOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   Issue?: Prisma.IssueOrderByWithRelationInput
+  Text?: Prisma.TextOrderByWithRelationInput
 }
 
 export type EntryWhereUniqueInput = Prisma.AtLeast<{
@@ -383,6 +385,7 @@ export type EntryWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Entry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Entry"> | Date | string
   Issue?: Prisma.XOR<Prisma.IssueScalarRelationFilter, Prisma.IssueWhereInput>
+  Text?: Prisma.XOR<Prisma.TextNullableScalarRelationFilter, Prisma.TextWhereInput> | null
 }, "language_number_position">
 
 export type EntryOrderByWithAggregationInput = {
@@ -456,6 +459,7 @@ export type EntryCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Issue: Prisma.IssueCreateNestedOneWithoutEntriesInput
+  Text?: Prisma.TextCreateNestedOneWithoutEntryInput
 }
 
 export type EntryUncheckedCreateInput = {
@@ -478,6 +482,7 @@ export type EntryUncheckedCreateInput = {
   flags?: Prisma.EntryCreateflagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
+  Text?: Prisma.TextUncheckedCreateNestedOneWithoutEntryInput
 }
 
 export type EntryUpdateInput = {
@@ -499,6 +504,7 @@ export type EntryUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Issue?: Prisma.IssueUpdateOneRequiredWithoutEntriesNestedInput
+  Text?: Prisma.TextUpdateOneWithoutEntryNestedInput
 }
 
 export type EntryUncheckedUpdateInput = {
@@ -521,6 +527,7 @@ export type EntryUncheckedUpdateInput = {
   flags?: Prisma.EntryUpdateflagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Text?: Prisma.TextUncheckedUpdateOneWithoutEntryNestedInput
 }
 
 export type EntryCreateManyInput = {
@@ -687,6 +694,11 @@ export type EntrySumOrderByAggregateInput = {
   printedEnd?: Prisma.SortOrder
 }
 
+export type EntryScalarRelationFilter = {
+  is?: Prisma.EntryWhereInput
+  isNot?: Prisma.EntryWhereInput
+}
+
 export type EntryCreateNestedManyWithoutIssueInput = {
   create?: Prisma.XOR<Prisma.EntryCreateWithoutIssueInput, Prisma.EntryUncheckedCreateWithoutIssueInput> | Prisma.EntryCreateWithoutIssueInput[] | Prisma.EntryUncheckedCreateWithoutIssueInput[]
   connectOrCreate?: Prisma.EntryCreateOrConnectWithoutIssueInput | Prisma.EntryCreateOrConnectWithoutIssueInput[]
@@ -738,6 +750,20 @@ export type EntryUpdateflagsInput = {
   push?: string | string[]
 }
 
+export type EntryCreateNestedOneWithoutTextInput = {
+  create?: Prisma.XOR<Prisma.EntryCreateWithoutTextInput, Prisma.EntryUncheckedCreateWithoutTextInput>
+  connectOrCreate?: Prisma.EntryCreateOrConnectWithoutTextInput
+  connect?: Prisma.EntryWhereUniqueInput
+}
+
+export type EntryUpdateOneRequiredWithoutTextNestedInput = {
+  create?: Prisma.XOR<Prisma.EntryCreateWithoutTextInput, Prisma.EntryUncheckedCreateWithoutTextInput>
+  connectOrCreate?: Prisma.EntryCreateOrConnectWithoutTextInput
+  upsert?: Prisma.EntryUpsertWithoutTextInput
+  connect?: Prisma.EntryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EntryUpdateToOneWithWhereWithoutTextInput, Prisma.EntryUpdateWithoutTextInput>, Prisma.EntryUncheckedUpdateWithoutTextInput>
+}
+
 export type EntryCreateWithoutIssueInput = {
   position: number
   section?: string | null
@@ -756,6 +782,7 @@ export type EntryCreateWithoutIssueInput = {
   flags?: Prisma.EntryCreateflagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
+  Text?: Prisma.TextCreateNestedOneWithoutEntryInput
 }
 
 export type EntryUncheckedCreateWithoutIssueInput = {
@@ -776,6 +803,7 @@ export type EntryUncheckedCreateWithoutIssueInput = {
   flags?: Prisma.EntryCreateflagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
+  Text?: Prisma.TextUncheckedCreateNestedOneWithoutEntryInput
 }
 
 export type EntryCreateOrConnectWithoutIssueInput = {
@@ -829,6 +857,108 @@ export type EntryScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Entry"> | Date | string
 }
 
+export type EntryCreateWithoutTextInput = {
+  position: number
+  section?: string | null
+  type: string
+  issuer?: string | null
+  textNumber?: string | null
+  date?: Date | string | null
+  hijriDate?: string | null
+  title?: string | null
+  printedStart: number
+  printedEnd?: number | null
+  pageNote?: string | null
+  raw?: string | null
+  source: string
+  seededAt?: Date | string | null
+  flags?: Prisma.EntryCreateflagsInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Issue: Prisma.IssueCreateNestedOneWithoutEntriesInput
+}
+
+export type EntryUncheckedCreateWithoutTextInput = {
+  language: string
+  number: string
+  position: number
+  section?: string | null
+  type: string
+  issuer?: string | null
+  textNumber?: string | null
+  date?: Date | string | null
+  hijriDate?: string | null
+  title?: string | null
+  printedStart: number
+  printedEnd?: number | null
+  pageNote?: string | null
+  raw?: string | null
+  source: string
+  seededAt?: Date | string | null
+  flags?: Prisma.EntryCreateflagsInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EntryCreateOrConnectWithoutTextInput = {
+  where: Prisma.EntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.EntryCreateWithoutTextInput, Prisma.EntryUncheckedCreateWithoutTextInput>
+}
+
+export type EntryUpsertWithoutTextInput = {
+  update: Prisma.XOR<Prisma.EntryUpdateWithoutTextInput, Prisma.EntryUncheckedUpdateWithoutTextInput>
+  create: Prisma.XOR<Prisma.EntryCreateWithoutTextInput, Prisma.EntryUncheckedCreateWithoutTextInput>
+  where?: Prisma.EntryWhereInput
+}
+
+export type EntryUpdateToOneWithWhereWithoutTextInput = {
+  where?: Prisma.EntryWhereInput
+  data: Prisma.XOR<Prisma.EntryUpdateWithoutTextInput, Prisma.EntryUncheckedUpdateWithoutTextInput>
+}
+
+export type EntryUpdateWithoutTextInput = {
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hijriDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printedStart?: Prisma.IntFieldUpdateOperationsInput | number
+  printedEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pageNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  raw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  flags?: Prisma.EntryUpdateflagsInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Issue?: Prisma.IssueUpdateOneRequiredWithoutEntriesNestedInput
+}
+
+export type EntryUncheckedUpdateWithoutTextInput = {
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hijriDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printedStart?: Prisma.IntFieldUpdateOperationsInput | number
+  printedEnd?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pageNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  raw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  flags?: Prisma.EntryUpdateflagsInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type EntryCreateManyIssueInput = {
   position: number
   section?: string | null
@@ -867,6 +997,7 @@ export type EntryUpdateWithoutIssueInput = {
   flags?: Prisma.EntryUpdateflagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Text?: Prisma.TextUpdateOneWithoutEntryNestedInput
 }
 
 export type EntryUncheckedUpdateWithoutIssueInput = {
@@ -887,6 +1018,7 @@ export type EntryUncheckedUpdateWithoutIssueInput = {
   flags?: Prisma.EntryUpdateflagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Text?: Prisma.TextUncheckedUpdateOneWithoutEntryNestedInput
 }
 
 export type EntryUncheckedUpdateManyWithoutIssueInput = {
@@ -932,6 +1064,7 @@ export type EntrySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   updatedAt?: boolean
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.Entry$TextArgs<ExtArgs>
 }, ExtArgs["result"]["entry"]>
 
 export type EntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1005,6 +1138,7 @@ export type EntrySelectScalar = {
 export type EntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "section" | "type" | "issuer" | "textNumber" | "date" | "hijriDate" | "title" | "printedStart" | "printedEnd" | "pageNote" | "raw" | "source" | "seededAt" | "flags" | "createdAt" | "updatedAt", ExtArgs["result"]["entry"]>
 export type EntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.Entry$TextArgs<ExtArgs>
 }
 export type EntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
@@ -1017,6 +1151,7 @@ export type $EntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Entry"
   objects: {
     Issue: Prisma.$IssuePayload<ExtArgs>
+    Text: Prisma.$TextPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     language: string
@@ -1433,6 +1568,7 @@ readonly fields: EntryFieldRefs;
 export interface Prisma__EntryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Issue<T extends Prisma.IssueDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IssueDefaultArgs<ExtArgs>>): Prisma.Prisma__IssueClient<runtime.Types.Result.GetResult<Prisma.$IssuePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  Text<T extends Prisma.Entry$TextArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entry$TextArgs<ExtArgs>>): Prisma.Prisma__TextClient<runtime.Types.Result.GetResult<Prisma.$TextPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1879,6 +2015,25 @@ export type EntryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Entries to delete.
    */
   limit?: number
+}
+
+/**
+ * Entry.Text
+ */
+export type Entry$TextArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Text
+   */
+  select?: Prisma.TextSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Text
+   */
+  omit?: Prisma.TextOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TextInclude<ExtArgs> | null
+  where?: Prisma.TextWhereInput
 }
 
 /**

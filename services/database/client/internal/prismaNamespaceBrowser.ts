@@ -55,6 +55,7 @@ export const ModelName = {
   Issue: 'Issue',
   Page: 'Page',
   Entry: 'Entry',
+  Text: 'Text',
   Document: 'Document',
   Historical: 'Historical',
   ModelCall: 'ModelCall',
@@ -163,6 +164,34 @@ export const EntryScalarFieldEnum = {
 } as const
 
 export type EntryScalarFieldEnum = (typeof EntryScalarFieldEnum)[keyof typeof EntryScalarFieldEnum]
+
+
+export const TextScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  pdfStart: 'pdfStart',
+  pdfEnd: 'pdfEnd',
+  located: 'located',
+  lines: 'lines',
+  chars: 'chars',
+  lineCount: 'lineCount',
+  articles: 'articles',
+  imagePages: 'imagePages',
+  opening: 'opening',
+  closing: 'closing',
+  checks: 'checks',
+  state: 'state',
+  attempts: 'attempts',
+  error: 'error',
+  source: 'source',
+  vision: 'vision',
+  seededAt: 'seededAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TextScalarFieldEnum = (typeof TextScalarFieldEnum)[keyof typeof TextScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {

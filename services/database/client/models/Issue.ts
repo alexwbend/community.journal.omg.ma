@@ -430,6 +430,7 @@ export type IssueWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   Pages?: Prisma.PageListRelationFilter
   Entries?: Prisma.EntryListRelationFilter
+  Texts?: Prisma.TextListRelationFilter
 }
 
 export type IssueOrderByWithRelationInput = {
@@ -464,6 +465,7 @@ export type IssueOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   Pages?: Prisma.PageOrderByRelationAggregateInput
   Entries?: Prisma.EntryOrderByRelationAggregateInput
+  Texts?: Prisma.TextOrderByRelationAggregateInput
 }
 
 export type IssueWhereUniqueInput = Prisma.AtLeast<{
@@ -502,6 +504,7 @@ export type IssueWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   Pages?: Prisma.PageListRelationFilter
   Entries?: Prisma.EntryListRelationFilter
+  Texts?: Prisma.TextListRelationFilter
 }, "language_number">
 
 export type IssueOrderByWithAggregationInput = {
@@ -608,6 +611,7 @@ export type IssueCreateInput = {
   updatedAt?: Date | string
   Pages?: Prisma.PageCreateNestedManyWithoutIssueInput
   Entries?: Prisma.EntryCreateNestedManyWithoutIssueInput
+  Texts?: Prisma.TextCreateNestedManyWithoutIssueInput
 }
 
 export type IssueUncheckedCreateInput = {
@@ -642,6 +646,7 @@ export type IssueUncheckedCreateInput = {
   updatedAt?: Date | string
   Pages?: Prisma.PageUncheckedCreateNestedManyWithoutIssueInput
   Entries?: Prisma.EntryUncheckedCreateNestedManyWithoutIssueInput
+  Texts?: Prisma.TextUncheckedCreateNestedManyWithoutIssueInput
 }
 
 export type IssueUpdateInput = {
@@ -676,6 +681,7 @@ export type IssueUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Pages?: Prisma.PageUpdateManyWithoutIssueNestedInput
   Entries?: Prisma.EntryUpdateManyWithoutIssueNestedInput
+  Texts?: Prisma.TextUpdateManyWithoutIssueNestedInput
 }
 
 export type IssueUncheckedUpdateInput = {
@@ -710,6 +716,7 @@ export type IssueUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Pages?: Prisma.PageUncheckedUpdateManyWithoutIssueNestedInput
   Entries?: Prisma.EntryUncheckedUpdateManyWithoutIssueNestedInput
+  Texts?: Prisma.TextUncheckedUpdateManyWithoutIssueNestedInput
 }
 
 export type IssueCreateManyInput = {
@@ -988,6 +995,20 @@ export type IssueUpdateOneRequiredWithoutEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.IssueUpdateToOneWithWhereWithoutEntriesInput, Prisma.IssueUpdateWithoutEntriesInput>, Prisma.IssueUncheckedUpdateWithoutEntriesInput>
 }
 
+export type IssueCreateNestedOneWithoutTextsInput = {
+  create?: Prisma.XOR<Prisma.IssueCreateWithoutTextsInput, Prisma.IssueUncheckedCreateWithoutTextsInput>
+  connectOrCreate?: Prisma.IssueCreateOrConnectWithoutTextsInput
+  connect?: Prisma.IssueWhereUniqueInput
+}
+
+export type IssueUpdateOneRequiredWithoutTextsNestedInput = {
+  create?: Prisma.XOR<Prisma.IssueCreateWithoutTextsInput, Prisma.IssueUncheckedCreateWithoutTextsInput>
+  connectOrCreate?: Prisma.IssueCreateOrConnectWithoutTextsInput
+  upsert?: Prisma.IssueUpsertWithoutTextsInput
+  connect?: Prisma.IssueWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.IssueUpdateToOneWithWhereWithoutTextsInput, Prisma.IssueUpdateWithoutTextsInput>, Prisma.IssueUncheckedUpdateWithoutTextsInput>
+}
+
 export type IssueCreateWithoutPagesInput = {
   language: string
   number: string
@@ -1019,6 +1040,7 @@ export type IssueCreateWithoutPagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Entries?: Prisma.EntryCreateNestedManyWithoutIssueInput
+  Texts?: Prisma.TextCreateNestedManyWithoutIssueInput
 }
 
 export type IssueUncheckedCreateWithoutPagesInput = {
@@ -1052,6 +1074,7 @@ export type IssueUncheckedCreateWithoutPagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Entries?: Prisma.EntryUncheckedCreateNestedManyWithoutIssueInput
+  Texts?: Prisma.TextUncheckedCreateNestedManyWithoutIssueInput
 }
 
 export type IssueCreateOrConnectWithoutPagesInput = {
@@ -1101,6 +1124,7 @@ export type IssueUpdateWithoutPagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Entries?: Prisma.EntryUpdateManyWithoutIssueNestedInput
+  Texts?: Prisma.TextUpdateManyWithoutIssueNestedInput
 }
 
 export type IssueUncheckedUpdateWithoutPagesInput = {
@@ -1134,6 +1158,7 @@ export type IssueUncheckedUpdateWithoutPagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Entries?: Prisma.EntryUncheckedUpdateManyWithoutIssueNestedInput
+  Texts?: Prisma.TextUncheckedUpdateManyWithoutIssueNestedInput
 }
 
 export type IssueCreateWithoutEntriesInput = {
@@ -1167,6 +1192,7 @@ export type IssueCreateWithoutEntriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Pages?: Prisma.PageCreateNestedManyWithoutIssueInput
+  Texts?: Prisma.TextCreateNestedManyWithoutIssueInput
 }
 
 export type IssueUncheckedCreateWithoutEntriesInput = {
@@ -1200,6 +1226,7 @@ export type IssueUncheckedCreateWithoutEntriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Pages?: Prisma.PageUncheckedCreateNestedManyWithoutIssueInput
+  Texts?: Prisma.TextUncheckedCreateNestedManyWithoutIssueInput
 }
 
 export type IssueCreateOrConnectWithoutEntriesInput = {
@@ -1249,6 +1276,7 @@ export type IssueUpdateWithoutEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Pages?: Prisma.PageUpdateManyWithoutIssueNestedInput
+  Texts?: Prisma.TextUpdateManyWithoutIssueNestedInput
 }
 
 export type IssueUncheckedUpdateWithoutEntriesInput = {
@@ -1282,6 +1310,159 @@ export type IssueUncheckedUpdateWithoutEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Pages?: Prisma.PageUncheckedUpdateManyWithoutIssueNestedInput
+  Texts?: Prisma.TextUncheckedUpdateManyWithoutIssueNestedInput
+}
+
+export type IssueCreateWithoutTextsInput = {
+  language: string
+  number: string
+  sourceId: number
+  date: Date | string
+  url: string
+  hash: string
+  seenAt: Date | string
+  change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  changedAt?: Date | string | null
+  inspectionState?: string
+  inspectionAttempts?: number
+  inspectionError?: string | null
+  pages?: number | null
+  layer?: string | null
+  hasIndex?: boolean | null
+  inspectedAt?: Date | string | null
+  readingState?: string
+  readingAttempts?: number
+  readingError?: string | null
+  readAt?: Date | string | null
+  indexState?: string
+  indexAttempts?: number
+  indexError?: string | null
+  indexSource?: string | null
+  indexedAt?: Date | string | null
+  printedFirst?: number | null
+  printedLast?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Pages?: Prisma.PageCreateNestedManyWithoutIssueInput
+  Entries?: Prisma.EntryCreateNestedManyWithoutIssueInput
+}
+
+export type IssueUncheckedCreateWithoutTextsInput = {
+  language: string
+  number: string
+  sourceId: number
+  date: Date | string
+  url: string
+  hash: string
+  seenAt: Date | string
+  change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  changedAt?: Date | string | null
+  inspectionState?: string
+  inspectionAttempts?: number
+  inspectionError?: string | null
+  pages?: number | null
+  layer?: string | null
+  hasIndex?: boolean | null
+  inspectedAt?: Date | string | null
+  readingState?: string
+  readingAttempts?: number
+  readingError?: string | null
+  readAt?: Date | string | null
+  indexState?: string
+  indexAttempts?: number
+  indexError?: string | null
+  indexSource?: string | null
+  indexedAt?: Date | string | null
+  printedFirst?: number | null
+  printedLast?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Pages?: Prisma.PageUncheckedCreateNestedManyWithoutIssueInput
+  Entries?: Prisma.EntryUncheckedCreateNestedManyWithoutIssueInput
+}
+
+export type IssueCreateOrConnectWithoutTextsInput = {
+  where: Prisma.IssueWhereUniqueInput
+  create: Prisma.XOR<Prisma.IssueCreateWithoutTextsInput, Prisma.IssueUncheckedCreateWithoutTextsInput>
+}
+
+export type IssueUpsertWithoutTextsInput = {
+  update: Prisma.XOR<Prisma.IssueUpdateWithoutTextsInput, Prisma.IssueUncheckedUpdateWithoutTextsInput>
+  create: Prisma.XOR<Prisma.IssueCreateWithoutTextsInput, Prisma.IssueUncheckedCreateWithoutTextsInput>
+  where?: Prisma.IssueWhereInput
+}
+
+export type IssueUpdateToOneWithWhereWithoutTextsInput = {
+  where?: Prisma.IssueWhereInput
+  data: Prisma.XOR<Prisma.IssueUpdateWithoutTextsInput, Prisma.IssueUncheckedUpdateWithoutTextsInput>
+}
+
+export type IssueUpdateWithoutTextsInput = {
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  changedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inspectionState?: Prisma.StringFieldUpdateOperationsInput | string
+  inspectionAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  inspectionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  layer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIndex?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  inspectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingState?: Prisma.StringFieldUpdateOperationsInput | string
+  readingAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  readingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  indexState?: Prisma.StringFieldUpdateOperationsInput | string
+  indexAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  indexError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indexSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indexedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedFirst?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  printedLast?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Pages?: Prisma.PageUpdateManyWithoutIssueNestedInput
+  Entries?: Prisma.EntryUpdateManyWithoutIssueNestedInput
+}
+
+export type IssueUncheckedUpdateWithoutTextsInput = {
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  changedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inspectionState?: Prisma.StringFieldUpdateOperationsInput | string
+  inspectionAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  inspectionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  layer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasIndex?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  inspectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingState?: Prisma.StringFieldUpdateOperationsInput | string
+  readingAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  readingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  indexState?: Prisma.StringFieldUpdateOperationsInput | string
+  indexAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  indexError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indexSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indexedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  printedFirst?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  printedLast?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Pages?: Prisma.PageUncheckedUpdateManyWithoutIssueNestedInput
+  Entries?: Prisma.EntryUncheckedUpdateManyWithoutIssueNestedInput
 }
 
 
@@ -1292,11 +1473,13 @@ export type IssueUncheckedUpdateWithoutEntriesInput = {
 export type IssueCountOutputType = {
   Pages: number
   Entries: number
+  Texts: number
 }
 
 export type IssueCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Pages?: boolean | IssueCountOutputTypeCountPagesArgs
   Entries?: boolean | IssueCountOutputTypeCountEntriesArgs
+  Texts?: boolean | IssueCountOutputTypeCountTextsArgs
 }
 
 /**
@@ -1321,6 +1504,13 @@ export type IssueCountOutputTypeCountPagesArgs<ExtArgs extends runtime.Types.Ext
  */
 export type IssueCountOutputTypeCountEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EntryWhereInput
+}
+
+/**
+ * IssueCountOutputType without action
+ */
+export type IssueCountOutputTypeCountTextsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TextWhereInput
 }
 
 
@@ -1356,6 +1546,7 @@ export type IssueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   Pages?: boolean | Prisma.Issue$PagesArgs<ExtArgs>
   Entries?: boolean | Prisma.Issue$EntriesArgs<ExtArgs>
+  Texts?: boolean | Prisma.Issue$TextsArgs<ExtArgs>
   _count?: boolean | Prisma.IssueCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["issue"]>
 
@@ -1459,6 +1650,7 @@ export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type IssueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Pages?: boolean | Prisma.Issue$PagesArgs<ExtArgs>
   Entries?: boolean | Prisma.Issue$EntriesArgs<ExtArgs>
+  Texts?: boolean | Prisma.Issue$TextsArgs<ExtArgs>
   _count?: boolean | Prisma.IssueCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type IssueIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1469,6 +1661,7 @@ export type $IssuePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     Pages: Prisma.$PagePayload<ExtArgs>[]
     Entries: Prisma.$EntryPayload<ExtArgs>[]
+    Texts: Prisma.$TextPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     language: string
@@ -1896,6 +2089,7 @@ export interface Prisma__IssueClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Pages<T extends Prisma.Issue$PagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Issue$PagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Entries<T extends Prisma.Issue$EntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Issue$EntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Texts<T extends Prisma.Issue$TextsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Issue$TextsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TextPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2392,6 +2586,30 @@ export type Issue$EntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.EntryScalarFieldEnum | Prisma.EntryScalarFieldEnum[]
+}
+
+/**
+ * Issue.Texts
+ */
+export type Issue$TextsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Text
+   */
+  select?: Prisma.TextSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Text
+   */
+  omit?: Prisma.TextOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TextInclude<ExtArgs> | null
+  where?: Prisma.TextWhereInput
+  orderBy?: Prisma.TextOrderByWithRelationInput | Prisma.TextOrderByWithRelationInput[]
+  cursor?: Prisma.TextWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TextScalarFieldEnum | Prisma.TextScalarFieldEnum[]
 }
 
 /**

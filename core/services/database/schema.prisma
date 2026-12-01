@@ -79,6 +79,7 @@ model Issue {
   printedFirst  Int?
   printedLast   Int?
   Entries       Entry[]
+  Texts         Text[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -146,6 +147,8 @@ model Entry {
   seededAt DateTime? // when the seed imported it
   flags    String[]
 
+  Text Text?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -153,6 +156,56 @@ model Entry {
   @@index([language, number])
   @@index([type])
   @@index([date])
+}
+
+// The body of a text published in an issue: one per Entry, with the same key. Filled by the
+// digits.solutions seed (sources/digits.solutions/texts.ts) and later by the texts enricher.
+// `lines` are the printed lines in order, compatible with the page reader's Line
+// (services/pages: { text, source, confidence, title, top, column }); the seed stores { text }
+// only, and keeps digits.solutions' "[page N]" break markers as lines of their own.
+// `pdfStart`/`pdfEnd` are 1-based PDF pages, inclusive. `located` is how the start was found
+// ("number", "rank", "no" when not; "vision" for a text read from images; our enricher's own
+// values later). `opening`/`closing` are the first and last words, for a quick look.
+// `checks` are short codes of what looked wrong (sources/digits.solutions/texts-map.ts lists
+// digits.solutions'); the state follows: pending → ok | review | needs-vision | error.
+// `source` is "text" (the text layer), a model name, or "digits.solutions"; `vision` is true when
+// the body came from a paid vision read, whoever paid: our own later reading replaces a text-layer
+// body, never a vision one.
+model Text {
+  language String
+  number   String // the issue's number
+  position Int
+
+  Entry Entry @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
+  Issue Issue @relation(fields: [language, number], references: [language, number], onDelete: Cascade)
+
+  pdfStart   Int?
+  pdfEnd     Int?
+  located    String?
+  lines      Json?
+  chars      Int?
+  lineCount  Int?
+  articles   Int?
+  imagePages Int?
+  opening    String?
+  closing    String?
+  checks     String[]
+
+  state    String  @default("pending")
+  attempts Int     @default(0)
+  error    String?
+
+  source   String?
+  vision   Boolean   @default(false)
+  seededAt DateTime? // when the seed imported it
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([language, number, position])
+  @@index([language, number])
+  @@index([state])
+  @@index([source])
 }
 
 // Files uploaded through the api (resources/document.ts), from the application starter.

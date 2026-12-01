@@ -109,15 +109,19 @@ function resource(row: Row, lines?: string[]) {
             // its relationship meta carries the mechanical gate that judged it — validity against the OASIS
             // schema, fidelity to the source text both ways — and who converted it.
             ...(row.AknDocument && {
+                // A first-class resource (/akns): the act for this text, with the gate's meta (its
+                // validity against the OASIS schema, fidelity both ways, who converted it) and, as
+                // the relationship's related link, its own resource — the document itself at
+                // `…/akn` here and at `/akns/…/xml` there.
                 akn: {
-                    data: { type: "akn", id },
+                    data: { type: "akns", id },
                     meta: {
                         valid: row.AknDocument.valid,
                         fidelity: Number(row.AknDocument.fidelity),
                         precision: Number(row.AknDocument.precision),
                         source: row.AknDocument.source,
                     },
-                    links: { related: `/texts/${suffix(row)}/akn` },
+                    links: { related: `/akns/${suffix(row)}` },
                 },
             }),
         },

@@ -4,8 +4,9 @@ info:
   version: 1.0.0
   description: |
     The Bulletin officiel issues acquired by core from sgg.gov.ma, the entries of their indexes (one per
-    published text) and the texts themselves, as JSON:API 1.1 (https://jsonapi.org/format/).
-    Responses are `application/vnd.api+json` documents, except the three Akoma Ntoso routes.
+    published text), the texts themselves, and the acts they convert to (Akoma Ntoso 3.0 documents, stored
+    with the gate's verdict), as JSON:API 1.1 (https://jsonapi.org/format/). Responses are
+    `application/vnd.api+json` documents, except the Akoma Ntoso routes, which serve the XML.
 servers:
   - url: /
     description: The api this document is served from, wherever that is.
@@ -13,6 +14,7 @@ tags:
   - name: issues
   - name: entries
   - name: texts
+  - name: akns
   - name: flags
 paths:
   /issues:
@@ -359,6 +361,112 @@ paths:
       responses:
         "200":
           description: The act.
+          content:
+            application/akn+xml:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /akns:
+    get:
+      tags: [akns]
+      operationId: listAkns
+      summary: List the acts the texts converted to
+      description: |
+        An act is an Akoma Ntoso 3.0 document, the code face of one text, sharing its id. Collections carry
+        what describes an act — what the index announced, and the mechanical gate's verdict on the stored
+        document; the document itself comes at `.../xml`. Only texts whose conversion passed the gate
+        have acts, so a stored act is true to its source by construction.
+      parameters:
+        - $ref: "#/components/parameters/filterLanguage"
+        - name: filter[issue]
+          in: query
+          description: The issue's number, exactly.
+          schema:
+            type: string
+        - name: filter[source]
+          in: query
+          description: Who converted it — `digits.solutions`, or a model name, exactly.
+          schema:
+            type: string
+        - name: filter[valid]
+          in: query
+          description: "`true` for acts that validate against the OASIS schema, `false` for the rest."
+          schema:
+            type: string
+            enum: ["true", "false"]
+        - name: filter[type]
+          in: query
+          description: One or more (comma-separated) types of the act's entry, e.g. `dahir`, `décret`.
+          schema:
+            type: string
+        - name: filter[title]
+          in: query
+          description: Substring of the title, case-insensitive.
+          schema:
+            type: string
+        - name: filter[textNumber]
+          in: query
+          description: Substring of the act's own number, e.g. `1.19.125`.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: |
+            Comma-separated `issue` (the issue's date, then its number), `position` (within the issue), `fidelity`
+            (the weakest gate first), each optionally prefixed by `-` for descending.
+          schema:
+            type: string
+            default: "-issue,position"
+      responses:
+        "200":
+          description: A page of acts.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/AknCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /akns/{language}/{number}/{position}:
+    get:
+      tags: [akns]
+      operationId: getAkn
+      summary: Get one act
+      description: The act, with the gate's verdict — validity against the OASIS schema, fidelity to the source text both ways — and who converted it.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - $ref: "#/components/parameters/position"
+      responses:
+        "200":
+          description: The act.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/AknDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /akns/{language}/{number}/{position}/xml:
+    get:
+      tags: [akns]
+      operationId: getAknXml
+      summary: The act as Akoma Ntoso 3.0
+      description: The document exactly as stored, application/akn+xml (the same document at `/texts/.../akn`). Not a JSON:API document, except on error.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - $ref: "#/components/parameters/position"
+      responses:
+        "200":
+          description: The Akoma Ntoso document.
           content:
             application/akn+xml:
               schema:
@@ -1125,13 +1233,13 @@ components:
                       examples: [/issues/ar/6838-bis]
             akn:
               type: object
-              description: The text's converted Akoma Ntoso act, served as XML at `akn` (`.../akn`). Only texts with a stored act carry the relationship.
+              description: The text's act, a first-class resource (/akns) sharing the text's id; its meta carries the mechanical gate that judged it. The document itself is served as XML at `.../xml` there and at `.../akn` here. Only texts with a stored act carry the relationship.
               properties:
                 data:
                   type: object
                   properties:
                     type:
-                      const: akn
+                      const: akns
                     id:
                       type: string
                       examples: [ar/2315/14]
@@ -1156,7 +1264,7 @@ components:
                   properties:
                     related:
                       type: string
-                      examples: [/texts/ar/2315/14/akn]
+                      examples: [/akns/ar/2315/14]
         links:
           type: object
           required: [self, body]
@@ -1198,6 +1306,158 @@ components:
             total:
               type: integer
               description: Texts matching the filters, over all pages.
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    Akn:
+      type: object
+      required: [type, id, attributes, relationships, links]
+      properties:
+        type:
+          const: akns
+        id:
+          type: string
+          examples: [ar/2315/14]
+        attributes:
+          type: object
+          required: [language, issue, position, valid, schemaError, fidelity, precision, source, type, textNumber, date, title, createdAt, updatedAt]
+          properties:
+            language:
+              $ref: "#/components/schemas/Language"
+            issue:
+              type: string
+              description: The number of the issue the act's text belongs to.
+            position:
+              type: integer
+              description: The text's position in its issue's index, from 1; the act shares its id.
+            valid:
+              type: boolean
+              description: Validity against the OASIS Akoma Ntoso 3.0 schema.
+            schemaError:
+              type: ["string", "null"]
+              description: The schema's verdict, when invalid; null otherwise.
+            fidelity:
+              type: number
+              description: "The share of source words kept in the act, in order (%)."
+            precision:
+              type: number
+              description: "The share of the act's words that come from the source (%)."
+            source:
+              type: string
+              description: Who converted it — digits.solutions, or a model name.
+            type:
+              type: string
+              description: What the text's entry announced, e.g. `dahir`, `décret`.
+            textNumber:
+              type: ["string", "null"]
+              description: The act's own number, e.g. `1.19.125`.
+            date:
+              type: ["string", "null"]
+              format: date
+              description: The date of the act's text, as the index gave it.
+            title:
+              type: ["string", "null"]
+              description: The title, as the index announced it.
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+        relationships:
+          type: object
+          required: [text, entry, issue]
+          properties:
+            text:
+              type: object
+              description: The text the act was converted from — the source the gate scored it against.
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: texts
+                    id:
+                      type: string
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/texts/ar/2315/14]
+            entry:
+              type: object
+              description: The line of the issue's index that announced the act's text.
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: entries
+                    id:
+                      type: string
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/entries/ar/2315/14]
+            issue:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: issues
+                    id:
+                      type: string
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/issues/ar/2315]
+        links:
+          type: object
+          required: [self, xml]
+          properties:
+            self:
+              type: string
+              examples: [/akns/ar/2315/14]
+            xml:
+              type: string
+              description: The Akoma Ntoso 3.0 document itself.
+              examples: [/akns/ar/2315/14/xml]
+    AknDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Akn"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    AknCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Akn"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+              description: Acts matching the filters, over all pages.
         links:
           $ref: "#/components/schemas/IssueCollection/properties/links"
     FlagAttributes:

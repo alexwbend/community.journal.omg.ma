@@ -26,6 +26,10 @@ import texts from "./resources/texts";
 
 api.use("/texts", texts);
 
+import akns from "./resources/akns";
+
+api.use("/akns", akns);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);

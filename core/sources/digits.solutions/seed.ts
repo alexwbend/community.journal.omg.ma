@@ -2,7 +2,9 @@
 // folder, read-only) into Entry and the index columns of Issue, so the index enricher only has
 // to read the issues digits.solutions did not: its text-layer and vision reads of 5,379 Arabic
 // and 843 French issues, 203,871 entries. Then it imports the texts digits.solutions extracted
-// into Text (texts.ts: texts.csv and texts/, one per entry).
+// into Text (texts.ts: texts.csv and texts/, one per entry), and the pages it paid a vision model
+// to transcribe into ModelCall (pages.ts: vision-pages/, the cache the page reader reads through
+// and never pays for again).
 //
 //   bun --env-file=secrets/pipeline.development.env sources/digits.solutions/seed.ts <corpus folder> [--dry-run]
 //
@@ -29,6 +31,7 @@ import { detections, record, type Subject } from "../../services/flags"
 import { verifyEntries, type EntryFacts, type Flag } from "../../services/index/verify"
 import { readCsv } from "./csv"
 import { indexState, issueNumbers, printedRange, seedEntry, SOURCE, type SeedEntry } from "./map"
+import { seedVisionPages } from "./pages"
 import { seedTexts } from "./texts"
 
 const BATCH = 5_000
@@ -270,6 +273,7 @@ for (const [flag, count] of [...flagCounts].sort((a, b) => b[1] - a[1])) {
     console.log(`  ${flag.padEnd(17)} ${String(count).padStart(7)}   e.g. ${flagExamples.get(flag)!.join(", ")}`)
 }
 await seedTexts(folder, dry)
+await seedVisionPages(folder, dry)
 
 console.log(`\ndone in ${seconds()}`)
 process.exit(0)

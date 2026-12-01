@@ -11,6 +11,7 @@ credit pauses instead of crashing, and a run never spends more than `MODEL_BUDGE
 | `prices.ts` | The models core may call, their provider and their price (USD per MTok), with sources. |
 | `provider.ts` | The `Provider` interface, its errors, and the HTTP helper (retries, retry-after). |
 | `anthropic.ts`, `openrouter.ts` | The two providers, plain `fetch`. |
+| `imported.ts` | digits.solutions' imported answers as a provider: nothing is ever called through it — `text()` serves a stored transcription in the reader's protocol. |
 | `fake.ts`, `*.test.ts` | A fake provider and the tests (no paid call). |
 
 ## Use
@@ -56,6 +57,12 @@ the stage decides, and changes the request (and so its hash) to ask again.
 
 - **Cache.** An answer is keyed by `purpose`, `subject`, `model` and `inputHash`. A hit returns the
   stored response with no network call and costs nothing.
+- **Imported rows.** `digits.solutions` is not an API: the seed (sources/digits.solutions)
+  copies the answers it already paid for into ModelCall, filed by the reader's purpose and
+  subject, at the cost it paid, with the constant `digits.solutions` where our own rows carry
+  the request's hash (they are never looked up by it, only found by purpose and subject).
+  `latest` serves them to any model, which is how the reader never re-pays for a page
+  digits.solutions already read.
 - **Batches.** `submit` leaves out requests already answered, in a batch not yet collected, or that
   failed `MODEL_MAX_TRIES` times; it splits the rest at the provider's limits (100,000 requests,
   about 200 MB) and records each batch and its items before sending it. `poll` asks the provider

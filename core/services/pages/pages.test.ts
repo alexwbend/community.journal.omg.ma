@@ -6,13 +6,15 @@
 import { Image } from "@napi-rs/canvas"
 import { afterAll, beforeAll, expect, test } from "bun:test"
 import db from "../database"
+import { type Prisma } from "../database/client/client"
+import { createPages } from "."
 import { createModels, type ModelRequest } from "../models"
 import { FakeProvider } from "../models/fake"
-import { createPages } from "."
+import { imported } from "../models/imported"
 import { arabicShare, frenchShare, readable, unshift } from "./readable"
 import type { Glyph } from "./layer"
 import { greyPng } from "./render"
-import { CONFIDENCE, UNSURE, parse, prompt } from "./vision"
+import { CONFIDENCE, MAX_TOKENS, PARAMETERS, UNSURE, parse, prompt } from "./vision"
 
 const run = crypto.randomUUID().slice(0, 8)
 const PROVIDER = `fake-${run}`
@@ -27,22 +29,22 @@ const ANSWER = "PRINTED_PAGE: 5\n## ظهير شريف رقم 1.58.008\nبتنف�
 const sent: ModelRequest[] = []
 const opens: Record<string, number> = {}
 
-function reader() {
+function reader(model: string = MODEL) {
     const fake = new FakeProvider(PROVIDER)
     fake.reply = (request) => {
         sent.push(request)
         return { response: { text: ANSWER, stop: "end_turn" }, usage: { inputTokens: 1500, outputTokens: 300 } }
     }
     const models = createModels({
-        providers: { [PROVIDER]: fake },
-        prices: { [MODEL]: { provider: PROVIDER, input: 1, output: 2 } },
+        providers: { [PROVIDER]: fake, "digits.solutions": imported() },
+        prices: { [MODEL]: { provider: PROVIDER, input: 1, output: 2 }, [model]: { provider: PROVIDER, input: 1, output: 2 } },
         budgetUsd: null,
         signal: new AbortController().signal,
         log: () => {},
     })
     const pages = createPages({
         models,
-        model: MODEL,
+        model,
         log: () => {},
         key: (_, number) => {
             opens[number] = (opens[number] ?? 0) + 1
@@ -65,7 +67,9 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
-    await db.modelCall.deleteMany({ where: { model: MODEL } })
+    // The test issues' rows only: their subjects start with ar/test-<run>. digits.solutions'
+    // imported rows (provider digits.solutions, subjects of real issues) are never touched.
+    await db.modelCall.deleteMany({ where: { subject: { startsWith: `ar/test-${run}` } } })
     await db.issue.deleteMany({ where: { language: "ar", number: { in: [TEXT, SCAN] } } }) // and their pages
     await db.$disconnect()
 })
@@ -143,6 +147,92 @@ test("a scanned page is rendered and read by the vision model once; vision: fals
     // A cached reading is returned even when paying is refused.
     expect((await other.read("ar", SCAN, 2, { vision: false })).source).toBe("vision")
 }, 60_000) // the scan is fetched from R2 and rendered
+
+test("a page transcribed by another model is answered from the cache, never repaid", async () => {
+    // A page digits.solutions paid for would read the same way; this keeps the test database
+    // without one. The answer under the configured model carries an out-of-date prompt: it is
+    // not reused; the other model's answer, our prompt, is.
+    await db.modelCall.deleteMany({ where: { subject: `ar/${SCAN}#p2` } })
+    await db.modelCall.createMany({
+        data: [
+            {
+                purpose: "page",
+                subject: `ar/${SCAN}#p2`,
+                model: "claude-opus-5-5",
+                inputHash: "another-model-test",
+                provider: PROVIDER,
+                request: { prompt: prompt("ar"), maxTokens: MAX_TOKENS, parameters: PARAMETERS } as Prisma.InputJsonValue,
+                response: { text: ANSWER, stop: "end_turn" },
+                inputTokens: 1,
+                outputTokens: 1,
+                costUsd: 0.05,
+                batchId: null,
+            },
+            {
+                purpose: "page",
+                subject: `ar/${SCAN}#p2`,
+                model: `fake-${run}/other`,
+                inputHash: "stale-prompt-test",
+                provider: PROVIDER,
+                request: { prompt: "an older prompt", maxTokens: MAX_TOKENS, parameters: PARAMETERS } as Prisma.InputJsonValue,
+                response: { text: "PRINTED_PAGE: 5\nstale", stop: "end_turn" },
+                inputTokens: 1,
+                outputTokens: 1,
+                costUsd: 0.01,
+                batchId: null,
+            },
+        ],
+    })
+    const { pages: other, fake: otherFake } = reader(`fake-${run}/other`)
+    const read = await other.read("ar", SCAN, 2)
+    expect(otherFake.calls).toBe(0)
+    expect(read.source).toBe("vision")
+    expect(read.model).toBe("claude-opus-5-5") // the model that read the page, not the configured one
+    expect(read.printed).toBe(5)
+    expect(read.lines[0]).toMatchObject({ text: "ظهير شريف رقم 1.58.008", source: "claude-opus-5-5" })
+    // A cached answer is still served when paying is refused.
+    expect((await other.read("ar", SCAN, 2, { vision: false })).source).toBe("vision")
+})
+
+test("a page digits.solutions paid for is served from its imported cache, never repaid", async () => {
+    // What sources/digits.solutions/pages.ts writes: the file in ModelCall.response, provider
+    // digits.solutions, inputHash the constant provider name (services/models/imported.ts).
+    await db.modelCall.deleteMany({ where: { subject: `ar/${SCAN}#p2` } })
+    await db.modelCall.createMany({
+        data: [
+            {
+                purpose: "page",
+                subject: `ar/${SCAN}#p2`,
+                model: "qwen/qwen3.7-flash",
+                inputHash: "digits.solutions",
+                provider: "digits.solutions",
+                request: { imported: "digits.solutions", file: "3000-2.json", issue: "3000" } as Prisma.InputJsonValue,
+                response: {
+                    issue: "3000",
+                    pdf_page: 2,
+                    printed_page: 574,
+                    text: "## ظهير شريف\nبالعطف",
+                    model: "qwen/qwen3.7-flash",
+                    cost: 0.0012,
+                } as Prisma.InputJsonValue,
+                inputTokens: 0,
+                outputTokens: 0,
+                costUsd: 0.0012,
+                batchId: null,
+            },
+        ],
+    })
+    const { pages: ours, fake } = reader(`fake-${run}/other`)
+    const read = await ours.read("ar", SCAN, 2, { vision: false }) // paying refused: the cache answers anyway
+    expect(fake.calls).toBe(0)
+    expect(read.source).toBe("vision")
+    expect(read.model).toBe("qwen/qwen3.7-flash")
+    expect(read.printed).toBe(574) // the transcription's printed page, the page row having none
+    expect(read.lines).toEqual([
+        { text: "ظهير شريف", source: "qwen/qwen3.7-flash", confidence: CONFIDENCE, title: true },
+        { text: "بالعطف", source: "qwen/qwen3.7-flash", confidence: CONFIDENCE, title: false },
+    ])
+})
 
 test("vision answers are parsed into lines, and refused when they are not transcriptions", () => {
     const answer = parse("```text\nPRINTED_PAGE: NONE\n\n## TEXTES GÉNÉRAUX\nArticle premier\n```", "m", false)

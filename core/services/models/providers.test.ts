@@ -5,6 +5,7 @@
 //   bun test services/models/providers.test.ts
 import { afterAll, beforeEach, expect, test } from "bun:test"
 import { anthropic } from "./anthropic"
+import { imported } from "./imported"
 import { openrouter } from "./openrouter"
 import { CreditExhausted, ModelError, type ModelRequest } from "./provider"
 
@@ -139,6 +140,18 @@ test("anthropic: a batch is created, polled and read back", async () => {
         ["late", "skipped"],
     ])
     expect(read[1]).toMatchObject({ error: "invalid_request_error: bad image" })
+})
+
+test("imported: digits.solutions' rows are served back as answers, never called", async () => {
+    const provider = imported()
+    expect(provider.name).toBe("digits.solutions")
+    expect(provider.batches).toBeUndefined()
+    const row = { issue: "2315", pdf_page: 10, printed_page: 574, text: "## مرسوم رقم 2.57.0151\nفي احداث", model: "claude-opus-5-5", cost: 0.0497 }
+    expect(provider.text(row)).toBe("PRINTED_PAGE: 574\n## مرسوم رقم 2.57.0151\nفي احداث")
+    expect(provider.stopReason(row)).toBeNull() // it finished, as far as digits.solutions kept
+    expect(provider.text({ ...row, printed_page: null })).toBe("PRINTED_PAGE: NONE\n## مرسوم رقم 2.57.0151\nفي احداث")
+    await expect(provider.call(page)).rejects.toThrow("imported cache")
+    await expect(provider.probe()).rejects.toThrow("imported cache")
 })
 
 test("openrouter: images as data URLs, usage.cost kept, 402 is credit", async () => {

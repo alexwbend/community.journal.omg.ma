@@ -18,9 +18,10 @@
 //   2. a readable layer is the answer (source "text");
 //   3. an image page, or a layer that reads as noise, is read by a vision model through
 //      services/models (purpose "page", subject "ar/3000#p2"): from the cache when it was read
-//      before (by the same prompt and model), else rendered (render.ts) and paid for, unless the
-//      caller passed { vision: false }, which returns no lines and says why (source "none"). The
-//      reading stays in ModelCall, the cache, and is not copied into Page.
+//      before — the same prompt and model first, then any model's answer, digits.solutions' imported
+//      transcriptions included, never paid for twice — else rendered (render.ts) and paid for,
+//      unless the caller passed { vision: false }, which returns no lines and says why (source
+//      "none"). The reading stays in ModelCall, the cache, and is not copied into Page.
 //
 // Vision is paid on demand only: nothing here reads a whole issue ahead of time. readRange opens the
 // PDF once for the text layers it still needs, and once more for the pages it has to render.
@@ -37,7 +38,7 @@ import { layerOf, type Layer } from "./layer"
 import { linesOf, type Line } from "./lines"
 import { readable, unshift } from "./readable"
 import { render } from "./render"
-import { PURPOSE, parse, request, sameQuestion, subject } from "./vision"
+import { PURPOSE, imported, parse, request, sameQuestion, subject } from "./vision"
 
 export type { Line } from "./lines"
 
@@ -217,11 +218,15 @@ export function createPages(options: PagesOptions = {}): Pages {
                 })
                 continue
             }
-            const cached = await models.latest(
-                { purpose: PURPOSE, subject: subject(language, number, row.index), model },
-                (stored) => sameQuestion(stored, language),
-            )
-            if (cached) readings.set(row.index, visionReading(row, cached.text, cached.stopReason))
+            // A cached answer to today's question first: the same model and prompt, as a re-run
+            // would find. Then any model's: a page transcribed before — by another model, or by
+            // digits.solutions' imported cache — is this page, and reading it again would only
+            // pay twice.
+            const key = { purpose: PURPOSE, subject: subject(language, number, row.index) }
+            const cached =
+                (await models.latest({ ...key, model }, (stored) => sameQuestion(stored, language))) ??
+                (await models.latest(key, (stored) => sameQuestion(stored, language) || imported(stored)))
+            if (cached) readings.set(row.index, visionReading(row, cached.text, cached.stopReason, cached.model))
             else blind.push(row)
         }
 
@@ -253,13 +258,13 @@ export function createPages(options: PagesOptions = {}): Pages {
                 const answer = await models.call(request(language, number, row.index, model, opened.value.get(row.index)!))
                 if (!answer.cached)
                     log(`pages: ${subject(language, number, row.index)} read by ${model}, $${answer.costUsd.toFixed(4)}`)
-                readings.set(row.index, visionReading(row, answer.text, answer.stopReason))
+                readings.set(row.index, visionReading(row, answer.text, answer.stopReason, answer.model))
             })
         }
         return rows.map((row) => readings.get(row.index)!)
     }
 
-    function visionReading(row: Row, text: string, stopReason: string | null): PageReading {
+    function visionReading(row: Row, text: string, stopReason: string | null, model: string): PageReading {
         const base = { index: row.index, readable: false, model }
         try {
             const answer = parse(text, model, stopReason !== "max_tokens" && stopReason !== "length")

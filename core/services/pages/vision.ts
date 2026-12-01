@@ -12,6 +12,7 @@
 //
 // The answer is plain text, not JSON: as cheap as the transcription itself (no escaping of Arabic
 // text), and the format digits' cached transcriptions (vision-pages/) are in.
+import { PROVIDER as IMPORTED } from "../models/imported"
 import type { ModelRequest } from "../models"
 import type { Language } from "../../sources/sgg.gov.ma/editions"
 import type { Line } from "./lines"
@@ -76,6 +77,14 @@ export function request(language: Language, number: string, index: number, model
         maxTokens: MAX_TOKENS,
         parameters: PARAMETERS,
     }
+}
+
+// Whether a stored answer (ModelCall.request) is one of digits.solutions's imported transcriptions:
+// the request is not ours — its prompt and its render were digits.solutions' — but it asked the
+// same question of the same page (the seed files each row by its subject). Those pages were paid
+// for; reading them again would only pay twice.
+export function imported(stored: Record<string, unknown>): boolean {
+    return stored.imported === IMPORTED
 }
 
 // Whether a request kept in ModelCall (images by their hash) asked what request() asks now. A page's

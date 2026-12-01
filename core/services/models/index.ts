@@ -25,6 +25,7 @@ import defaultDb from "../database"
 import type { Prisma, PrismaClient } from "../database/client/client"
 import { Stop, stopped } from "../stage"
 import { anthropic } from "./anthropic"
+import { imported } from "./imported"
 import { openrouter } from "./openrouter"
 import { PRICES, cost, type Price } from "./prices"
 import { CreditExhausted, ModelError, OutcomeUnknown, type ModelRequest, type Provider } from "./provider"
@@ -47,6 +48,7 @@ export {
 export class BudgetReached extends Stop {}
 
 export interface ModelResult {
+    model: string // the model that answered (an imported row: the model that read the page)
     text: string
     stopReason: string | null // the stage decides what to do with "max_tokens" or "refusal"
     response: unknown
@@ -80,12 +82,14 @@ export interface Models {
     call(request: ModelRequest): Promise<ModelResult>
     // The cached answer to `request`, or null. Never calls a model.
     cached(request: ModelRequest): Promise<ModelResult | null>
-    // The newest cached answer filed under (purpose, subject, model) whose stored request (images by
-    // their hash, as in ModelCall.request) passes `match`, or null. Never calls a model. For requests
-    // whose images are derived from a source (a rendered PDF page): the image's bytes change with the
-    // renderer, not with the question, and the image need not be made to find the answer.
+    // The newest cached answer filed under a purpose, a subject and (when set) a model, whose
+    // stored request (images by their hash, as in ModelCall.request) passes `match`, or null.
+    // Never calls a model. Without a model, every model's answers are candidates: the reader
+    // (services/pages) looks a page up this way before paying again. For requests whose images
+    // are derived from a source (a rendered PDF page): the image's bytes change with the renderer,
+    // not with the question, and the image need not be made to find the answer.
     latest(
-        key: { purpose: string; subject: string; model: string },
+        key: { purpose: string; subject: string; model?: string },
         match?: (request: Record<string, unknown>) => boolean,
     ): Promise<ModelResult | null>
     // Sends the requests that are not answered, not in flight and not exhausted, in batches.
@@ -191,7 +195,7 @@ function sleep(ms: number, signal: AbortSignal, provider: string): Promise<void>
 
 export function createModels(options: ModelsOptions = {}): Models {
     const db = options.db ?? defaultDb
-    const providers = options.providers ?? { anthropic: anthropic(), openrouter: openrouter() }
+    const providers = options.providers ?? { anthropic: anthropic(), openrouter: openrouter(), "digits.solutions": imported() }
     const prices = options.prices ?? PRICES
     const budgetUsd = options.budgetUsd !== undefined ? options.budgetUsd : number("MODEL_BUDGET_USD", null)
     const probeMs = options.probeMs ?? number("MODEL_PROBE_MS", 15 * 60_000)!
@@ -288,6 +292,7 @@ export function createModels(options: ModelsOptions = {}): Models {
     // --- Calls --------------------------------------------------------------------------------
 
     function result(row: {
+        model: string
         provider: string
         response: unknown
         inputTokens: number
@@ -297,6 +302,7 @@ export function createModels(options: ModelsOptions = {}): Models {
     }, cached: boolean): ModelResult {
         const provider = providers[row.provider]
         return {
+            model: row.model,
             text: provider?.text(row.response) ?? "",
             stopReason: provider?.stopReason(row.response) ?? null,
             response: row.response,

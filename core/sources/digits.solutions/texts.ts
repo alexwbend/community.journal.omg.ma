@@ -16,6 +16,7 @@
 // the Entry's, chars and lines against the body file, the pdf pages against the issue's.
 import { join } from "node:path"
 import db from "../../services/database"
+import { record, splitChecks, type Subject } from "../../services/flags"
 import { normalizeType } from "../../services/index/types"
 import { readCsv } from "./csv"
 import { issueNumbers, SOURCE } from "./map"

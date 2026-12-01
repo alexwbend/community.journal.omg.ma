@@ -3,12 +3,14 @@ info:
   title: journal.omg.ma api
   version: 1.0.0
   description: |
-    The Bulletin officiel issues acquired by core from sgg.gov.ma, as JSON:API 1.1 (https://jsonapi.org/format/).
+    The Bulletin officiel issues acquired by core from sgg.gov.ma, and the entries of their indexes (one per
+    published text), as JSON:API 1.1 (https://jsonapi.org/format/).
     Responses are `application/vnd.api+json` documents, except the three Akoma Ntoso routes.
 servers:
   - url: http://localhost:3001
 tags:
   - name: issues
+  - name: entries
 paths:
   /issues:
     get:
@@ -129,6 +131,102 @@ paths:
         "404":
           $ref: "#/components/responses/Error"
         "409":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /entries:
+    get:
+      tags: [entries]
+      operationId: listEntries
+      summary: List the entries of the issues' indexes
+      description: |
+        An entry is one text listed in an issue's table of contents. The entries of one issue:
+        `filter[language]=ar&filter[issue]=7559&sort=position`.
+      parameters:
+        - $ref: "#/components/parameters/filterLanguage"
+        - name: filter[issue]
+          in: query
+          description: The issue's number, exactly.
+          schema:
+            type: string
+            examples: ["7559"]
+        - name: filter[type]
+          in: query
+          description: One or more (comma-separated) types, matched as given, e.g. `dahir`, `décret`, `arrêté`.
+          schema:
+            type: string
+            examples: [dahir, "décret,arrêté"]
+        - name: filter[flag]
+          in: query
+          description: Entries carrying at least one of these (comma-separated) verification flags.
+          schema:
+            type: string
+            examples: [page-backwards, "number-shape,number-year"]
+        - name: filter[flagged]
+          in: query
+          description: "`true` for entries with at least one flag, `false` for entries with none. Ignored when `filter[flag]` is given."
+          schema:
+            type: string
+            enum: ["true", "false"]
+        - name: filter[title]
+          in: query
+          description: Substring of the title, case-insensitive.
+          schema:
+            type: string
+        - name: filter[textNumber]
+          in: query
+          description: Substring of the text's own number, e.g. `1.19.125`.
+          schema:
+            type: string
+        - name: filter[source]
+          in: query
+          description: Where the entry came from, exactly, e.g. `text`, `digits.solutions`.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: |
+            Comma-separated `issue` (the issue's date, then its number), `position` (within the issue), `date`
+            (the text's own date, undated last), each optionally prefixed by `-` for descending.
+          schema:
+            type: string
+            default: "-issue,position"
+      responses:
+        "200":
+          description: A page of entries.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/EntryCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /entries/{language}/{number}/{position}:
+    get:
+      tags: [entries]
+      operationId: getEntry
+      summary: Get one entry
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - name: position
+          in: path
+          required: true
+          description: The entry's position in its issue's index, from 1.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: The entry.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/EntryDocument"
+        "404":
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
@@ -325,6 +423,19 @@ components:
           examples: [ar/7559]
         attributes:
           $ref: "#/components/schemas/IssueAttributes"
+        relationships:
+          type: object
+          properties:
+            entries:
+              type: object
+              properties:
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      description: The entries of the issue's index.
+                      examples: ["/entries?filter[language]=ar&filter[issue]=7559&sort=position"]
         links:
           $ref: "#/components/schemas/IssueLinks"
         meta:
@@ -378,6 +489,145 @@ components:
               type: ["string", "null"]
             last:
               type: string
+    Flag:
+      type: string
+      enum: [type-unknown, number-missing, number-shape, number-year, date-missing, date-after-issue, date-too-old, page-outside, page-backwards, page-range, title-missing]
+      description: |
+        A verification rule the entry failed: its type is not in the vocabulary; a numbered type has no number,
+        or one not shaped as its type, or one whose year is far from the text's date; a numbered type has no
+        date, or one after its issue, or more than three years before it; its start page is outside the issue,
+        or before the previous entry's, or after its own end page; it has no title. A signal to review, not
+        necessarily an error.
+    EntryAttributes:
+      type: object
+      required: [language, issue, position, section, type, issuer, textNumber, date, hijriDate, title, printedStart, printedEnd, pageNote, raw, source, flags, createdAt, updatedAt]
+      properties:
+        language:
+          $ref: "#/components/schemas/Language"
+        issue:
+          type: string
+          description: The number of the issue the entry belongs to.
+        position:
+          type: integer
+          description: Position in the issue's index, from 1.
+        section:
+          type: ["string", "null"]
+          description: The section heading above the entry, as read.
+        type:
+          type: string
+          description: |
+            French words whatever the edition (`dahir`, `loi`, `décret`, `arrêté`, `arrêté conjoint`, `décision`,
+            `avis`, `erratum`, `other`, ...); empty when the index line gave none.
+        issuer:
+          type: ["string", "null"]
+        textNumber:
+          type: ["string", "null"]
+          description: The text's own number, e.g. `1.19.125`; not the issue's.
+        date:
+          type: ["string", "null"]
+          format: date
+          description: The text's Gregorian date.
+        hijriDate:
+          type: ["string", "null"]
+          description: The text's Hijri date, as given.
+        title:
+          type: ["string", "null"]
+        printedStart:
+          type: integer
+          description: The printed page the text starts on (printed pages run on through the year).
+        printedEnd:
+          type: ["integer", "null"]
+        pageNote:
+          type: ["string", "null"]
+          description: A note on a page number that was corrected.
+        raw:
+          type: ["string", "null"]
+          description: The index line as read.
+        source:
+          type: string
+          description: Where the entry came from, `text` (the PDF's text layer), a model name, or `digits.solutions`.
+        flags:
+          type: array
+          items:
+            $ref: "#/components/schemas/Flag"
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Entry:
+      type: object
+      required: [type, id, attributes, relationships, links]
+      properties:
+        type:
+          const: entries
+        id:
+          type: string
+          description: "`<language>/<issue number>/<position>`."
+          examples: [ar/7559/1]
+        attributes:
+          $ref: "#/components/schemas/EntryAttributes"
+        relationships:
+          type: object
+          required: [issue]
+          properties:
+            issue:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: issues
+                    id:
+                      type: string
+                      examples: [ar/7559]
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/issues/ar/7559]
+        links:
+          type: object
+          required: [self]
+          properties:
+            self:
+              type: string
+              examples: [/entries/ar/7559/1]
+    EntryDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Entry"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    EntryCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Entry"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+              description: Entries matching the filters, over all pages.
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
     Error:
       type: object
       required: [status, title, detail]

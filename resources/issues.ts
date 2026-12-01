@@ -6,11 +6,11 @@ import { exists, url } from "../services/storage";
 import { key, isLanguage, LANGUAGES, type Language } from "../core/sources/sgg.gov.ma/editions";
 import { MEDIA_TYPE, transform } from "../services/akomantoso";
 import render from "../services/akomantoso/render";
+import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
 
 // The issues of the Bulletin officiel as JSON:API 1.1 (https://jsonapi.org/format/), described by /openapi.yaml.
 const router = express.Router();
 
-const JSONAPI_MEDIA_TYPE = "application/vnd.api+json";
 const SOURCE = "https://www.sgg.gov.ma";
 const STATUSES = ["listed", "changed", "unlisted"] as const;
 type Status = (typeof STATUSES)[number];
@@ -18,22 +18,7 @@ const SORTS = ["date", "number"] as const;
 // What core's pipeline recorded about an issue: its text layer (inspection) and its index (table of contents).
 const LAYERS = ["text", "scan", "mixed"] as const;
 const INDEXES = ["pending", "ok", "none", "review", "error"] as const;
-const DEFAULT_SIZE = 20;
-const MAX_SIZE = 100;
 
-class ApiError extends Error {
-    constructor(
-        readonly status: number,
-        readonly title: string,
-        detail: string,
-        readonly source?: { parameter: string },
-    ) {
-        super(detail);
-    }
-}
-
-const badParameter = (parameter: string, detail: string) =>
-    new ApiError(400, "Invalid query parameter", detail, { parameter });
 
 type Row = NonNullable<Awaited<ReturnType<typeof find>>>;
 
@@ -101,6 +86,11 @@ function resource(row: Row, newest: Record<string, Date | null>, flags: Record<s
             createdAt: row.createdAt,
             updatedAt: row.updatedAt,
         },
+        relationships: {
+            entries: {
+                links: { related: `/entries?filter[language]=${row.language}&filter[issue]=${encodeURIComponent(row.number)}&sort=position` },
+            },
+        },
         links: {
             self: path(row.language, row.number),
             source: new URL(row.url, SOURCE).toString(),
@@ -110,87 +100,6 @@ function resource(row: Row, newest: Record<string, Date | null>, flags: Record<s
     };
 }
 
-function send(response: express.Response, document: object, status = 200) {
-    response.status(status).type(JSONAPI_MEDIA_TYPE).send(JSON.stringify({ jsonapi: { version: "1.1" }, ...document }));
-}
-
-function fail(response: express.Response, error: unknown) {
-    const known = error instanceof ApiError;
-    if (!known) console.error(error);
-    send(
-        response,
-        {
-            errors: [
-                {
-                    status: String(known ? error.status : 500),
-                    title: known ? error.title : "Internal server error",
-                    detail: known ? error.message : "The request could not be processed.",
-                    ...(known && error.source ? { source: error.source } : {}),
-                },
-            ],
-        },
-        known ? error.status : 500,
-    );
-}
-
-function handler(
-    action: (request: express.Request, response: express.Response) => Promise<void>,
-): express.RequestHandler {
-    return (request, response) => {
-        action(request, response).catch((error) => fail(response, error));
-    };
-}
-
-// `request.query` is parsed by the "extended" query parser (index.ts): filter[x]=y is { filter: { x: "y" } }.
-function group(query: express.Request["query"], name: string, allowed: readonly string[]): Record<string, string> {
-    const value = query[name];
-    if (value === undefined) return {};
-    if (typeof value !== "object" || Array.isArray(value)) throw badParameter(name, `${name} takes members: ${name}[member]=value.`);
-    const result: Record<string, string> = {};
-    for (const [member, entry] of Object.entries(value as Record<string, unknown>)) {
-        if (!allowed.includes(member)) throw badParameter(`${name}[${member}]`, `Unknown ${name} member "${member}"; expected one of: ${allowed.join(", ")}.`);
-        if (typeof entry !== "string") throw badParameter(`${name}[${member}]`, `${name}[${member}] takes a single value.`);
-        result[member] = entry;
-    }
-    return result;
-}
-
-function list<T extends string>(parameter: string, value: string, allowed: readonly T[]): T[] {
-    const values = value.split(",").map((entry) => entry.trim());
-    for (const entry of values) {
-        if (!(allowed as readonly string[]).includes(entry)) {
-            throw badParameter(parameter, `Invalid value "${entry}"; expected one of: ${allowed.join(", ")}.`);
-        }
-    }
-    return [...new Set(values)] as T[];
-}
-
-function integer(parameter: string, value: string | undefined, fallback: number, max = Number.MAX_SAFE_INTEGER): number {
-    if (value === undefined) return fallback;
-    const number = Number(value);
-    if (!/^\d+$/.test(value) || number < 1 || number > max) {
-        throw badParameter(parameter, `${parameter} must be an integer from 1 to ${max === Number.MAX_SAFE_INTEGER ? "the last page" : max}.`);
-    }
-    return number;
-}
-
-// The query string of a collection link, keeping the other parameters as the client sent them.
-function link(query: express.Request["query"], number: number): string {
-    const pairs: string[] = [];
-    for (const [name, value] of Object.entries(query)) {
-        if (name === "page") continue;
-        if (typeof value === "string") pairs.push(`${name}=${encodeURIComponent(value).replace(/%2C/g, ",")}`);
-        else if (value && typeof value === "object") {
-            for (const [member, entry] of Object.entries(value as Record<string, unknown>)) {
-                pairs.push(`${name}[${member}]=${encodeURIComponent(String(entry)).replace(/%2C/g, ",")}`);
-            }
-        }
-    }
-    const size = (query.page as Record<string, string> | undefined)?.size;
-    if (size !== undefined) pairs.push(`page[size]=${encodeURIComponent(size)}`);
-    pairs.push(`page[number]=${number}`);
-    return `/issues?${pairs.join("&")}`;
-}
 
 // GET /issues
 router.get(
@@ -200,23 +109,17 @@ router.get(
         if (unknown) throw badParameter(unknown, `Unknown query parameter "${unknown}"; expected filter[...], page[...] or sort.`);
 
         const filter = group(request.query, "filter", ["language", "number", "status", "layer", "index"]);
-        const paging = group(request.query, "page", ["number", "size"]);
+        const page = group(request.query, "page", ["number", "size"]);
         const languages = filter.language ? list("filter[language]", filter.language, LANGUAGES) : LANGUAGES;
         const statuses = filter.status ? list("filter[status]", filter.status, STATUSES) : [];
         const layers = filter.layer ? list("filter[layer]", filter.layer, LAYERS) : [];
         const indexes = filter.index ? list("filter[index]", filter.index, INDEXES) : [];
-        const number = integer("page[number]", paging.number, 1);
-        const size = integer("page[size]", paging.size, DEFAULT_SIZE, MAX_SIZE);
+        const number = integer("page[number]", page.number, 1);
+        const size = integer("page[size]", page.size, DEFAULT_SIZE, MAX_SIZE);
 
-        const sorts = (typeof request.query.sort === "string" ? request.query.sort : "-date,-number").split(",");
-        if (request.query.sort !== undefined && typeof request.query.sort !== "string") throw badParameter("sort", "sort takes a single comma-separated value.");
-        const orderBy = sorts.map((entry) => {
-            const field = entry.startsWith("-") ? entry.slice(1) : entry;
-            if (!(SORTS as readonly string[]).includes(field)) {
-                throw badParameter("sort", `Unknown sort field "${field}"; expected ${SORTS.join(", ")}, optionally prefixed by "-".`);
-            }
-            return { [field]: entry.startsWith("-") ? "desc" : "asc" } as { date: "asc" | "desc" } | { number: "asc" | "desc" };
-        });
+        const orderBy = sorting(request.query, SORTS, "-date,-number").map(
+            ([field, direction]) => ({ [field]: direction }) as { date: "asc" | "desc" } | { number: "asc" | "desc" },
+        );
 
         const newest = await latest(LANGUAGES);
 
@@ -243,16 +146,8 @@ router.get(
         ]);
 
         const flags = await flagged(rows);
-        const last = Math.max(1, Math.ceil(total / size));
         send(response, {
-            meta: { total },
-            links: {
-                self: link(request.query, number),
-                first: link(request.query, 1),
-                prev: number > 1 ? link(request.query, Math.min(number - 1, last)) : null,
-                next: number < last ? link(request.query, number + 1) : null,
-                last: link(request.query, last),
-            },
+            ...paging("/issues", request.query, number, size, total),
             data: rows.map((row) => resource(row, newest, flags)),
         });
     }),

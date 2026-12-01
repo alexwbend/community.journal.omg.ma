@@ -1,0 +1,120 @@
+import express from "express";
+import database from "../services/database";
+import { Prisma } from "../services/database/client/client";
+// The editions, and the rules entries are verified against, are defined by core, which reads the indexes.
+import { isLanguage, LANGUAGES, type Language } from "../core/sources/sgg.gov.ma/editions";
+import { FLAGS } from "../core/services/index/verify";
+import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
+
+// The entries of the issues' indexes as JSON:API 1.1, described by /openapi.yaml. An entry is one text listed
+// in an issue's table of contents: what the text is, and the printed pages it runs over.
+const router = express.Router();
+
+// `issue` orders by the issue (its date, then its number); `date` is the text's own date.
+const SORTS = ["issue", "position", "date"] as const;
+
+type Row = NonNullable<Awaited<ReturnType<typeof find>>>;
+
+function find(language: Language, number: string, position: number) {
+    return database.entry.findUnique({ where: { language_number_position: { language, number, position } } });
+}
+
+function issuePath(language: string, number: string) {
+    return `/issues/${encodeURIComponent(language)}/${encodeURIComponent(number)}`;
+}
+
+function path(row: Row) {
+    return `/entries/${encodeURIComponent(row.language)}/${encodeURIComponent(row.number)}/${row.position}`;
+}
+
+function resource(row: Row) {
+    return {
+        type: "entries",
+        id: `${row.language}/${row.number}/${row.position}`,
+        attributes: {
+            language: row.language,
+            issue: row.number,
+            position: row.position,
+            section: row.section,
+            type: row.type,
+            issuer: row.issuer,
+            textNumber: row.textNumber,
+            date: row.date ? row.date.toISOString().slice(0, 10) : null,
+            hijriDate: row.hijriDate,
+            title: row.title,
+            printedStart: row.printedStart,
+            printedEnd: row.printedEnd,
+            pageNote: row.pageNote,
+            raw: row.raw,
+            source: row.source,
+            flags: row.flags,
+            createdAt: row.createdAt,
+            updatedAt: row.updatedAt,
+        },
+        relationships: {
+            issue: {
+                data: { type: "issues", id: `${row.language}/${row.number}` },
+                links: { related: issuePath(row.language, row.number) },
+            },
+        },
+        links: { self: path(row) },
+    };
+}
+
+// GET /entries
+router.get(
+    "/",
+    handler(async (request, response) => {
+        const unknown = Object.keys(request.query).find((name) => !["filter", "page", "sort"].includes(name));
+        if (unknown) throw badParameter(unknown, `Unknown query parameter "${unknown}"; expected filter[...], page[...] or sort.`);
+
+        const filter = group(request.query, "filter", ["language", "issue", "type", "flag", "flagged", "title", "textNumber", "source"]);
+        const page = group(request.query, "page", ["number", "size"]);
+        const languages = filter.language ? list("filter[language]", filter.language, LANGUAGES) : LANGUAGES;
+        const flags = filter.flag ? list("filter[flag]", filter.flag, FLAGS) : [];
+        const number = integer("page[number]", page.number, 1);
+        const size = integer("page[size]", page.size, DEFAULT_SIZE, MAX_SIZE);
+        if (filter.flagged !== undefined && !["true", "false"].includes(filter.flagged)) {
+            throw badParameter("filter[flagged]", "filter[flagged] is true or false.");
+        }
+
+        const where: Prisma.EntryWhereInput = { language: { in: languages } };
+        if (filter.issue) where.number = filter.issue;
+        // Types are matched as given: the vocabulary is core's, and a few entries carry a type outside it.
+        if (filter.type !== undefined) where.type = { in: filter.type.split(",").map((type) => type.trim()) };
+        if (filter.source) where.source = filter.source;
+        if (filter.title) where.title = { contains: filter.title, mode: "insensitive" };
+        if (filter.textNumber) where.textNumber = { contains: filter.textNumber };
+        if (flags.length > 0) where.flags = { hasSome: flags };
+        else if (filter.flagged !== undefined) where.flags = { isEmpty: filter.flagged === "false" };
+
+        const orderBy = sorting(request.query, SORTS, "-issue,position").flatMap(
+            ([field, direction]): Prisma.EntryOrderByWithRelationInput[] => {
+                if (field === "issue") return [{ Issue: { date: direction } }, { number: direction }];
+                if (field === "date") return [{ date: { sort: direction, nulls: "last" } }];
+                return [{ position: direction }];
+            },
+        );
+
+        const [rows, total] = await Promise.all([
+            database.entry.findMany({ where, orderBy, skip: (number - 1) * size, take: size }),
+            database.entry.count({ where }),
+        ]);
+
+        send(response, { ...paging("/entries", request.query, number, size, total), data: rows.map(resource) });
+    }),
+);
+
+// GET /entries/:language/:number/:position
+router.get(
+    "/:language/:number/:position",
+    handler(async (request, response) => {
+        const { language, number, position } = request.params as Record<string, string>;
+        if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`);
+        const row = /^\d+$/.test(position!) ? await find(language, number!, Number(position)) : null;
+        if (!row) throw new ApiError(404, "Not found", `No entry ${position} in issue ${number} of the ${language} edition.`);
+        send(response, { data: resource(row), links: { self: path(row) } });
+    }),
+);
+
+export default router;

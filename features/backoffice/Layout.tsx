@@ -10,6 +10,9 @@ export default function Layout() {
                 <Link to="/backoffice/gazette">
                     {t("backoffice.menu.gazette")}
                 </Link>
+                <Link to="/backoffice/entries">
+                    {t("backoffice.menu.entries")}
+                </Link>
                 <Link to="/backoffice/documents">
                     {t("backoffice.menu.documents")}
                 </Link>

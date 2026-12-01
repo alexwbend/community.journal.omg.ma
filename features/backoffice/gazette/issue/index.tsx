@@ -1,12 +1,14 @@
 import { API } from "../../../../services/api";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Descriptions, Result, Space, Spin, Tabs, Tag } from "antd";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import { useFormat } from "../../../../services/i18n/format";
 import Center from "../../../../components/Center";
 import AkomaNtoso from "./AkomaNtoso";
 import Read from "./Read";
+import Entries from "../../entries/Table";
 
 // The issue resource of the api (JSON:API, see openapi.yaml).
 export interface Issue {
@@ -19,6 +21,10 @@ export interface Issue {
         seenAt: string;
         status: "listed" | "changed" | "unlisted";
         changedAt: string | null;
+        index: "pending" | "ok" | "none" | "review" | "error";
+        indexSource: string | null;
+        entries: number;
+        flaggedEntries: number;
         createdAt: string;
     };
     links: { self: string; source: string; archive: string };
@@ -40,6 +46,10 @@ export default function Issue() {
     const format = useFormat();
     const { language = "", number = "" } = useParams();
     const identifier = `${language}/${number}`;
+    // The open tab is kept in the URL (?tab=entries), so a link can point at one.
+    const [parameters, setParameters] = useSearchParams();
+    const tab = parameters.get("tab") ?? "preview";
+    const [entriesPage, setEntriesPage] = useState({ page: 1, size: 50 });
 
     const query = useQuery({
         queryKey: ["issue", identifier],
@@ -97,6 +107,8 @@ export default function Issue() {
                 </Space>
             </header>
             <Tabs
+                activeKey={tab}
+                onChange={(key) => setParameters(key === "preview" ? {} : { tab: key }, { replace: true })}
                 items={[
                     {
                         key: "preview",
@@ -118,6 +130,30 @@ export default function Issue() {
                                 />
                             </div>
                         ),
+                    },
+                    {
+                        key: "entries",
+                        label: (
+                            <span className="inline-flex items-center gap-2">
+                                {t("backoffice.issue.entries", { count: attributes.entries })}
+                                {attributes.flaggedEntries > 0 && (
+                                    <Tag color="warning" className="me-0">
+                                        {t("backoffice.gazette.flagged", { count: attributes.flaggedEntries })}
+                                    </Tag>
+                                )}
+                            </span>
+                        ),
+                        children:
+                            attributes.entries === 0 ? (
+                                <Alert type="info" showIcon message={t(`backoffice.issue.noEntries.${attributes.index}`)} />
+                            ) : (
+                                <Entries
+                                    page={entriesPage.page}
+                                    size={entriesPage.size}
+                                    onPage={(page, size) => setEntriesPage({ page, size })}
+                                    parameters={{ "filter[language]": language, "filter[issue]": attributes.number, sort: "position" }}
+                                />
+                            ),
                     },
                     {
                         key: "read",

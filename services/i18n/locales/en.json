@@ -49,7 +49,8 @@
     },
     "menu": {
       "gazette": "Gazette",
-      "documents": "Documents"
+      "documents": "Documents",
+      "entries": "Entries"
     },
     "gazette": {
       "title": "Gazette",
@@ -144,6 +145,60 @@
         "listed": "listed",
         "changed": "changed",
         "unlisted": "unlisted"
+      },
+      "entries": "Index ({{count}})",
+      "noEntries": {
+        "pending": "The index of this issue has not been read yet.",
+        "ok": "The index of this issue has no entries.",
+        "none": "This issue has no index.",
+        "review": "The index of this issue was read without entries and needs review.",
+        "error": "Reading the index of this issue failed."
+      }
+    },
+    "entries": {
+      "heading": "Entries",
+      "total": "{{total}} entries",
+      "issue": "Issue",
+      "type": "Type",
+      "textNumber": "Text number",
+      "date": "Date",
+      "title": "Title",
+      "pages": "Pages",
+      "flags": "Flags",
+      "anyFlag": "Any flag",
+      "fields": {
+        "raw": "Index line",
+        "section": "Section",
+        "issuer": "Issuer",
+        "hijriDate": "Hijri date",
+        "pageNote": "Page note",
+        "source": "Source"
+      },
+      "flagNames": {
+        "type-unknown": "unknown type",
+        "number-missing": "no number",
+        "number-shape": "number shape",
+        "number-year": "number year",
+        "date-missing": "no date",
+        "date-after-issue": "dated after issue",
+        "date-too-old": "old date",
+        "page-outside": "page outside",
+        "page-backwards": "page backwards",
+        "page-range": "page range",
+        "title-missing": "no title"
+      },
+      "flagHints": {
+        "type-unknown": "The type is empty or not in the vocabulary.",
+        "number-missing": "A text of this type should carry a number.",
+        "number-shape": "The number is not shaped as this type's numbers are.",
+        "number-year": "The year in the number is more than a year from the text's date.",
+        "date-missing": "A text of this type should carry a date.",
+        "date-after-issue": "The text is dated after the issue that publishes it.",
+        "date-too-old": "The text is dated more than three years before its issue.",
+        "page-outside": "The start page is outside the issue's printed pages.",
+        "page-backwards": "The start page is before the previous entry's.",
+        "page-range": "The end page is before the start page.",
+        "title-missing": "The entry has no title."
       }
     }
   }

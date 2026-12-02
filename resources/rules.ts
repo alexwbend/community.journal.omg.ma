@@ -32,10 +32,10 @@ const summary = {
     source: true,
     createdAt: true,
     updatedAt: true,
-    Act: { include: { Text: { select: { Entry: { select: { type: true, textNumber: true, date: true, title: true } }, Issue: { select: { date: true } } } } } },
+    Act: { select: { Text: { select: { Entry: { select: { type: true, textNumber: true, date: true, title: true } }, Issue: { select: { date: true } } } } } },
 } as const
 
-type Row = Prisma.RuleDocumentGetPayload<{ include: typeof summary["Act"] extends never ? never : { Act: { include: { Text: { select: { Entry: true; Issue: true } } } } } }>
+type Row = Prisma.RuleDocumentGetPayload<{ select: typeof summary }>
 
 function suffix(row: { language: string; number: string; position: number }): string {
     return `${encodeURIComponent(row.language)}/${encodeURIComponent(row.number)}/${row.position}`
@@ -119,7 +119,7 @@ router.get(
         )
 
         const [rows, total] = await Promise.all([
-            database.ruleDocument.findMany({ where, orderBy, skip: (number - 1) * size, take: size, include: summary }),
+            database.ruleDocument.findMany({ where, orderBy, skip: (number - 1) * size, take: size, select: summary }),
             database.ruleDocument.count({ where }),
         ])
 
@@ -136,7 +136,7 @@ router.get(
         const row = /^\d+$/.test(position!)
             ? await database.ruleDocument.findUnique({
                   where: { language_number_position: { language: language as Language, number: number!, position: Number(position) } },
-                  include: summary,
+                  select: summary,
               })
             : null
         if (!row) throw new ApiError(404, "Not found", `No rules companion ${position} in issue ${number} of the ${language} edition.`)

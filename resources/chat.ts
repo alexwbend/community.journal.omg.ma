@@ -167,8 +167,9 @@ router.post(
         if (!conversation) throw new ApiError(404, "Not found", `No conversation "${id}"; conversations are listed with their ids at /chat/conversations.`);
 
         const data = (request.body ?? {}) as { data?: { type?: unknown; attributes?: unknown } };
-        const question = data.data !== undefined && !Array.isArray(data.data) && typeof data.data === "object" ? (data.data as Record<string, unknown>).attributes : undefined;
-        const text = question !== undefined && !Array.isArray(question) && typeof question.text === "string" ? question.text.trim() : "";
+        const documented = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+        const attributes = documented(data.data) && documented(data.data.attributes) ? data.data.attributes : undefined;
+        const text = attributes !== undefined && typeof attributes.text === "string" ? attributes.text.trim() : "";
         if (!text) throw new ApiError(400, "Invalid document", "The body must carry a JSON:API document: { data: { type: \"chat-questions\", attributes: { text } } }.");
 
         const spoken = await database.chatMessage.create({

@@ -105,6 +105,13 @@
     "home": "Home"
   },
   "backoffice": {
+    "pipeline": {
+      "heading": "The pipeline's coverage",
+      "note": "a throwaway tracker: every stage's queue, every count awaiting the next",
+      "refresh": "refresh",
+      "path": "counter",
+      "count": "count"
+    },
     "rules": {
       "heading": "LegalRuleML documents",
       "gate": "gate",
@@ -165,7 +172,8 @@
       "akns": "Akoma Ntoso documents",
       "research": "Research projects",
       "ontology": "Concept vocabulary",
-      "rules": "Rule companions"
+      "rules": "Rule companions",
+      "pipeline": "Pipeline coverage"
     },
     "gazette": {
       "title": "Gazette",

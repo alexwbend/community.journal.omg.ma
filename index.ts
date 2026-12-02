@@ -43,6 +43,10 @@ import rules from "./resources/rules";
 
 api.use("/rules", rules);
 
+import pipeline from "./resources/pipeline";
+
+api.use("/pipeline", pipeline);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);

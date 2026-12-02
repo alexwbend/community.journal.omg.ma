@@ -105,6 +105,13 @@
     "home": "Accueil"
   },
   "backoffice": {
+    "pipeline": {
+      "heading": "La couverture du pipeline",
+      "note": "un compteur jetable : chaque file d'étape, chaque compte en attente de la suivante",
+      "refresh": "rafraîchir",
+      "path": "compteur",
+      "count": "nombre"
+    },
     "rules": {
       "heading": "Documents LegalRuleML",
       "gate": "contrôle",
@@ -165,7 +172,8 @@
       "akns": "Documents Akoma Ntoso",
       "research": "Projets de recherche",
       "ontology": "Vocabulaire de concepts",
-      "rules": "Compagnons de règles"
+      "rules": "Compagnons de règles",
+      "pipeline": "Couverture du pipeline"
     },
     "gazette": {
       "title": "Bulletin officiel",

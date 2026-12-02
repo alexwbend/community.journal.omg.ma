@@ -155,8 +155,14 @@ export async function convertCandidates(rows: Candidate[], write = true): Promis
             skipDuplicates: true,
         })
     }
-    if (requests.length && !process.env.ANTHROPIC_API_KEY)
-        throw new Stop("no ANTHROPIC_API_KEY; conversions wait for one (nothing paid)")
+    // The provider of the attempt names the key it needs (services/models: the model's price
+    // names its provider, the provider its env) — a missing one stops the stage cleanly, its
+    // own message: nothing pays, the queue waits. Modelless providers (the imported cache have
+    // none of this; the anthropic and hetzner dials each name theirs.
+    if (requests.length) {
+        const message = noKey(requests[0]!.model)
+        if (message) throw new Stop(message)
+    }
     try {
         const summary = await models.submit(requests)
         outcome.submitted = summary.submitted
@@ -179,6 +185,13 @@ export async function convertCandidates(rows: Candidate[], write = true): Promis
         )
     }
     return outcome
+}
+
+function noKey(model: string): string | null {
+    if (model.startsWith("z-ai/") || model.startsWith("Aleph-Alpha/") || model.startsWith("baai/"))
+        return process.env.HETZNER_KEY ? null : "no HETZNER_KEY; conversions wait for one (nothing paid)"
+    if (model.startsWith("claude-")) return process.env.ANTHROPIC_API_KEY ? null : "no ANTHROPIC_API_KEY; conversions wait for one (nothing paid)"
+    return null
 }
 
 function log(label: string, outcome: Outcome, ms: number): void {

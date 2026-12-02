@@ -97,6 +97,11 @@ export type AknDocument = Prisma.AknDocumentModel
  */
 export type Ref = Prisma.RefModel
 /**
+ * Model RuleDocument
+ * 
+ */
+export type RuleDocument = Prisma.RuleDocumentModel
+/**
  * Model ResearchProject
  * 
  */

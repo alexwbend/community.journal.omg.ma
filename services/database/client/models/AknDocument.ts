@@ -282,6 +282,7 @@ export type AknDocumentWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AknDocument"> | Date | string
   Text?: Prisma.XOR<Prisma.TextScalarRelationFilter, Prisma.TextWhereInput>
   Refs?: Prisma.RefListRelationFilter
+  Rules?: Prisma.XOR<Prisma.RuleDocumentNullableScalarRelationFilter, Prisma.RuleDocumentWhereInput> | null
 }
 
 export type AknDocumentOrderByWithRelationInput = {
@@ -299,6 +300,7 @@ export type AknDocumentOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   Text?: Prisma.TextOrderByWithRelationInput
   Refs?: Prisma.RefOrderByRelationAggregateInput
+  Rules?: Prisma.RuleDocumentOrderByWithRelationInput
 }
 
 export type AknDocumentWhereUniqueInput = Prisma.AtLeast<{
@@ -320,6 +322,7 @@ export type AknDocumentWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"AknDocument"> | Date | string
   Text?: Prisma.XOR<Prisma.TextScalarRelationFilter, Prisma.TextWhereInput>
   Refs?: Prisma.RefListRelationFilter
+  Rules?: Prisma.XOR<Prisma.RuleDocumentNullableScalarRelationFilter, Prisma.RuleDocumentWhereInput> | null
 }, "language_number_position">
 
 export type AknDocumentOrderByWithAggregationInput = {
@@ -372,6 +375,7 @@ export type AknDocumentCreateInput = {
   updatedAt?: Date | string
   Text: Prisma.TextCreateNestedOneWithoutAknDocumentInput
   Refs?: Prisma.RefCreateNestedManyWithoutActInput
+  Rules?: Prisma.RuleDocumentCreateNestedOneWithoutActInput
 }
 
 export type AknDocumentUncheckedCreateInput = {
@@ -388,6 +392,7 @@ export type AknDocumentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Refs?: Prisma.RefUncheckedCreateNestedManyWithoutActInput
+  Rules?: Prisma.RuleDocumentUncheckedCreateNestedOneWithoutActInput
 }
 
 export type AknDocumentUpdateInput = {
@@ -402,6 +407,7 @@ export type AknDocumentUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Text?: Prisma.TextUpdateOneRequiredWithoutAknDocumentNestedInput
   Refs?: Prisma.RefUpdateManyWithoutActNestedInput
+  Rules?: Prisma.RuleDocumentUpdateOneWithoutActNestedInput
 }
 
 export type AknDocumentUncheckedUpdateInput = {
@@ -418,6 +424,7 @@ export type AknDocumentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Refs?: Prisma.RefUncheckedUpdateManyWithoutActNestedInput
+  Rules?: Prisma.RuleDocumentUncheckedUpdateOneWithoutActNestedInput
 }
 
 export type AknDocumentCreateManyInput = {
@@ -589,6 +596,20 @@ export type AknDocumentUpdateOneRequiredWithoutRefsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AknDocumentUpdateToOneWithWhereWithoutRefsInput, Prisma.AknDocumentUpdateWithoutRefsInput>, Prisma.AknDocumentUncheckedUpdateWithoutRefsInput>
 }
 
+export type AknDocumentCreateNestedOneWithoutRulesInput = {
+  create?: Prisma.XOR<Prisma.AknDocumentCreateWithoutRulesInput, Prisma.AknDocumentUncheckedCreateWithoutRulesInput>
+  connectOrCreate?: Prisma.AknDocumentCreateOrConnectWithoutRulesInput
+  connect?: Prisma.AknDocumentWhereUniqueInput
+}
+
+export type AknDocumentUpdateOneRequiredWithoutRulesNestedInput = {
+  create?: Prisma.XOR<Prisma.AknDocumentCreateWithoutRulesInput, Prisma.AknDocumentUncheckedCreateWithoutRulesInput>
+  connectOrCreate?: Prisma.AknDocumentCreateOrConnectWithoutRulesInput
+  upsert?: Prisma.AknDocumentUpsertWithoutRulesInput
+  connect?: Prisma.AknDocumentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AknDocumentUpdateToOneWithWhereWithoutRulesInput, Prisma.AknDocumentUpdateWithoutRulesInput>, Prisma.AknDocumentUncheckedUpdateWithoutRulesInput>
+}
+
 export type AknDocumentCreateWithoutTextInput = {
   xml: string
   valid: boolean
@@ -600,6 +621,7 @@ export type AknDocumentCreateWithoutTextInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Refs?: Prisma.RefCreateNestedManyWithoutActInput
+  Rules?: Prisma.RuleDocumentCreateNestedOneWithoutActInput
 }
 
 export type AknDocumentUncheckedCreateWithoutTextInput = {
@@ -613,6 +635,7 @@ export type AknDocumentUncheckedCreateWithoutTextInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Refs?: Prisma.RefUncheckedCreateNestedManyWithoutActInput
+  Rules?: Prisma.RuleDocumentUncheckedCreateNestedOneWithoutActInput
 }
 
 export type AknDocumentCreateOrConnectWithoutTextInput = {
@@ -642,6 +665,7 @@ export type AknDocumentUpdateWithoutTextInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Refs?: Prisma.RefUpdateManyWithoutActNestedInput
+  Rules?: Prisma.RuleDocumentUpdateOneWithoutActNestedInput
 }
 
 export type AknDocumentUncheckedUpdateWithoutTextInput = {
@@ -655,6 +679,7 @@ export type AknDocumentUncheckedUpdateWithoutTextInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Refs?: Prisma.RefUncheckedUpdateManyWithoutActNestedInput
+  Rules?: Prisma.RuleDocumentUncheckedUpdateOneWithoutActNestedInput
 }
 
 export type AknDocumentCreateWithoutRefsInput = {
@@ -668,6 +693,7 @@ export type AknDocumentCreateWithoutRefsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Text: Prisma.TextCreateNestedOneWithoutAknDocumentInput
+  Rules?: Prisma.RuleDocumentCreateNestedOneWithoutActInput
 }
 
 export type AknDocumentUncheckedCreateWithoutRefsInput = {
@@ -683,6 +709,7 @@ export type AknDocumentUncheckedCreateWithoutRefsInput = {
   seededAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  Rules?: Prisma.RuleDocumentUncheckedCreateNestedOneWithoutActInput
 }
 
 export type AknDocumentCreateOrConnectWithoutRefsInput = {
@@ -712,6 +739,7 @@ export type AknDocumentUpdateWithoutRefsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Text?: Prisma.TextUpdateOneRequiredWithoutAknDocumentNestedInput
+  Rules?: Prisma.RuleDocumentUpdateOneWithoutActNestedInput
 }
 
 export type AknDocumentUncheckedUpdateWithoutRefsInput = {
@@ -727,6 +755,83 @@ export type AknDocumentUncheckedUpdateWithoutRefsInput = {
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Rules?: Prisma.RuleDocumentUncheckedUpdateOneWithoutActNestedInput
+}
+
+export type AknDocumentCreateWithoutRulesInput = {
+  xml: string
+  valid: boolean
+  schemaError?: string | null
+  fidelity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precision: runtime.Decimal | runtime.DecimalJsLike | number | string
+  source: string
+  seededAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Text: Prisma.TextCreateNestedOneWithoutAknDocumentInput
+  Refs?: Prisma.RefCreateNestedManyWithoutActInput
+}
+
+export type AknDocumentUncheckedCreateWithoutRulesInput = {
+  language: string
+  number: string
+  position: number
+  xml: string
+  valid: boolean
+  schemaError?: string | null
+  fidelity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precision: runtime.Decimal | runtime.DecimalJsLike | number | string
+  source: string
+  seededAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Refs?: Prisma.RefUncheckedCreateNestedManyWithoutActInput
+}
+
+export type AknDocumentCreateOrConnectWithoutRulesInput = {
+  where: Prisma.AknDocumentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AknDocumentCreateWithoutRulesInput, Prisma.AknDocumentUncheckedCreateWithoutRulesInput>
+}
+
+export type AknDocumentUpsertWithoutRulesInput = {
+  update: Prisma.XOR<Prisma.AknDocumentUpdateWithoutRulesInput, Prisma.AknDocumentUncheckedUpdateWithoutRulesInput>
+  create: Prisma.XOR<Prisma.AknDocumentCreateWithoutRulesInput, Prisma.AknDocumentUncheckedCreateWithoutRulesInput>
+  where?: Prisma.AknDocumentWhereInput
+}
+
+export type AknDocumentUpdateToOneWithWhereWithoutRulesInput = {
+  where?: Prisma.AknDocumentWhereInput
+  data: Prisma.XOR<Prisma.AknDocumentUpdateWithoutRulesInput, Prisma.AknDocumentUncheckedUpdateWithoutRulesInput>
+}
+
+export type AknDocumentUpdateWithoutRulesInput = {
+  xml?: Prisma.StringFieldUpdateOperationsInput | string
+  valid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  schemaError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fidelity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Text?: Prisma.TextUpdateOneRequiredWithoutAknDocumentNestedInput
+  Refs?: Prisma.RefUpdateManyWithoutActNestedInput
+}
+
+export type AknDocumentUncheckedUpdateWithoutRulesInput = {
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  xml?: Prisma.StringFieldUpdateOperationsInput | string
+  valid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  schemaError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fidelity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Refs?: Prisma.RefUncheckedUpdateManyWithoutActNestedInput
 }
 
 
@@ -775,6 +880,7 @@ export type AknDocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   updatedAt?: boolean
   Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
   Refs?: boolean | Prisma.AknDocument$RefsArgs<ExtArgs>
+  Rules?: boolean | Prisma.AknDocument$RulesArgs<ExtArgs>
   _count?: boolean | Prisma.AknDocumentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aknDocument"]>
 
@@ -829,6 +935,7 @@ export type AknDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type AknDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
   Refs?: boolean | Prisma.AknDocument$RefsArgs<ExtArgs>
+  Rules?: boolean | Prisma.AknDocument$RulesArgs<ExtArgs>
   _count?: boolean | Prisma.AknDocumentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AknDocumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -843,6 +950,7 @@ export type $AknDocumentPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     Text: Prisma.$TextPayload<ExtArgs>
     Refs: Prisma.$RefPayload<ExtArgs>[]
+    Rules: Prisma.$RuleDocumentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     language: string
@@ -1253,6 +1361,7 @@ export interface Prisma__AknDocumentClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Text<T extends Prisma.TextDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TextDefaultArgs<ExtArgs>>): Prisma.Prisma__TextClient<runtime.Types.Result.GetResult<Prisma.$TextPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   Refs<T extends Prisma.AknDocument$RefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AknDocument$RefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Rules<T extends Prisma.AknDocument$RulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AknDocument$RulesArgs<ExtArgs>>): Prisma.Prisma__RuleDocumentClient<runtime.Types.Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1716,6 +1825,25 @@ export type AknDocument$RefsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.RefScalarFieldEnum | Prisma.RefScalarFieldEnum[]
+}
+
+/**
+ * AknDocument.Rules
+ */
+export type AknDocument$RulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RuleDocument
+   */
+  select?: Prisma.RuleDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RuleDocument
+   */
+  omit?: Prisma.RuleDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RuleDocumentInclude<ExtArgs> | null
+  where?: Prisma.RuleDocumentWhereInput
 }
 
 /**

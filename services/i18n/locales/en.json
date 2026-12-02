@@ -69,7 +69,7 @@
     "heading": "Ask the corpus",
     "lead": "Every answer keeps its sources in reach. While the engine is being built, the synthesis is a mock — what it cites is real, the index lines of both editions.",
     "mock": "mock",
-    "locked": "The chat opens with a professional's membership. For now it asks for a sign-in — come in, and watch this space build.",
+    "locked": null,
     "placeholder": "Ask the corpus…",
     "welcome": "An empty thread. Ask about what the Bulletin officiel holds — the answers cite.",
     "mockIntro": "From the index lines that match — the synthesis is mocked, the lines and their links are real:",
@@ -80,7 +80,8 @@
     "newChat": "New conversation",
     "delete": "Delete",
     "deleteConfirm": "Delete this conversation? Its messages go with it.",
-    "loadFailed": "The conversations could not be loaded."
+    "loadFailed": "The conversations could not be loaded.",
+    "notProfessional": "The chat opens to professionals; this account does not carry the membership yet. When the subscriptions work lands, the role is what a membership grants."
   },
   "explorer": {
     "heading": "Bulletin officiel",
@@ -108,6 +109,25 @@
     "home": "Home"
   },
   "backoffice": {
+    "rules": {
+      "heading": "LegalRuleML documents",
+      "gate": "gate",
+      "grounded": "grounded",
+      "groundedExplains": "Every rule anchors a provision of its own act, by that provision's eId.",
+      "confined": "confined",
+      "confinedExplains": "The deontic modalities are LegalRuleML's own terms, nothing invented.",
+      "schemaExplains": "Validity against the OASIS LegalRuleML 1.0 schema.",
+      "reading": "the reading",
+      "obligations": "obligations",
+      "permissions": "permissions",
+      "prohibitions": "prohibitions",
+      "templates": "{{count}} rule template(s)",
+      "convertedBy": "converted by",
+      "total": "{{total}} companion(s)",
+      "view": "rules",
+      "download": "download",
+      "loadFailed": "The rule companion could not be read ({{status}})."
+    },
     "ontology": {
       "heading": "The concept vocabulary",
       "search": "Search concepts…",
@@ -148,7 +168,8 @@
       "flags": "Flags",
       "akns": "Akoma Ntoso documents",
       "research": "Research projects",
-      "ontology": "Concept vocabulary"
+      "ontology": "Concept vocabulary",
+      "rules": "Rule companions"
     },
     "gazette": {
       "title": "Gazette",

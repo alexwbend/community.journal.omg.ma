@@ -26,6 +26,7 @@ import Entries from "./features/backoffice/entries";
 import Texts from "./features/backoffice/texts";
 import Akns from "./features/backoffice/akns";
 import Ontology from "./features/backoffice/ontology";
+import Rules from "./features/backoffice/rules";
 import Text from "./features/backoffice/texts/Text";
 import Flags from "./features/backoffice/flags";
 import ResearchProjects from "./features/backoffice/research";
@@ -53,6 +54,7 @@ function Application() {
           <Route path="entries" element={<Entries />} />
           <Route path="texts" element={<Texts />} />
           <Route path="akns" element={<Akns />} />
+          <Route path="rules" element={<Rules />} />
           <Route path="ontology" element={<Ontology />} />
           <Route path="texts/:language/:number/:position" element={<Text />} />
           <Route path="flags" element={<Flags />} />

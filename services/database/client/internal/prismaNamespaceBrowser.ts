@@ -62,6 +62,7 @@ export const ModelName = {
   Historical: 'Historical',
   AknDocument: 'AknDocument',
   Ref: 'Ref',
+  RuleDocument: 'RuleDocument',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
   ChatMessage: 'ChatMessage',
@@ -297,6 +298,28 @@ export const RefScalarFieldEnum = {
 } as const
 
 export type RefScalarFieldEnum = (typeof RefScalarFieldEnum)[keyof typeof RefScalarFieldEnum]
+
+
+export const RuleDocumentScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  xml: 'xml',
+  valid: 'valid',
+  schemaError: 'schemaError',
+  grounded: 'grounded',
+  confined: 'confined',
+  obligations: 'obligations',
+  permissions: 'permissions',
+  prohibitions: 'prohibitions',
+  rules: 'rules',
+  source: 'source',
+  seededAt: 'seededAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RuleDocumentScalarFieldEnum = (typeof RuleDocumentScalarFieldEnum)[keyof typeof RuleDocumentScalarFieldEnum]
 
 
 export const ResearchProjectScalarFieldEnum = {

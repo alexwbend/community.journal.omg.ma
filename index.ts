@@ -39,6 +39,10 @@ import refs from "./resources/refs";
 
 api.use("/refs", refs);
 
+import rules from "./resources/rules";
+
+api.use("/rules", rules);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);

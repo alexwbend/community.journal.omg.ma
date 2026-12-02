@@ -107,6 +107,17 @@ export function maxTokens(chars: number): number {
     return Math.min(128_000, Math.max(16_000, chars * 2))
 }
 
+// The reasoning models read the same dial differently: their thinking takes the output tokens
+// too (digits' Anthropic texts were billed answers; GLM's come with their reasoning inside),
+// and its medium effort thinks at length over a legal conversion — a 16k cap cuts the document
+// and the gate bounces it into a retry that caps the same way. The GLM/Kolibri floor rises.
+const REASONING_FLOOR = 32_000
+export function requestTokens(model: string, chars: number): number {
+    return /(z-ai|Aleph-Alpha|baai)\//.test(model)
+        ? Math.min(128_000, Math.max(REASONING_FLOOR, chars * 2))
+        : maxTokens(chars)
+}
+
 // The effort dial follows the serving API: Anthropic reads output_config.effort, the
 // OpenAI-shaped services (Hetzner's, OpenRouter's) read reasoning_effort. Digits' conversions
 // ran at medium on Anthropic; medium it stays on whichever carries it.
@@ -123,7 +134,7 @@ export function request(model: string, subject: string, meta: Meta, source: stri
         model,
         system: systemPrompt(),
         prompt: userPrompt(meta, source, findings),
-        maxTokens: maxTokens(source.length),
+        maxTokens: requestTokens(model, source.length),
         parameters: parameters(model),
     }
 }

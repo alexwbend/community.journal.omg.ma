@@ -71,7 +71,7 @@ test("request: purpose akn, the subject the queue names, max tokens by the body'
     expect(built.model).toBe("claude-sonnet-5-5")
     expect(built.system).toBe(systemPrompt())
     expect(built.prompt).toBe(userPrompt(meta, pair.source))
-    expect(built.maxTokens).toBe(maxTokens(pair.source.length))
+    expect(built.maxTokens).toBe(built.model.startsWith("claude") ? maxTokens(pair.source.length) : Math.min(128_000, Math.max(32_000, pair.source.length * 2)))
     // The retry differs from the first attempt only by its model and its findings — a new cache
     // key, the same metadata.
     const retry = request("claude-opus-5-5", "ar/7082#2", meta, pair.source, "the findings")

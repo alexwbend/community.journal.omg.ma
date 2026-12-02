@@ -408,6 +408,7 @@ export const ModelName = {
   Historical: 'Historical',
   AknDocument: 'AknDocument',
   Ref: 'Ref',
+  RuleDocument: 'RuleDocument',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
   ChatMessage: 'ChatMessage',
@@ -430,7 +431,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "ref" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1248,6 +1249,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RuleDocument: {
+      payload: Prisma.$RuleDocumentPayload<ExtArgs>
+      fields: Prisma.RuleDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RuleDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RuleDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.RuleDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RuleDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.RuleDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.RuleDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.RuleDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RuleDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.RuleDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+        }
+        update: {
+          args: Prisma.RuleDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.RuleDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RuleDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RuleDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.RuleDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RuleDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.RuleDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRuleDocument>
+        }
+        groupBy: {
+          args: Prisma.RuleDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RuleDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RuleDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RuleDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
     ResearchProject: {
       payload: Prisma.$ResearchProjectPayload<ExtArgs>
       fields: Prisma.ResearchProjectFieldRefs
@@ -2017,6 +2092,28 @@ export const RefScalarFieldEnum = {
 export type RefScalarFieldEnum = (typeof RefScalarFieldEnum)[keyof typeof RefScalarFieldEnum]
 
 
+export const RuleDocumentScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  xml: 'xml',
+  valid: 'valid',
+  schemaError: 'schemaError',
+  grounded: 'grounded',
+  confined: 'confined',
+  obligations: 'obligations',
+  permissions: 'permissions',
+  prohibitions: 'prohibitions',
+  rules: 'rules',
+  source: 'source',
+  seededAt: 'seededAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RuleDocumentScalarFieldEnum = (typeof RuleDocumentScalarFieldEnum)[keyof typeof RuleDocumentScalarFieldEnum]
+
+
 export const ResearchProjectScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -2440,6 +2537,7 @@ export type GlobalOmitConfig = {
   historical?: Prisma.HistoricalOmit
   aknDocument?: Prisma.AknDocumentOmit
   ref?: Prisma.RefOmit
+  ruleDocument?: Prisma.RuleDocumentOmit
   researchProject?: Prisma.ResearchProjectOmit
   chatConversation?: Prisma.ChatConversationOmit
   chatMessage?: Prisma.ChatMessageOmit

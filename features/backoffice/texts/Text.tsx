@@ -4,6 +4,8 @@ import { Alert, Button, Descriptions, Result, Segmented, Space, Spin, Tag } from
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router";
 import Act from "../../../components/Act";
+import Review from "../rules/Review"
+import { useRuleDocument } from "../rules"
 import Center from "../../../components/Center";
 import { useFormat } from "../../../services/i18n/format";
 import type { Text as Listed } from ".";
@@ -29,8 +31,9 @@ export default function Text() {
     const format = useFormat();
     const { language = "", number = "", position = "" } = useParams();
     const suffix = `${encodeURIComponent(language)}/${encodeURIComponent(number)}`;
-    // The act view is a shareable address (`?view=akn`, any eId anchor in the fragment).
+    // The act and rule views are shareable addresses (`?view=akn`, `?view=rules`).
     const [searchParameters, setSearchParameters] = useSearchParams();
+    const rule = useRuleDocument(language, number, position);
 
     const text = useQuery({
         queryKey: ["text", language, number, position],
@@ -56,7 +59,7 @@ export default function Text() {
 
     const { attributes, links } = text.data;
     const act = text.data.relationships?.akn ?? null;
-    const view = act && searchParameters.get("view") === "akn" ? "akn" : "text";
+    const view = searchParameters.get("view") === "akn" && act ? "akn" : searchParameters.get("view") === "rules" && rule.data ? "rules" : "text";
     const pdf = issue.data ? (issue.data.meta.archived ? issue.data.links.archive : issue.data.links.source) : undefined;
     const pages = attributes.pdfStart === null ? "–" : attributes.pdfEnd !== null && attributes.pdfEnd !== attributes.pdfStart ? `${attributes.pdfStart}–${attributes.pdfEnd}` : String(attributes.pdfStart);
 
@@ -114,18 +117,27 @@ export default function Text() {
                 ) : (
                     <Alert type="info" showIcon message={t("backoffice.texts.noPages")} />
                 )}
-                {act && (
+                {(act || rule.data) && (
                     <Segmented
                         className="mb-2"
                         value={view}
-                        onChange={(value) => setSearchParameters(value === "akn" ? { view: "akn" } : {})}
+                        onChange={(value) => setSearchParameters(value === "text" ? {} : { view })}
                         options={[
                             { value: "text", label: t("act.text") },
-                            { value: "akn", label: t("act.akomaNtoso") },
+                            ...(act ? [{ value: "akn", label: t("act.akomaNtoso") }] : []),
+                            ...(rule.data ? [{ value: "rules", label: t("backoffice.rules.view") }] : []),
                         ]}
                     />
                 )}
-                {view === "akn" && act ? (
+                {view === "rules" && rule.data ? (
+                    <div
+                        dir="ltr"
+                        lang={language}
+                        className="h-full max-h-[80vh] overflow-auto border border-neutral-200"
+                    >
+                        <Review language={language} number={number} position={position} rule={rule.data} />
+                    </div>
+                ) : view === "akn" && act ? (
                     <div
                         dir={language === "ar" ? "rtl" : "ltr"}
                         lang={language}

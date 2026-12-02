@@ -69,7 +69,7 @@
     "heading": "Interrogez le corpus",
     "lead": "Chaque réponse garde ses sources à portée. Le temps que le moteur se construise, la synthèse est une maquette — ce qu'elle cite est réel, les lignes du sommaire des deux éditions.",
     "mock": "maquette",
-    "locked": "Le chat s'ouvrira avec l'adhésion du professionnel. Pour l'instant il demande une connexion — entrez, et regardez cet espace se construire.",
+    "locked": null,
     "placeholder": "Posez votre question au corpus…",
     "welcome": "Un fil vide. Demandez ce que contient le Bulletin officiel — les réponses citent.",
     "mockIntro": "D'après les lignes du sommaire qui correspondent — la synthèse est maquettée, les lignes et leurs liens sont réels :",
@@ -80,7 +80,8 @@
     "newChat": "Nouvelle conversation",
     "delete": "Supprimer",
     "deleteConfirm": "Supprimer cette conversation ? Ses messages partent avec elle.",
-    "loadFailed": "Impossible de charger les conversations."
+    "loadFailed": "Impossible de charger les conversations.",
+    "notProfessional": "Le chat s'ouvre aux professionnels ; ce compte ne porte pas encore l'adhésion. Quand le travail des abonnements sera là, le rôle est ce qu'une adhésion accorde."
   },
   "explorer": {
     "heading": "Bulletin officiel",
@@ -108,6 +109,25 @@
     "home": "Accueil"
   },
   "backoffice": {
+    "rules": {
+      "heading": "Documents LegalRuleML",
+      "gate": "contrôle",
+      "grounded": "ancrées",
+      "groundedExplains": "Chaque règle s'ancre à une disposition de sa propre loi, par son eId.",
+      "confined": "confinées",
+      "confinedExplains": "Les modalités déontiques sont celles de LegalRuleML, rien d'inventé.",
+      "schemaExplains": "Validité par rapport au schéma LegalRuleML 1.0 d'OASIS.",
+      "reading": "la lecture",
+      "obligations": "obligations",
+      "permissions": "permissions",
+      "prohibitions": "interdictions",
+      "templates": "{{count}} gabarit(s) de règle",
+      "convertedBy": "converti par",
+      "total": "{{total}} compagnon(s)",
+      "view": "règles",
+      "download": "télécharger",
+      "loadFailed": "Le compagnon de règles n'a pas pu être lu ({{status}})."
+    },
     "ontology": {
       "heading": "Le vocabulaire de concepts",
       "search": "Rechercher des concepts…",
@@ -148,7 +168,8 @@
       "flags": "Signalements",
       "akns": "Documents Akoma Ntoso",
       "research": "Projets de recherche",
-      "ontology": "Vocabulaire de concepts"
+      "ontology": "Vocabulaire de concepts",
+      "rules": "Compagnons de règles"
     },
     "gazette": {
       "title": "Bulletin officiel",

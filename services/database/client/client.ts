@@ -92,10 +92,25 @@ export type Historical = Prisma.HistoricalModel
  */
 export type AknDocument = Prisma.AknDocumentModel
 /**
+ * Model Ref
+ * 
+ */
+export type Ref = Prisma.RefModel
+/**
  * Model ResearchProject
  * 
  */
 export type ResearchProject = Prisma.ResearchProjectModel
+/**
+ * Model ChatConversation
+ * 
+ */
+export type ChatConversation = Prisma.ChatConversationModel
+/**
+ * Model ChatMessage
+ * 
+ */
+export type ChatMessage = Prisma.ChatMessageModel
 /**
  * Model ModelCall
  * 

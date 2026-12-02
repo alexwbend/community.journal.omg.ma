@@ -61,7 +61,10 @@ export const ModelName = {
   Document: 'Document',
   Historical: 'Historical',
   AknDocument: 'AknDocument',
+  Ref: 'Ref',
   ResearchProject: 'ResearchProject',
+  ChatConversation: 'ChatConversation',
+  ChatMessage: 'ChatMessage',
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
@@ -276,6 +279,26 @@ export const AknDocumentScalarFieldEnum = {
 export type AknDocumentScalarFieldEnum = (typeof AknDocumentScalarFieldEnum)[keyof typeof AknDocumentScalarFieldEnum]
 
 
+export const RefScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  href: 'href',
+  eId: 'eId',
+  term: 'term',
+  targetDoctype: 'targetDoctype',
+  targetNumber: 'targetNumber',
+  targetDate: 'targetDate',
+  resolvedLanguage: 'resolvedLanguage',
+  resolvedNumber: 'resolvedNumber',
+  resolvedPosition: 'resolvedPosition',
+  createdAt: 'createdAt'
+} as const
+
+export type RefScalarFieldEnum = (typeof RefScalarFieldEnum)[keyof typeof RefScalarFieldEnum]
+
+
 export const ResearchProjectScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -289,6 +312,29 @@ export const ResearchProjectScalarFieldEnum = {
 } as const
 
 export type ResearchProjectScalarFieldEnum = (typeof ResearchProjectScalarFieldEnum)[keyof typeof ResearchProjectScalarFieldEnum]
+
+
+export const ChatConversationScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  title: 'title',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChatConversationScalarFieldEnum = (typeof ChatConversationScalarFieldEnum)[keyof typeof ChatConversationScalarFieldEnum]
+
+
+export const ChatMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  role: 'role',
+  text: 'text',
+  citations: 'citations',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
 
 
 export const ModelCallScalarFieldEnum = {

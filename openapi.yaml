@@ -930,6 +930,127 @@ paths:
           description: Gone; the research page and the backoffice no longer list it.
         "404":
           $ref: "#/components/responses/Error"
+  /chat/conversations:
+    get:
+      tags: [chat]
+      operationId: listChatConversations
+      summary: List the asking account's conversations
+      description: |
+        The chat window's history. The account is stated as it is claimed (`subject`, the identity's
+        `sub`) — the api does not verify tokens yet (the keys and authentication workload), so the
+        claim is the key: list, read, append and delete act on it alone, and a mismatch answers
+        404, quietly. When verification lands, the subject comes from the verified token.
+      parameters:
+        - $ref: "#/components/parameters/chatSubject"
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+      responses:
+        "200":
+          description: A page of conversations, recently spoken in first.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatConversationCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [chat]
+      operationId: createChatConversation
+      summary: Open a conversation
+      description: The window opens a conversation when its first question is asked; the client sends the question's first words as the title.
+      parameters:
+        - $ref: "#/components/parameters/chatSubject"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  $ref: "#/components/schemas/ChatConversationCreate"
+      responses:
+        "201":
+          description: The conversation, opened.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatConversationDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /chat/conversations/{id}:
+    get:
+      tags: [chat]
+      operationId: getChatConversation
+      summary: Get one conversation, with its messages
+      description: "The history the window recreates its thread from — the messages, oldest first, citations with them."
+      parameters:
+        - $ref: "#/components/parameters/chatConversationId"
+        - $ref: "#/components/parameters/chatSubject"
+      responses:
+        "200":
+          description: The conversation; `attributes.messages` holds the history.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatConversationDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+    delete:
+      tags: [chat]
+      operationId: deleteChatConversation
+      summary: Delete a conversation
+      description: The conversation and its messages; history is the account's own to keep or drop.
+      parameters:
+        - $ref: "#/components/parameters/chatConversationId"
+        - $ref: "#/components/parameters/chatSubject"
+      responses:
+        "204":
+          description: Gone, with its messages.
+        "404":
+          $ref: "#/components/responses/Error"
+  /chat/conversations/{id}/messages:
+    post:
+      tags: [chat]
+      operationId: appendChatMessage
+      summary: Record an exchange's half
+      description: |
+        The question first, then — once the answer is composed — the answer with the entries it
+        stood on. The window writes in the engine's absence; the engine takes the route over when
+        it lands, with the subject coming from the verified token instead of the claim.
+      parameters:
+        - $ref: "#/components/parameters/chatConversationId"
+        - $ref: "#/components/parameters/chatSubject"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  $ref: "#/components/schemas/ChatMessageAppend"
+      responses:
+        "201":
+          description: The recorded message.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatMessageDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
 components:
   parameters:
     language:
@@ -969,6 +1090,23 @@ components:
       in: path
       required: true
       description: The research project's id, as /research-projects lists it.
+      schema:
+        type: string
+        format: uuid
+    chatSubject:
+      name: subject
+      in: query
+      required: true
+      description: |
+        The account asking, as the client claims it — the identity's `sub`, until the api verifies
+        tokens (the keys and authentication workload). A mismatch answers 404, quietly.
+      schema:
+        type: string
+    chatConversationId:
+      name: id
+      in: path
+      required: true
+      description: The conversation's id, as /chat/conversations lists it.
       schema:
         type: string
         format: uuid
@@ -2313,6 +2451,192 @@ components:
           properties:
             parameter:
               type: string
+    ChatCitation:
+      type: object
+      required: [language, issue, position]
+      description: An entry of the corpus the answer stood on, stored as the cards the window renders.
+      properties:
+        language:
+          $ref: "#/components/schemas/Language"
+        issue:
+          type: string
+          description: The issue number, as sgg.gov.ma lists it.
+        position:
+          type: integer
+          minimum: 1
+        title:
+          type: ["string", "null"]
+        date:
+          type: ["string", "null"]
+          format: date-time
+    ChatConversation:
+      type: object
+      required: [type, id, attributes, links]
+      properties:
+        type:
+          const: chat-conversations
+        id:
+          type: string
+          format: uuid
+        attributes:
+          type: object
+          required: [title, createdAt, updatedAt]
+          properties:
+            title:
+              type: string
+              description: The first question's first words.
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+            messages:
+              type: array
+              description: Only on the single resource; the history the window recreates its thread from, oldest first.
+              items:
+                $ref: "#/components/schemas/ChatMessage"
+        links:
+          type: object
+          required: [self]
+          properties:
+            self:
+              type: string
+    ChatConversationDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/ChatConversation"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    ChatConversationCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatConversation"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    ChatConversationCreate:
+      type: object
+      required: [type, attributes]
+      properties:
+        type:
+          const: chat-conversations
+        attributes:
+          type: object
+          required: [title]
+          properties:
+            title:
+              type: string
+    ChatMessage:
+      type: object
+      required: [id, role, text, citations, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        role:
+          type: string
+          enum: [user, assistant]
+        text:
+          type: string
+        citations:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatCitation"
+        createdAt:
+          type: string
+          format: date-time
+    ChatMessageAppend:
+      type: object
+      required: [type, attributes]
+      properties:
+        type:
+          const: chat-messages
+        attributes:
+          type: object
+          required: [role, text]
+          properties:
+            role:
+              type: string
+              enum: [user, assistant]
+            text:
+              type: string
+            citations:
+              type: ["array", "null"]
+              items:
+                $ref: "#/components/schemas/ChatCitation"
+    ChatMessageDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: object
+          required: [type, id, attributes]
+          properties:
+            type:
+              const: chat-messages
+            id:
+              type: string
+              format: uuid
+            attributes:
+              type: object
+              required: [role, text, citations, createdAt]
+              properties:
+                role:
+                  type: string
+                  enum: [user, assistant]
+                text:
+                  type: string
+                citations:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/ChatCitation"
+                createdAt:
+                  type: string
+                  format: date-time
+            relationships:
+              type: object
+              properties:
+                conversation:
+                  type: object
+                  properties:
+                    data:
+                      type: object
+                      properties:
+                        type:
+                          const: chat-conversations
+                        id:
+                          type: string
+                    links:
+                      type: object
+                      properties:
+                        related:
+                          type: string
+            links:
+              type: object
+              properties:
+                self:
+                  type: string
     ErrorDocument:
       type: object
       required: [jsonapi, errors]

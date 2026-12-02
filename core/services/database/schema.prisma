@@ -405,6 +405,39 @@ model ResearchProject {
   @@index([active, position])
 }
 
+// The professional's conversations over the corpus and their messages: the chat window's history.
+// The api is their writer (see resources/chat.ts), under the same trust a FlagDecision's `by`
+// carries — `subject`, the signed-in account's `sub`, is claimed by the client until the api
+// verifies tokens (api: keys and authentication; identity: professional membership); then the
+// claim becomes proof and nothing else about the tables changes. A message's `citations` are
+// data: the entries the answer stood on, stored as the cards the window renders.
+model ChatConversation {
+  id      String @id @default(uuid())
+  subject String
+  title   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Messages ChatMessage[]
+
+  @@index([subject, updatedAt])
+}
+
+model ChatMessage {
+  id             String @id @default(uuid())
+  conversationId String
+  Conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  role      String // "user" | "assistant": who spoke
+  text      String
+  citations Json? // the entries the answer cited: [{ id, language, issue, position, title, date }]
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
 // Paid model calls (services/models). Plain tables with a documented contract
 // (services/models/README.md), so a stage in another language can read and write them too.
 

@@ -76,7 +76,11 @@
     "mockLine": "{{title}} — issue {{issue}}, #{{position}}, {{date}}.",
     "mockLineNotDated": "{{title}} — issue {{issue}}, #{{position}}.",
     "mockRefusal": "Nothing in the corpus matches “{{terms}}” — that is what was searched, in the index lines of both editions. When the engine lands, it also reads the bodies and the acts.",
-    "untitled": "Untitled"
+    "untitled": "Untitled",
+    "newChat": "New conversation",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this conversation? Its messages go with it.",
+    "loadFailed": "The conversations could not be loaded."
   },
   "explorer": {
     "heading": "Bulletin officiel",

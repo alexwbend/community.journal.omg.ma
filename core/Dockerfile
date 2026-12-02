@@ -21,9 +21,10 @@ RUN asset="dagu_${DAGU_VERSION}_linux_${TARGETARCH}.tar.gz" \
 # --- Pipeline ---
 FROM oven/bun:1.3
 
-# Prisma's query engine links against OpenSSL.
+# Prisma's query engine links against OpenSSL; libxml2-utils brings xmllint, which both
+# converted-document gates validate with (the Akoma Ntoso schema, the LegalRuleML one).
 RUN apt-get update \
- && apt-get install -y --no-install-recommends openssl ca-certificates \
+ && apt-get install -y --no-install-recommends openssl ca-certificates libxml2-utils \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=dagu /usr/local/bin/dagu /usr/local/bin/dagu

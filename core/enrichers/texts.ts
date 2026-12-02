@@ -188,7 +188,7 @@ async function batch(): Promise<number> {
     const issues = await db.$queryRawUnsafe<{ language: string; number: string }[]>(
         `SELECT t.language, t.number, count(*)::int AS pending FROM "Text" t
          JOIN "Issue" i ON i.language = t.language AND i.number = t.number
-         WHERE t.state = 'pending' AND t.pdfStart IS NOT NULL
+         WHERE t.state = 'pending' AND t."pdfStart" IS NOT NULL
          GROUP BY t.language, t.number, i.date
          ORDER BY i.date DESC
          LIMIT ${Number(BATCH)}`,

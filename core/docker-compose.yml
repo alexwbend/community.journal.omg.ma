@@ -37,7 +37,9 @@ services:
       otel.service.name: journal-omg-ma-postgres
 
   # Dagu supervises the sources, schedules the enrichers and serves the UI on
-  # http://localhost:${PIPELINE_PORT}. Its run history and logs are in pipeline-data.
+  # http://localhost:${PIPELINE_PORT}/backoffice/pipeline (base_path in pipeline/config.yaml:
+  # the enclosing application's api proxies the same path on its own origin, this is how the
+  # api keeps the pipeline closed to its own network). Its run history and logs are in pipeline-data.
   pipeline:
     build: .
     container_name: journal-omg-ma-pipeline

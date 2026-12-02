@@ -23,7 +23,7 @@ the primer in [pipeline/README.md](pipeline/README.md) first.
 ```bash
 bun install
 git-crypt unlock               # decrypts secrets/*.env
-npm run development            # Postgres, schema, pipeline → UI on http://localhost:8080
+npm run development            # Postgres, schema, pipeline → UI on http://localhost:8080/backoffice/pipeline
 npm run development:stop
 ```
 
@@ -75,7 +75,8 @@ docker --context <x-context> compose --env-file secrets/pipeline.env up -d --bui
 docker --context <x-context> compose --env-file secrets/pipeline.env run --rm pipeline bunx prisma db push   # first deploy, and after schema changes
 ```
 
-The UI is bound to `127.0.0.1` on the host. Reach it over an SSH tunnel:
+The UI is bound to `127.0.0.1` on the host — as `http://localhost:8080/backoffice/pipeline`, the
+same path the api proxies on the server. Reach it over an SSH tunnel:
 `ssh -L 8080:localhost:8080 <host>`. Container logs go to observability.mathematikoi.co
 under each service's `otel.service.name`.
 

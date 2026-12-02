@@ -3,6 +3,11 @@
 # DAGs ship in the image; run history and logs go to /var/lib/dagu (a volume).
 host: 0.0.0.0
 port: 8080
+# The UI answers behind this prefix (Dagu's subpath hosting): the api of the enclosing
+# application proxies its origin's /backoffice/pipeline to this container and keeps the path
+# as it is, so every link and asset Dagu writes must live under the same prefix. Development:
+# http://localhost:${PIPELINE_PORT}/backoffice/pipeline.
+base_path: /backoffice/pipeline
 dags_dir: /app/pipeline/dags
 data_dir: /var/lib/dagu/data
 log_dir: /var/lib/dagu/logs

@@ -37,9 +37,17 @@ export default function Pipeline() {
                     <h1 className="text-xl">{t("backoffice.pipeline.heading")}</h1>
                     <Typography.Text type="secondary">{t("backoffice.pipeline.note")}</Typography.Text>
                 </div>
-                <Button onClick={() => query.refetch()} loading={query.isFetching}>
-                    {t("backoffice.pipeline.refresh")}
-                </Button>
+                <Space>
+                    {/* The orchestrator itself: Dagu's UI, proxied by this application's api at the same
+                        pathname on its own origin, behind Dagu's own credentials prompt. Same path as
+                        this page, different origin — the API one. */}
+                    <Button href={`${API}/backoffice/pipeline`} target="_blank">
+                        {t("backoffice.pipeline.orchestrator")}
+                    </Button>
+                    <Button onClick={() => query.refetch()} loading={query.isFetching}>
+                        {t("backoffice.pipeline.refresh")}
+                    </Button>
+                </Space>
             </div>
             {query.isError && <Alert type="error" showIcon message={(query.error as Error).message} />}
             <Table<{ path: string; value: number }>

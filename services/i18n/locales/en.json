@@ -108,6 +108,7 @@
     "pipeline": {
       "heading": "The pipeline's coverage",
       "note": "a throwaway tracker: every stage's queue, every count awaiting the next",
+      "orchestrator": "Orchestrator (Dagu)",
       "refresh": "refresh",
       "path": "counter",
       "count": "count"

@@ -104,7 +104,7 @@ piece of data is, and therefore what it's safe to change.
 | Path | Purpose |
 | --- | --- |
 | [../Dockerfile](../Dockerfile) | The single image: `sources/`, `enrichers/`, `services/` + the Dagu binary (checksum-verified). `secrets/` is never copied in. |
-| [config.yaml](config.yaml) | Dagu settings: port, login, queues, and the allowlist of variables that reach the stages. |
+| [config.yaml](config.yaml) | Dagu settings: port, base_path (the UI under /backoffice/pipeline, so the enclosing application's api can proxy it), login, queues, and the allowlist of variables that reach the stages. |
 | [dags/source.yaml](dags/source.yaml) | The example source, supervised (`restart_policy: always`). |
 | [dags/enrichment.yaml](dags/enrichment.yaml) | The enrichers as a graph, every 15 minutes, in drain mode. |
 

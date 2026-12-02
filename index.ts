@@ -47,6 +47,12 @@ import pipeline from "./resources/pipeline";
 
 api.use("/pipeline", pipeline);
 
+// Dagu's own UI under this api's origin at /backoffice/pipeline (resources/pipeline-ui.ts),
+// behind Dagu's basic auth — the wall — and nothing of ours.
+import pipelineUi from "./resources/pipeline-ui";
+
+api.use(pipelineUi);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);
@@ -100,6 +106,10 @@ api.get("/", (_request, response) => {
   response.redirect("/docs");
 });
 
-api.listen(process.env.PORT, () => {
+const server = api.listen(process.env.PORT, () => {
   console.log(`api server running on port ${process.env.PORT}`);
 });
+
+// The terminal in Dagu's UI upgrades HTTP to websockets outside express's reach; those
+// upgrades go to the pipeline gateway, whose own path filter decides whether they belong to it.
+server.on("upgrade", pipelineUi.upgrade);

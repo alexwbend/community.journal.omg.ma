@@ -23,7 +23,7 @@
 //   bun --env-file=secrets/pipeline.development.env enrichers/akn.ts --dry
 import db from "../services/database"
 import { judge, request, xmlOf, type Meta } from "../services/akn/convert"
-import models from "../services/models"
+import models, { ModelError } from "../services/models"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
@@ -32,6 +32,7 @@ const BATCH = Number(process.env.AKN_BATCH ?? 20)
 const MAX_CHARS = Number(process.env.AKN_MAX_CHARS ?? 40_000)
 const MODEL = process.env.AKN_MODEL ?? "claude-sonnet-5-5"
 const RETRY_MODEL = process.env.AKN_RETRY_MODEL ?? "claude-opus-5-5"
+const CONCURRENCY = Number(process.env.AKN_CONCURRENCY ?? 4)
 const DRY = process.argv.includes("--dry")
 
 export interface Outcome {
@@ -156,9 +157,27 @@ export async function convertCandidates(rows: Candidate[], write = true): Promis
     }
     if (requests.length && !process.env.ANTHROPIC_API_KEY)
         throw new Stop("no ANTHROPIC_API_KEY; conversions wait for one (nothing paid)")
-    const summary = await models.submit(requests)
-    outcome.submitted = summary.submitted
-    outcome.waiting = collected.pending + summary.inFlight
+    try {
+        const summary = await models.submit(requests)
+        outcome.submitted = summary.submitted
+        outcome.waiting = collected.pending + summary.inFlight
+    } catch (error) {
+        if (!(error instanceof ModelError) || !error.message.includes("no batch API")) throw error
+        // Hetzner serves no batch half today: the same requests drain through call(), the models
+        // service's own cache (nothing paid twice), budget cap and credit pauses holding the line,
+        // a few at a time so the request limits are kept politely.
+        let cursor = 0
+        await Promise.all(
+            Array.from({ length: Math.min(CONCURRENCY, requests.length) }, async () => {
+                for (;;) {
+                    const at = cursor++
+                    if (at >= requests.length) return
+                    await models.call(requests[at]!)
+                    outcome.submitted++
+                }
+            }),
+        )
+    }
     return outcome
 }
 

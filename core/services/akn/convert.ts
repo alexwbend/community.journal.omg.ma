@@ -107,6 +107,15 @@ export function maxTokens(chars: number): number {
     return Math.min(128_000, Math.max(16_000, chars * 2))
 }
 
+// The effort dial follows the serving API: Anthropic reads output_config.effort, the
+// OpenAI-shaped services (Hetzner's, OpenRouter's) read reasoning_effort. Digits' conversions
+// ran at medium on Anthropic; medium it stays on whichever carries it.
+function parameters(model: string): Record<string, unknown> {
+    return /(z-ai|Aleph-Alpha|baai)\//.test(model)
+        ? { reasoning_effort: "medium" }
+        : { output_config: { effort: "medium" } }
+}
+
 export function request(model: string, subject: string, meta: Meta, source: string, findings?: string): ModelRequest {
     return {
         purpose: "akn",
@@ -115,7 +124,7 @@ export function request(model: string, subject: string, meta: Meta, source: stri
         system: systemPrompt(),
         prompt: userPrompt(meta, source, findings),
         maxTokens: maxTokens(source.length),
-        parameters: { output_config: { effort: "medium" } },
+        parameters: parameters(model),
     }
 }
 

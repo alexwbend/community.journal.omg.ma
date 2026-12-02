@@ -25,6 +25,7 @@ import defaultDb from "../database"
 import type { Prisma, PrismaClient } from "../database/client/client"
 import { Stop, stopped } from "../stage"
 import { anthropic } from "./anthropic"
+import { hetzner } from "./hetzner"
 import { imported } from "./imported"
 import { openrouter } from "./openrouter"
 import { PRICES, cost, type Price } from "./prices"
@@ -195,7 +196,7 @@ function sleep(ms: number, signal: AbortSignal, provider: string): Promise<void>
 
 export function createModels(options: ModelsOptions = {}): Models {
     const db = options.db ?? defaultDb
-    const providers = options.providers ?? { anthropic: anthropic(), openrouter: openrouter(), "digits.solutions": imported() }
+    const providers = options.providers ?? { anthropic: anthropic(), hetzner: hetzner(), openrouter: openrouter(), "digits.solutions": imported() }
     const prices = options.prices ?? PRICES
     const budgetUsd = options.budgetUsd !== undefined ? options.budgetUsd : number("MODEL_BUDGET_USD", null)
     const probeMs = options.probeMs ?? number("MODEL_PROBE_MS", 15 * 60_000)!

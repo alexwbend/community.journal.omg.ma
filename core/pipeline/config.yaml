@@ -32,6 +32,7 @@ env_passthrough_prefixes:
   - LOCATION_
   - REVIEW_
   - PAGES_
+  - HETZNER_
   - ANTHROPIC_
   - OPENROUTER_
   - MODEL_

@@ -58,6 +58,15 @@ export const PRICES: Record<string, Price> = {
         ],
     },
     "google/gemini-3.8-flash": { provider: "openrouter", input: 0.825, output: 4.125, cacheWrite: 0.0417, cacheRead: 0.0825 },
+    // Hetzner's inference service: priced through model bundles the console meters (today the
+    // listing reports 0.0000 per token, and the account's bundles carry it), so the run's meter of
+    // these stays $0 — the budget cap holds the more important line here: MODEL_BUDGET_USD and the
+    // pause machinery still fire when Hetzner answers that the bundle is spent. GLM 5.3 also
+    // reads images, which opens the vision lanes; BGE-M3 is the embedding model for retrieval.
+    "z-ai/glm-5.3": { provider: "hetzner", input: 0, output: 0 },
+    "z-ai/glm-5.3-flash": { provider: "hetzner", input: 0, output: 0 },
+    "Aleph-Alpha/Kolibri-1": { provider: "hetzner", input: 0, output: 0 },
+    "baai/bge-m3": { provider: "hetzner", input: 0, output: 0 },
 }
 
 // Tokens of one response. `inputTokens` counts the whole prompt, cache reads and writes included.

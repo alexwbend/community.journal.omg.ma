@@ -17,6 +17,7 @@ tags:
   - name: entries
   - name: texts
   - name: akns
+  - name: refs
   - name: ontology
   - name: flags
   - name: research
@@ -475,6 +476,90 @@ paths:
             application/akn+xml:
               schema:
                 type: string
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /refs:
+    get:
+      tags: [refs]
+      operationId: listRefs
+      summary: List the citation edges of the corpus
+      description: |
+        Every reference a stored act makes, resolved against the corpus' own acts when the work it
+        cites is one of them. Filled by the free refs pass; recomputed per act, so re-runs write
+        nothing. Each edge carries the href exactly as the act stores it, the naming convention's
+        reading of it (doctype, number, date), and the act it resolves to, if any. Also the answer
+        an act's cites and citedBy relationships link to.
+      parameters:
+        - $ref: "#/components/parameters/filterLanguage"
+        - name: filter[act]
+          in: query
+          description: "The citing act, as its id names it: `ar/2315/14` — the act's own edges."
+          schema:
+            type: string
+            examples: [ar/2315/14]
+        - name: filter[cited]
+          in: query
+          description: "The cited act, as its id names it — every edge that resolves to it: who cites it."
+          schema:
+            type: string
+            examples: [ar/2315/14]
+        - name: filter[work]
+          in: query
+          description: "A work by name, as the naming convention spells it — `loi/9-88` — resolved or not."
+          schema:
+            type: string
+            examples: [loi/9-88]
+        - name: filter[issue]
+          in: query
+          description: The citing act's issue number, exactly.
+          schema:
+            type: string
+        - name: filter[resolved]
+          in: query
+          description: "`true` for edges that walk to an act of this corpus, `false` for the ones still only naming their work."
+          schema:
+            type: string
+            enum: ["true", "false"]
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: |
+            Comma-separated `act` (the citing issue), `target` (the cited work's name), `position`,
+            each optionally prefixed by `-` for descending.
+          schema:
+            type: string
+            default: "-act,position"
+      responses:
+        "200":
+          description: A page of citation edges.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/RefCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /refs/{language}/{number}/{position}:
+    get:
+      tags: [refs]
+      operationId: getActRefs
+      summary: The citation edges of one act
+      description: What its document cites, in the order the document carries them — the related link its cites relationship points at; the same query with filter[cited] answers who cites it.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - $ref: "#/components/parameters/position"
+      responses:
+        "200":
+          description: The act's edges, without pagination.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/RefCollection"
         "404":
           $ref: "#/components/responses/Error"
         "500":
@@ -1633,6 +1718,26 @@ components:
                     related:
                       type: string
                       examples: [/issues/ar/2315]
+            cites:
+              type: object
+              description: What the act's document cites — its citation edges.
+              properties:
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/refs/ar/2315/14]
+            citedBy:
+              type: object
+              description: Who cites the act — the edges that resolved to it.
+              properties:
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: ["/refs?filter[cited]=ar/2315/14"]
         links:
           type: object
           required: [self, xml]
@@ -1676,6 +1781,109 @@ components:
               description: Acts matching the filters, over all pages.
         links:
           $ref: "#/components/schemas/IssueCollection/properties/links"
+    Ref:
+      type: object
+      required: [type, id, attributes, relationships, links]
+      properties:
+        type:
+          const: refs
+        id:
+          type: string
+          description: The edge's own id.
+          examples: [0f0d4e51-...]
+        attributes:
+          type: object
+          required: [language, issue, position, href, eId, term, targetDoctype, targetNumber, targetDate, resolved, createdAt]
+          properties:
+            language:
+              $ref: "#/components/schemas/Language"
+            issue:
+              type: string
+              description: The number of the issue whose act cites.
+            position:
+              type: integer
+              description: The citing text's position in its issue's index, from 1; the act shares its id.
+            href:
+              type: string
+              description: The reference's href exactly as the act stores it.
+              examples: [/akn/ma/act/loi/9-88]
+            eId:
+              type: ["string", "null"]
+              description: The reference's own anchor in the act, if it carries one.
+            term:
+              type: ["string", "null"]
+              description: Its label — the words the act wrapped it around.
+            targetDoctype:
+              type: ["string", "null"]
+              description: "The cited work's docType, as the naming convention reads it: loi, dahir, decret, ..."
+            targetNumber:
+              type: ["string", "null"]
+              description: The cited work's own number, e.g. `9-88`.
+            targetDate:
+              type: ["string", "null"]
+              description: The cited work's date, when the href carries one.
+            resolved:
+              type: boolean
+              description: Whether the cited work resolved to an act of this corpus — an edge that can be walked.
+            createdAt:
+              type: string
+              format: date-time
+        relationships:
+          type: object
+          required: [act]
+          properties:
+            act:
+              type: object
+              description: The citing act.
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: akns
+                    id:
+                      type: string
+                      examples: [ar/2315/14]
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/akns/ar/2315/14]
+            target:
+              type: object
+              description: The cited act, when the edge resolved to one; absent otherwise.
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      const: akns
+                    id:
+                      type: string
+                      examples: [ar/4207/1]
+                links:
+                  type: object
+                  properties:
+                    related:
+                      type: string
+                      examples: [/akns/ar/4207/1]
+        links:
+          type: object
+          required: [self]
+          properties:
+            self:
+              type: string
+    RefCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ref"
     FlagAttributes:
       type: object
       required: [language, issue, position, subject, code, stage, severity, state, detail, resolutions, title, textNumber, detectedAt, raisedAt, resolvedAt, dismissedAt, dismissedBy, dismissalNote, createdAt, updatedAt]

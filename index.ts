@@ -35,6 +35,10 @@ import ontology from "./resources/ontology";
 
 api.use("/ontology", ontology);
 
+import refs from "./resources/refs";
+
+api.use("/refs", refs);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);

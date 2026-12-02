@@ -69,13 +69,16 @@ function resource(row: Row) {
         },
         relationships: {
             // The act's other faces: the text it was converted from (the source the gate scored it
-            // against), its line of the issue's index, and the issue that published them both.
+            // against), its line of the issue's index, the issue that published them both, and
+            // its two directions of the citation graph (/refs: what it cites, who cites it).
             text: { data: { type: "texts", id }, links: { related: `/texts/${suffix(row)}` } },
             entry: { data: { type: "entries", id }, links: { related: `/entries/${suffix(row)}` } },
             issue: {
                 data: { type: "issues", id: `${row.language}/${row.number}` },
                 links: { related: `/issues/${encodeURIComponent(row.language)}/${encodeURIComponent(row.number)}` },
             },
+            cites: { links: { related: `/refs/${suffix(row)}` } },
+            citedBy: { links: { related: `/refs?filter[cited]=${encodeURIComponent(id)}` } },
         },
         links: { self: `/akns/${suffix(row)}`, xml: `/akns/${suffix(row)}/xml` },
     };

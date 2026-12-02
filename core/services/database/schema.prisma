@@ -342,7 +342,45 @@ model AknDocument {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  Refs Ref[]
+
   @@id([language, number, position])
+}
+
+// A citation edge, read from a stored act's own <ref> elements (services/akn/refs): the citing
+// act, the anchor the reference sits on, the FRBR work it cites, and — when the cited work
+// resolved against the corpus' own acts — the act it walks to. The table is core's own, filled
+// by the free refs pass after the conversions: recompute and compare per act, so re-runs write
+// nothing; finding an act whose edges changed replaces only its own rows.
+model Ref {
+  id String @id @default(uuid())
+
+  language String
+  number   String
+  position Int
+
+  Act AknDocument @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
+
+  href String // the reference's href exactly as stored (e.g. /akn/ma/act/loi/9-88)
+  eId String? // its own anchor in the act
+  term String? // its label: the words the act wrapped the reference around
+
+  // The cited work, as the AKN naming convention reads it: /akn/{country}/{doctype}/[{date}/]{number}
+  targetDoctype String? // loi, dahir, decret, ...; null when the href gives none
+  targetNumber  String? // the cited text's own number, e.g. "9-88"
+  targetDate    String? // when the href carries one
+
+  // The cited act of this corpus, when the number resolved to exactly one: an edge that can be
+  // walked. Null while unresolved — the reference still names its work.
+  resolvedLanguage String?
+  resolvedNumber   String?
+  resolvedPosition Int?
+
+  createdAt DateTime @default(now())
+
+  @@index([language, number, position])
+  @@index([targetDoctype, targetNumber])
+  @@index([resolvedLanguage, resolvedNumber, resolvedPosition])
 }
 
 // The site's research projects: what journal.omg.ma itself researches (the ontology, the citation

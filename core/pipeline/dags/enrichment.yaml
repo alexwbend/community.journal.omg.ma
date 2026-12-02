@@ -60,6 +60,14 @@ steps:
     signal_on_stop: SIGTERM
     depends: [texts]
 
+  - id: refs
+    description: "Stored acts -> Ref (the citation edges of the corpus, resolved against its own acts); free"
+    command: bun run enrichers/refs.ts
+    env:
+      - REFS_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [akn]
+
   - id: review
     description: "The backoffice's flag decisions (dismiss / reopen) waiting in FlagDecision → applied to their flag"
     command: bun run enrichers/review.ts

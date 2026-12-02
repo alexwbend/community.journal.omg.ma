@@ -67,21 +67,17 @@
   },
   "chat": {
     "heading": "Ask the corpus",
-    "lead": "Every answer keeps its sources in reach. While the engine is being built, the synthesis is a mock — what it cites is real, the index lines of both editions.",
-    "mock": "mock",
     "locked": null,
     "placeholder": "Ask the corpus…",
     "welcome": "An empty thread. Ask about what the Bulletin officiel holds — the answers cite.",
-    "mockIntro": "From the index lines that match — the synthesis is mocked, the lines and their links are real:",
-    "mockLine": "{{title}} — issue {{issue}}, #{{position}}, {{date}}.",
-    "mockLineNotDated": "{{title}} — issue {{issue}}, #{{position}}.",
-    "mockRefusal": "Nothing in the corpus matches “{{terms}}” — that is what was searched, in the index lines of both editions. When the engine lands, it also reads the bodies and the acts.",
     "untitled": "Untitled",
     "newChat": "New conversation",
     "delete": "Delete",
     "deleteConfirm": "Delete this conversation? Its messages go with it.",
     "loadFailed": "The conversations could not be loaded.",
-    "notProfessional": "The chat opens to professionals; this account does not carry the membership yet. When the subscriptions work lands, the role is what a membership grants."
+    "notProfessional": "The chat opens to professionals; this account does not carry the membership yet. When the subscriptions work lands, the role is what a membership grants.",
+    "engine": "engine",
+    "lead": "Every answer is confined to what the corpus holds, and cites the passage it stands on — the source opens in the explorer, a click under the words. When the corpus does not hold the answer, the answer says so."
   },
   "explorer": {
     "heading": "Bulletin officiel",

@@ -67,21 +67,17 @@
   },
   "chat": {
     "heading": "Interrogez le corpus",
-    "lead": "Chaque réponse garde ses sources à portée. Le temps que le moteur se construise, la synthèse est une maquette — ce qu'elle cite est réel, les lignes du sommaire des deux éditions.",
-    "mock": "maquette",
     "locked": null,
     "placeholder": "Posez votre question au corpus…",
     "welcome": "Un fil vide. Demandez ce que contient le Bulletin officiel — les réponses citent.",
-    "mockIntro": "D'après les lignes du sommaire qui correspondent — la synthèse est maquettée, les lignes et leurs liens sont réels :",
-    "mockLine": "{{title}} — numéro {{issue}}, n° {{position}}, {{date}}.",
-    "mockLineNotDated": "{{title}} — numéro {{issue}}, n° {{position}}.",
-    "mockRefusal": "Rien dans le corpus ne correspond à « {{terms}} » — c'est ce qui a été cherché, dans les lignes du sommaire des deux éditions. Quand le moteur sera là, il lira aussi les corps et les actes.",
     "untitled": "Sans titre",
     "newChat": "Nouvelle conversation",
     "delete": "Supprimer",
     "deleteConfirm": "Supprimer cette conversation ? Ses messages partent avec elle.",
     "loadFailed": "Impossible de charger les conversations.",
-    "notProfessional": "Le chat s'ouvre aux professionnels ; ce compte ne porte pas encore l'adhésion. Quand le travail des abonnements sera là, le rôle est ce qu'une adhésion accorde."
+    "notProfessional": "Le chat s'ouvre aux professionnels ; ce compte ne porte pas encore l'adhésion. Quand le travail des abonnements sera là, le rôle est ce qu'une adhésion accorde.",
+    "engine": "moteur",
+    "lead": "Chaque réponse est confinée à ce que le corpus contient, et cite le passage sur lequel elle repose — la source s'ouvre dans l'explorateur, à un clic des mots. Quand le corpus ne contient pas la réponse, la réponse le dit."
   },
   "explorer": {
     "heading": "Bulletin officiel",

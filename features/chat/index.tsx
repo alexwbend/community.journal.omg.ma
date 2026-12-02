@@ -1,22 +1,20 @@
 import { Bubble, Conversations, Sender } from "@ant-design/x";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Modal, Tag, message } from "antd";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useFormat } from "../../services/i18n/format";
 import { useSession } from "../../services/identity";
 import Layout from "../site/Layout";
-import { search, type Entry } from "./agent";
-import { type Citation, createConversation, deleteConversation, listConversations, readConversation, recordExchange } from "./history";
+import { type Citation, ask as askEngine, createConversation, deleteConversation, listConversations, readConversation } from "./history";
 
-// The professional's window over the corpus. The thread and its citations are real and final in
-// shape; the history (features/chat/history.ts, resources/chat.ts) keeps conversations on the
-// api's side of the world, under the trust a FlagDecision's `by` carries — the account is claimed
-// by the client until the api verifies tokens. What is still mocked, on the record in the
-// workload's body: the synthesis (features/chat/agent.ts composes the prose, no model) and the
-// membership (any signed-in session; the professional's role and the api's verification of it
-// come with identity: professional membership and api: keys and authentication).
+// The professional's window over the corpus. The engine composes every answer server-side —
+// confined to what the corpus holds, cited back to it, streamed delta by delta (resources/chat.ts
+// and services/chat) — and the window's work is reading: the thread, the streaming words, the
+// citations under them opening the explorer at the cited text, the conversations kept in history
+// on the server's side. The membership is proven at the door — the professional's role on a
+// verified token — exactly as identity's record and openapi.yaml say.
 
 interface Message {
     key: string;
@@ -37,10 +35,7 @@ export default function Chat() {
     const [busy, setBusy] = useState(false);
     // No current conversation: the thread starts fresh, and the first question creates one.
     const [current, setCurrent] = useState<string | undefined>(undefined);
-    const timer = useRef<number | undefined>(undefined);
-    const local = useRef<number>(0);
-
-    useEffect(() => () => window.clearInterval(timer.current), []);
+    const local = { current: 0 };
 
     // The session's word: the access token, refreshed when it is about to age out. History rides
     // on it; the api names the account from it.
@@ -59,54 +54,12 @@ export default function Chat() {
     const edit = (key: string, changed: Partial<Message>) =>
         setMessages((entries) => entries.map((message) => (message.key === key ? { ...message, ...changed } : message)));
 
-    // The mock's stand-in for SSE: a timer types the composed answer word by word, then the
-    // citations appear and the exchange is recorded. The engine streams the real thing over the
-    // api — same history, same cards; this only breathes.
-    function stream(key: string, full: string, citations: Citation[], where: string) {
-        window.clearInterval(timer.current);
-        const words = full.split(/(?<=\s)/);
-        let written = 0;
-        timer.current = window.setInterval(() => {
-            written = Math.min(words.length, written + 3);
-            edit(key, { text: words.slice(0, written).join("") });
-            if (written >= words.length) {
-                window.clearInterval(timer.current);
-                edit(key, { citations, streaming: false });
-                setBusy(false);
-                void keep(where, { role: "assistant", text: full, citations });
-            }
-        }, 40);
-    }
-
-    // Record an exchange half; the thread keeps working even when the record does not — the api's
-    // word is reported, nothing more.
-    async function keep(where: string, exchange: { role: "user" | "assistant"; text: string; citations?: Citation[] }) {
-        try {
-            await recordExchange(await word(), where, exchange);
-            navigation.invalidateQueries({ queryKey: ["chat", "conversations"] });
-        } catch (error) {
-            message.error(error instanceof Error ? error.message : String(error));
-        }
-    }
-
+    // Ask, and the engine answers as it composes: the deltas grow the streaming message, and the
+    // end carries the citations the answer stands on. The conversation this exchange belongs to
+    // is captured now — the thread may be switched while an answer composes itself, and the
+    // exchange must not follow the switch.
     async function ask(question: string) {
         setBusy(true);
-        // The conversation this exchange belongs to, captured now: the thread may be switched
-        // while the answer composes itself, and the record must not follow the switch.
-        let where = current;
-        if (where === undefined) {
-            try {
-                where = await createConversation(await word(), question.slice(0, 80));
-                setCurrent(where);
-                navigation.invalidateQueries({ queryKey: ["chat", "conversations"] });
-            } catch (error) {
-                message.error(error instanceof Error ? error.message : String(error));
-                setBusy(false);
-                return;
-            }
-        }
-        void keep(where, { role: "user", text: question });
-
         const asked = next();
         const answer = next();
         setMessages((entries) => [
@@ -116,36 +69,36 @@ export default function Chat() {
         ]);
 
         try {
-            const outcome = await search(question);
-            if (outcome.kind === "lines") {
-                // What history stores: the entries the answer stood on, flat — language, issue,
-                // position, title, date — exactly what the cards render.
-                const citations: Citation[] = outcome.entries.map((entry) => ({
-                    language: entry.attributes.language,
-                    issue: entry.attributes.issue,
-                    position: entry.attributes.position,
-                    title: entry.attributes.title,
-                    date: entry.attributes.date,
-                }));
-                const full =
-                    t("chat.mockIntro") +
-                    "\n\n" +
-                    outcome.entries
-                        .map((entry) =>
-                            entry.attributes.date
-                                ? t("chat.mockLine", { title: entry.attributes.title ?? "", issue: entry.attributes.issue, position: entry.attributes.position, date: format.day(entry.attributes.date) })
-                                : t("chat.mockLineNotDated", { title: entry.attributes.title ?? "", issue: entry.attributes.issue, position: entry.attributes.position }),
-                        )
-                        .map((line) => `- ${line}`)
-                        .join("\n");
-                stream(answer, full, citations, where);
-            } else {
-                stream(answer, t("chat.mockRefusal", { terms: outcome.terms }), [], where);
+            const where = current ?? await createConversation(await word(), question.slice(0, 80));
+            if (current === undefined) {
+                setCurrent(where);
+                navigation.invalidateQueries({ queryKey: ["chat", "conversations"] });
             }
+            await stream(answer, where, question);
         } catch (error) {
             edit(answer, { text: error instanceof Error ? error.message : String(error), streaming: false });
             setBusy(false);
         }
+    }
+
+    // The read of the engine's stream. The text accumulates in this scope — the state inside a
+    // callback would still see the messages as they were when the callback was made — and lands
+    // whole in the bubble; the end names its citations, or the failure of composing them.
+    async function stream(answer: string, where: string, question: string) {
+        let text = "";
+        await askEngine(await word(), where, question, (event) => {
+            if ("text" in event) {
+                text += event.text;
+                edit(answer, { text });
+            } else if ("done" in event) {
+                edit(answer, { citations: event.done.citations, streaming: false });
+                setBusy(false);
+                navigation.invalidateQueries({ queryKey: ["chat", "conversations"] });
+            } else if ("failed" in event) {
+                edit(answer, { text: (text ? `${text}\n\n` : "") + event.failed, streaming: false });
+                setBusy(false);
+            }
+        });
     }
 
     // A citation: the entry the answer stands on, opening the explorer's view of it.
@@ -273,7 +226,7 @@ export default function Chat() {
             <section className="flex flex-col grow gap-4">
                 <div className="flex items-center gap-3">
                     <h1 className="text-3xl font-bold">{t("chat.heading")}</h1>
-                    <Tag color="orange">{t("chat.mock")}</Tag>
+                    <Tag>{t("chat.engine")}</Tag>
                 </div>
                 <p className="max-w-3xl">{t("chat.lead")}</p>
                 <div className="grow flex flex-col-reverse md:flex-row gap-6 min-h-0">

@@ -73,13 +73,41 @@ export async function createConversation(token: string, title: string): Promise<
     return document.data.id;
 }
 
-// The exchange is recorded as it happens: the question first, then — when the answer is composed
-// its words and its citations. The engine writes the same route when it lands.
-export async function recordExchange(token: string, id: string, exchange: { role: "user" | "assistant"; text: string; citations?: Citation[] }): Promise<void> {
-    await post(`/chat/conversations/${id}/messages`, token, {
-        type: "chat-messages",
-        attributes: { role: exchange.role, text: exchange.text, ...(exchange.citations ? { citations: exchange.citations } : {}) },
+// One exchange, streamed as it is composed: the record of the question first, then the deltas
+// of the answer, then the end — its message id in history and the citations it stands on. A
+// failure names itself. The window reads; the server writes every part of the exchange.
+export type Events =
+    | { messageId: string }
+    | { text: string }
+    | { done: { messageId: string; citations: Citation[] } }
+    | { failed: string };
+
+// Ask the engine: one question into the conversation, and the answer arrives as events while it
+// composes — `on` sees each piece of it, and the end of it.
+export async function ask(token: string, id: string, question: string, on: (event: Events) => void): Promise<void> {
+    const response = await fetch(new URL(`/chat/conversations/${id}/questions`, API), {
+        method: "POST",
+        headers: { ...saying(token), "Content-Type": "application/json" },
+        body: JSON.stringify({ data: { type: "chat-questions", attributes: { text: question } } }),
     });
+    if (!response.ok || !response.body) throw await trouble(response);
+
+    const reader = response.body.getReader();
+    let buffer = "";
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += new TextDecoder().decode(value, { stream: true });
+        let boundary: number;
+        while ((boundary = buffer.indexOf("\n\n")) !== -1) {
+            const lines = buffer.slice(0, boundary).split("\n");
+            buffer = buffer.slice(boundary + 2);
+            for (const line of lines) {
+                if (!line.startsWith("data:")) continue;
+                on(JSON.parse(line.slice(5).trim()) as Events);
+            }
+        }
+    }
 }
 
 // A conversation the professional is done with; its messages go with it.

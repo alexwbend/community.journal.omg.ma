@@ -2,6 +2,8 @@ import express from "express";
 import database from "../services/database";
 import { Prisma } from "../services/database/client/client";
 import { presentation } from "../services/identity/verify";
+import { CONFINEMENT, cited, numbered, refusal, retrieve } from "../services/chat/retrieval";
+import { compose as modelCall } from "../services/chat/model";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, paging, send, sorting } from "./jsonapi";
 
 // The chat window's history — a professional's conversations and their messages — as JSON:API 1.1
@@ -148,29 +150,16 @@ router.get(
     }),
 );
 
-// A message's citations, as the window renders them: an array of entries — every one carrying
-// the language, issue and position that name it in the corpus. Anything else is refused.
-function citations(value: unknown): Prisma.InputJsonValue | null {
-    if (value === null || value === undefined) return null;
-    if (!Array.isArray(value)) throw new ApiError(400, "Invalid document", "citations are the entries the answer stood on: an array, null when none.");
-    for (const entry of value) {
-        if (typeof entry !== "object" || entry === null || Array.isArray(entry)) {
-            throw new ApiError(400, "Invalid document", "A citation is an entry of the corpus.");
-        }
-        const { language, issue, position, title } = entry as Record<string, unknown>;
-        const titled = title === undefined || title === null || typeof title === "string";
-        if (typeof language !== "string" || typeof issue !== "string" || typeof position !== "number" || !titled) {
-            throw new ApiError(400, "Invalid document", "A citation carries its entry: language, issue, position, title (a string or null).");
-        }
-    }
-    return value as Prisma.InputJsonValue;
-}
-
-// POST /chat/conversations/:id/messages: the exchange's other half is recorded — the question
-// and, when the answer is composed, the answer with the entries it stood on. The window writes
-// in the mock era; the engine writes when it lands, same route, same proof of who.
+// POST /chat/conversations/:id/questions — SSE: the engine. The question arrives, is recorded,
+// and what the corpus holds of it is found (retrieval), shown to a model under confinement, and
+// the composed answer streams to the browser delta by delta — the exchange is kept in history by
+// the server side, and the window reads, it does not write. When retrieval holds nothing the
+// refusal streams too, deliberately, with no model call behind it; the answer ends with an event
+// carrying its citations. Not a JSON:API document: an event stream — data: {"text": …} deltas,
+// ending with data: {"done": { messageId, citations }}. A failure after the stream began arrives
+// as data: {"failed": detail}; before it began, as a JSON:API error document.
 router.post(
-    "/conversations/:id/messages",
+    "/conversations/:id/questions",
     handler(async (request, response) => {
         const account = await claimed(request);
         const id = (request.params as Record<string, string>).id!;
@@ -178,43 +167,52 @@ router.post(
         if (!conversation) throw new ApiError(404, "Not found", `No conversation "${id}"; conversations are listed with their ids at /chat/conversations.`);
 
         const data = (request.body ?? {}) as { data?: { type?: unknown; attributes?: unknown } };
-        if (data.data === undefined || typeof data.data !== "object" || Array.isArray(data.data)) {
-            throw new ApiError(400, "Invalid document", "The body must carry a JSON:API document: { data: { type, attributes } }.");
-        }
-        const message = data.data as Record<string, unknown>;
-        if (message.type !== "chat-messages") {
-            throw new ApiError(400, "Invalid document", 'A message document\'s type is "chat-messages".');
-        }
-        if (typeof message.attributes !== "object" || message.attributes === null || Array.isArray(message.attributes)) {
-            throw new ApiError(400, "Invalid document", "A message document carries its attributes: role, text, citations.");
-        }
-        const attributes = message.attributes as Record<string, unknown>;
-        if (attributes.role !== "user" && attributes.role !== "assistant") {
-            throw new ApiError(400, "Invalid document", 'A message\'s role is "user" or "assistant".');
-        }
-        if (typeof attributes.text !== "string" || !attributes.text.trim()) {
-            throw new ApiError(400, "Invalid document", "A message is its text.");
-        }
+        const documented = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+        const attributes = documented(data.data) ? documented(data.data.attributes) ? data.data.attributes : undefined : undefined;
+        const text = attributes !== undefined && typeof attributes.text === "string" ? attributes.text.trim() : "";
+        if (!text) throw new ApiError(400, "Invalid document", "The body must carry a JSON:API document: { data: { type: \"chat-questions\", attributes: { text } } }.");
 
-        const row = await database.chatMessage.create({
-            data: { conversationId: conversation.id, role: attributes.role, text: attributes.text, citations: citations(attributes.citations) ?? Prisma.DbNull },
+        const spoken = await database.chatMessage.create({
+            data: { conversationId: conversation.id, role: "user", text, citations: Prisma.DbNull },
         });
-        await database.chatConversation.update({ where: { id: conversation.id }, data: { updatedAt: new Date() } });
 
-        response.set("Location", `${path(conversation)}/messages/${row.id}`);
-        send(
-            response,
-            {
-                data: {
-                    type: "chat-messages",
-                    id: row.id,
-                    attributes: { role: row.role, text: row.text, citations: row.citations ?? [], createdAt: row.createdAt },
-                    relationships: { conversation: { data: { type: "chat-conversations", id: conversation.id }, links: { related: path(conversation) } } },
-                    links: { self: path(conversation) },
-                },
-            },
-            201,
-        );
+        // The stream begins; from here failures travel inside it.
+        response.writeHead(200, {
+            "content-type": "text/event-stream; charset=utf-8",
+            "cache-control": "no-cache",
+            connection: "keep-alive",
+        });
+        const say = (payload: Record<string, unknown>) => response.write(`data: ${JSON.stringify(payload)}\n\n`);
+        say({ messageId: spoken.id });
+
+        try {
+            const found = await retrieve(text);
+            const full = found.passages.length > 0
+                ? await modelCall({
+                      system: CONFINEMENT,
+                      prompt: `${numbered(found.passages)}\n\nQuestion: ${text}`,
+                      subject: `chat/${conversation.id}`,
+                      say: (delta) => say({ text: delta }),
+                  })
+                : { text: refusal(text, found.searched) };
+            const citations = (found.passages.length > 0 ? cited(full.text, found.passages) : found.passages).map((passage) => ({
+                language: passage.language,
+                issue: passage.issue,
+                position: passage.position,
+                title: passage.title,
+                date: passage.date,
+            }));
+            const answered = await database.chatMessage.create({
+                data: { conversationId: conversation.id, role: "assistant", text: full.text, citations: citations as unknown as Prisma.InputJsonValue },
+            });
+            await database.chatConversation.update({ where: { id: conversation.id }, data: { updatedAt: new Date() } });
+            say({ done: { messageId: answered.id, citations } });
+        } catch (error) {
+            console.error("the engine failed:", error);
+            say({ failed: error instanceof Error ? error.message : String(error) });
+        } finally {
+            response.end();
+        }
     }),
 );
 

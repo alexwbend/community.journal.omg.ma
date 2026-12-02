@@ -22,12 +22,10 @@ if (!ADDRESS || !REALM) {
 
 const ISSUER = `${ADDRESS}/realms/${REALM}`;
 
-// The realm's public signing keys. The address is the realm's OIDC discovery document — jose
-// reads it, follows the jwks_uri it names (Keycloak serves the keys at protocol/openid-connect/certs,
-// not at .well-known/jwks.json), and refreshes the set as Keycloak rotates its keys. Keycloak's
-// discovery issuer is also the issuer this verifier enforces, so the document proves the realm
-// and the keys in one address.
-const DISCOVERY = createRemoteJWKSet(new URL(`${ISSUER}/.well-known/openid-configuration`));
+// The realm's public signing keys, at Keycloak's stable address (the OIDC discovery document
+// names it as its jwks_uri; jose takes the address directly — it does not follow discovery
+// itself), fetched as needed and refreshed by jose as Keycloak rotates its keys.
+const KEYS = createRemoteJWKSet(new URL(`${ISSUER}/protocol/openid-connect/certs`));
 
 export interface Account {
     // The account a surface acts on, once proven.
@@ -44,24 +42,30 @@ interface Claims {
     resource_access?: Record<string, { roles?: string[] }>;
 }
 
-// Reads and verifies the request's Authorization: Bearer … — the account behind the words,
-// null when there is nothing proven to be had.
-export async function who(request: Request): Promise<Account | null> {
+// Reads and verifies the request's Authorization: Bearer … — the account behind the words, or
+// the refusal that says why there is none to be had. The reason travels to the caller (and
+// into the 401 a surface shows): silent refusals cannot be debugged from a distance.
+export type Presentation = { account: Account } | { refusal: string };
+
+export async function presentation(request: Request): Promise<Presentation> {
     const header = request.headers.authorization;
-    const token = header?.startsWith("Bearer ") ? header.slice("Bearer ".length).trim() : undefined;
-    if (!token) return null;
+    if (header === undefined) return { refusal: "no Authorization header reached the api" };
+    const token = header.startsWith("Bearer ") ? header.slice("Bearer ".length).trim() : "";
+    if (!token) return { refusal: "the Authorization header carries no token" };
 
     try {
-        const { payload } = await jwtVerify(token, DISCOVERY, { issuer: ISSUER });
+        const { payload } = await jwtVerify(token, KEYS, { issuer: ISSUER });
         const claims = payload as Claims;
         const roles = [
             ...(claims.realm_access?.roles ?? []),
             ...Object.values(claims.resource_access ?? {}).flatMap((client) => client.roles ?? []),
         ];
-        return { subject: claims.sub, roles };
-    } catch {
+        return { account: { subject: claims.sub, roles } };
+    } catch (error) {
         // A token that does not verify — wrong key, wrong issuer, expired, mangled — proves
-        // nothing, and nothing is what a surface should act on.
-        return null;
+        // nothing, and nothing is what a surface should act on; the api's operators still get
+        // the reason on their terminal.
+        console.error("refused a token:", error);
+        return { refusal: `the token did not verify (${error instanceof Error ? error.message : String(error)})` };
     }
 }

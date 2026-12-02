@@ -1,7 +1,7 @@
 import express from "express";
 import database from "../services/database";
 import { Prisma } from "../services/database/client/client";
-import { who } from "../services/identity/verify";
+import { presentation } from "../services/identity/verify";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, paging, send, sorting } from "./jsonapi";
 
 // The chat window's history — a professional's conversations and their messages — as JSON:API 1.1
@@ -24,12 +24,14 @@ const PROFESSIONAL = process.env.PROFESSIONAL_ROLE ?? "professional";
 // The proven account behind the request: a verified token, the professional's role on it, and
 // the subject history is kept under. Nothing else about the request says who is asking.
 async function claimed(request: express.Request): Promise<string> {
-    const account = await who(request);
-    if (!account) throw new ApiError(401, "Unauthenticated", "The chat surface needs a signed-in account: Authorization: Bearer …, an unexpired token of the identity's realm.");
-    if (!account.roles.includes(PROFESSIONAL)) {
+    const presented = await presentation(request);
+    if ("refusal" in presented) {
+        throw new ApiError(401, "Unauthenticated", `The chat surface needs a signed-in professional of the identity's realm; ${presented.refusal}.`);
+    }
+    if (!presented.account.roles.includes(PROFESSIONAL)) {
         throw new ApiError(403, "Forbidden", `The chat surface needs the professional's membership: the account does not carry the "${PROFESSIONAL}" role.`);
     }
-    return account.subject;
+    return presented.account.subject;
 }
 
 async function find(id: string, subject: string) {

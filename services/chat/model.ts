@@ -49,7 +49,7 @@ export async function compose(request: { system: string; prompt: string; subject
             { role: "system", content: request.system },
             { role: "user", content: request.prompt },
         ],
-        max_tokens: 1024,
+        max_tokens: 6144,
         stream: true,
         stream_options: { include_usage: true },
     };
@@ -68,6 +68,7 @@ export async function compose(request: { system: string; prompt: string; subject
     // rides the last one when the provider sends it. What the provider does not say is counted
     // plainly — four characters to a token — and priced from the table.
     let text = "";
+    let reasoning = "";
     let inputTokens = 0;
     let outputTokens = 0;
     let stopped: string | null = null;

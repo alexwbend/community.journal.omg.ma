@@ -36,7 +36,8 @@ async function project(id: string): Promise<Project> {
     if (!response.ok) {
         throw new Failure(response.status, document?.errors?.[0]?.detail ?? `Failed to load the research project: ${response.status}`);
     }
-    return document;
+    // The document's data is the project; everything else (jsonapi, links) is the document.
+    return document.data as Project;
 }
 
 export default function ProjectPage() {

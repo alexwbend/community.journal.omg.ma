@@ -56,7 +56,9 @@ export default function Landing() {
                 <Card title={t("landing.build.title")}>
                     <div className="flex flex-col gap-4 items-start">
                         <p>{t("landing.build.text")}</p>
-                        <Button href={`${API}/openapi.yaml`}>{t("landing.build.action")}</Button>
+                        {/* The api's own page, not a file: Swagger UI over the OpenAPI description
+                            (index.ts "/docs"), interactivity instead of a download. */}
+                        <Button href={`${API}/docs`} target="_blank">{t("landing.build.action")}</Button>
                     </div>
                 </Card>
                 <Card title={t("landing.corpus.title")}>

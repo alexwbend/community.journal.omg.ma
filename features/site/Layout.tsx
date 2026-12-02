@@ -21,7 +21,8 @@ export default function Layout({ children }: { children: ReactNode }) {
                     <Link to="/explorer">{t("common.explorer")}</Link>
                     <Link to="/research">{t("common.research")}</Link>
                     {signedIn && <Link to="/chat">{t("common.chat")}</Link>}
-                    <a href={`${API}/openapi.yaml`}>{t("common.apiDocumentation")}</a>
+                    {/* The api's Swagger UI (its /docs page); the raw /openapi.yaml stays for machines. */}
+                    <a href={`${API}/docs`} target="_blank">{t("common.apiDocumentation")}</a>
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
                     <LanguageSwitcher />

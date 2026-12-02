@@ -7,17 +7,17 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
   - `/` landing page (`features/landing`), public;
   - `/explorer` public explorer (`features/explorer`), own layout; it checks for an existing session (Keycloak
     `check-sso`, `public/silent-check-sso.html`) without forcing a sign-in;
-  - `/backoffice` (`features/backoffice`: sidebar layout, `gazette/`, `documents/`, `pipeline/`), behind `Guard`: it starts
+  - `/backoffice` (`features/backoffice`: sidebar layout, `gazette/`, `documents/`), behind `Guard`: it starts
     the sign-in when there is no session and shows a 403 to users without the backoffice role.
     The old `/gazette` and `/documents` paths redirect to `/backoffice/...`.
-  - `/backoffice/pipeline` pairs the coverage tracker with the orchestrator behind it: Dagu's own UI (runs,
-    history, queue, terminal), proxied by the **api** at the same pathname on its own origin
-    (`https://api.journal.openmoroccangovernment.site/backoffice/pipeline`). `resources/pipeline-ui.ts` is a dumb
-    pipe to core's pipeline container — Dagu's subpath hosting (`base_path` in `core/pipeline/config.yaml`) keeps
-    paths untouched and websockets riding along — and Dagu's own basic auth, the credentials of
-    `core/secrets/pipeline.env`, is the only wall there, by choice: whoever answers the browser's prompt is one
-    shared operator, not an identified user. `PIPELINE_URL` in `secrets/api.env*` overrides the pipeline address
-    for development (`http://localhost:8080`).
+  - Dagu's own UI (runs, history, queue, terminal) hangs off the backoffice home page: the **api** proxies it at
+    `/backoffice/pipeline` on its own origin (`https://api.journal.openmoroccangovernment.site/backoffice/pipeline`).
+    `resources/pipeline-ui.ts` is a dumb pipe to core's pipeline container — Dagu's subpath hosting (`base_path` in
+    `core/pipeline/config.yaml`) keeps paths untouched and websockets riding along — and Dagu's own basic auth, the
+    credentials of `core/secrets/pipeline.env`, is the only wall there, by choice: whoever answers the browser's
+    prompt is one shared operator, not an identified user. `PIPELINE_URL` in `secrets/api.env*` overrides the
+    pipeline address for development (`http://localhost:8080`). The throwaway coverage tracker the page first
+    served (`GET /pipeline`) has been retired.
 - `index.ts`, `resources/`, `services/`: the API (Express, run with Node through tsx), reading the corpus
   database through Prisma (`services/database`) and object storage (`services/storage`).
 - `core/`: the pipeline (Bun, Dagu, Postgres), which owns the corpus database: its schema, its migrations and

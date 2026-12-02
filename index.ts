@@ -43,10 +43,6 @@ import rules from "./resources/rules";
 
 api.use("/rules", rules);
 
-import pipeline from "./resources/pipeline";
-
-api.use("/pipeline", pipeline);
-
 // Dagu's own UI under this api's origin at /backoffice/pipeline (resources/pipeline-ui.ts),
 // behind Dagu's basic auth — the wall — and nothing of ours.
 import pipelineUi from "./resources/pipeline-ui";

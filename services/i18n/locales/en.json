@@ -106,12 +106,7 @@
   },
   "backoffice": {
     "pipeline": {
-      "heading": "The pipeline's coverage",
-      "note": "a throwaway tracker: every stage's queue, every count awaiting the next",
-      "orchestrator": "Orchestrator (Dagu)",
-      "refresh": "refresh",
-      "path": "counter",
-      "count": "count"
+      "orchestrator": "Orchestrator (Dagu)"
     },
     "rules": {
       "heading": "LegalRuleML documents",
@@ -173,8 +168,7 @@
       "akns": "Akoma Ntoso documents",
       "research": "Research projects",
       "ontology": "Concept vocabulary",
-      "rules": "Rule companions",
-      "pipeline": "Pipeline coverage"
+      "rules": "Rule companions"
     },
     "gazette": {
       "title": "Gazette",

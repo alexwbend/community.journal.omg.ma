@@ -106,12 +106,7 @@
   },
   "backoffice": {
     "pipeline": {
-      "heading": "La couverture du pipeline",
-      "note": "un compteur jetable : chaque file d'étape, chaque compte en attente de la suivante",
-      "orchestrator": "Orchestrateur (Dagu)",
-      "refresh": "rafraîchir",
-      "path": "compteur",
-      "count": "nombre"
+      "orchestrator": "Orchestrateur (Dagu)"
     },
     "rules": {
       "heading": "Documents LegalRuleML",
@@ -173,8 +168,7 @@
       "akns": "Documents Akoma Ntoso",
       "research": "Projets de recherche",
       "ontology": "Vocabulaire de concepts",
-      "rules": "Compagnons de règles",
-      "pipeline": "Couverture du pipeline"
+      "rules": "Compagnons de règles"
     },
     "gazette": {
       "title": "Bulletin officiel",

@@ -5,3 +5,69 @@ html, body, #application {
 html[lang="ar"] body {
     font-family: "Noto Naskh Arabic", serif;
 }
+
+/* A research project's page: its body is markdown, rendered plain (a UI pass may come later).
+   Logical properties throughout, so the page reads right to left as soon as the words are Arabic. */
+.markdown > :first-child {
+    margin-block-start: 0;
+}
+.markdown > * + * {
+    margin-block-start: 1rem;
+}
+.markdown h2 {
+    margin-block-start: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.markdown h3 {
+    margin-block-start: 1.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.markdown ul {
+    list-style: disc;
+    padding-inline-start: 1.5rem;
+}
+.markdown ol {
+    list-style: decimal;
+    padding-inline-start: 1.5rem;
+}
+.markdown li + li {
+    margin-block-start: 0.25rem;
+}
+.markdown a {
+    text-decoration: underline;
+}
+.markdown code {
+    font-family: ui-monospace, Menlo, monospace;
+    background: rgba(0, 0, 0, 0.06);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+.markdown pre {
+    background: rgba(0, 0, 0, 0.04);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+.markdown pre code {
+    background: none;
+    padding: 0;
+}
+.markdown blockquote {
+    border-inline-start: 3px solid rgba(0, 0, 0, 0.2);
+    padding-inline-start: 1rem;
+    color: #525252;
+}
+.markdown table {
+    border-collapse: collapse;
+}
+.markdown th,
+.markdown td {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 0.3rem 0.6rem;
+    text-align: start;
+}
+.markdown th {
+    background: rgba(0, 0, 0, 0.04);
+}

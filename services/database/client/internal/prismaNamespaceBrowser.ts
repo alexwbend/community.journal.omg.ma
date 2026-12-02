@@ -281,6 +281,7 @@ export const ResearchProjectScalarFieldEnum = {
   title: 'title',
   description: 'description',
   url: 'url',
+  body: 'body',
   active: 'active',
   position: 'position',
   createdAt: 'createdAt',

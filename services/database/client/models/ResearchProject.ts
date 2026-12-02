@@ -39,6 +39,7 @@ export type ResearchProjectMinAggregateOutputType = {
   title: string | null
   description: string | null
   url: string | null
+  body: string | null
   active: boolean | null
   position: number | null
   createdAt: Date | null
@@ -50,6 +51,7 @@ export type ResearchProjectMaxAggregateOutputType = {
   title: string | null
   description: string | null
   url: string | null
+  body: string | null
   active: boolean | null
   position: number | null
   createdAt: Date | null
@@ -61,6 +63,7 @@ export type ResearchProjectCountAggregateOutputType = {
   title: number
   description: number
   url: number
+  body: number
   active: number
   position: number
   createdAt: number
@@ -82,6 +85,7 @@ export type ResearchProjectMinAggregateInputType = {
   title?: true
   description?: true
   url?: true
+  body?: true
   active?: true
   position?: true
   createdAt?: true
@@ -93,6 +97,7 @@ export type ResearchProjectMaxAggregateInputType = {
   title?: true
   description?: true
   url?: true
+  body?: true
   active?: true
   position?: true
   createdAt?: true
@@ -104,6 +109,7 @@ export type ResearchProjectCountAggregateInputType = {
   title?: true
   description?: true
   url?: true
+  body?: true
   active?: true
   position?: true
   createdAt?: true
@@ -202,6 +208,7 @@ export type ResearchProjectGroupByOutputType = {
   title: string
   description: string | null
   url: string | null
+  body: string | null
   active: boolean
   position: number
   createdAt: Date
@@ -236,6 +243,7 @@ export type ResearchProjectWhereInput = {
   title?: Prisma.StringFilter<"ResearchProject"> | string
   description?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
   url?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
+  body?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
   active?: Prisma.BoolFilter<"ResearchProject"> | boolean
   position?: Prisma.IntFilter<"ResearchProject"> | number
   createdAt?: Prisma.DateTimeFilter<"ResearchProject"> | Date | string
@@ -247,6 +255,7 @@ export type ResearchProjectOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   url?: Prisma.SortOrderInput | Prisma.SortOrder
+  body?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -261,6 +270,7 @@ export type ResearchProjectWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"ResearchProject"> | string
   description?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
   url?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
+  body?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
   active?: Prisma.BoolFilter<"ResearchProject"> | boolean
   position?: Prisma.IntFilter<"ResearchProject"> | number
   createdAt?: Prisma.DateTimeFilter<"ResearchProject"> | Date | string
@@ -272,6 +282,7 @@ export type ResearchProjectOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   url?: Prisma.SortOrderInput | Prisma.SortOrder
+  body?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -291,6 +302,7 @@ export type ResearchProjectScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"ResearchProject"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"ResearchProject"> | string | null
   url?: Prisma.StringNullableWithAggregatesFilter<"ResearchProject"> | string | null
+  body?: Prisma.StringNullableWithAggregatesFilter<"ResearchProject"> | string | null
   active?: Prisma.BoolWithAggregatesFilter<"ResearchProject"> | boolean
   position?: Prisma.IntWithAggregatesFilter<"ResearchProject"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ResearchProject"> | Date | string
@@ -302,6 +314,7 @@ export type ResearchProjectCreateInput = {
   title: string
   description?: string | null
   url?: string | null
+  body?: string | null
   active?: boolean
   position?: number
   createdAt?: Date | string
@@ -313,6 +326,7 @@ export type ResearchProjectUncheckedCreateInput = {
   title: string
   description?: string | null
   url?: string | null
+  body?: string | null
   active?: boolean
   position?: number
   createdAt?: Date | string
@@ -324,6 +338,7 @@ export type ResearchProjectUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -335,6 +350,7 @@ export type ResearchProjectUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -346,6 +362,7 @@ export type ResearchProjectCreateManyInput = {
   title: string
   description?: string | null
   url?: string | null
+  body?: string | null
   active?: boolean
   position?: number
   createdAt?: Date | string
@@ -357,6 +374,7 @@ export type ResearchProjectUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -368,6 +386,7 @@ export type ResearchProjectUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -379,6 +398,7 @@ export type ResearchProjectCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  body?: Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -394,6 +414,7 @@ export type ResearchProjectMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  body?: Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -405,6 +426,7 @@ export type ResearchProjectMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  body?: Prisma.SortOrder
   active?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -422,6 +444,7 @@ export type ResearchProjectSelect<ExtArgs extends runtime.Types.Extensions.Inter
   title?: boolean
   description?: boolean
   url?: boolean
+  body?: boolean
   active?: boolean
   position?: boolean
   createdAt?: boolean
@@ -433,6 +456,7 @@ export type ResearchProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   title?: boolean
   description?: boolean
   url?: boolean
+  body?: boolean
   active?: boolean
   position?: boolean
   createdAt?: boolean
@@ -444,6 +468,7 @@ export type ResearchProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   title?: boolean
   description?: boolean
   url?: boolean
+  body?: boolean
   active?: boolean
   position?: boolean
   createdAt?: boolean
@@ -455,13 +480,14 @@ export type ResearchProjectSelectScalar = {
   title?: boolean
   description?: boolean
   url?: boolean
+  body?: boolean
   active?: boolean
   position?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ResearchProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "url" | "active" | "position" | "createdAt" | "updatedAt", ExtArgs["result"]["researchProject"]>
+export type ResearchProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "url" | "body" | "active" | "position" | "createdAt" | "updatedAt", ExtArgs["result"]["researchProject"]>
 
 export type $ResearchProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ResearchProject"
@@ -471,6 +497,7 @@ export type $ResearchProjectPayload<ExtArgs extends runtime.Types.Extensions.Int
     title: string
     description: string | null
     url: string | null
+    body: string | null
     active: boolean
     position: number
     createdAt: Date
@@ -902,6 +929,7 @@ export interface ResearchProjectFieldRefs {
   readonly title: Prisma.FieldRef<"ResearchProject", 'String'>
   readonly description: Prisma.FieldRef<"ResearchProject", 'String'>
   readonly url: Prisma.FieldRef<"ResearchProject", 'String'>
+  readonly body: Prisma.FieldRef<"ResearchProject", 'String'>
   readonly active: Prisma.FieldRef<"ResearchProject", 'Boolean'>
   readonly position: Prisma.FieldRef<"ResearchProject", 'Int'>
   readonly createdAt: Prisma.FieldRef<"ResearchProject", 'DateTime'>

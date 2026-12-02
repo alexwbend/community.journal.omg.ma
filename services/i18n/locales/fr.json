@@ -60,6 +60,7 @@
     "heading": "Recherche",
     "lead": "Les projets de recherche que journal.omg.ma mène lui-même, et ce que chacun poursuit.",
     "more": "En savoir plus",
+    "back": "Retour à la recherche",
     "none": "Aucun projet de recherche n'est actif pour le moment.",
     "unavailable": "Impossible de charger les projets de recherche."
   },
@@ -358,6 +359,8 @@
       "description": "Description",
       "url": "Lien",
       "urlInvalid": "Le lien doit être une URL http(s).",
+      "body": "Page (markdown)",
+      "loadFailed": "Impossible de charger le projet.",
       "active": "Actif",
       "state": "État",
       "states": {

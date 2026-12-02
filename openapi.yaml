@@ -785,6 +785,7 @@ paths:
       tags: [research]
       operationId: getResearchProject
       summary: Get one research project
+      description: The research project with its `body` — its page, in markdown — which the lists omit.
       parameters:
         - $ref: "#/components/parameters/researchProjectId"
       responses:
@@ -803,9 +804,10 @@ paths:
       operationId: updateResearchProject
       summary: Change a research project
       description: |
-        Changes any of the writeable attributes: the wording (`title`, `description`), the `url` to more
-        about it, `active` (whether the research page lists it), `position` (its place in the page's order,
-        as the backoffice's arrows trade them). Whatever the document omits stays as the row has it.
+        Changes any of the writeable attributes: the wording (`title`, `description`), the project's
+        page (`body`, markdown), the `url` to more about it, `active` (whether the research page lists
+        it), `position` (its place in the page's order, as the backoffice's arrows trade them).
+        Whatever the document omits stays as the row has it.
       parameters:
         - $ref: "#/components/parameters/researchProjectId"
       requestBody:
@@ -1961,6 +1963,12 @@ components:
           type: ["string", "null"]
           format: uri
           description: A link to more about it (http or https); null when there is none.
+        body:
+          type: ["string", "null"]
+          description: |
+            The project's own page, in markdown (rendered by the site under its title); null when the
+            card is all there is. Carried by the single resource and the write responses only — lists
+            omit it, as the texts' lists omit their lines.
         active:
           type: boolean
           description: Whether the research page lists it.
@@ -2043,6 +2051,9 @@ components:
             url:
               type: ["string", "null"]
               description: A link to more about it.
+            body:
+              type: ["string", "null"]
+              description: The project's page, in markdown; served back with the created resource.
             active:
               type: boolean
               default: true
@@ -2070,6 +2081,8 @@ components:
             description:
               type: ["string", "null"]
             url:
+              type: ["string", "null"]
+            body:
               type: ["string", "null"]
             active:
               type: boolean

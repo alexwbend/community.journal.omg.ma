@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button, Card } from "antd";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { API } from "../../services/api";
 import Layout from "../site/Layout";
 
@@ -48,7 +49,10 @@ export default function Research() {
             ) : (
                 <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {query.data?.data.map((project) => (
-                        <Card key={project.id} title={<span dir="auto">{project.attributes.title}</span>}>
+                        <Card
+                            key={project.id}
+                            title={<Link to={`/research/${project.id}`}><span dir="auto">{project.attributes.title}</span></Link>}
+                        >
                             <div className="flex flex-col gap-4 items-start">
                                 {project.attributes.description && <p dir="auto">{project.attributes.description}</p>}
                                 {project.attributes.url && <Button href={project.attributes.url}>{t("research.more")}</Button>}

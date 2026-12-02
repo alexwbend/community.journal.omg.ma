@@ -60,6 +60,7 @@
     "heading": "Research",
     "lead": "The research projects journal.omg.ma carries out itself, and what each one is after.",
     "more": "Learn more",
+    "back": "Back to research",
     "none": "No research project is active right now.",
     "unavailable": "The research projects could not be loaded."
   },
@@ -358,6 +359,8 @@
       "description": "Description",
       "url": "Link",
       "urlInvalid": "The link must be an http(s) URL.",
+      "body": "Page (markdown)",
+      "loadFailed": "The project could not be loaded.",
       "active": "Active",
       "state": "State",
       "states": {

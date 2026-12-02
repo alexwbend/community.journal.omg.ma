@@ -348,14 +348,15 @@ model AknDocument {
 // The site's research projects: what journal.omg.ma itself researches (the ontology, the citation
 // graph, ...), maintained from the backoffice. Not corpus — core's stages never touch them; the
 // api is their writer for the backoffice, the only writer besides the application — see
-// resources/research.ts. `position` orders the research page, `active` decides whether the page
-// shows the project at all.
+// resources/research.ts. `position` orders the research page, `active` decides whether the site
+// shows the project at all, and `body` is its page: a write-up in markdown the site renders.
 model ResearchProject {
   id String @id @default(uuid())
 
   title       String
   description String? // what the project is after, a paragraph
   url         String? // a link to more about it, when there is one
+  body        String? // its page: the project's own write-up, markdown, which the site renders
 
   active   Boolean @default(true)
   position Int     @default(1)

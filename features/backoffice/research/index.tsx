@@ -1,7 +1,7 @@
 import { API } from "../../../services/api";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DownOutlined, PlusOutlined, UpOutlined } from "@ant-design/icons";
-import { Button, Form, Input, Modal, Popconfirm, Switch, Table, Tag } from "antd";
+import { Button, Form, Input, message, Modal, Popconfirm, Switch, Table, Tag } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "../../../services/i18n/format";
@@ -26,11 +26,13 @@ interface Page {
 }
 
 // What the form holds whole: the api's writeable attributes, url and description kept as strings
-// here and sent as null when empty (a research project carries them, but needs none).
+// here and sent as null when empty (a research project carries them, but needs none). `body` is
+// its page — markdown, edited here, rendered on the site.
 interface Draft {
     title: string;
     description: string;
     url: string;
+    body: string;
     active: boolean;
 }
 
@@ -77,6 +79,7 @@ export default function Research() {
                 title: draft.title.trim(),
                 description: draft.description.trim() || null,
                 url: draft.url.trim() || null,
+                body: draft.body.trim() || null,
                 active: draft.active,
             };
             await call(project ? `/research-projects/${project.id}` : "/research-projects", project ? "PATCH" : "POST", {
@@ -120,6 +123,26 @@ export default function Research() {
     const rows = query.data?.data ?? [];
     const last = rows.length - 1;
 
+    // The form shows the whole project, `body` included, which the table's list omits (the site's
+    // does too): so it opens on the single resource.
+    async function open(project: Project) {
+        const response = await fetch(new URL(`/research-projects/${project.id}`, API), { headers: { Accept: "application/vnd.api+json" } });
+        const document = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            message.error(document?.errors?.[0]?.detail ?? t("backoffice.research.loadFailed"));
+            return;
+        }
+        const attributes = document.data.attributes;
+        form.setFieldsValue({
+            title: attributes.title,
+            description: attributes.description ?? "",
+            url: attributes.url ?? "",
+            body: attributes.body ?? "",
+            active: attributes.active,
+        });
+        setEditing(project);
+    }
+
     return (
         <div className="h-full flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -131,7 +154,7 @@ export default function Research() {
                     type="primary"
                     icon={<PlusOutlined />}
                     onClick={() => {
-                        form.setFieldsValue({ title: "", description: "", url: "", active: true });
+                        form.setFieldsValue({ title: "", description: "", url: "", body: "", active: true });
                         setEditing(null);
                     }}
                 >
@@ -210,15 +233,7 @@ export default function Research() {
                             <div className="flex gap-2">
                                 <Button
                                     size="small"
-                                    onClick={() => {
-                                        form.setFieldsValue({
-                                            title: project.attributes.title,
-                                            description: project.attributes.description ?? "",
-                                            url: project.attributes.url ?? "",
-                                            active: project.attributes.active,
-                                        });
-                                        setEditing(project);
-                                    }}
+                                    onClick={() => void open(project)}
                                 >
                                     {t("backoffice.research.edit")}
                                 </Button>
@@ -265,6 +280,9 @@ export default function Research() {
                         rules={[{ type: "url", message: t("backoffice.research.urlInvalid") }]}
                     >
                         <Input />
+                    </Form.Item>
+                    <Form.Item name="body" label={t("backoffice.research.body")}>
+                        <Input.TextArea rows={10} className="font-mono" />
                     </Form.Item>
                     <Form.Item name="active" label={t("backoffice.research.active")} valuePropName="checked">
                         <Switch />

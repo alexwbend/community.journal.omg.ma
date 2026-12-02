@@ -13,7 +13,7 @@ import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer
 const router = express.Router();
 
 const SORTS = ["position"] as const;
-const FIELDS = ["title", "description", "url", "active", "position"] as const;
+const FIELDS = ["title", "description", "url", "body", "active", "position"] as const;
 
 // The id of a research project, as the database forms it: a uuid.
 const ID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
@@ -28,7 +28,7 @@ function path(id: string) {
     return `/research-projects/${id}`;
 }
 
-function resource(row: Row) {
+function resource(row: Row, withBody = false) {
     return {
         type: "research-projects",
         id: row.id,
@@ -40,6 +40,10 @@ function resource(row: Row) {
             position: row.position,
             createdAt: row.createdAt,
             updatedAt: row.updatedAt,
+            // The project's page belongs to the project, not to the pitch on the cards: collections
+            // omit it, as the texts' lists omit their lines; the page and the backoffice's edit
+            // form read the single resource.
+            ...(withBody ? { body: row.body } : {}),
         },
         links: { self: path(row.id) },
     };
@@ -73,19 +77,21 @@ router.get(
 
         send(response, {
             ...paging("/research-projects", request.query, number, size, total),
-            data: rows.map(resource),
+            data: rows.map((row) => resource(row)),
         });
     }),
 );
 
 // The writeable attributes of a research project, as POST and PATCH carry them: `title` what it is
-// called, `description` what it is after, `url` a link to more about it, `active` whether the
-// research page shows it, `position` its place in the page's order. Whatever a request omits
-// stays as the row has it (create: the defaults).
+// called, `description` what it is after, `url` a link to more about it, `body` its page (markdown,
+// rendered by the site; null when the card is all there is), `active` whether the research page
+// shows it, `position` its place in the page's order. Whatever a request omits stays as the row
+// has it (create: the defaults).
 type Change = {
     title?: string;
     description?: string | null;
     url?: string | null;
+    body?: string | null;
     active?: boolean;
     position?: number;
 };
@@ -150,6 +156,11 @@ function attributes(request: express.Request, id?: string): Change {
             }
         }
     }
+    if ("body" in given) {
+        if (given.body === null) change.body = null;
+        else if (typeof given.body !== "string") throw refused("body is the project's page, in markdown; null clears it.");
+        else change.body = given.body.trim() || null;
+    }
     if ("active" in given) {
         if (typeof given.active !== "boolean") throw refused("active is true or false.");
         change.active = given.active;
@@ -177,13 +188,14 @@ router.post(
                 title: change.title,
                 description: change.description ?? null,
                 url: change.url ?? null,
+                body: change.body ?? null,
                 active: change.active ?? true,
                 position: change.position ?? (last?.position ?? 0) + 1,
             },
         });
 
         response.set("Location", path(row.id));
-        send(response, { data: resource(row), links: { self: path(row.id) } }, 201);
+        send(response, { data: resource(row, true), links: { self: path(row.id) } }, 201);
     }),
 );
 
@@ -194,7 +206,7 @@ router.get(
         const id = (request.params as Record<string, string>).id!;
         const row = ID.test(id) ? await find(id) : null;
         if (!row) throw new ApiError(404, "Not found", `No research project "${id}"; research projects are listed with their ids at /research-projects.`);
-        send(response, { data: resource(row), links: { self: path(row.id) } });
+        send(response, { data: resource(row, true), links: { self: path(row.id) } });
     }),
 );
 
@@ -209,7 +221,7 @@ router.patch(
         const change = attributes(request, id);
         if (Object.keys(change).length === 0) throw new ApiError(400, "Invalid document", "The document carries no attribute to change.");
         const updated = await database.researchProject.update({ where: { id }, data: change });
-        send(response, { data: resource(updated), links: { self: path(id) } });
+        send(response, { data: resource(updated, true), links: { self: path(id) } });
     }),
 );
 

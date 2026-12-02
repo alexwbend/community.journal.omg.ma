@@ -4,6 +4,7 @@
     "home": "Home",
     "explorer": "Explorer",
     "research": "Research",
+    "chat": "Chat",
     "apiDocumentation": "API documentation",
     "backoffice": "Backoffice",
     "signIn": "Sign in",
@@ -63,6 +64,19 @@
     "back": "Back to research",
     "none": "No research project is active right now.",
     "unavailable": "The research projects could not be loaded."
+  },
+  "chat": {
+    "heading": "Ask the corpus",
+    "lead": "Every answer keeps its sources in reach. While the engine is being built, the synthesis is a mock — what it cites is real, the index lines of both editions.",
+    "mock": "mock",
+    "locked": "The chat opens with a professional's membership. For now it asks for a sign-in — come in, and watch this space build.",
+    "placeholder": "Ask the corpus…",
+    "welcome": "An empty thread. Ask about what the Bulletin officiel holds — the answers cite.",
+    "mockIntro": "From the index lines that match — the synthesis is mocked, the lines and their links are real:",
+    "mockLine": "{{title}} — issue {{issue}}, #{{position}}, {{date}}.",
+    "mockLineNotDated": "{{title}} — issue {{issue}}, #{{position}}.",
+    "mockRefusal": "Nothing in the corpus matches “{{terms}}” — that is what was searched, in the index lines of both editions. When the engine lands, it also reads the bodies and the acts.",
+    "untitled": "Untitled"
   },
   "explorer": {
     "heading": "Bulletin officiel",

@@ -9,6 +9,7 @@ import ThemeProvider from "./services/theme";
 import Landing from "./features/landing";
 import Research from "./features/research";
 import ResearchProject from "./features/research/Project";
+import Chat from "./features/chat";
 import ExplorerLayout from "./features/explorer/Layout";
 import Explorer from "./features/explorer";
 import ExplorerSearch from "./features/explorer/Search";
@@ -36,6 +37,7 @@ function Application() {
       <Route path="/" element={<Landing />} />
       <Route path="/research" element={<Research />} />
       <Route path="/research/:id" element={<ResearchProject />} />
+      <Route path="/chat" element={<Chat />} />
       <Route path="/explorer" element={<ExplorerLayout />}>
         <Route index element={<Explorer />} />
         <Route path="search" element={<ExplorerSearch />} />

@@ -4,6 +4,7 @@
     "home": "Accueil",
     "explorer": "Explorateur",
     "research": "Recherche",
+    "chat": "Conversation",
     "apiDocumentation": "Documentation de l'API",
     "backoffice": "Back-office",
     "signIn": "Se connecter",
@@ -63,6 +64,19 @@
     "back": "Retour à la recherche",
     "none": "Aucun projet de recherche n'est actif pour le moment.",
     "unavailable": "Impossible de charger les projets de recherche."
+  },
+  "chat": {
+    "heading": "Interrogez le corpus",
+    "lead": "Chaque réponse garde ses sources à portée. Le temps que le moteur se construise, la synthèse est une maquette — ce qu'elle cite est réel, les lignes du sommaire des deux éditions.",
+    "mock": "maquette",
+    "locked": "Le chat s'ouvrira avec l'adhésion du professionnel. Pour l'instant il demande une connexion — entrez, et regardez cet espace se construire.",
+    "placeholder": "Posez votre question au corpus…",
+    "welcome": "Un fil vide. Demandez ce que contient le Bulletin officiel — les réponses citent.",
+    "mockIntro": "D'après les lignes du sommaire qui correspondent — la synthèse est maquettée, les lignes et leurs liens sont réels :",
+    "mockLine": "{{title}} — numéro {{issue}}, n° {{position}}, {{date}}.",
+    "mockLineNotDated": "{{title}} — numéro {{issue}}, n° {{position}}.",
+    "mockRefusal": "Rien dans le corpus ne correspond à « {{terms}} » — c'est ce qui a été cherché, dans les lignes du sommaire des deux éditions. Quand le moteur sera là, il lira aussi les corps et les actes.",
+    "untitled": "Sans titre"
   },
   "explorer": {
     "heading": "Bulletin officiel",

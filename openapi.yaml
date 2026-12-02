@@ -933,15 +933,16 @@ paths:
   /chat/conversations:
     get:
       tags: [chat]
+      security:
+        - bearerAuth: []
       operationId: listChatConversations
       summary: List the asking account's conversations
       description: |
-        The chat window's history. The account is stated as it is claimed (`subject`, the identity's
-        `sub`) — the api does not verify tokens yet (the keys and authentication workload), so the
-        claim is the key: list, read, append and delete act on it alone, and a mismatch answers
-        404, quietly. When verification lands, the subject comes from the verified token.
+        The chat window's history. The caller proves itself with the signed-in user's access token
+        (Authorization: Bearer …, verified against the identity's realm, services/identity/verify.ts):
+        the account is the token's `sub`, the professional role decides the door, and anything else
+        answers 404, quietly — whoever asks without proof cannot tell which conversations exist.
       parameters:
-        - $ref: "#/components/parameters/chatSubject"
         - $ref: "#/components/parameters/pageNumber"
         - $ref: "#/components/parameters/pageSize"
       responses:
@@ -957,11 +958,12 @@ paths:
           $ref: "#/components/responses/Error"
     post:
       tags: [chat]
+      security:
+        - bearerAuth: []
       operationId: createChatConversation
       summary: Open a conversation
       description: The window opens a conversation when its first question is asked; the client sends the question's first words as the title.
-      parameters:
-        - $ref: "#/components/parameters/chatSubject"
+      parameters: []
       requestBody:
         required: true
         content:
@@ -986,12 +988,13 @@ paths:
   /chat/conversations/{id}:
     get:
       tags: [chat]
+      security:
+        - bearerAuth: []
       operationId: getChatConversation
       summary: Get one conversation, with its messages
       description: "The history the window recreates its thread from — the messages, oldest first, citations with them."
       parameters:
         - $ref: "#/components/parameters/chatConversationId"
-        - $ref: "#/components/parameters/chatSubject"
       responses:
         "200":
           description: The conversation; `attributes.messages` holds the history.
@@ -1005,12 +1008,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       tags: [chat]
+      security:
+        - bearerAuth: []
       operationId: deleteChatConversation
       summary: Delete a conversation
       description: The conversation and its messages; history is the account's own to keep or drop.
       parameters:
         - $ref: "#/components/parameters/chatConversationId"
-        - $ref: "#/components/parameters/chatSubject"
       responses:
         "204":
           description: Gone, with its messages.
@@ -1019,15 +1023,16 @@ paths:
   /chat/conversations/{id}/messages:
     post:
       tags: [chat]
+      security:
+        - bearerAuth: []
       operationId: appendChatMessage
       summary: Record an exchange's half
       description: |
         The question first, then — once the answer is composed — the answer with the entries it
         stood on. The window writes in the engine's absence; the engine takes the route over when
-        it lands, with the subject coming from the verified token instead of the claim.
+        it lands, with the account coming from the verified token as it does here already.
       parameters:
         - $ref: "#/components/parameters/chatConversationId"
-        - $ref: "#/components/parameters/chatSubject"
       requestBody:
         required: true
         content:
@@ -1052,6 +1057,15 @@ paths:
         "500":
           $ref: "#/components/responses/Error"
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        The signed-in user's access token of the identity's realm (identity.mathematikoi.co), read
+        as Authorization: Bearer …; verified by the api against the realm's keys. The chat surface
+        asks of it the account (`sub`) and the professional's role.
   parameters:
     language:
       name: language
@@ -1093,15 +1107,6 @@ components:
       schema:
         type: string
         format: uuid
-    chatSubject:
-      name: subject
-      in: query
-      required: true
-      description: |
-        The account asking, as the client claims it — the identity's `sub`, until the api verifies
-        tokens (the keys and authentication workload). A mismatch answers 404, quietly.
-      schema:
-        type: string
     chatConversationId:
       name: id
       in: path

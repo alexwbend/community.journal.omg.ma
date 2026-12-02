@@ -1,31 +1,35 @@
 import express from "express";
 import database from "../services/database";
 import { Prisma } from "../services/database/client/client";
+import { who } from "../services/identity/verify";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, paging, send, sorting } from "./jsonapi";
 
 // The chat window's history — a professional's conversations and their messages — as JSON:API 1.1
-// (https://jsonapi.org/format/), described by /openapi.yaml. Site content in the api's care, like
-// the research projects; the particular trust is a FlagDecision's: until the api verifies tokens
-// (journal.omg.ma's api: keys and authentication and identity: professional membership, both
-// pending), the caller states its own account (`subject`, the identity's `sub`) in the request —
-// list, read, append and delete all act on that claim alone, and a mismatch answers 404, quietly.
-// When the verification lands, the subject comes from the verified token and the claim becomes
-// proof; nothing else about these routes changes, and the engine (chat: confined and cited
-// answers) takes them over — it already inherits the persistence it was going to have to decide.
+// (https://jsonapi.org/format/), described by /openapi.yaml. The identity's half has landed: the
+// caller proves itself with the signed-in user's access token (Authorization: Bearer …, verified
+// by services/identity/verify.ts), and the professional role decides the door — the claim a
+// FlagDecision trusts, and the mock era trusted, is no more. The account is the token's `sub`;
+// the routes act on it alone, and anything else answers 404, quietly: whoever asks without proof
+// cannot tell which conversations exist. The engine (chat: confined and cited answers) takes these
+// routes over when it lands — same history, same shape.
 const router = express.Router();
 
 const SORTS = ["updated"] as const;
 
 const ID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
 
-// The account the caller claims to be. Required everywhere: the claim is the only key this
-// surface has until tokens are verified.
-function subject(request: express.Request): string {
-    const { subject } = request.query as Record<string, unknown>;
-    if (typeof subject !== "string" || !subject.trim()) {
-        throw badParameter("subject", "The account asking (subject) is required: ?subject=… as the api is until it verifies tokens.");
+// The role that opens the chat surface, in the realms the project signs in through.
+const PROFESSIONAL = process.env.PROFESSIONAL_ROLE ?? "professional";
+
+// The proven account behind the request: a verified token, the professional's role on it, and
+// the subject history is kept under. Nothing else about the request says who is asking.
+async function claimed(request: express.Request): Promise<string> {
+    const account = await who(request);
+    if (!account) throw new ApiError(401, "Unauthenticated", "The chat surface needs a signed-in account: Authorization: Bearer …, an unexpired token of the identity's realm.");
+    if (!account.roles.includes(PROFESSIONAL)) {
+        throw new ApiError(403, "Forbidden", `The chat surface needs the professional's membership: the account does not carry the "${PROFESSIONAL}" role.`);
     }
-    return subject.trim();
+    return account.subject;
 }
 
 async function find(id: string, subject: string) {
@@ -50,14 +54,14 @@ function resource(conversation: Conversation) {
     };
 }
 
-// GET /chat/conversations: the claimer's conversations, recently spoken in first.
+// GET /chat/conversations: the account's conversations, recently spoken in first.
 router.get(
     "/conversations",
     handler(async (request, response) => {
-        const unknown = Object.keys(request.query).find((name) => !["subject", "page", "sort"].includes(name));
-        if (unknown) throw badParameter(unknown, `Unknown query parameter "${unknown}"; expected subject, page[...] or sort.`);
+        const unknown = Object.keys(request.query).find((name) => !["page", "sort"].includes(name));
+        if (unknown) throw badParameter(unknown, `Unknown query parameter "${unknown}"; expected page[...] or sort.`);
 
-        const account = subject(request);
+        const account = await claimed(request);
         const page = group(request.query, "page", ["number", "size"]);
         const number = integer("page[number]", page.number, 1);
         const size = integer("page[size]", page.size, DEFAULT_SIZE, MAX_SIZE);
@@ -83,7 +87,7 @@ router.get(
 router.post(
     "/conversations",
     handler(async (request, response) => {
-        const account = subject(request);
+        const account = await claimed(request);
         const data = (request.body ?? {}) as { data?: { type?: unknown; attributes?: unknown } };
         if (data.data === undefined || typeof data.data !== "object" || Array.isArray(data.data)) {
             throw new ApiError(400, "Invalid document", "The body must carry a JSON:API document: { data: { type, attributes } }.");
@@ -116,7 +120,7 @@ async function messages(conversationId: string) {
 router.get(
     "/conversations/:id",
     handler(async (request, response) => {
-        const account = subject(request);
+        const account = await claimed(request);
         const id = (request.params as Record<string, string>).id!;
         const row = await find(id, account);
         if (!row) throw new ApiError(404, "Not found", `No conversation "${id}"; conversations are listed with their ids at /chat/conversations.`);
@@ -160,13 +164,13 @@ function citations(value: unknown): Prisma.InputJsonValue | null {
     return value as Prisma.InputJsonValue;
 }
 
-// POST /chat/conversations/:id/messages: the exchange's other half is recorded — the question and,
-// when the answer is composed, the answer with the entries it stood on. The window writes in the
-// mock era; the engine writes when it lands, same route, verified subject.
+// POST /chat/conversations/:id/messages: the exchange's other half is recorded — the question
+// and, when the answer is composed, the answer with the entries it stood on. The window writes
+// in the mock era; the engine writes when it lands, same route, same proof of who.
 router.post(
     "/conversations/:id/messages",
     handler(async (request, response) => {
-        const account = subject(request);
+        const account = await claimed(request);
         const id = (request.params as Record<string, string>).id!;
         const conversation = await find(id, account);
         if (!conversation) throw new ApiError(404, "Not found", `No conversation "${id}"; conversations are listed with their ids at /chat/conversations.`);
@@ -213,11 +217,11 @@ router.post(
 );
 
 // DELETE /chat/conversations/:id: a conversation the professional is done with, its messages with
-// it. The corpus keeps no copies: history is the claimer's to keep or drop.
+// it. The corpus keeps no copies: history is the account's own to keep or drop.
 router.delete(
     "/conversations/:id",
     handler(async (request, response) => {
-        const account = subject(request);
+        const account = await claimed(request);
         const id = (request.params as Record<string, string>).id!;
         const conversation = await find(id, account);
         if (!conversation) throw new ApiError(404, "Not found", `No conversation "${id}"; conversations are listed with their ids at /chat/conversations.`);

@@ -29,8 +29,7 @@ interface Message {
 export default function Chat() {
     const { t } = useTranslation();
     const format = useFormat();
-    const { client, checking, signedIn } = useSession();
-    const subject = (client.tokenParsed as { sub?: string } | undefined)?.sub;
+    const { client, checking, signedIn, professional } = useSession();
     const navigation = useQueryClient();
     const [modal, modalHolder] = Modal.useModal();
     const [messages, setMessages] = useState<Message[]>([]);
@@ -43,10 +42,17 @@ export default function Chat() {
 
     useEffect(() => () => window.clearInterval(timer.current), []);
 
+    // The session's word: the access token, refreshed when it is about to age out. History rides
+    // on it; the api names the account from it.
+    async function word(): Promise<string> {
+        await client.updateToken(30);
+        return client.token ?? "";
+    }
+
     const conversations = useQuery({
-        queryKey: ["chat", "conversations", subject],
-        queryFn: () => listConversations(subject!),
-        enabled: signedIn && subject !== undefined,
+        queryKey: ["chat", "conversations"],
+        queryFn: async () => listConversations(await word()),
+        enabled: signedIn && professional,
     });
 
     const next = () => `local-${++local.current}`;
@@ -76,7 +82,7 @@ export default function Chat() {
     // word is reported, nothing more.
     async function keep(where: string, exchange: { role: "user" | "assistant"; text: string; citations?: Citation[] }) {
         try {
-            await recordExchange(subject!, where, exchange);
+            await recordExchange(await word(), where, exchange);
             navigation.invalidateQueries({ queryKey: ["chat", "conversations"] });
         } catch (error) {
             message.error(error instanceof Error ? error.message : String(error));
@@ -90,7 +96,7 @@ export default function Chat() {
         let where = current;
         if (where === undefined) {
             try {
-                where = await createConversation(subject!, question.slice(0, 80));
+                where = await createConversation(await word(), question.slice(0, 80));
                 setCurrent(where);
                 navigation.invalidateQueries({ queryKey: ["chat", "conversations"] });
             } catch (error) {
@@ -162,7 +168,7 @@ export default function Chat() {
     async function open(id: string) {
         setCurrent(id);
         try {
-            const history = await readConversation(subject!, id);
+            const history = await readConversation(await word(), id);
             setMessages(history.messages.map((spoken) => ({
                 key: spoken.id,
                 role: spoken.role,
@@ -182,7 +188,7 @@ export default function Chat() {
             okButtonProps: { danger: true },
             onOk: async () => {
                 try {
-                    await deleteConversation(subject!, id);
+                    await deleteConversation(await word(), id);
                     if (current === id) {
                         setCurrent(undefined);
                         setMessages([]);
@@ -233,17 +239,30 @@ export default function Chat() {
     // The session check has not finished: nothing to say yet, not even a locked door.
     if (checking) return null;
 
-    if (!signedIn || subject === undefined) {
+    if (!signedIn || !professional) {
         return (
             <Layout>
                 <section className="flex flex-col gap-4 max-w-3xl">
                     <h1 className="text-3xl font-bold">{t("chat.heading")}</h1>
-                    <p className="text-xl">{t("chat.locked")}</p>
-                    <div>
-                        <Button type="primary" onClick={() => client.login({ redirectUri: window.location.origin + "/chat" })}>
-                            {t("common.signIn")}
-                        </Button>
-                    </div>
+                    {!signedIn ? (
+                        <>
+                            <p className="text-xl">{t("chat.locked")}</p>
+                            <div>
+                                <Button type="primary" onClick={() => client.login({ redirectUri: window.location.origin + "/chat" })}>
+                                    {t("common.signIn")}
+                                </Button>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <p className="text-xl">{t("chat.notProfessional")}</p>
+                            <div>
+                                <Button onClick={() => client.logout({ redirectUri: window.location.origin })}>
+                                    {t("common.signOut")}
+                                </Button>
+                            </div>
+                        </>
+                    )}
                 </section>
             </Layout>
         );

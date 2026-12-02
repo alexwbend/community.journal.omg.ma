@@ -3,7 +3,7 @@ import { createProxyMiddleware } from "http-proxy-middleware";
 // Dagu's own UI, driven under this api by its pathname: the machine room of core's `pipeline`
 // container — the runs, the queues, the history, the terminal — where the backoffice's pipeline
 // page (the coverage tracker at SPA /backoffice/pipeline) hands over to the orchestrator itself
-// at API /backoffice/pipeline, e.g. https://api.journal.openmoroccangovernmentsite/backoffice/pipeline.
+// at API /backoffice/pipeline, e.g. https://api.journal.openmoroccangovernment.site/backoffice/pipeline.
 //
 // The gateway adds nothing: Dagu's own basic auth (DAGU_AUTH_BASIC_USERNAME /
 // DAGU_AUTH_BASIC_PASSWORD of core/secrets/pipeline.env) is the whole wall, and the browser's

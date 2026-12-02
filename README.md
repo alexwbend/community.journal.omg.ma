@@ -12,7 +12,7 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
     The old `/gazette` and `/documents` paths redirect to `/backoffice/...`.
   - `/backoffice/pipeline` pairs the coverage tracker with the orchestrator behind it: Dagu's own UI (runs,
     history, queue, terminal), proxied by the **api** at the same pathname on its own origin
-    (`https://api.journal.openmoroccangovernmentsite/backoffice/pipeline`). `resources/pipeline-ui.ts` is a dumb
+    (`https://api.journal.openmoroccangovernment.site/backoffice/pipeline`). `resources/pipeline-ui.ts` is a dumb
     pipe to core's pipeline container — Dagu's subpath hosting (`base_path` in `core/pipeline/config.yaml`) keeps
     paths untouched and websockets riding along — and Dagu's own basic auth, the credentials of
     `core/secrets/pipeline.env`, is the only wall there, by choice: whoever answers the browser's prompt is one

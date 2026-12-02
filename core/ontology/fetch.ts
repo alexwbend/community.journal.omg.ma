@@ -141,7 +141,7 @@ interface Digest {
     released: string
     languages: string[]
     license: string
-    concepts: Record<string, { pref: Partial<Record<Language, string>>; alt: Partial<Record<Language, string[]>>; broader: string[]; top: boolean; deprecated: boolean }>
+    concepts: Record<string, { pref: Partial<Record<Language, string>>; alt: Partial<Record<Language, string[]>>; definition?: Partial<Record<Language, string>>; broader: string[]; top: boolean; deprecated: boolean }>
 }
 
 function digest(concepts: Map<string, Concept>): Digest {
@@ -151,6 +151,7 @@ function digest(concepts: Map<string, Concept>): Digest {
         entries[shorten(id)] = {
             pref: concept.pref,
             alt: concept.alt,
+            ...(Object.keys(concept.definition).length ? { definition: concept.definition } : {}),
             broader: concept.broader.map(shorten),
             top: concept.top,
             deprecated: concept.deprecated,

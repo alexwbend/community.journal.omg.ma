@@ -89,6 +89,22 @@
     "home": "Home"
   },
   "backoffice": {
+    "ontology": {
+      "heading": "The concept vocabulary",
+      "search": "Search concepts…",
+      "concept": "concept",
+      "acts": "acts",
+      "pick": "Pick a concept to describe it.",
+      "label": "label",
+      "alternatives": "alternative labels",
+      "definition": "definition",
+      "lineage": "lineage",
+      "deprecated": "deprecated",
+      "coverage": "{{annotated}} of {{total}} acts annotated",
+      "coverageExplains": "How many acts carry concept references, as read from their stored documents.",
+      "conceptCorpus": "{{count}} act(s) carry this concept (with descendants)",
+      "noAnnotations": "No act carries a reference to this concept yet — the annotation pass fills this."
+    },
     "akns": {
       "heading": "Akoma Ntoso documents",
       "validity": "validity",
@@ -112,7 +128,8 @@
       "texts": "Texts",
       "flags": "Flags",
       "akns": "Akoma Ntoso documents",
-      "research": "Research projects"
+      "research": "Research projects",
+      "ontology": "Concept vocabulary"
     },
     "gazette": {
       "title": "Gazette",

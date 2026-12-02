@@ -89,6 +89,22 @@
     "home": "Accueil"
   },
   "backoffice": {
+    "ontology": {
+      "heading": "Le vocabulaire de concepts",
+      "search": "Rechercher des concepts…",
+      "concept": "concept",
+      "acts": "documents",
+      "pick": "Choisissez un concept pour le décrire.",
+      "label": "libellé",
+      "alternatives": "libellés alternatifs",
+      "definition": "définition",
+      "lineage": "lignée",
+      "deprecated": "obsolète",
+      "coverage": "{{annotated}} documents sur {{total}} annotés",
+      "coverageExplains": "Combien de documents portent des références de concepts, lues depuis leurs textes stockés.",
+      "conceptCorpus": "{{count}} document(s) portent ce concept (avec ses descendants)",
+      "noAnnotations": "Aucun document ne porte encore de référence à ce concept — c'est la passe d'annotation qui la remplit."
+    },
     "akns": {
       "heading": "Documents Akoma Ntoso",
       "validity": "conformité",
@@ -112,7 +128,8 @@
       "texts": "Textes",
       "flags": "Signalements",
       "akns": "Documents Akoma Ntoso",
-      "research": "Projets de recherche"
+      "research": "Projets de recherche",
+      "ontology": "Vocabulaire de concepts"
     },
     "gazette": {
       "title": "Bulletin officiel",

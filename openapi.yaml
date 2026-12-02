@@ -1041,17 +1041,24 @@ paths:
           description: Gone, with its messages.
         "404":
           $ref: "#/components/responses/Error"
-  /chat/conversations/{id}/messages:
+  /chat/conversations/{id}/questions:
     post:
       tags: [chat]
       security:
         - bearerAuth: []
-      operationId: appendChatMessage
-      summary: Record an exchange's half
+      operationId: askChatConversation
+      summary: Ask, and the answer streams — the engine
       description: |
-        The question first, then — once the answer is composed — the answer with the entries it
-        stood on. The window writes in the engine's absence; the engine takes the route over when
-        it lands, with the account coming from the verified token as it does here already.
+        The engine: the question is recorded, what the corpus holds of it is retrieved (index lines,
+        extracted bodies, acts), a model is shown the passages under confinement — no claim without
+        a cited source — and the composed answer streams to the browser as server-sent events,
+        followed by the citations it stands on. When the corpus holds nothing, the refusal streams
+        instead, with no model call behind it. The server writes both halves into history; the
+        window reads. Not a JSON:API document — an event stream of `data: {"text": …}` deltas,
+        starting with `data: {"messageId": …}` for the question's record and ending with
+        `data: {"done": { "messageId", "citations" }}`; a failure after the stream began arrives as
+        `data: {"failed": detail}`. Each answered question writes a row in the model-call ledgers
+        (the meter the tier bills on).
       parameters:
         - $ref: "#/components/parameters/chatConversationId"
       requestBody:
@@ -1063,15 +1070,30 @@ paths:
               required: [data]
               properties:
                 data:
-                  $ref: "#/components/schemas/ChatMessageAppend"
+                  type: object
+                  required: [type, attributes]
+                  properties:
+                    type:
+                      const: chat-questions
+                    attributes:
+                      type: object
+                      required: [text]
+                      properties:
+                        text:
+                          type: string
+                          description: The question, as asked.
       responses:
-        "201":
-          description: The recorded message.
+        "200":
+          description: The stream of the composed answer, ending with its citations.
           content:
-            application/vnd.api+json:
+            text/event-stream:
               schema:
-                $ref: "#/components/schemas/ChatMessageDocument"
+                type: string
         "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
           $ref: "#/components/responses/Error"
         "404":
           $ref: "#/components/responses/Error"
@@ -2590,79 +2612,6 @@ components:
         createdAt:
           type: string
           format: date-time
-    ChatMessageAppend:
-      type: object
-      required: [type, attributes]
-      properties:
-        type:
-          const: chat-messages
-        attributes:
-          type: object
-          required: [role, text]
-          properties:
-            role:
-              type: string
-              enum: [user, assistant]
-            text:
-              type: string
-            citations:
-              type: ["array", "null"]
-              items:
-                $ref: "#/components/schemas/ChatCitation"
-    ChatMessageDocument:
-      type: object
-      required: [jsonapi, data]
-      properties:
-        jsonapi:
-          $ref: "#/components/schemas/JsonApi"
-        data:
-          type: object
-          required: [type, id, attributes]
-          properties:
-            type:
-              const: chat-messages
-            id:
-              type: string
-              format: uuid
-            attributes:
-              type: object
-              required: [role, text, citations, createdAt]
-              properties:
-                role:
-                  type: string
-                  enum: [user, assistant]
-                text:
-                  type: string
-                citations:
-                  type: array
-                  items:
-                    $ref: "#/components/schemas/ChatCitation"
-                createdAt:
-                  type: string
-                  format: date-time
-            relationships:
-              type: object
-              properties:
-                conversation:
-                  type: object
-                  properties:
-                    data:
-                      type: object
-                      properties:
-                        type:
-                          const: chat-conversations
-                        id:
-                          type: string
-                    links:
-                      type: object
-                      properties:
-                        related:
-                          type: string
-            links:
-              type: object
-              properties:
-                self:
-                  type: string
     ErrorDocument:
       type: object
       required: [jsonapi, errors]

@@ -459,6 +459,27 @@ paths:
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
+  /akns/{language}/{number}/{position}/rules:
+    get:
+      tags: [akns]
+      operationId: getAknRules
+      summary: The act's LegalRuleML companion
+      description: The norm reading as its own LegalRuleML 1.0 document — obligations, permissions, prohibitions, constitutive rules, exceptions — every rule's LegalSource anchored to this act's eIds, gated on the OASIS schema, the grounding and the deontic vocabulary before storage. `relationships.rules` on the act links here. Not a JSON:API document.
+      parameters:
+        - $ref: "#/components/parameters/language"
+        - $ref: "#/components/parameters/number"
+        - $ref: "#/components/parameters/position"
+      responses:
+        "200":
+          description: The LegalRuleML document.
+          content:
+            application/legalruleml+xml:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
   /akns/{language}/{number}/{position}/xml:
     get:
       tags: [akns]

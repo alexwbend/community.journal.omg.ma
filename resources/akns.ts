@@ -175,6 +175,24 @@ router.get(
     }),
 );
 
+// GET /akns/:language/:number/:position/rules: the act's LegalRuleML companion, exactly as
+// stored — the interpretation half, application/legalruleml+xml. Not a JSON:API document.
+router.get(
+    "/:language/:number/:position/rules",
+    handler(async (request, response) => {
+        const { language, number, position } = request.params as Record<string, string>
+        if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`)
+        const row = /^\d+$/.test(position!)
+            ? await database.ruleDocument.findUnique({
+                  where: { language_number_position: { language: language as Language, number: number!, position: Number(position) } },
+                  select: { xml: true, valid: true, grounded: true, confined: true, obligations: true, permissions: true, prohibitions: true, rules: true, source: true },
+              })
+            : null
+        if (!row) throw new ApiError(404, "Not found", `No rules companion for act ${position} in issue ${number} of the ${language} edition.`)
+        response.type("application/legalruleml+xml; charset=utf-8").send(row.xml)
+    }),
+)
+
 // GET /akns/:language/:number/:position/xml: the Akoma Ntoso 3.0 document, exactly as stored —
 // the resource's attributes say what the gate found of it (the same document, unchanged, at
 // `/texts/…/akn`).

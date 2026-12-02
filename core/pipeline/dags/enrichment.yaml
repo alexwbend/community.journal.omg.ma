@@ -68,6 +68,14 @@ steps:
     signal_on_stop: SIGTERM
     depends: [akn]
 
+  - id: rules
+    description: "Stored acts -> RuleDocument (each act's LegalRuleML companion: obligations, permissions, prohibitions, gated on the schema, its own act and the deontic vocabulary) via RULES_MODEL; ANTHROPIC/HETZNER key, budget-capped"
+    command: bun run enrichers/rules.ts
+    env:
+      - RULES_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [akn]
+
   - id: review
     description: "The backoffice's flag decisions (dismiss / reopen) waiting in FlagDecision → applied to their flag"
     command: bun run enrichers/review.ts

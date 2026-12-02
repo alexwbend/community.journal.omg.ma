@@ -7,3 +7,4 @@ secrets
 **/*.md
 # Not documentation: the conversion's prompt is a runtime asset (services/akn/convert.ts).
 !services/akn/prompt.md
+!services/rules/prompt.md

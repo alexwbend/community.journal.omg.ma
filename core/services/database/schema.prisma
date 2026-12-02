@@ -343,6 +343,7 @@ model AknDocument {
   updatedAt DateTime @updatedAt
 
   Refs Ref[]
+  Rules RuleDocument?
 
   @@id([language, number, position])
 }
@@ -381,6 +382,38 @@ model Ref {
   @@index([language, number, position])
   @@index([targetDoctype, targetNumber])
   @@index([resolvedLanguage, resolvedNumber, resolvedPosition])
+}
+
+// A LegalRuleML companion document: the interpretation half of a converted act (the workload's
+// design). One per act, keyed like it — the norm reading (obligations, permissions, prohibitions,
+// constitutive rules, exceptions, overrides) anchored to the act's own eIds through LegalSources,
+// the deontic vocabulary confined to LegalRuleML's built-in terms, the atoms' concepts free to
+// cite EuroVoc. Stored only when it passed the mechanical gate (schema validity, grounding in
+// its act); the act itself is never touched. The pair travels: the api serves both faces.
+model RuleDocument {
+  language String
+  number   String
+  position Int
+
+  Act AknDocument @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
+
+  xml         String
+  valid       Boolean
+  schemaError String?
+  grounded    Boolean // every LegalSource anchors an eId of its own act
+  confined    Boolean // every modality is one of LegalRuleML's own deontic terms
+  obligations Int
+  permissions Int
+  prohibitions Int
+  rules      Int // the rule templates the statements declare
+  source     String // the model that converted it
+
+  seededAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([language, number, position])
 }
 
 // The site's research projects: what journal.omg.ma itself researches (the ontology, the citation

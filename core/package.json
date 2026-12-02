@@ -17,6 +17,7 @@
     "texts:development": "TEXTS_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/texts.ts",
     "akn:development": "AKN_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/akn.ts",
     "refs:development": "REFS_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/refs.ts",
+    "rules:development": "RULES_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/rules.ts",
     "review:development": "REVIEW_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/review.ts",
     "seed:development": "bun --env-file=secrets/pipeline.development.env sources/digits.solutions/seed.ts"
   },

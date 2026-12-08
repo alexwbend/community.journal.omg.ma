@@ -57,6 +57,8 @@ export const ModelName = {
   Page: 'Page',
   Entry: 'Entry',
   Text: 'Text',
+  Work: 'Work',
+  Version: 'Version',
   Flag: 'Flag',
   FlagDecision: 'FlagDecision',
   Decision: 'Decision',
@@ -227,6 +229,42 @@ export const TextScalarFieldEnum = {
 } as const
 
 export type TextScalarFieldEnum = (typeof TextScalarFieldEnum)[keyof typeof TextScalarFieldEnum]
+
+
+export const WorkScalarFieldEnum = {
+  source: 'source',
+  number: 'number',
+  kind: 'kind',
+  title: 'title',
+  url: 'url',
+  state: 'state',
+  session: 'session',
+  approvedAt: 'approvedAt',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkScalarFieldEnum = (typeof WorkScalarFieldEnum)[keyof typeof WorkScalarFieldEnum]
+
+
+export const VersionScalarFieldEnum = {
+  source: 'source',
+  number: 'number',
+  position: 'position',
+  kind: 'kind',
+  reading: 'reading',
+  label: 'label',
+  date: 'date',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VersionScalarFieldEnum = (typeof VersionScalarFieldEnum)[keyof typeof VersionScalarFieldEnum]
 
 
 export const FlagScalarFieldEnum = {

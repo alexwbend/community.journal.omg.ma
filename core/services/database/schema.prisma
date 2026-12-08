@@ -273,6 +273,75 @@ model Text {
   @@index([source])
 }
 
+// A work of the legislative process, as one of the three parliamentary sites lists it: the
+// FRBR work of a text before it reaches the Bulletin officiel — a bill or proposal underway
+// in Parliament (chambredesrepresentants.ma, chambredesconseillers.ma), whose page or listing
+// carries its drafts, committee reports and adoption records — or, from parlement.ma, a
+// chamber's debates series (the Journal officiel's record of the plenary sittings), one row
+// per chamber. These are documents in the legislative process, not gazette issues: the
+// sgg.gov.ma `Issue` model stays untouched. The sites' walks (sources/<site>) reconcile a
+// listing into works and versions here; `source` is the site the row comes from, and `number`
+// is its own number for the text ("60.26", the page's slug when the title carries no number,
+// parlement.ma's chamber name for its debates series).
+model Work {
+  source String
+  number String
+
+  kind String // bill | organic-bill | framework-bill | decree-bill | proposal | organic-proposal | framework-proposal | debates
+  title String // as listed
+  url String // the work's page on the site, or the listing that presents it when the site gives none
+  state String? // the site's own status of the text, as shown in the listing
+  session String? // the session the site lists the work under, when the listing is session-scoped
+  approvedAt DateTime? @db.Date // the adoption record's date, when the listing shows one
+
+  hash String // of the listing entry the fields above come from; a listing entry that changed is stored, not flagged: the fields move with the work
+  seenAt DateTime // the last listing pass that included the work
+
+  Versions Version[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([source, number])
+  @@index([source, state])
+  @@index([source, seenAt])
+  @@index([kind])
+}
+
+// One document in a work's legislative process, as its site publishes it: the versions of the
+// text (tabled, referred, amended, adopted), the committee reports on it — and, for
+// parlement.ma's debates series, the numbered issues of the record (they are the series'
+// instalments). `position` is the work's k-th document in the order passes met it: append-only,
+// so a site that replaces or re-labels a document — a new amended text, a "نسخة محينة" — is a
+// new version, and the older one stays (its `seenAt` then lags, not unlike sgg.gov.ma's listing);
+// parlement.ma numbers its issues itself, and the issue number is the position. The listing
+// pass stores what the site publishes (kind, reading, label, date, url); the archive pass
+// keeps the file itself in R2, one key per version (`keyOf`).
+model Version {
+  source String
+  number String // the work's number
+  position Int
+
+  kind String? // tabled | referred | amended | committee-report | adopted | debates, from the document's own label
+  reading Int? // the reading the document belongs to, when the site groups by readings
+  label String? // the site's own label for the document, as published
+  date DateTime? @db.Date // when the site dates the document or the act it records
+  url String // the document on the site, absolute
+
+  hash String // of the document's entry (reading, label, url)
+  seenAt DateTime // the last listing pass that included the document
+
+  Work Work @relation(fields: [source, number], references: [source, number], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([source, number, position])
+  @@index([source, number])
+  @@index([source, seenAt])
+  @@index([kind])
+}
+
 // An instance of a rule that failed, on a subject: an entry of an issue's index (its face of the
 // (language, number, position) key: what verification found wrong with its line) or the text it
 // announces (what a check found wrong with the extraction). One row per rule called per subject.

@@ -1,0 +1,27 @@
+description: |
+  Acquisition of the parliament's own debates record from parlement.ma — the engine
+  behind الجريدة الرسمية للبرلمان, which lists the chambers' debates issues (مداولات
+  مجلس النواب, مداولات مجلس المستشارين): a chamber's series is the work (kind
+  debates), its numbered issues the versions. The listing pass reconciles the engine's
+  page, draining each new issue as it appears; the archive pass stores every issue not
+  yet in R2, under the parliament layout (parlement/parlement.ma/<chamber>/<issue>.<ext>).
+tags: [ingestion]
+working_dir: /app
+# A tick that fires while a run is still going is skipped, and after downtime only the latest
+# missed tick runs. Five past five: a small pass, after both houses' walks began.
+schedule: "5 5 * * *"
+overlap_policy: latest
+timeout_sec: 3600
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: parlement.ma debates engine → Work (a chamber's series), Version (its issues)
+    command: bun run sources/parlement.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: Version issues not yet in R2 → R2 (parliament/parlement.ma/…)
+    command: bun run sources/parlement.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]

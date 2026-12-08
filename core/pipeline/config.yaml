@@ -33,6 +33,7 @@ env_passthrough_prefixes:
   - MARCHESPUBLICS_
   - COURT_
   - BILLS_
+  - PARLIAMENT_
   - INSPECTION_
   - READING_
   - INDEX_

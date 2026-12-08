@@ -1,0 +1,28 @@
+description: |
+  Acquisition of the upper house's legislative works from chambredesconseillers.ma —
+  the approved texts (النصوص) with their study stages: the text as referred to the
+  house, the committee reports of each reading, the text as adopted (with its approval
+  date). The listing pass walks the house's tables page by page, reconciling the corpus
+  (Work, Version); the archive pass then stores every document not yet in R2, under
+  the parliament layout (parliament/<site>/<work>/<position>.<ext>).
+tags: [ingestion]
+working_dir: /app
+# A tick that fires while a run is still going is skipped, and after downtime only the latest
+# missed tick runs. Forty past four: after the lower house's pass began, before this one's
+# wide archive walk.
+schedule: "40 4 * * *"
+overlap_policy: latest
+timeout_sec: 21600
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: chambredesconseillers.ma tables (sessions, quick search) → Work, Version
+    command: bun run sources/chambredesconseillers.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: Version documents not yet in R2 → R2 (parliament/chambredesconseillers.ma/…)
+    command: bun run sources/chambredesconseillers.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]

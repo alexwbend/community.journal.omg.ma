@@ -147,7 +147,21 @@ export async function indexIssue(language: Language, number: string, write = tru
         changed: null,
         compared: { equal: 0, total: 0, examples: [] },
     }
-    if (scan.state !== "ok" && scan.state !== "review") return outcome
+    // The read answers for the issue even where nothing was parsed, and both states are written —
+    // the early return left them pending, and the drain re-picked the same issue forever, into the
+    // run's timeout: error is a failure to try again, attempts bounded by the batch's pick (run's
+    // thrown errors ride the same field); none is a verdict — no index among the first pages —
+    // not a retry, the scans being deterministic on their cached readings.
+    if (scan.state !== "ok" && scan.state !== "review") {
+        if (write) {
+            const data: Record<string, unknown> = { indexState: scan.state, indexedAt: new Date() }
+            if (issue.indexSource !== ours) data.indexSource = ours
+            if (scan.state === "error") Object.assign(data, { indexError: scan.reason, indexAttempts: { increment: 1 } })
+            else data.indexError = null
+            await db.issue.update({ where: { language_number: { language, number } }, data })
+        }
+        return outcome
+    }
 
     // The flags of this stage's entries: verification against the issue, range included.
     const facts: EntryFacts[] = scan.entries.map((entry) => ({

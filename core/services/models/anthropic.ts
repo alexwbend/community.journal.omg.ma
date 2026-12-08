@@ -137,6 +137,7 @@ export function anthropic(options: AnthropicOptions = {}): Provider {
 
     return {
         name: "anthropic",
+        available: () => (options.apiKey ?? process.env.ANTHROPIC_API_KEY ? null : "no ANTHROPIC_API_KEY"),
         call: (request) => messages(body(request)),
         text(response: any) {
             return (response?.content ?? [])

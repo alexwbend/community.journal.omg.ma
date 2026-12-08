@@ -40,7 +40,7 @@ import { detections, record, type Detection, type Subject } from "../services/fl
 import { scanIssue, type ParsedEntry, type Scan } from "../services/index/grammar"
 import { verifyEntries, type EntryFacts } from "../services/index/verify"
 import pages from "../services/pages"
-import { runStage } from "../services/stage"
+import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
 import { SOURCE as SEED } from "../sources/digits.solutions/map"
@@ -301,6 +301,9 @@ async function run(language: Language, number: string, write = true): Promise<vo
         const started = Date.now()
         log(label, await indexIssue(language, number, write), Date.now() - started)
     } catch (error) {
+        // The budget, or no vision model with a key: the run ends cleanly and the issue keeps its
+        // attempts — nothing was wrong with it (6,380 issues spent theirs on a missing key once).
+        if (error instanceof Stop) throw error
         if (write) {
             console.error(`index: ${label}: ${(error as Error).message}`)
             await db.issue.update({

@@ -6,12 +6,16 @@
 import { afterAll, expect, test } from "bun:test"
 import db from "../database"
 import { Stop, runStage } from "../stage"
-import { BudgetReached, createModels, type ModelRequest, type ModelsOptions } from "."
+import { BudgetReached, Unavailable, createModels, type ModelRequest, type ModelsOptions } from "."
+import { settle } from "./attempts"
 import { FakeProvider } from "./fake"
 
 const run = crypto.randomUUID().slice(0, 8)
 const PROVIDER = `fake-${run}`
 const MODEL = `fake-${run}/model`
+// A second provider and its model, for the lanes: the stand-in.
+const OTHER = `fake-${run}-other`
+const OTHER_MODEL = `fake-${run}-other/model`
 
 function models(fake: FakeProvider, options: ModelsOptions = {}) {
     const lines: string[] = []
@@ -52,9 +56,30 @@ afterAll(async () => {
     const purpose = { startsWith: `test-${run}-` }
     await db.modelCall.deleteMany({ where: { purpose } })
     await db.modelBatch.deleteMany({ where: { purpose } }) // and their items
-    await db.modelPause.deleteMany({ where: { provider: PROVIDER } })
+    await db.modelPause.deleteMany({ where: { provider: { in: [PROVIDER, OTHER] } } })
     await db.$disconnect()
 })
+
+// Two providers behind one lane ("work": MODEL first, OTHER_MODEL standing in) and a retry lane
+// served by the stand-in only. The stand-in has no Batch API: its requests are called.
+function laned(first: FakeProvider, other: FakeProvider) {
+    ;(other as { batches?: unknown }).batches = undefined
+    const lines: string[] = []
+    const instance = createModels({
+        providers: { [PROVIDER]: first, [OTHER]: other },
+        prices: {
+            [MODEL]: { provider: PROVIDER, input: 1, output: 2, batch: 0.5 },
+            [OTHER_MODEL]: { provider: OTHER, input: 1, output: 2 },
+        },
+        lanes: { work: { models: [MODEL, OTHER_MODEL] }, retry: { models: [OTHER_MODEL] } },
+        budgetUsd: null,
+        probeMs: 20,
+        maxTries: 3,
+        signal: new AbortController().signal,
+        log: (line) => lines.push(line),
+    })
+    return { models: instance, lines }
+}
 
 test("a cached answer is returned without calling the model again", async () => {
     const fake = new FakeProvider(PROVIDER)
@@ -220,4 +245,80 @@ test("the run stops cleanly at MODEL_BUDGET_USD", async () => {
     })
     delete process.env.MODELS_TEST_ONCE
     expect(total).toBe(3)
+})
+
+test("a lane stands its next model in for one without a key, or out of credit", async () => {
+    const first = new FakeProvider(PROVIDER)
+    const other = new FakeProvider(OTHER)
+    const { models: instance, lines } = laned(first, other)
+
+    expect(await instance.resolve("work")).toEqual({ model: MODEL, reason: null, standIn: false })
+
+    first.keyless = "no FIRST_KEY"
+    expect(await instance.resolve("work")).toEqual({ model: OTHER_MODEL, reason: null, standIn: true })
+    expect(lines.some((line) => line.includes(`lane work uses ${OTHER_MODEL}`) && line.includes("no FIRST_KEY"))).toBe(true)
+
+    // A paused provider is passed over while another can bill.
+    first.keyless = null
+    await db.modelPause.create({ data: { provider: PROVIDER, reason: "spent", since: new Date(), lastProbeAt: new Date() } })
+    expect((await instance.resolve("work")).model).toBe(OTHER_MODEL)
+    await db.modelPause.deleteMany({ where: { provider: PROVIDER } })
+
+    // No model callable: no model, and every reason.
+    first.keyless = "no FIRST_KEY"
+    other.keyless = "no OTHER_KEY"
+    const none = await instance.resolve("work")
+    expect(none.model).toBeNull()
+    expect(none.reason).toContain("no FIRST_KEY")
+    expect(none.reason).toContain("no OTHER_KEY")
+})
+
+test("a request to a provider without its key is a Stop, never sent", async () => {
+    const first = new FakeProvider(PROVIDER)
+    first.keyless = "no FIRST_KEY"
+    const { models: instance } = laned(first, new FakeProvider(OTHER))
+    await expect(instance.call(request("keyless", "ar/10#p1"))).rejects.toBeInstanceOf(Unavailable)
+    await expect(instance.submit([request("keyless", "ar/10#p2")])).rejects.toBeInstanceOf(Unavailable)
+    expect(first.calls).toBe(0)
+    expect(first.batchesCreated).toBe(0)
+})
+
+test("attempts settle on the stand-in: passed, rejected after the retry lane, or blocked", async () => {
+    const first = new FakeProvider(PROVIDER)
+    const other = new FakeProvider(OTHER)
+    first.keyless = "no FIRST_KEY"
+    const { models: instance } = laned(first, other)
+    const purpose = `test-${run}-settle`
+    const attempts = {
+        lanes: ["work", "retry"],
+        build: (subject: string, model: string, findings: string | undefined): ModelRequest => ({
+            purpose,
+            subject,
+            model,
+            prompt: `Convert.${findings ? ` Last time: ${findings}` : ""}`,
+            maxTokens: 1000,
+        }),
+        // The fake answers "answer to <subject>": a subject marked good passes the gate.
+        judge: (subject: string, answer: { text: string }) =>
+            answer.text.includes("good") ? { ok: true as const, value: subject } : { ok: false as const, findings: "not good" },
+    }
+
+    const settled = await settle(instance, ["ar/11#good", "ar/12#bad"], attempts, { write: true, concurrency: 2 })
+    expect(Object.fromEntries(settled.rows.map((item) => [item.row, item.state]))).toEqual({ "ar/11#good": "passed", "ar/12#bad": "rejected" })
+    expect(settled.rows.find((item) => item.state === "passed")).toMatchObject({ model: OTHER_MODEL })
+    expect(other.calls).toBe(3) // good once; bad on both attempts
+    expect(first.calls).toBe(0)
+
+    // Settled again, everything comes from the cache, whichever model wrote it: nothing is called.
+    first.keyless = null
+    const again = await settle(instance, ["ar/11#good", "ar/12#bad"], attempts, { write: true, concurrency: 2 })
+    expect(again.rows.map((item) => item.state).sort()).toEqual(["passed", "rejected"])
+    expect(other.calls + first.calls + first.batchesCreated).toBe(3)
+
+    // No model of the lane callable: blocked, with the reason, and nothing sent.
+    first.keyless = "no FIRST_KEY"
+    other.keyless = "no OTHER_KEY"
+    const blocked = await settle(instance, ["ar/13#good"], attempts, { write: true, concurrency: 2 })
+    expect(blocked.rows[0]!.state).toBe("blocked")
+    expect(blocked.blocked[0]).toContain("no OTHER_KEY")
 })

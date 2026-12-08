@@ -26,12 +26,15 @@
 // Vision is paid on demand only: nothing here reads a whole issue ahead of time. readRange opens the
 // PDF once for the text layers it still needs, and once more for the pages it has to render.
 //
-// PAGES_VISION_MODEL sets the model (default google/gemini-3.8-flash: on a hand-checked page it
-// misread no word, Qwen 3.7 Flash 1%; about $0.013 a page), PAGES_VISION_CONCURRENCY how many pages
-// are read at once (default 4).
+// The model is the `vision` lane's (services/models/lanes.ts): google/gemini-3.8-flash first (on a
+// hand-checked page it misread no word, Qwen 3.7 Flash 1%; about $0.013 a page), a stand-in when its
+// key is missing or its account is spent. With no model of the lane callable, a page to pay for
+// throws Unavailable — a Stop: the stage ends cleanly and the issue keeps its attempts.
+// MODELS_VISION (or the older PAGES_VISION_MODEL) sets the lane, PAGES_VISION_CONCURRENCY how many
+// pages are read at once (default 4).
 import defaultDb from "../database"
 import { Prisma, type PrismaClient } from "../database/client/client"
-import defaultModels, { type Models } from "../models"
+import defaultModels, { Unavailable, type Models } from "../models"
 import { withDocument } from "../pdf"
 import { key as pdfKey, type Language } from "../../sources/sgg.gov.ma/editions"
 import { layerOf, type Layer } from "./layer"
@@ -42,7 +45,7 @@ import { PURPOSE, imported, parse, request, sameQuestion, subject } from "./visi
 
 export type { Line } from "./lines"
 
-export const DEFAULT_MODEL = "google/gemini-3.8-flash"
+export const LANE = "vision"
 
 export interface PageReading {
     index: number // 1-based position in the PDF
@@ -77,7 +80,7 @@ export interface TextSummary {
 export interface PagesOptions {
     db?: PrismaClient
     models?: Models
-    model?: string // default PAGES_VISION_MODEL, else DEFAULT_MODEL
+    model?: string // one model only (the tests); default: the vision lane's
     concurrency?: number // default PAGES_VISION_CONCURRENCY, else 4
     key?: (language: Language, number: string) => string // the PDF's R2 key (tests use another issue's)
     log?: (line: string) => void
@@ -120,7 +123,15 @@ function join(lines: Line[]): string {
 export function createPages(options: PagesOptions = {}): Pages {
     const db = options.db ?? defaultDb
     const models = options.models ?? defaultModels
-    const model = options.model ?? (process.env.PAGES_VISION_MODEL || DEFAULT_MODEL)
+    // A cached answer is looked up under the lane's first model first; the model that pays for a
+    // page is resolved only when one has to be paid for.
+    const model = options.model ?? models.lane(LANE)[0]!
+    const payer = async (): Promise<string> => {
+        if (options.model) return options.model
+        const choice = await models.resolve(LANE)
+        if (!choice.model) throw new Unavailable(`${choice.reason}; pages to read by vision wait (nothing sent, nothing paid)`)
+        return choice.model
+    }
     const concurrency = options.concurrency ?? Math.max(1, Number(process.env.PAGES_VISION_CONCURRENCY || 4))
     const keyOf = options.key ?? pdfKey
     const log = options.log ?? ((line: string) => console.log(line))
@@ -254,10 +265,11 @@ export function createPages(options: PagesOptions = {}): Pages {
                 }
                 return images
             })
+            const reader = await payer()
             await pool(blind, concurrency, async (row) => {
-                const answer = await models.call(request(language, number, row.index, model, opened.value.get(row.index)!))
+                const answer = await models.call(request(language, number, row.index, reader, opened.value.get(row.index)!))
                 if (!answer.cached)
-                    log(`pages: ${subject(language, number, row.index)} read by ${model}, $${answer.costUsd.toFixed(4)}`)
+                    log(`pages: ${subject(language, number, row.index)} read by ${reader}, $${answer.costUsd.toFixed(4)}`)
                 readings.set(row.index, visionReading(row, answer.text, answer.stopReason, answer.model))
             })
         }

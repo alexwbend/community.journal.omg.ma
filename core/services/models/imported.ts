@@ -26,6 +26,7 @@ export interface Imported {
 export function imported(): Provider {
     return {
         name: PROVIDER,
+        available: () => "an imported cache, never called",
         call: async () => {
             throw new Error("digits.solutions is an imported cache: it cannot be called")
         },

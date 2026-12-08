@@ -1,50 +1,52 @@
-// The akn enricher: each parsed text's body converted to an Akoma Ntoso act, by a model, through
-// the Batch API (half price), under the conventions of services/akn/prompt.md (digits.solutions'
-// guide, only the manifestation's identity journal's). The first attempt is AKN_MODEL (Sonnet); an
-// answer that fails the gate — the schema, or fidelity both ways — goes back, with the check's
-// findings, to AKN_RETRY_MODEL (Opus). Two attempts per text, and both requests are deterministic
-// (the transform date is pinned to the body's own reading, not the wall clock), so no later run
-// pays for either again: an answer that has already arrived is judged out of the cache. A
-// conversion that passed is stored with the gate's numbers — only then: a failed act is never
-// served. A text whose both attempts failed leaves the queue: rejected, in the run's log and in
-// ModelCall, waiting for a backoffice eye. A row of another source is never touched: only texts
-// without an act enter the queue at all.
+// The akn enricher: each parsed text's body converted to an Akoma Ntoso act, by a model, under the
+// conventions of services/akn/prompt.md (digits.solutions' guide, only the manifestation's identity
+// journal's). Two attempts per text, each on a model lane (services/models/lanes.ts): the first on
+// `akn`, and an answer that fails the gate — the schema, or fidelity both ways — goes back, with the
+// check's findings, to `akn-retry`. Each lane runs on its first model whose key is set and whose
+// account bills; a missing key moves the work to the lane's next model, and only a lane with none
+// callable leaves its rows waiting (blocked, in the log) — never failed, never charged an attempt.
+// Both requests are deterministic (the transform date is pinned to the body's own reading, not the
+// wall clock), so no later run pays for either again: an answer that has arrived is judged out of
+// the cache, whichever model of the lane wrote it. A conversion that passed is stored with the
+// gate's numbers — only then: a failed act is never served. A text whose both attempts failed is
+// rejected, in the run's log and in ModelCall, waiting for a backoffice eye. A row of another
+// source is never touched: only texts without an act enter the queue at all.
 //
-// Requests are collected on the NEXT tick (the batch state lives in the database): a run judges
-// what the earlier batches brought, sends what its queue still lacks, and exits — drain mode ends
-// once nothing was converted or submitted; a text waiting on a batch counts as pending, not as
-// done. Without ANTHROPIC_API_KEY the stage stops itself right away, nothing paid; the queue
-// waits (the steps ahead keep filling bodies), and once the key is set the next tick drains itself.
-// Texts longer than AKN_MAX_CHARS (the long codes and finance laws) stay out: their document does
-// not fit one answer — the chunked-conversion half the workload still holds. --dry judges cached
-// answers, sends and stores nothing.
+// Requests to a provider with a Batch API (half price) are collected on a LATER tick (the batch
+// state lives in the database); a provider without one (Hetzner) is called, and its answers judged
+// in the same pass (services/models/attempts.ts). In drain mode the run walks the whole queue, a
+// window at a time, past every text it is done with for this run (rejected, waiting on a batch,
+// blocked): nothing at the head of the queue holds the rest back. Texts longer than AKN_MAX_CHARS
+// (the long codes and finance laws) stay out: their document does not fit one answer — the
+// chunked-conversion half the workload still holds. --dry judges cached answers, sends and stores
+// nothing.
 //
 //   bun --env-file=secrets/pipeline.development.env enrichers/akn.ts ar/7185 [ar/2315 …]
 //   bun --env-file=secrets/pipeline.development.env enrichers/akn.ts --dry
 import db from "../services/database"
 import { judge, request, xmlOf, type Meta } from "../services/akn/convert"
-import models, { ModelError } from "../services/models"
+import models from "../services/models"
+import { settle, type Attempts } from "../services/models/attempts"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
 
 const BATCH = Number(process.env.AKN_BATCH ?? 20)
 const MAX_CHARS = Number(process.env.AKN_MAX_CHARS ?? 40_000)
-const MODEL = process.env.AKN_MODEL ?? "claude-sonnet-5-5"
-const RETRY_MODEL = process.env.AKN_RETRY_MODEL ?? "claude-opus-5-5"
 const CONCURRENCY = Number(process.env.AKN_CONCURRENCY ?? 4)
 const DRY = process.argv.includes("--dry")
 
 export interface Outcome {
     converted: number // answers that passed the gate, stored
-    rejected: number // both attempts failed the gate; out of the queue
+    rejected: number // both attempts failed the gate
     tooLong: number // over AKN_MAX_CHARS — the chunked-conversion half
-    submitted: number // sent to the Batch API now
+    submitted: number // sent to a Batch API now
+    called: number // answered by a call now (and judged in the same pass)
     waiting: number // awaiting a batch not yet collected, this run's or an earlier one's
+    blocked: number // no model of the attempt's lane can be called: waiting for a key
+    open: number // a dry run: would be sent
     candidates: number
 }
-
-const empty = (candidates: number): Outcome => ({ converted: 0, rejected: 0, tooLong: 0, submitted: 0, waiting: 0, candidates })
 
 interface Candidate {
     language: string
@@ -97,111 +99,65 @@ function metaOf(row: Candidate): Meta & { today: string } {
     }
 }
 
-// One pass over the queue: judge what the cache holds (answers an earlier run's batches brought),
-// send what it does not, store what passed the gate.
-export async function convertCandidates(rows: Candidate[], write = true): Promise<Outcome> {
-    const outcome = empty(rows.length)
-    const collected = await models.poll({ purpose: "akn" })
+const ATTEMPTS: Attempts<Candidate, { xml: string; check: ReturnType<typeof judge>["check"] }> = {
+    lanes: ["akn", "akn-retry"],
+    build: (row, model, findings) => request(model, subject(row), metaOf(row), bodyOf(row), findings),
+    judge(row, answer) {
+        const xml = xmlOf(answer.text)
+        const verdict = judge(bodyOf(row), xml)
+        return verdict.ok ? { ok: true, value: { xml: xml!, check: verdict.check } } : { ok: false, findings: verdict.findings }
+    },
+}
 
-    const requests: ReturnType<typeof request>[] = []
-    const passed: (Candidate & { model: string; xml: string; check: ReturnType<typeof judge>["check"] })[] = []
-    for (const row of rows) {
-        if (row.chars > MAX_CHARS) {
-            outcome.tooLong++
-            continue
-        }
-        const text = bodyOf(row)
-        let findings: string | undefined
-        for (const model of [MODEL, RETRY_MODEL]) {
-            const built = request(model, subject(row), metaOf(row), text, findings)
-            const answer = await models.cached(built)
-            if (!answer) {
-                // Unpaid and uncollected: this is the attempt that goes out now (submit() also
-                // recognises one already in flight and sends nothing).
-                requests.push(built)
-                break
-            }
-            const verdict = judge(text, xmlOf(answer.text))
-            if (verdict.ok) {
-                passed.push({ ...row, model, xml: xmlOf(answer.text)!, check: verdict.check })
-                outcome.converted++
-                break
-            }
-            if (model === RETRY_MODEL) {
-                outcome.rejected++ // both attempts have answered, both failed the gate
-                break
-            }
-            findings = verdict.findings // the check's findings, to the stronger model
-        }
+// One pass over some candidates: judge what the cache holds (answers an earlier run's batches
+// brought), send what it does not, store what passed the gate.
+export async function convertCandidates(rows: Candidate[], write = true): Promise<Outcome> {
+    const outcome: Outcome = { converted: 0, rejected: 0, tooLong: 0, submitted: 0, called: 0, waiting: 0, blocked: 0, open: 0, candidates: rows.length }
+    await models.poll({ purpose: "akn" })
+
+    const fitting = rows.filter((row) => row.chars <= MAX_CHARS)
+    outcome.tooLong = rows.length - fitting.length
+    const settlement = await settle(models, fitting, ATTEMPTS, { write, concurrency: CONCURRENCY })
+    outcome.submitted = settlement.submitted
+    outcome.called = settlement.called
+    for (const reason of settlement.blocked) console.log(`akn: ${reason}; those texts wait (nothing sent, nothing paid)`)
+
+    const passed = settlement.rows.flatMap((item) => (item.state === "passed" ? [item] : []))
+    outcome.converted = passed.length
+    for (const item of settlement.rows) {
+        if (item.state === "rejected") outcome.rejected++
+        if (item.state === "waiting") outcome.waiting++
+        if (item.state === "blocked") outcome.blocked++
+        if (item.state === "open") outcome.open++
     }
 
-    if (!write) return outcome
-
-    if (passed.length) {
+    if (write && passed.length) {
         // The queue holds only texts with no act (AknDocument: none), so these are all creates —
         // never overwriting a row of another source. skipDuplicates rides out any race.
         await db.aknDocument.createMany({
-            data: passed.map((row) => ({
+            data: passed.map(({ row, value, model }) => ({
                 language: row.language,
                 number: row.number,
                 position: row.position,
-                xml: row.xml,
-                valid: row.check.valid,
-                schemaError: row.check.schemaError,
-                fidelity: row.check.fidelity,
-                precision: row.check.precision,
-                source: row.model,
+                xml: value.xml,
+                valid: value.check.valid,
+                schemaError: value.check.schemaError,
+                fidelity: value.check.fidelity,
+                precision: value.check.precision,
+                source: model,
             })),
             skipDuplicates: true,
         })
     }
-    // The provider of the attempt names the key it needs (services/models: the model's price
-    // names its provider, the provider its env) — a missing one stops the stage cleanly, its
-    // own message: nothing pays, the queue waits. Modelless providers (the imported cache have
-    // none of this; the anthropic and hetzner dials each name theirs.
-    // Any request may be a claude re-read waiting on a candidate whose cached first attempt failed
-    // the gate, not only the batch's first (a GLM one): every model's key is checked, or the queue
-    // waits — the first request's check let a claude one through to the provider, which crashed
-    // the run where it was to stop politely.
-    const keyless = [...new Set(requests.map((request) => noKey(request.model)).filter((message): message is string => message !== null))]
-    if (keyless.length) throw new Stop(keyless.join("; "))
-    try {
-        const summary = await models.submit(requests)
-        outcome.submitted = summary.submitted
-        outcome.waiting = collected.pending + summary.inFlight
-    } catch (error) {
-        if (!(error instanceof ModelError) || !error.message.includes("no batch API")) throw error
-        // Hetzner serves no batch half today: the same requests drain through call(), the models
-        // service's own cache (nothing paid twice), budget cap and credit pauses holding the line,
-        // a few at a time so the request limits are kept politely.
-        let cursor = 0
-        await Promise.all(
-            Array.from({ length: Math.min(CONCURRENCY, requests.length) }, async () => {
-                for (;;) {
-                    const at = cursor++
-                    if (at >= requests.length) return
-                    await models.call(requests[at]!)
-                    outcome.submitted++
-                }
-            }),
-        )
-    }
     return outcome
 }
 
-function noKey(model: string): string | null {
-    if (model.startsWith("z-ai/") || model.startsWith("Aleph-Alpha/") || model.startsWith("baai/"))
-        return process.env.HETZNER_KEY ? null : "no HETZNER_KEY; conversions wait for one (nothing paid)"
-    if (model.startsWith("claude-")) return process.env.ANTHROPIC_API_KEY ? null : "no ANTHROPIC_API_KEY; conversions wait for one (nothing paid)"
-    return null
-}
-
 function log(label: string, outcome: Outcome, ms: number): void {
-    const keyless = process.env.ANTHROPIC_API_KEY ? "" : " (no ANTHROPIC_API_KEY; the queue waits for one)"
     console.log(
-        `akn: ${label}: ${outcome.converted} converted, ${outcome.rejected} rejected, ` +
-            `${outcome.submitted} submitted, ${outcome.waiting} awaiting a batch, ${outcome.tooLong} over the limit` +
-            ` of ${outcome.candidates} candidate(s)${DRY ? " (dry run: nothing sent or stored)" : ""}${keyless}; ${ms} ms`,
+        `akn: ${label}: ${outcome.converted} converted, ${outcome.rejected} rejected, ${outcome.submitted} submitted, ` +
+            `${outcome.called} called, ${outcome.waiting} awaiting a batch, ${outcome.blocked} blocked, ` +
+            `${outcome.tooLong} over the limit of ${outcome.candidates} candidate(s)` +
+            `${DRY ? ` (dry run: ${outcome.open} would be sent; nothing sent or stored)` : ""}; ${ms} ms`,
     )
 }
 
@@ -214,24 +170,30 @@ export async function convertIssue(language: Language, number: string, write = t
     log(`${language}/${number}`, await convertCandidates(rows as unknown as Candidate[], write), Date.now() - started)
 }
 
-// The queue: parsed texts with a body and no act, newest issues first. Re-sent each tick until the
-// batch that carries them ends; rejected and over-limit texts return nothing to grow the count on,
-// so drain mode ends without waiting on the long tail.
+// The queue: parsed texts with a body that fits one answer and no act, newest issues first (the
+// order fully determined, so a window's offset is stable). `skip` counts the texts at the head of
+// the queue this run is done with; a converted text leaves the queue, so it does not count.
+let skip = 0
+
 async function batch(): Promise<number> {
     const rows = await db.text.findMany({
-        where: { state: "ok", chars: { not: null }, AknDocument: null },
+        where: { state: "ok", chars: { not: null, lte: MAX_CHARS }, AknDocument: null },
         include: { Entry: true, Issue: true },
-        orderBy: { Issue: { date: "desc" } },
+        orderBy: [{ Issue: { date: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
+        skip,
         take: BATCH,
     })
+    if (!rows.length) return 0
     try {
+        const started = Date.now()
         const outcome = await convertCandidates(rows as unknown as Candidate[], !DRY)
-        log(`batch`, outcome, 0)
-        return outcome.converted + outcome.submitted
+        log(`batch`, outcome, Date.now() - started)
+        skip += DRY ? rows.length : rows.length - outcome.converted
+        return rows.length
     } catch (error) {
         if (!(error instanceof Stop)) throw error
         console.log(`akn: ${(error as Error).message}`)
-        return 0 // the queue is not the stage's business to fail on: stopped cleanly
+        return 0 // the budget, or no key after all: stopped cleanly, the queue waits
     }
 }
 

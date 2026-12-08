@@ -7,8 +7,10 @@ credit pauses instead of crashing, and a run never spends more than `MODEL_BUDGE
 
 | File | What it holds |
 | --- | --- |
-| `index.ts` | `call`, `cached`, `latest`, `submit`, `poll`: the cache, batch state, credit pauses and the budget. |
-| `prices.ts` | The models core may call, their provider and their price (USD per MTok), with sources. |
+| `index.ts` | `call`, `cached`, `latest`, `submit`, `poll`, `resolve`: the cache, batch state, credit pauses, the budget and the lanes' choice. |
+| `lanes.ts` | Which models may answer each kind of work, in order, and the rules a stand-in must meet. |
+| `attempts.ts` | `settle`: gated work in attempts, one lane per attempt (the akn and rules enrichers). |
+| `prices.ts` | The models core may call, their provider, whether they read images, and their price (USD per MTok), with sources. |
 | `provider.ts` | The `Provider` interface, its errors, and the HTTP helper (retries, retry-after). |
 | `anthropic.ts`, `openrouter.ts` | The two providers, plain `fetch`. |
 | `imported.ts` | digits.solutions' imported answers as a provider: nothing is ever called through it — `text()` serves a stored transcription in the reader's protocol. |
@@ -53,6 +55,40 @@ Every request names a model listed in `prices.ts`; any other is refused before a
 and Sonnet 5.5 refuse disabled thinking). A response that stopped early (`stopReason` `max_tokens` or `refusal`) is still cached:
 the stage decides, and changes the request (and so its hash) to ask again.
 
+## Lanes
+
+A stage names a lane, never a model. `resolve(lane)` picks, per run, the lane's first model whose
+provider has its key and is not paused for credit, so a missing key or a spent account moves the
+work to the next model instead of stopping the stage. Only a lane with no callable model waits:
+`resolve` says which model was passed over and why, and a request sent anyway throws `Unavailable`,
+a `Stop`. A missing key is never a request's failure and never spends a row's attempts.
+
+| Lane | Models, in order | Rules |
+| --- | --- | --- |
+| `vision` | `google/gemini-3.8-flash`, `claude-sonnet-5-5` | images; stand-ins at most $10/MTok output |
+| `akn`, `akn-retry` | `claude-sonnet-5-5`, `z-ai/glm-5.3-flash`; `claude-opus-5-5`, `z-ai/glm-5.3` | the gate judges every answer |
+| `rules`, `rules-retry` | `z-ai/glm-5.3-flash`, `claude-sonnet-5-5`; `z-ai/glm-5.3`, `claude-opus-5-5` | the gate judges every answer |
+
+The rules are checked when a lane is read, and a lane that breaks them throws:
+
+- **Allow-list.** Only a lane's own models ever answer its work.
+- **Images.** In a lane that sends images, every model must read them (`images` in `prices.ts`).
+- **Ceiling.** A stand-in that costs more per MTok of output than the lane's `ceiling` is dropped. The first model is exempt because someone chose it.
+- **`fallback: false`.** The lane uses its first model only.
+
+Every shipped lane is checked downstream, and that is what makes a stand-in safe: vision feeds the
+index's verification and the texts' checks, and akn and rules answers pass their gate before
+anything is stored.
+
+`MODELS_<LANE>` (upper case, `-` as `_`) replaces a lane's list, comma-separated. The older
+single-model variables still work: `PAGES_VISION_MODEL`, `AKN_MODEL`, `AKN_RETRY_MODEL`,
+`RULES_MODEL` and `RULES_RETRY_MODEL` put their model first, with the lane's own list after it as
+stand-ins.
+
+An answer is judged out of the cache whichever model of the lane wrote it, and a request already in
+a batch is waited for. A key that arrives later therefore never pays again for work a stand-in
+already did.
+
 ## Behaviour
 
 - **Cache.** An answer is keyed by `purpose`, `subject`, `model` and `inputHash`. A hit returns the
@@ -85,7 +121,8 @@ the stage decides, and changes the request (and so its hash) to ask again.
 
 | Variable | Default | |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY` | | Read when a provider is first called. |
+| `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `HETZNER_KEY` | | Whichever are set decide what each lane resolves to. |
+| `MODELS_<LANE>` | `lanes.ts` | A lane's models, in order, comma-separated. |
 | `MODEL_BUDGET_USD` | no limit | Per process. |
 | `MODEL_PROBE_MS` | `900000` (15 min) | |
 | `MODEL_MAX_TRIES` | `3` | Failed tries of a batch request. |

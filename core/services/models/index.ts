@@ -27,11 +27,13 @@ import { Stop, stopped } from "../stage"
 import { anthropic } from "./anthropic"
 import { hetzner } from "./hetzner"
 import { imported } from "./imported"
+import { LANES, laneModels, type Lane } from "./lanes"
 import { openrouter } from "./openrouter"
 import { PRICES, cost, type Price } from "./prices"
 import { CreditExhausted, ModelError, OutcomeUnknown, type ModelRequest, type Provider } from "./provider"
 
 export { PRICES, cost, type Price, type Rates, type Usage } from "./prices"
+export { LANES, laneModels, type Lane, type LaneName } from "./lanes"
 export {
     CreditExhausted,
     ModelError,
@@ -47,6 +49,18 @@ export {
 
 // The run reached MODEL_BUDGET_USD. A Stop: runStage logs it and the run succeeds.
 export class BudgetReached extends Stop {}
+
+// A request went to a model whose provider cannot be called (no key), or a lane has no model that
+// can. A Stop, never a failure: no request was sent, so nothing spends a row's attempts on it —
+// the work waits for a key, and a lane with a stand-in never gets here (resolve).
+export class Unavailable extends Stop {}
+
+// The model a lane uses now, or why none can.
+export interface Choice {
+    model: string | null
+    reason: string | null // set when model is null: every model of the lane, and why it was passed over
+    standIn: boolean // not the lane's first model
+}
 
 export interface ModelResult {
     model: string // the model that answered (an imported row: the model that read the page)
@@ -97,6 +111,16 @@ export interface Models {
     submit(requests: ModelRequest[]): Promise<SubmitSummary>
     // Checks the submitted batches (of one purpose, or all) and collects those that ended.
     poll(options?: { purpose?: string }): Promise<PollSummary>
+    // Whether `request` sits in a batch not yet collected. Never calls a model.
+    inFlight(request: ModelRequest): Promise<boolean>
+    // A lane's models, in order (lanes.ts): every model allowed to answer its work.
+    lane(name: string): string[]
+    // The model a lane uses now: its first whose provider has a key and is not paused for credit;
+    // with every callable one paused, the first callable (its calls wait for credit); with none
+    // callable, no model and the reason. A stand-in is logged once per process.
+    resolve(name: string): Promise<Choice>
+    // Whether the model's provider has a Batch API (submit), or is called one request at a time.
+    batchable(model: string): boolean
     // USD paid by this process so far (calls and collected batches; cache hits are free).
     readonly spent: number
 }
@@ -105,6 +129,7 @@ export interface ModelsOptions {
     db?: PrismaClient
     providers?: Record<string, Provider> // by name; default Anthropic and OpenRouter
     prices?: Record<string, Price> // default PRICES
+    lanes?: Record<string, Lane> // default LANES
     budgetUsd?: number | null // default MODEL_BUDGET_USD; null: no limit
     probeMs?: number // default MODEL_PROBE_MS, else 15 minutes
     maxTries?: number // default MODEL_MAX_TRIES, else 3
@@ -198,6 +223,7 @@ export function createModels(options: ModelsOptions = {}): Models {
     const db = options.db ?? defaultDb
     const providers = options.providers ?? { anthropic: anthropic(), hetzner: hetzner(), openrouter: openrouter(), "digits.solutions": imported() }
     const prices = options.prices ?? PRICES
+    const lanes = options.lanes ?? LANES
     const budgetUsd = options.budgetUsd !== undefined ? options.budgetUsd : number("MODEL_BUDGET_USD", null)
     const probeMs = options.probeMs ?? number("MODEL_PROBE_MS", 15 * 60_000)!
     const maxTries = options.maxTries ?? number("MODEL_MAX_TRIES", 3)!
@@ -216,6 +242,61 @@ export function createModels(options: ModelsOptions = {}): Models {
         const summary = summarize(request)
         const key = { purpose: request.purpose, subject: request.subject, model: request.model, inputHash: sha256(canonical(summary)) }
         return { request, key, customId: customId(key), summary, price, provider }
+    }
+
+    // A request is only ever sent to a provider that can take it: no key is a Stop, not an error
+    // the stage would count against the row it was working on.
+    function checkAvailable(provider: Provider, model: string): void {
+        const reason = provider.available?.() ?? null
+        if (reason) throw new Unavailable(`${model}: ${reason}; its work waits (nothing sent, nothing paid)`)
+    }
+
+    // --- Lanes --------------------------------------------------------------------------------
+
+    function lane(name: string): string[] {
+        return laneModels(name, prices, lanes)
+    }
+
+    const announced = new Set<string>()
+
+    async function resolve(name: string): Promise<Choice> {
+        const models = lane(name)
+        const passed: string[] = []
+        const callable: { model: string; provider: Provider }[] = []
+        for (const model of models) {
+            const provider = providers[prices[model]!.provider]
+            const reason = provider ? (provider.available?.() ?? null) : `no provider ${prices[model]!.provider}`
+            if (reason) passed.push(`${model}: ${reason}`)
+            else callable.push({ model, provider: provider! })
+        }
+        if (!callable.length)
+            return { model: null, reason: `lane ${name}: no model can be called (${passed.join("; ")})`, standIn: false }
+        let chosen = callable[0]!
+        for (const candidate of callable) {
+            const paused = await db.modelPause.findUnique({ where: { provider: candidate.provider.name } })
+            if (!paused) {
+                chosen = candidate
+                break
+            }
+            passed.push(`${candidate.model}: ${candidate.provider.name} is out of credit`)
+        }
+        const standIn = chosen.model !== models[0]
+        const note = `${name}:${chosen.model}`
+        if (standIn && !announced.has(note)) {
+            announced.add(note)
+            log(`models: lane ${name} uses ${chosen.model}, standing in (${passed.join("; ")})`)
+        }
+        return { model: chosen.model, reason: null, standIn }
+    }
+
+    function batchable(model: string): boolean {
+        const price = prices[model]
+        return Boolean(price && providers[price.provider]?.batches)
+    }
+
+    async function inFlight(request: ModelRequest): Promise<boolean> {
+        const { key } = prepare(request)
+        return (await db.modelBatchItem.count({ where: { ...key, state: "submitted" } })) > 0
     }
 
     function checkBudget(): void {
@@ -325,6 +406,7 @@ export function createModels(options: ModelsOptions = {}): Models {
         const prepared = prepare(request)
         const hit = await lookup(prepared)
         if (hit) return hit
+        checkAvailable(prepared.provider, request.model)
         for (;;) {
             checkBudget()
             await whilePaused(prepared.provider)
@@ -403,6 +485,7 @@ export function createModels(options: ModelsOptions = {}): Models {
         }
 
         const groups = Map.groupBy(pending, (p) => `${p.provider.name}\u0000${p.key.purpose}`)
+        for (const group of groups.values()) checkAvailable(group[0]!.provider, group[0]!.request.model)
         for (const group of groups.values()) {
             const provider = group[0]!.provider
             const api = provider.batches
@@ -610,6 +693,10 @@ export function createModels(options: ModelsOptions = {}): Models {
         latest,
         submit,
         poll,
+        inFlight,
+        lane,
+        resolve,
+        batchable,
         get spent() {
             return spent
         },

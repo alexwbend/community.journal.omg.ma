@@ -30,7 +30,7 @@
 import { join } from "node:path"
 import db from "../services/database"
 import { BudgetReached, type ModelRequest, createModels } from "../services/models"
-import { DEFAULT_MODEL } from "../services/pages"
+import { LANES, PRICES, laneModels } from "../services/models"
 import { type Language, key as pdfKey } from "../sources/sgg.gov.ma/editions"
 import { withDocument } from "../services/pdf"
 import { render } from "../services/pages/render"
@@ -38,7 +38,7 @@ import { MAX_TOKENS, PARAMETERS, parse, prompt } from "../services/pages/vision"
 import { scanIssue, type ParsedEntry, type Reading } from "../services/index/grammar"
 import { SOURCE } from "../sources/digits.solutions/map"
 
-const MODEL = process.env.BENCH_MODEL ?? process.env.PAGES_VISION_MODEL ?? DEFAULT_MODEL
+const MODEL = process.env.BENCH_MODEL ?? laneModels("vision", PRICES, LANES)[0]!
 const BUDGET = Number(process.env.BENCH_BUDGET_USD ?? 5)
 const DRY = process.argv.includes("--dry")
 

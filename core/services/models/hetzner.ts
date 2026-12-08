@@ -88,6 +88,7 @@ export function hetzner(options: HetznerOptions = {}): Provider {
 
     return {
         name: "hetzner",
+        available: () => (options.apiKey ?? process.env.HETZNER_KEY ? null : "no HETZNER_KEY"),
         call: async (request: ModelRequest) => {
             const response = await send(`${baseUrl}/chat/completions`, { method: "POST", headers: headers(), body: JSON.stringify(body(request)) }, classify, options)
             return { response, usage: usage(response) }

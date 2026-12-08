@@ -2,37 +2,40 @@
 // own rails — the interpretation half of the decided architecture (the act and its companion
 // travel together: every rule's LegalSource anchors an eId of its own act, every modality is
 // LegalRuleML's own term, and the gate checks exactly that — services/rules, over the schema
-// the service ships). First attempt RULES_MODEL (GLM 5.3 Flash); one that fails goes back, with
-// the gate's findings, to RULES_RETRY_MODEL (GLM 5.3). Two attempts, both deterministic
-// requests; a companion that passed is stored (only then — an ungated rule reading is never
-// served); a twice-failed one leaves the queue, rejected in the log and in ModelCall. The acts
-// themselves are never touched.
+// the service ships). Two attempts, each on a model lane (services/models/lanes.ts): the first on
+// `rules`, one that fails goes back, with the gate's findings, to `rules-retry` — each lane on its
+// first model whose key is set and whose account bills, a missing key moving the work to the next
+// model, never failing a row. Both requests are deterministic; a companion that passed is stored
+// (only then — an ungated rule reading is never served); a twice-failed one is rejected in the log
+// and in ModelCall. In drain mode the run walks the whole queue past every act it is done with
+// (services/models/attempts.ts), so no act at its head holds the rest back. The acts themselves are
+// never touched.
 //
 //   bun --env-file=secrets/pipeline.development.env enrichers/rules.ts ar/2315 [ar/7185 …]
 //   bun --env-file=secrets/pipeline.development.env enrichers/rules.ts --dry
 import db from "../services/database"
 import { request, xmlOf, type ActMeta } from "../services/rules/convert"
 import { judge } from "../services/rules"
-import models, { ModelError } from "../services/models"
+import models from "../services/models"
+import { settle, type Attempts } from "../services/models/attempts"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
 
 const BATCH = Number(process.env.RULES_BATCH ?? 20)
-const MODEL = process.env.RULES_MODEL ?? "z-ai/glm-5.3-flash"
-const RETRY_MODEL = process.env.RULES_RETRY_MODEL ?? "z-ai/glm-5.3"
 const CONCURRENCY = Number(process.env.RULES_CONCURRENCY ?? 4)
 const DRY = process.argv.includes("--dry")
 
 export interface Outcome {
     converted: number
     rejected: number
-    submitted: number
+    submitted: number // sent to a Batch API now
+    called: number // answered by a call now (and judged in the same pass)
     waiting: number
+    blocked: number // no model of the attempt's lane can be called: waiting for a key
+    open: number // a dry run: would be sent
     candidates: number
 }
-
-const empty = (candidates: number): Outcome => ({ converted: 0, rejected: 0, submitted: 0, waiting: 0, candidates })
 
 interface Act {
     language: string
@@ -61,56 +64,47 @@ function metaOf(act: Act): ActMeta {
     }
 }
 
-function noKey(model: string): string | null {
-    if (model.startsWith("z-ai/") || model.startsWith("Aleph-Alpha/") || model.startsWith("baai/"))
-        return process.env.HETZNER_KEY ? null : "no HETZNER_KEY; rule companions wait for one (nothing paid)"
-    if (model.startsWith("claude-")) return process.env.ANTHROPIC_API_KEY ? null : "no ANTHROPIC_API_KEY; rule companions wait for one (nothing paid)"
-    return null
+const ATTEMPTS: Attempts<Act, { xml: string; check: ReturnType<typeof judge>["check"] }> = {
+    lanes: ["rules", "rules-retry"],
+    build: (act, model, findings) => request(model, subject(act), metaOf(act), act.xml, findings),
+    judge(act, answer) {
+        const xml = xmlOf(answer.text)
+        const verdict = judge(act.xml, xml)
+        return verdict.ok
+            ? { ok: true, value: { xml: xml!, check: verdict.check } }
+            : { ok: false, findings: (verdict.check.sources === 0 ? "no LegalSources: " : "") + verdict.findings }
+    },
 }
 
-// One pass over the queue: judge what the cache holds, send what it does not, store what passed.
+// One pass over some acts: judge what the cache holds, send what it does not, store what passed.
 export async function convertCandidates(acts: Act[], write = true): Promise<Outcome> {
-    const outcome = empty(acts.length)
-    const collected = await models.poll({ purpose: "rules" })
+    const outcome: Outcome = { converted: 0, rejected: 0, submitted: 0, called: 0, waiting: 0, blocked: 0, open: 0, candidates: acts.length }
+    await models.poll({ purpose: "rules" })
 
-    const requests: ReturnType<typeof request>[] = []
-    const passed: (Act & { model: string; xml: string; check: ReturnType<typeof judge>["check"] })[] = []
-    for (const act of acts) {
-        let findings: string | undefined
-        for (const model of [MODEL, RETRY_MODEL]) {
-            const built = request(model, subject(act), metaOf(act), act.xml, findings)
-            const answer = await models.cached(built)
-            if (!answer) {
-                requests.push(built) // this attempt goes out now (submit also recognises in-flight)
-                break
-            }
-            const verdict = judge(act.xml, xmlOf(answer.text))
-            if (verdict.ok) {
-                passed.push({ ...act, model, xml: xmlOf(answer.text)!, check: verdict.check })
-                outcome.converted++
-                break
-            }
-            if (model === RETRY_MODEL) {
-                outcome.rejected++ // both attempts have answered, both failed the gate
-                break
-            }
-            findings = (verdict.check.sources === 0 ? "no LegalSources: " : "") + verdict.findings
-        }
+    const settlement = await settle(models, acts, ATTEMPTS, { write, concurrency: CONCURRENCY })
+    outcome.submitted = settlement.submitted
+    outcome.called = settlement.called
+    for (const reason of settlement.blocked) console.log(`rules: ${reason}; those acts wait (nothing sent, nothing paid)`)
+    const passed = settlement.rows.flatMap((item) => (item.state === "passed" ? [item] : []))
+    outcome.converted = passed.length
+    for (const item of settlement.rows) {
+        if (item.state === "rejected") outcome.rejected++
+        if (item.state === "waiting") outcome.waiting++
+        if (item.state === "blocked") outcome.blocked++
+        if (item.state === "open") outcome.open++
     }
 
-    if (!write) return outcome
-
-    if (passed.length) {
+    if (write && passed.length) {
         // The queue holds only acts without a companion (RuleDocument: none), so these are all
         // creates — never overwriting another source's row. The gate's numbers ride the row.
         await db.ruleDocument.createMany({
-            data: passed.map((act) => {
-                const check = act.check
+            data: passed.map(({ row: act, value, model }) => {
+                const check = value.check
                 return {
                     language: act.language,
                     number: act.number,
                     position: act.position,
-                    xml: act.xml,
+                    xml: value.xml,
                     valid: check.valid,
                     schemaError: check.schemaError,
                     grounded: check.grounded,
@@ -119,33 +113,11 @@ export async function convertCandidates(acts: Act[], write = true): Promise<Outc
                     permissions: check.permissions,
                     prohibitions: check.prohibitions,
                     rules: check.rules,
-                    source: act.model,
+                    source: model,
                 }
             }),
             skipDuplicates: true,
         })
-    }
-    // Every request's model, not only the batch's first, names the key it needs: one that is
-    // missing stops the stage politely, its own message, and the queue waits.
-    const keyless = [...new Set(requests.map((request) => noKey(request.model)).filter((message): message is string => message !== null))]
-    if (keyless.length) throw new Stop(keyless.join("; "))
-    try {
-        const summary = await models.submit(requests)
-        outcome.submitted = summary.submitted
-        outcome.waiting = collected.pending + summary.inFlight
-    } catch (error) {
-        if (!(error instanceof ModelError) || !error.message.includes("no batch API")) throw error
-        let cursor = 0
-        await Promise.all(
-            Array.from({ length: Math.min(CONCURRENCY, requests.length) }, async () => {
-                for (;;) {
-                    const at = cursor++
-                    if (at >= requests.length) return
-                    await models.call(requests[at]!)
-                    outcome.submitted++
-                }
-            }),
-        )
     }
     return outcome
 }
@@ -153,15 +125,20 @@ export async function convertCandidates(acts: Act[], write = true): Promise<Outc
 function log(label: string, outcome: Outcome, ms: number): void {
     console.log(
         `rules: ${label}: ${outcome.converted} converted, ${outcome.rejected} rejected, ${outcome.submitted} submitted, ` +
-            `${outcome.waiting} awaiting a batch, of ${outcome.candidates} candidate(s)${DRY ? " (dry run: nothing sent or stored)" : ""}; ${ms} ms`,
+            `${outcome.called} called, ${outcome.waiting} awaiting a batch, ${outcome.blocked} blocked, of ${outcome.candidates} candidate(s)${DRY ? ` (dry run: ${outcome.open} would be sent; nothing sent or stored)` : ""}; ${ms} ms`,
     )
 }
+
+// The queue, a window at a time: `skip` counts the acts at its head this run is done with (a
+// converted act leaves the queue, so it does not count); the order is fully determined.
+let skip = 0
 
 const select = () =>
     db.aknDocument.findMany({
         where: { Rules: null },
         include: { Text: { select: { Entry: { select: { type: true, textNumber: true, date: true, title: true } }, Issue: { select: { date: true } } } } },
-        orderBy: { updatedAt: "desc" },
+        orderBy: [{ updatedAt: "desc" }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
+        skip,
         take: BATCH,
     }) as Promise<Act[]>
 
@@ -176,10 +153,13 @@ export async function convertIssue(language: Language, number: string): Promise<
 
 async function batch(): Promise<number> {
     const acts = await select()
+    if (!acts.length) return 0
     try {
+        const started = Date.now()
         const outcome = await convertCandidates(acts, !DRY)
-        log("batch", outcome, 0)
-        return outcome.converted + outcome.submitted
+        log("batch", outcome, Date.now() - started)
+        skip += DRY ? acts.length : acts.length - outcome.converted
+        return acts.length
     } catch (error) {
         if (!(error instanceof Stop)) throw error
         console.log(`rules: ${(error as Error).message}`)

@@ -100,6 +100,7 @@ export function openrouter(options: OpenRouterOptions = {}): Provider {
 
     return {
         name: "openrouter",
+        available: () => (options.apiKey ?? process.env.OPENROUTER_API_KEY ? null : "no OPENROUTER_API_KEY"),
         call: (request) => complete(body(request)),
         text(response: any) {
             const content = response?.choices?.[0]?.message?.content

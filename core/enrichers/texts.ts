@@ -19,7 +19,7 @@ import { detections as toDetections, record, type Detection, type Subject } from
 import { locateIssue } from "./location"
 import pages from "../services/pages"
 import { extractText } from "../services/texts"
-import { runStage } from "../services/stage"
+import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
 import { SOURCE as SEED } from "../sources/digits.solutions/map"
@@ -179,6 +179,7 @@ async function run(language: Language, number: string): Promise<void> {
         const started = Date.now()
         log(label, await extractIssue(language, number, !DRY), Date.now() - started)
     } catch (error) {
+        if (error instanceof Stop) throw error // the budget, or no vision model with a key: the run ends cleanly
         console.error(`texts: ${label}: ${(error as Error).message}`)
     }
 }

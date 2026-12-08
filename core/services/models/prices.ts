@@ -23,6 +23,8 @@ export interface Rates {
 
 export interface Price extends Rates {
     provider: ProviderName
+    // Reads images: only such a model may stand in a lane that sends them (lanes.ts).
+    images?: boolean
     // Higher rates for long prompts: the last tier whose `above` the prompt's input tokens
     // exceed applies to the whole request.
     tiers?: (Rates & { above: number })[]
@@ -32,11 +34,12 @@ export interface Price extends Rates {
 
 export const PRICES: Record<string, Price> = {
     // Conversion to Akoma Ntoso: Sonnet first, Opus for what Sonnet gets wrong.
-    "claude-sonnet-5-5": { provider: "anthropic", input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1, batch: 0.5 },
-    "claude-opus-5-5": { provider: "anthropic", input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2, batch: 0.5 },
+    "claude-sonnet-5-5": { provider: "anthropic", images: true, input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1, batch: 0.5 },
+    "claude-opus-5-5": { provider: "anthropic", images: true, input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2, batch: 0.5 },
     // Also the probe that checks whether Anthropic credit is back.
     "claude-haiku-5-5": {
         provider: "anthropic",
+        images: true,
         input: 0.1,
         output: 0.5,
         cacheWrite: 0.125,
@@ -48,6 +51,7 @@ export const PRICES: Record<string, Price> = {
     // Vision (scanned indexes, page transcription), through OpenRouter. Qwen is also the probe.
     "qwen/qwen3.7-flash": {
         provider: "openrouter",
+        images: true,
         input: 0.03,
         output: 0.13,
         cacheWrite: 0.038,
@@ -57,7 +61,7 @@ export const PRICES: Record<string, Price> = {
             { above: 255_999, input: 0.2, output: 0.8, cacheWrite: 0.25, cacheRead: 0.04 },
         ],
     },
-    "google/gemini-3.8-flash": { provider: "openrouter", input: 0.825, output: 4.125, cacheWrite: 0.0417, cacheRead: 0.0825 },
+    "google/gemini-3.8-flash": { provider: "openrouter", images: true, input: 0.825, output: 4.125, cacheWrite: 0.0417, cacheRead: 0.0825 },
     // Hetzner's inference service: priced through model bundles the console meters (today the
     // listing reports 0.0000 per token, and the account's bundles carry it), so the run's meter of
     // these stays $0 — the budget cap holds the more important line here: MODEL_BUDGET_USD and the

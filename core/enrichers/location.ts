@@ -33,7 +33,7 @@ import { detections, record, splitChecks, type Detection, type Subject } from ".
 import { LOCATION_FLAG } from "../services/index/verify"
 import { locate, type EntryInput, type Location, type PageInput } from "../services/location"
 import type { Line } from "../services/pages"
-import { runStage } from "../services/stage"
+import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
 import { SOURCE as SEED } from "../sources/digits.solutions/map"
@@ -197,6 +197,7 @@ async function run(language: Language, number: string): Promise<void> {
         const started = Date.now()
         log(label, await locateIssue(language, number), Date.now() - started)
     } catch (error) {
+        if (error instanceof Stop) throw error // the budget, or no vision model with a key: the issue keeps its attempts
         console.error(`location: ${label}: ${(error as Error).message}`)
         await db.issue.update({
             where: { language_number: { language, number } },

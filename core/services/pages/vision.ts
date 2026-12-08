@@ -13,6 +13,7 @@
 // The answer is plain text, not JSON: as cheap as the transcription itself (no escaping of Arabic
 // text), and the format digits' cached transcriptions (vision-pages/) are in.
 import { PROVIDER as IMPORTED } from "../models/imported"
+import { PRICES } from "../models/prices"
 import type { ModelRequest } from "../models"
 import type { Language } from "../../sources/sgg.gov.ma/editions"
 import type { Line } from "./lines"
@@ -21,6 +22,15 @@ export const PURPOSE = "page"
 export const MAX_TOKENS = 32_000
 // As digits sent them: temperature 0 is what its measurement of Gemini 3.8 Flash was made with.
 export const PARAMETERS = { temperature: 0 }
+// Anthropic's API refuses `temperature` (version 2026-10-21) and its models refuse disabled
+// thinking: a transcription asks for little of it.
+export const ANTHROPIC_PARAMETERS = { output_config: { effort: "low" } }
+
+// The parameters a vision request carries, by the API that serves its model (the vision lane may
+// stand one provider's model in for another's: services/models/lanes.ts).
+export function parametersFor(model: string | undefined): Record<string, unknown> {
+    return model !== undefined && PRICES[model]?.provider === "anthropic" ? ANTHROPIC_PARAMETERS : PARAMETERS
+}
 
 // Confidence of a line as the model gave it, and of a line holding a word marked [?]. On a hand-
 // checked page of BO 6342 (about 450 words), Gemini 3.8 Flash misread none and Qwen 3.7 Flash 1%.
@@ -75,7 +85,7 @@ export function request(language: Language, number: string, index: number, model
         prompt: prompt(language),
         images: [{ mediaType: "image/png", data: png }],
         maxTokens: MAX_TOKENS,
-        parameters: PARAMETERS,
+        parameters: parametersFor(model),
     }
 }
 
@@ -95,7 +105,8 @@ export function sameQuestion(stored: Record<string, unknown>, language: Language
         stored.prompt === prompt(language) &&
         stored.maxTokens === MAX_TOKENS &&
         (stored.system ?? null) === null &&
-        JSON.stringify(stored.parameters ?? {}) === JSON.stringify(PARAMETERS)
+        JSON.stringify(stored.parameters ?? {}) ===
+            JSON.stringify(parametersFor(typeof stored.model === "string" ? stored.model : undefined))
     )
 }
 

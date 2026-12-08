@@ -20,10 +20,14 @@ export class FakeProvider implements Provider {
     failing: (request: ModelRequest) => boolean = () => false
     // Polls a batch needs before it ends.
     pollsToEnd = 1
+    // While set, the provider has no key: the reason available() gives.
+    keyless: string | null = null
 
     readonly remote = new Map<string, FakeBatch>()
 
     constructor(readonly name: string) {}
+
+    available = (): string | null => this.keyless
 
     reply(request: ModelRequest): Reply {
         return {

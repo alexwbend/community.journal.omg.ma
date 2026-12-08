@@ -46,6 +46,11 @@ export interface BatchApi {
 
 export interface Provider {
     readonly name: string
+    // Why this provider cannot be called right now (its key is not set), or null when it can.
+    // Asked before a request is sent and when a lane picks its model (services/models/lanes.ts):
+    // a missing key is never a request's failure, only a reason to use another model or wait.
+    // Not implemented: always available.
+    available?(): string | null
     call(request: ModelRequest): Promise<Reply>
     // The answer's text, and why it stopped ("end_turn", "stop", "max_tokens", "refusal", ...).
     text(response: unknown): string

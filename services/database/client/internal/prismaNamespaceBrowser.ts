@@ -52,17 +52,25 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Cursor: 'Cursor',
+  RegulatorDocument: 'RegulatorDocument',
   Issue: 'Issue',
   Page: 'Page',
   Entry: 'Entry',
   Text: 'Text',
+  Work: 'Work',
+  Version: 'Version',
   Flag: 'Flag',
   FlagDecision: 'FlagDecision',
+  Decision: 'Decision',
+  DecisionAct: 'DecisionAct',
+  Bill: 'Bill',
+  BillPage: 'BillPage',
   Document: 'Document',
   Historical: 'Historical',
   AknDocument: 'AknDocument',
   Ref: 'Ref',
   RuleDocument: 'RuleDocument',
+  ProcurementDocument: 'ProcurementDocument',
   AdalaText: 'AdalaText',
   AdalaRelease: 'AdalaRelease',
   CrossCheck: 'CrossCheck',
@@ -98,6 +106,24 @@ export const CursorScalarFieldEnum = {
 } as const
 
 export type CursorScalarFieldEnum = (typeof CursorScalarFieldEnum)[keyof typeof CursorScalarFieldEnum]
+
+
+export const RegulatorDocumentScalarFieldEnum = {
+  portal: 'portal',
+  id: 'id',
+  title: 'title',
+  section: 'section',
+  date: 'date',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RegulatorDocumentScalarFieldEnum = (typeof RegulatorDocumentScalarFieldEnum)[keyof typeof RegulatorDocumentScalarFieldEnum]
 
 
 export const IssueScalarFieldEnum = {
@@ -208,6 +234,42 @@ export const TextScalarFieldEnum = {
 export type TextScalarFieldEnum = (typeof TextScalarFieldEnum)[keyof typeof TextScalarFieldEnum]
 
 
+export const WorkScalarFieldEnum = {
+  source: 'source',
+  number: 'number',
+  kind: 'kind',
+  title: 'title',
+  url: 'url',
+  state: 'state',
+  session: 'session',
+  approvedAt: 'approvedAt',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkScalarFieldEnum = (typeof WorkScalarFieldEnum)[keyof typeof WorkScalarFieldEnum]
+
+
+export const VersionScalarFieldEnum = {
+  source: 'source',
+  number: 'number',
+  position: 'position',
+  kind: 'kind',
+  reading: 'reading',
+  label: 'label',
+  date: 'date',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VersionScalarFieldEnum = (typeof VersionScalarFieldEnum)[keyof typeof VersionScalarFieldEnum]
+
+
 export const FlagScalarFieldEnum = {
   id: 'id',
   language: 'language',
@@ -247,6 +309,82 @@ export const FlagDecisionScalarFieldEnum = {
 } as const
 
 export type FlagDecisionScalarFieldEnum = (typeof FlagDecisionScalarFieldEnum)[keyof typeof FlagDecisionScalarFieldEnum]
+
+
+export const DecisionScalarFieldEnum = {
+  sourceId: 'sourceId',
+  instance: 'instance',
+  specialty: 'specialty',
+  number: 'number',
+  date: 'date',
+  dossiers: 'dossiers',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DecisionScalarFieldEnum = (typeof DecisionScalarFieldEnum)[keyof typeof DecisionScalarFieldEnum]
+
+
+export const DecisionActScalarFieldEnum = {
+  id: 'id',
+  sourceId: 'sourceId',
+  kind: 'kind',
+  number: 'number',
+  mention: 'mention',
+  targetDoctype: 'targetDoctype',
+  targetNumber: 'targetNumber',
+  resolvedLanguage: 'resolvedLanguage',
+  resolvedNumber: 'resolvedNumber',
+  resolvedPosition: 'resolvedPosition',
+  createdAt: 'createdAt'
+} as const
+
+export type DecisionActScalarFieldEnum = (typeof DecisionActScalarFieldEnum)[keyof typeof DecisionActScalarFieldEnum]
+
+
+export const BillScalarFieldEnum = {
+  kind: 'kind',
+  path: 'path',
+  url: 'url',
+  title: 'title',
+  governmentCouncilAt: 'governmentCouncilAt',
+  ministerialCouncilAt: 'ministerialCouncilAt',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  readingState: 'readingState',
+  readingAttempts: 'readingAttempts',
+  readingError: 'readingError',
+  pages: 'pages',
+  layer: 'layer',
+  readAt: 'readAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BillScalarFieldEnum = (typeof BillScalarFieldEnum)[keyof typeof BillScalarFieldEnum]
+
+
+export const BillPageScalarFieldEnum = {
+  kind: 'kind',
+  path: 'path',
+  index: 'index',
+  words: 'words',
+  image: 'image',
+  readable: 'readable',
+  lines: 'lines',
+  linesSource: 'linesSource',
+  readAt: 'readAt'
+} as const
+
+export type BillPageScalarFieldEnum = (typeof BillPageScalarFieldEnum)[keyof typeof BillPageScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {
@@ -323,6 +461,24 @@ export const RuleDocumentScalarFieldEnum = {
 } as const
 
 export type RuleDocumentScalarFieldEnum = (typeof RuleDocumentScalarFieldEnum)[keyof typeof RuleDocumentScalarFieldEnum]
+
+
+export const ProcurementDocumentScalarFieldEnum = {
+  name: 'name',
+  language: 'language',
+  section: 'section',
+  position: 'position',
+  title: 'title',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProcurementDocumentScalarFieldEnum = (typeof ProcurementDocumentScalarFieldEnum)[keyof typeof ProcurementDocumentScalarFieldEnum]
 
 
 export const AdalaTextScalarFieldEnum = {

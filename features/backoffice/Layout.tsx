@@ -25,6 +25,9 @@ export default function Layout() {
                 <Link to="/backoffice/rules">
                     {t("backoffice.menu.rules")}
                 </Link>
+                <Link to="/backoffice/pipeline">
+                    {t("backoffice.menu.pipeline")}
+                </Link>
                 <Link to="/backoffice/flags">
                     {t("backoffice.menu.flags")}
                 </Link>

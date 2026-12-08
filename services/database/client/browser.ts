@@ -23,6 +23,11 @@ export * from './enums.ts';
  */
 export type Cursor = Prisma.CursorModel
 /**
+ * Model RegulatorDocument
+ * 
+ */
+export type RegulatorDocument = Prisma.RegulatorDocumentModel
+/**
  * Model Issue
  * 
  */
@@ -43,6 +48,16 @@ export type Entry = Prisma.EntryModel
  */
 export type Text = Prisma.TextModel
 /**
+ * Model Work
+ * 
+ */
+export type Work = Prisma.WorkModel
+/**
+ * Model Version
+ * 
+ */
+export type Version = Prisma.VersionModel
+/**
  * Model Flag
  * 
  */
@@ -52,6 +67,26 @@ export type Flag = Prisma.FlagModel
  * 
  */
 export type FlagDecision = Prisma.FlagDecisionModel
+/**
+ * Model Decision
+ * 
+ */
+export type Decision = Prisma.DecisionModel
+/**
+ * Model DecisionAct
+ * 
+ */
+export type DecisionAct = Prisma.DecisionActModel
+/**
+ * Model Bill
+ * 
+ */
+export type Bill = Prisma.BillModel
+/**
+ * Model BillPage
+ * 
+ */
+export type BillPage = Prisma.BillPageModel
 /**
  * Model Document
  * 
@@ -77,6 +112,11 @@ export type Ref = Prisma.RefModel
  * 
  */
 export type RuleDocument = Prisma.RuleDocumentModel
+/**
+ * Model ProcurementDocument
+ * 
+ */
+export type ProcurementDocument = Prisma.ProcurementDocumentModel
 /**
  * Model AdalaText
  * 

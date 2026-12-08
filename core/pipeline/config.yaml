@@ -30,6 +30,7 @@ env_passthrough_prefixes:
   - R2_
   - SGG_
   - MARCHESPUBLICS_
+  - COURT_
   - INSPECTION_
   - READING_
   - INDEX_

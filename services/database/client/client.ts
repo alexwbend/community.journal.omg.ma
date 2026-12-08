@@ -77,6 +77,16 @@ export type Flag = Prisma.FlagModel
  */
 export type FlagDecision = Prisma.FlagDecisionModel
 /**
+ * Model Decision
+ * 
+ */
+export type Decision = Prisma.DecisionModel
+/**
+ * Model DecisionAct
+ * 
+ */
+export type DecisionAct = Prisma.DecisionActModel
+/**
  * Model Document
  * 
  */

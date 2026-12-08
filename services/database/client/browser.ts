@@ -63,6 +63,16 @@ export type Decision = Prisma.DecisionModel
  */
 export type DecisionAct = Prisma.DecisionActModel
 /**
+ * Model Bill
+ * 
+ */
+export type Bill = Prisma.BillModel
+/**
+ * Model BillPage
+ * 
+ */
+export type BillPage = Prisma.BillPageModel
+/**
  * Model Document
  * 
  */

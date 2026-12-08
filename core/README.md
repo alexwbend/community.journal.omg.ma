@@ -12,7 +12,7 @@ the primer in [pipeline/README.md](pipeline/README.md) first.
 
 | Path | What lives there |
 | --- | --- |
-| `sources/` | Ingestion. One folder per source; `sources/sgg.gov.ma/` acquires the Bulletin officiel: the listing pass (`index.ts`) and the archive pass (`archive.ts`). `sources/courconstitutionnelle.ma/` acquires the Cour constitutionnelle's decisions the same way (`index.ts`, `archive.ts`), reading the acts each ruling judges out of its document (`acts.ts`): the BO prints notices of the decisions, the rulings and their dissents live on the court's own site. `sources/digits.solutions/` is a one-off seed: it imports digits.solutions' index results (entries and issue status) into `Entry` and the issues' index columns (`seed.ts`), and the texts it extracted (the body of each text published in an issue) into `Text`, one per entry (`texts.ts`, run by `seed.ts` after the entries). `sources/marchespublics.gov.ma/` acquires the quasi-normative procurement documents: one row per language version of one entry of the portal's Veille juridique & réglementaire page — the cahiers des charges and the rest of the class that is normative for every bidder — via a listing pass (`index.ts`) over the page and an archive pass (`archive.ts`) over the PDFs, PDFs kept in R2 under `marchespublics/<name>.pdf`. |
+| `sources/` | Ingestion. One folder per source; `sources/sgg.gov.ma/` acquires the Bulletin officiel and the site's bill tracking: the issue listing pass (`index.ts`) and the archive pass (`archive.ts`); the bills' passes (`bills.ts`, `bills-archive.ts`, `bills-reading.ts`) reconcile the Legislation page's listings and the Conseil de gouvernement agenda into `Bill` rows, store the PDFs under `bills/<kind>/…` and read their text layers. `sources/courconstitutionnelle.ma/` acquires the Cour constitutionnelle's decisions the same way (`index.ts`, `archive.ts`), reading the acts each ruling judges out of its document (`acts.ts`): the BO prints notices of the decisions, the rulings and their dissents live on the court's own site. `sources/digits.solutions/` is a one-off seed: it imports digits.solutions' index results (entries and issue status) into `Entry` and the issues' index columns (`seed.ts`), and the texts it extracted (the body of each text published in an issue) into `Text`, one per entry (`texts.ts`, run by `seed.ts` after the entries). `sources/marchespublics.gov.ma/` acquires the quasi-normative procurement documents: one row per language version of one entry of the portal's Veille juridique & réglementaire page — the cahiers des charges and the rest of the class that is normative for every bidder — via a listing pass (`index.ts`) over the page and an archive pass (`archive.ts`) over the PDFs, PDFs kept in R2 under `marchespublics/<name>.pdf`. |
 | `enrichers/` | One file per enricher. `inspection.ts` reads each archived PDF's text layer: pages, words and printed page number per page, text or scan, whether it has an index. `reading.ts` then reads every inspected page's text layer into lines in reading order, and whether it is readable (free; never calls a model). `location.ts` turns each index entry's printed pages into PDF pages and confirms that a heading for the text sits at its start page (Text: `pdfStart`, `pdfEnd`, `located`, `startLine`; the `page-unconfirmed` flag on Entry; free, from what reading stored). |
 | `services/` | Shared modules: `database` (Prisma client + `schema.prisma`), `stage` (the run modes every enricher uses), `storage` (R2), `pdf` (a PDF's text layer, read from R2 with range requests, through pdf.js), `models` (paid model calls: cache, batches, credit; see [services/models/README.md](services/models/README.md)), `pages` (the page reader: any page as its lines in reading order, from the text layer, or read by a vision model on demand when the page is a scan or its layer reads as noise; see the top of `services/pages/index.ts`), `index` (the vocabulary of an entry's type and the verification of entries, which flags what a misread digit shows in; see the top of `services/index/verify.ts`), `location` (where each entry's text starts and ends in the PDF, and whether its heading is there: pure functions; see the top of `services/location/index.ts`). |
 | `pipeline/` | Dagu's config and DAGs: which stage runs when, and after what. |
@@ -29,7 +29,8 @@ npm run development:stop
 
 Log in with `PIPELINE_USERNAME` / `PIPELINE_PASSWORD` from
 `secrets/pipeline.development.env`. The `sgg.gov.ma` DAG runs daily at 21:00
-(Africa/Casablanca): the listing pass, then the archive pass. The `marchespublics.gov.ma` DAG
+(Africa/Casablanca): the listing pass, then the archive pass, then the bills' three passes
+(bills, bills-archive, bills-reading). The `marchespublics.gov.ma` DAG
 runs daily at 05:00, likewise: the listing pass over the portal's Veille juridique &
 réglementaire page, then the archive pass. The `courconstitutionnelle.ma`
 DAG runs daily at 04:00: its three institutional listings swept and reconciled first, then
@@ -50,6 +51,17 @@ npm run inspection:development           # inspects pending issues until none is
 npm run reading:development              # reads the text layer of inspected issues (drain)
 npm run location:development             # locates the entries of read, indexed issues (drain)
 npm run seed:development -- <corpus folder>   # imports digits.solutions' index results (idempotent; --dry-run writes nothing)
+```
+
+The same DAG also runs the bills' passes over sgg.gov.ma's legislation pipeline (Issue's own
+model is untouched: bills live in `Bill` rows, under their own `bills/` keys; see
+`services/database/schema.prisma` for the scope decisions):
+
+```bash
+cd core
+npm run bills:development                                          # listings → Bill
+npm run bills-archive:development                                   # Bill PDFs → R2
+npm run bills-reading:development                                   # Bill PDFs → text layers
 ```
 
 The enrichers also take issues as arguments, `<language>/<number> …`: they process exactly those, one

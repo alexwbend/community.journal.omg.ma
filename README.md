@@ -58,14 +58,33 @@ changes on sgg.gov.ma is flagged (`change`, `changedAt`), not overwritten.
 What the corpus acquires and what it deliberately leaves out is decided in
 [`core/sources/sgg.gov.ma/README.md`](core/sources/sgg.gov.ma/README.md).
 
+The same source (`core/sources/sgg.gov.ma`, DAG `sgg.gov.ma`) also acquires sgg.gov.ma's **bill tracking**,
+the legislation pipeline before the gazette — bills are not Bulletin officiel issues, so they live in their
+own `Bill` rows and under their own keys, and nothing about the `ar/`/`fr/` layout reads or writes them:
+
+| key | what sgg.gov.ma lists |
+|-----|----------------------|
+| `bills/parliament/…` | bills deposited at parliament (the Legislation page's first tab) |
+| `bills/government/…` | text drafts distributed to the government's members, with the dates of the Government and Ministerial Councils that examined them |
+| `bills/impact/…` | the impact studies the site publishes for some bills |
+| `bills/council/…` | each Conseil de gouvernement meeting's order of business |
+
+A bill's listing entry that changes is flagged, not overwritten, like an issue's. Of the downstream stages,
+only the text layer runs on bills so far; the api does not serve them yet — the scope decisions are recorded
+at the `Bill` model in `core/services/database/schema.prisma`.
+
 The api serves, as JSON:API 1.1, the issues under `/issues` (`/issues/<language>/<number>`, plus `/akn`, `/akn.xml`, `/akn.html` for Akoma Ntoso) and the entries of their indexes under `/entries` (`/entries/<language>/<number>/<position>`; one entry per text an issue publishes). The texts themselves are under `/texts` (same ids as their entries; the body comes with a single text, or as plain text at `…/body.txt`). The plumbing both share is `resources/jsonapi.ts`. The OpenAPI description is `openapi.yaml`, served at `GET /openapi.yaml`; its Swagger UI is the api's `/docs` page, which is where the landing page's “API documentation” button sends people.
 
-Run the listing or the archive pass by hand, for one edition or all of them:
+Run the listing or the archive pass by hand, for one edition or all of them, and the bills' passes
+over sgg.gov.ma's legislation pipeline:
 
 ```bash
 cd core
 npm run listing:development -- [ar|fr|ar-conventions|fr-conventions]
 npm run archive:development -- [ar|fr|ar-conventions|fr-conventions]
+npm run bills:development
+npm run bills-archive:development
+npm run bills-reading:development
 ```
 
 ## Run

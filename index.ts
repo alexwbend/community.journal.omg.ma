@@ -49,6 +49,12 @@ import pipelineUi from "./resources/pipeline-ui";
 
 api.use(pipelineUi);
 
+// The pipeline's report (the corpus read back as core's stages leave it), for the backoffice's
+// pipeline page. Deliberately not JSON:API; resources/pipeline.ts says why.
+import pipeline from "./resources/pipeline";
+
+api.use("/pipeline", pipeline);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);

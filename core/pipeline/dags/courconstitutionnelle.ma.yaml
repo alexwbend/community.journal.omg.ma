@@ -1,0 +1,29 @@
+description: |
+  Acquisition of the Cour constitutionnelle's decisions from courconstitutionnelle.ma, the
+  three institutional listings together (Chambre constitutionnelle 1963-1994, Conseil
+  constitutionnel 1994-2017, Cour constitutionnelle 2017-), each split into its specialities.
+  The listing pass reconciles each listing with the stored decisions (new ones created, changed
+  ones flagged); the archive pass then stores every decision's document (the ruling's HTML, as
+  the site stores it: no PDF is served per decision) not yet in R2, under
+  courconstitutionnelle.ma/<sourceId>.html, and reads the acts each ruling judges into
+  DecisionAct, where the citation graph's resolution can reach them.
+tags: [ingestion]
+working_dir: /app
+schedule: "0 4 * * *"
+# A tick that fires while a run is still going is skipped, and after downtime only the latest
+# missed tick runs.
+overlap_policy: latest
+timeout_sec: 21600
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: courconstitutionnelle.ma listings → Decision (new, unchanged, changed)
+    command: bun run sources/courconstitutionnelle.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: Decision documents not yet in R2 → R2 (courconstitutionnelle.ma/<sourceId>.html), DecisionAct (the acts judged)
+    command: bun run sources/courconstitutionnelle.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]

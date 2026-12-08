@@ -28,7 +28,7 @@ npm run development:stop
 ```
 
 Log in with `PIPELINE_USERNAME` / `PIPELINE_PASSWORD` from
-`secrets/pipeline.development.env`. The `sgg.gov.ma` DAG runs daily at 04:00
+`secrets/pipeline.development.env`. The `sgg.gov.ma` DAG runs daily at 21:00
 (Africa/Casablanca): the listing pass, then the archive pass. The `enrichment` DAG runs
 every 15 minutes and drains the enrichers' backlog (inspection, then reading, then location). Start either from the UI
 to run it straight away.

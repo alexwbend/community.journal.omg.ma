@@ -159,10 +159,12 @@ export async function convertCandidates(rows: Candidate[], write = true): Promis
     // names its provider, the provider its env) — a missing one stops the stage cleanly, its
     // own message: nothing pays, the queue waits. Modelless providers (the imported cache have
     // none of this; the anthropic and hetzner dials each name theirs.
-    if (requests.length) {
-        const message = noKey(requests[0]!.model)
-        if (message) throw new Stop(message)
-    }
+    // Any request may be a claude re-read waiting on a candidate whose cached first attempt failed
+    // the gate, not only the batch's first (a GLM one): every model's key is checked, or the queue
+    // waits — the first request's check let a claude one through to the provider, which crashed
+    // the run where it was to stop politely.
+    const keyless = [...new Set(requests.map((request) => noKey(request.model)).filter((message): message is string => message !== null))]
+    if (keyless.length) throw new Stop(keyless.join("; "))
     try {
         const summary = await models.submit(requests)
         outcome.submitted = summary.submitted

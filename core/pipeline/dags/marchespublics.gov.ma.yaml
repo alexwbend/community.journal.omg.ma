@@ -1,0 +1,26 @@
+description: |
+  Acquisition of the quasi-normative procurement documents listed on marchespublics.gov.ma's
+  Veille juridique & réglementaire page: the cahiers des charges and the rest of the instruments
+  normative for every bidder that the Bulletin officiel stopped publishing in the law 53-13 era.
+  The listing pass reconciles the page with the stored documents (new ones created, changed ones
+  flagged); the archive pass then stores every PDF not yet in R2.
+tags: [ingestion]
+working_dir: /app
+schedule: "0 5 * * *"
+# A tick that fires while a run is still going is skipped, and after downtime only the latest
+# missed tick runs.
+overlap_policy: latest
+timeout_sec: 7200
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: marchespublics.gov.ma listing → ProcurementDocument (new, unchanged, changed)
+    command: bun run sources/marchespublics.gov.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: ProcurementDocument PDFs not yet in R2 → R2 (marchespublics/<name>.pdf)
+    command: bun run sources/marchespublics.gov.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]

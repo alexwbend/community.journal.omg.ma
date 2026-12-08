@@ -5,10 +5,10 @@
 // Not yet an enricher: the archive state (stored, missing, failed, attempts) is not recorded, so
 // each run asks R2 about every issue, and issues sgg.gov.ma has no PDF for are retried daily.
 //
-//   bun run sources/sgg.gov.ma/archive.ts [ar|fr]   (both editions when omitted)
+//   bun run sources/sgg.gov.ma/archive.ts [ar|fr|ar-conventions|fr-conventions]   (every edition when omitted)
 import db from "../../services/database"
 import { exists, save } from "../../services/storage"
-import { LANGUAGES, isLanguage, key, type Language } from "./editions"
+import { EDITION_KEYS, isEdition, key, type Edition } from "./editions"
 
 const SITE = "https://www.sgg.gov.ma"
 const CONCURRENCY = Number(process.env.SGG_ARCHIVE_CONCURRENCY ?? 4)
@@ -47,7 +47,7 @@ async function pool<T>(items: T[], concurrency: number, task: (item: T) => Promi
     await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker))
 }
 
-async function archive(language: Language): Promise<number> {
+async function archive(language: Edition): Promise<number> {
     const issues = await db.issue.findMany({
         where: { language },
         select: { number: true, url: true },
@@ -87,15 +87,15 @@ async function archive(language: Language): Promise<number> {
 }
 
 const requested = process.argv[2]
-if (requested !== undefined && !isLanguage(requested)) {
-    console.error(`Usage: bun run sources/sgg.gov.ma/archive.ts [${LANGUAGES.join("|")}]`)
+if (requested !== undefined && !isEdition(requested)) {
+    console.error(`Usage: bun run sources/sgg.gov.ma/archive.ts [${EDITION_KEYS.join("|")}]`)
     process.exit(2)
 }
 
 // The run fails when a download failed for another reason than the file being missing, so Dagu
 // shows it; missing files are expected and only reported.
 let failures = 0
-for (const language of requested ? [requested] : LANGUAGES) {
+for (const language of requested ? [requested] : EDITION_KEYS) {
     try {
         failures += await archive(language)
     } catch (error) {

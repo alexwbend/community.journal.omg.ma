@@ -53,6 +53,16 @@ export type Flag = Prisma.FlagModel
  */
 export type FlagDecision = Prisma.FlagDecisionModel
 /**
+ * Model Bill
+ * 
+ */
+export type Bill = Prisma.BillModel
+/**
+ * Model BillPage
+ * 
+ */
+export type BillPage = Prisma.BillPageModel
+/**
  * Model Document
  * 
  */

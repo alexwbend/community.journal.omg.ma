@@ -58,6 +58,8 @@ export const ModelName = {
   Text: 'Text',
   Flag: 'Flag',
   FlagDecision: 'FlagDecision',
+  Bill: 'Bill',
+  BillPage: 'BillPage',
   Document: 'Document',
   Historical: 'Historical',
   AknDocument: 'AknDocument',
@@ -244,6 +246,45 @@ export const FlagDecisionScalarFieldEnum = {
 } as const
 
 export type FlagDecisionScalarFieldEnum = (typeof FlagDecisionScalarFieldEnum)[keyof typeof FlagDecisionScalarFieldEnum]
+
+
+export const BillScalarFieldEnum = {
+  kind: 'kind',
+  path: 'path',
+  url: 'url',
+  title: 'title',
+  governmentCouncilAt: 'governmentCouncilAt',
+  ministerialCouncilAt: 'ministerialCouncilAt',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  readingState: 'readingState',
+  readingAttempts: 'readingAttempts',
+  readingError: 'readingError',
+  pages: 'pages',
+  layer: 'layer',
+  readAt: 'readAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BillScalarFieldEnum = (typeof BillScalarFieldEnum)[keyof typeof BillScalarFieldEnum]
+
+
+export const BillPageScalarFieldEnum = {
+  kind: 'kind',
+  path: 'path',
+  index: 'index',
+  words: 'words',
+  image: 'image',
+  readable: 'readable',
+  lines: 'lines',
+  linesSource: 'linesSource',
+  readAt: 'readAt'
+} as const
+
+export type BillPageScalarFieldEnum = (typeof BillPageScalarFieldEnum)[keyof typeof BillPageScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {

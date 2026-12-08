@@ -300,6 +300,95 @@ model FlagDecision {
   @@index([createdAt])
 }
 
+// The research site's own
+
+
+
+// A document of sgg.gov.ma's bill tracking — the legislation pipeline that carries texts before
+// the Bulletin officiel publishes them — as the site's two listing pages present it
+// (sources/sgg.gov.ma/bills.ts): the Legislation page (/arabe/Legislation.aspx) lists bills
+// deposited at parliament (parliament), text drafts distributed to the government's members with
+// the dates of the Government and Ministerial Councils that examined them (government), and the
+// impact studies some bills carry (impact); the governmental-work page
+// (/arabe/travailgouvernemental.aspx) lists every Conseil de gouvernement meeting with its order
+// of business (council). Scope decisions recorded here, as the issue asks: no other face is
+// acquired — not the Legislation page's public-consultation drafts (its third tab, a different
+// stage of the pipeline), not the meeting statements printed beside each order of business it
+// lists, not the Ministerial Council's communiqués (conseilministres.aspx). Of the downstream
+// stages, only the text layer runs on bills (bills-reading.ts, a pass of the source module:
+// core/enrichers is another issue's ground, so the pass reuses the shared pages pipeline instead
+// of living there); the api does not serve bills yet.
+//
+// Not an issue of the Bulletin officiel: the (language, number) identity of Issue does not
+// apply, sgg.gov.ma gives bill documents no id of their own, so the identity is where the
+// document lives: `kind` (which listing) + `path` (its URL path without the ?ver= cache-busters
+// that change when a file is re-published; DNN's /LinkClick.aspx keeps the query that names the
+// file). The PDFs are stored under `bills/…`, an R2 space of their own that cannot collide
+// with the editions' `ar/` and `fr/` (sources/sgg.gov.ma/legislation.ts).
+model Bill {
+  kind String // parliament | government | impact | council (KINDS in sources/sgg.gov.ma/legislation.ts)
+  path String // the PDF's path on the site, see above
+
+  url   String // where the PDF is downloaded: the listing's link resolved against the site, cache-buster and all
+  title String
+
+  // The dates of the listing that carries the row: the Government and Ministerial Councils that
+  // examined the text (government), or the meeting's own date (council: the order of business of
+  // the Conseil de gouvernement of that day). Null when the listing gives none (sgg.gov.ma writes
+  // "___" or its placeholder 01.01.0001).
+  governmentCouncilAt  DateTime?
+  ministerialCouncilAt DateTime?
+
+  hash   String // of the listing entry the fields above come from
+  seenAt DateTime // the last listing pass that included the document
+
+  // sgg.gov.ma's entry, when it no longer matches `hash`: { hash, url, title, governmentCouncilAt,
+  // ministerialCouncilAt }. The fields above are kept as they are, for the backoffice to review.
+  change    Json?
+  changedAt DateTime?
+
+  // The text-layer pass (sources/sgg.gov.ma/bills-reading.ts): pending → ok | error, or waiting
+  // while the PDF is not in R2 (the archive pass sets it back to pending once it is).
+  readingState    String    @default("pending")
+  readingAttempts Int       @default(0)
+  readingError    String?
+  pages           Int? // pages in the PDF
+  layer           String? // text (every page has a text layer), scan (none has), mixed
+  readAt          DateTime?
+  Pages           BillPage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([kind, path])
+  @@index([readingState])
+  @@index([governmentCouncilAt])
+  @@index([ministerialCouncilAt])
+}
+
+// A page of a bill document's PDF, as read by the bills' reading pass: the same shape a Page of an
+// issue has, without the printed page number an issue's running header carries. `words` and
+// `image` come from the glyph layer (the inspection vocabulary), `lines` (in reading order, the
+// Arabic repairs of the shared pages pipeline applied), `readable` and `linesSource` from its
+// reading (null until read; an unreadable layer keeps no lines: a later stage may pay for vision).
+model BillPage {
+  kind String
+  path String
+  index Int // 1-based position in the PDF
+
+  Bill Bill @relation(fields: [kind, path], references: [kind, path], onDelete: Cascade)
+
+  words Int
+  image Boolean // fewer than 20 words: the page is printed as an image
+
+  readable    Boolean?
+  lines       Json?
+  linesSource String?
+  readAt      DateTime?
+
+  @@id([kind, path, index])
+}
+
 // Files uploaded through the api (resources/document.ts), from the application starter.
 model Document {
   identifier String @id @default(uuid())

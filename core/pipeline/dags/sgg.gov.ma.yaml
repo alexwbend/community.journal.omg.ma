@@ -1,7 +1,12 @@
 description: |
-  Acquisition of the Bulletin officiel from sgg.gov.ma, both editions. The listing pass
-  reconciles each edition's listing with the stored issues (new ones created, changed ones
-  flagged); the archive pass then stores every PDF not yet in R2.
+  Acquisition of the Bulletin officiel from sgg.gov.ma, both editions, and of the bill tracking
+  the same site serves. The listing pass reconciles each edition's listing with the stored issues
+  (new ones created, changed ones flagged); the archive pass then stores every PDF not yet in
+  R2. The bills' passes do the same for sgg.gov.ma's documents that are not Bulletin officiel
+  issues — bills and their impact studies as the Legislation page lists them, with its register
+  dates, and each Conseil de gouvernement's order of business: listed (Bill rows), archived
+  under bills/<kind>/…, text layer read (the only downstream stage bills run; services/…
+  schema.prisma records the scope).
 tags: [ingestion]
 working_dir: /app
 schedule: "0 4 * * *"
@@ -22,3 +27,24 @@ steps:
     command: bun run sources/sgg.gov.ma/archive.ts
     signal_on_stop: SIGTERM
     depends: [listing]
+
+  # The bill-tracking passes of the same site: their own listings, Bill rows and bills/ R2 keys,
+  # chained like the gazette's own and independent of them — a bill pass never touches an issue.
+  - id: bills
+    description: sgg.gov.ma bill tracking (Legislation.aspx, travailgouvernemental.aspx) → Bill (new, unchanged, changed)
+    command: bun run sources/sgg.gov.ma/bills.ts
+    signal_on_stop: SIGTERM
+
+  - id: bills-archive
+    description: Bill PDFs not yet in R2 → R2 (bills/<kind>/…), readingState back to pending
+    command: bun run sources/sgg.gov.ma/bills-archive.ts
+    signal_on_stop: SIGTERM
+    depends: [bills]
+
+  - id: bills-reading
+    description: Archived bill PDFs → BillPage (words, image, lines in reading order), Bill (pages, layer); free, never pays for vision
+    command: bun run sources/sgg.gov.ma/bills-reading.ts
+    env:
+      - BILLS_READING_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [bills-archive]

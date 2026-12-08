@@ -1,15 +1,18 @@
 description: |
-  Acquisition of the Bulletin officiel from sgg.gov.ma, both editions, and of the bill tracking
-  the same site serves. The listing pass reconciles each edition's listing with the stored issues
-  (new ones created, changed ones flagged); the archive pass then stores every PDF not yet in
-  R2. The bills' passes do the same for sgg.gov.ma's documents that are not Bulletin officiel
-  issues — bills and their impact studies as the Legislation page lists them, with its register
-  dates, and each Conseil de gouvernement's order of business: listed (Bill rows), archived
-  under bills/<kind>/…, text layer read (the only downstream stage bills run; services/…
-  schema.prisma records the scope).
+  Acquisition of the Bulletin officiel from sgg.gov.ma, every edition (EDITIONS,
+  sources/sgg.gov.ma/editions.ts), and of the bill tracking the same site serves. The listing
+  pass reconciles each edition's listing with the stored issues (new ones created, changed ones
+  flagged); the archive pass then stores every PDF not yet in R2. The bills' passes do the same
+  for sgg.gov.ma's documents that are not Bulletin officiel issues — bills and their impact
+  studies as the Legislation page lists them, with its register dates, and each Conseil de
+  gouvernement's order of business: listed (Bill rows), archived under bills/<kind>/…, text
+  layer read (the only downstream stage bills run; services/… schema.prisma records the scope).
 tags: [ingestion]
 working_dir: /app
-schedule: "0 4 * * *"
+schedule: "0 21 * * *"
+# The 04:00 slot was unreachable in production (7/7 nights: fresh connections to
+# 81.192.52.221:443 hung to their timeout while evening probes from the same container
+# answer), so the pass runs in the evening, which the day's issues are published before.
 # A tick that fires while a run is still going is skipped, and after downtime only the latest
 # missed tick runs.
 overlap_policy: latest

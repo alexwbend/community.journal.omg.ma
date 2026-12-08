@@ -77,6 +77,16 @@ export type Flag = Prisma.FlagModel
  */
 export type FlagDecision = Prisma.FlagDecisionModel
 /**
+ * Model Decision
+ * 
+ */
+export type Decision = Prisma.DecisionModel
+/**
+ * Model DecisionAct
+ * 
+ */
+export type DecisionAct = Prisma.DecisionActModel
+/**
  * Model Bill
  * 
  */
@@ -111,6 +121,11 @@ export type Ref = Prisma.RefModel
  * 
  */
 export type RuleDocument = Prisma.RuleDocumentModel
+/**
+ * Model ProcurementDocument
+ * 
+ */
+export type ProcurementDocument = Prisma.ProcurementDocumentModel
 /**
  * Model ResearchProject
  * 

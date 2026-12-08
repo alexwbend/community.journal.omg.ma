@@ -58,6 +58,8 @@ export const ModelName = {
   Text: 'Text',
   Flag: 'Flag',
   FlagDecision: 'FlagDecision',
+  Decision: 'Decision',
+  DecisionAct: 'DecisionAct',
   Bill: 'Bill',
   BillPage: 'BillPage',
   Document: 'Document',
@@ -65,6 +67,7 @@ export const ModelName = {
   AknDocument: 'AknDocument',
   Ref: 'Ref',
   RuleDocument: 'RuleDocument',
+  ProcurementDocument: 'ProcurementDocument',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
   ChatMessage: 'ChatMessage',
@@ -248,6 +251,43 @@ export const FlagDecisionScalarFieldEnum = {
 export type FlagDecisionScalarFieldEnum = (typeof FlagDecisionScalarFieldEnum)[keyof typeof FlagDecisionScalarFieldEnum]
 
 
+export const DecisionScalarFieldEnum = {
+  sourceId: 'sourceId',
+  instance: 'instance',
+  specialty: 'specialty',
+  number: 'number',
+  date: 'date',
+  dossiers: 'dossiers',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DecisionScalarFieldEnum = (typeof DecisionScalarFieldEnum)[keyof typeof DecisionScalarFieldEnum]
+
+
+export const DecisionActScalarFieldEnum = {
+  id: 'id',
+  sourceId: 'sourceId',
+  kind: 'kind',
+  number: 'number',
+  mention: 'mention',
+  targetDoctype: 'targetDoctype',
+  targetNumber: 'targetNumber',
+  resolvedLanguage: 'resolvedLanguage',
+  resolvedNumber: 'resolvedNumber',
+  resolvedPosition: 'resolvedPosition',
+  createdAt: 'createdAt'
+} as const
+
+export type DecisionActScalarFieldEnum = (typeof DecisionActScalarFieldEnum)[keyof typeof DecisionActScalarFieldEnum]
+
+
 export const BillScalarFieldEnum = {
   kind: 'kind',
   path: 'path',
@@ -361,6 +401,24 @@ export const RuleDocumentScalarFieldEnum = {
 } as const
 
 export type RuleDocumentScalarFieldEnum = (typeof RuleDocumentScalarFieldEnum)[keyof typeof RuleDocumentScalarFieldEnum]
+
+
+export const ProcurementDocumentScalarFieldEnum = {
+  name: 'name',
+  language: 'language',
+  section: 'section',
+  position: 'position',
+  title: 'title',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProcurementDocumentScalarFieldEnum = (typeof ProcurementDocumentScalarFieldEnum)[keyof typeof ProcurementDocumentScalarFieldEnum]
 
 
 export const ResearchProjectScalarFieldEnum = {

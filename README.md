@@ -7,17 +7,28 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
   - `/` landing page (`features/landing`), public;
   - `/explorer` public explorer (`features/explorer`), own layout; it checks for an existing session (Keycloak
     `check-sso`, `public/silent-check-sso.html`) without forcing a sign-in;
-  - `/backoffice` (`features/backoffice`: sidebar layout, `gazette/`, `documents/`), behind `Guard`: it starts
+  - `/backoffice` (`features/backoffice`: sidebar layout, `gazette/`, `documents/`, and the corpus review screens —
+    entries, texts, acts, ontology, rule companions, flags, research — plus the pipeline report below), behind `Guard`: it starts
     the sign-in when there is no session and shows a 403 to users without the backoffice role.
     The old `/gazette` and `/documents` paths redirect to `/backoffice/...`.
+  - The pipeline's report, at `/backoffice/pipeline` in the backoffice: the corpus database read back as core's stages leave
+    it — one card a stage (`listing · archive`, inspection, reading, index, location, extraction, conversion, companions,
+    citations, review), each bar stacking what is done, queued, held and failed — so the operators can see without opening
+    Dagu whether the pipeline is progressing, what is blocking it (a provider that stopped billing, a queue no longer moving,
+    a batch interrupted in flight) and which failures to tackle. `GET /pipeline` (the api serving it,
+    `resources/pipeline.ts`) is one read of the corpus: per-stage queues and stamps, the failed rows grouped by their
+    message with links to the issues and texts they are about, the flags' open count and the paid calls' spend. Deliberately
+    not JSON:API and out of the openapi, like the throwaway coverage tracker whose place it took. All the numbers refresh
+    themselves; a stage whose queue stands while its last finished work keeps getting older is called stalled, and a
+    provider pause blocks its stages in plain sight.
   - Dagu's own UI (runs, history, queue, terminal) hangs off the backoffice home page: the **api** proxies it at
-    `/backoffice/pipeline` on its own origin (`https://api.journal.openmoroccangovernment.site/backoffice/pipeline`).
+    `/backoffice/pipeline` on its own origin (`https://api.journal.openmoroccangovernment.site/backoffice/pipeline`) —
+    the machine room the report points to, for the run's own log.
     `resources/pipeline-ui.ts` is a dumb pipe to core's pipeline container — Dagu's subpath hosting (`base_path` in
     `core/pipeline/config.yaml`) keeps paths untouched and websockets riding along — and Dagu's own basic auth, the
     credentials of `core/secrets/pipeline.env`, is the only wall there, by choice: whoever answers the browser's
     prompt is one shared operator, not an identified user. `PIPELINE_URL` in `secrets/api.env*` overrides the
-    pipeline address for development (`http://localhost:8080`). The throwaway coverage tracker the page first
-    served (`GET /pipeline`) has been retired.
+    pipeline address for development (`http://localhost:8080`).
 - `index.ts`, `resources/`, `services/`: the API (Express, run with Node through tsx), reading the corpus
   database through Prisma (`services/database`) and object storage (`services/storage`).
 - `core/`: the pipeline (Bun, Dagu, Postgres), which owns the corpus database: its schema, its migrations and
@@ -27,18 +38,25 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
 ## Gazette archive
 
 core acquires the Bulletin officiel from sgg.gov.ma (`core/sources/sgg.gov.ma`, DAG `sgg.gov.ma`) once a day,
-in two editions, and keeps every issue's PDF in the R2 bucket (`R2_BUCKET_NAME`):
+in its four editions, and keeps every issue's PDF in the R2 bucket (`R2_BUCKET_NAME`):
 
 | key | edition | sgg.gov.ma module |
 |-----|---------|-------------------|
 | `ar/<number>.pdf` | Arabic, general edition (النشرة العامة), 1913– | 3111 |
 | `fr/<number>.pdf` | French, official translation (Édition de traduction officielle), 1912– | 2873 |
+| `ar-conventions/<number>.pdf` | Arabic, international conventions edition (نشرة الاتفاقيات الدولية), 2018– | 3110 |
+| `fr-conventions/<number>.pdf` | French, international conventions edition (Édition des conventions internationales), 2018– | 3076 |
 
-`<number>` is the issue number as sgg.gov.ma lists it, e.g. `7559` or `7554-bis`; numbers are shared across
-editions. This layout is what other projects (digits.solutions) read the gazette through. A few issues listed
-by sgg.gov.ma have no PDF there (404, or a corrupt file) and are missing from the bucket; the daily archive
-pass retries them. An issue whose listing entry changes on sgg.gov.ma is flagged (`change`, `changedAt`), not
-overwritten.
+`<number>` is the issue number as sgg.gov.ma lists it, e.g. `7559` or `7554-bis`; the two general editions share
+that numbering (a number and its translation), while the conventions editions carry their own numbering from
+no 1 (December 2018). Since 2018 the general editions publish only a ratified treaty's ratification law; the
+treaty text itself is published in the conventions edition, its own series. This layout is what other projects
+(digits.solutions) read the gazette through. A few issues listed by sgg.gov.ma have no PDF there (404, or a
+corrupt file) and are missing from the bucket; the daily archive pass retries them. An issue whose listing entry
+changes on sgg.gov.ma is flagged (`change`, `changedAt`), not overwritten.
+
+What the corpus acquires and what it deliberately leaves out is decided in
+[`core/sources/sgg.gov.ma/README.md`](core/sources/sgg.gov.ma/README.md).
 
 The same source (`core/sources/sgg.gov.ma`, DAG `sgg.gov.ma`) also acquires sgg.gov.ma's **bill tracking**,
 the legislation pipeline before the gazette — bills are not Bulletin officiel issues, so they live in their
@@ -57,13 +75,13 @@ at the `Bill` model in `core/services/database/schema.prisma`.
 
 The api serves, as JSON:API 1.1, the issues under `/issues` (`/issues/<language>/<number>`, plus `/akn`, `/akn.xml`, `/akn.html` for Akoma Ntoso) and the entries of their indexes under `/entries` (`/entries/<language>/<number>/<position>`; one entry per text an issue publishes). The texts themselves are under `/texts` (same ids as their entries; the body comes with a single text, or as plain text at `…/body.txt`). The plumbing both share is `resources/jsonapi.ts`. The OpenAPI description is `openapi.yaml`, served at `GET /openapi.yaml`; its Swagger UI is the api's `/docs` page, which is where the landing page's “API documentation” button sends people.
 
-Run the listing or the archive pass by hand, for one edition or both, and the bills' passes over
-sgg.gov.ma's legislation pipeline:
+Run the listing or the archive pass by hand, for one edition or all of them, and the bills' passes
+over sgg.gov.ma's legislation pipeline:
 
 ```bash
 cd core
-npm run listing:development -- [ar|fr]
-npm run archive:development -- [ar|fr]
+npm run listing:development -- [ar|fr|ar-conventions|fr-conventions]
+npm run archive:development -- [ar|fr|ar-conventions|fr-conventions]
 npm run bills:development
 npm run bills-archive:development
 npm run bills-reading:development

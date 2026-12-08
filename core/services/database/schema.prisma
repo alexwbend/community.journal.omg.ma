@@ -27,9 +27,11 @@ model Cursor {
   updatedAt DateTime @updatedAt
 }
 
-// An issue of the Bulletin officiel in one of its editions: `ar` (the Arabic general edition) or
-// `fr` (the French official translation), as listed by sgg.gov.ma (sources/sgg.gov.ma). The issue
-// number ("7559", "7554-bis") identifies it within its edition.
+// An issue of the Bulletin officiel in one of its editions, as listed by sgg.gov.ma
+// (sources/sgg.gov.ma): the general editions `ar` (Arabic) and `fr` (French official translation),
+// or the international conventions editions `ar-conventions` and `fr-conventions` — the keys of
+// EDITIONS (sources/sgg.gov.ma/editions.ts), whose comments decide the modelling. The issue
+// number ("7559", "7554-bis") identifies an issue within its edition only.
 model Issue {
   language String
   number   String
@@ -300,6 +302,77 @@ model FlagDecision {
   @@index([createdAt])
 }
 
+// A decision of the Cour constitutionnelle — before it the Conseil constitutionnel (1994–2017),
+// before that the Chambre constitutionnelle of the Conseil supérieur (1963–1994) — as listed by
+// courconstitutionnelle.ma (sources/courconstitutionnelle.ma). The listing pass reconciles the
+// site's three institutional listings, each split into its specialities, with the stored
+// decisions; the archive pass keeps each ruling's document (HTML, as the site stores it: no PDF
+// is served per decision) in R2 under `courconstitutionnelle.ma/<sourceId>.html` and reads the
+// acts the ruling judges into DecisionAct. Issue (sgg.gov.ma's issues) is another source's own;
+// the court's decisions never touch it.
+model Decision {
+    sourceId Int @id // courconstitutionnelle.ma's iddecision, unique across the site's eras
+    instance Int // the site's Inst selector: 2 chambre (1963–1994), 3 conseil (1994–2017), 4 cour (2017–)
+    specialty Int // the site's spec selector: 100 review, 200 electoral, 300 other
+    number String // as the site lists it: "297/26" (cour), "2017/1043" (conseil), "454/1994" (chambre)
+    date DateTime
+    dossiers String? // the case numbers as listed, HTML stripped: "ملف عدد : 1538/16"
+    url String // the decision's page, the address its document is served at
+
+    hash   String // of the listing entry the fields above come from
+    seenAt DateTime // the last listing pass that included the decision
+
+    // The site's listing entry, when it no longer matches `hash`:
+    // { hash, instance, specialty, number, dossiers, date, url }. The fields above are kept as
+    // they are, for the backoffice to review the change.
+    change    Json?
+    changedAt DateTime?
+
+    archivedAt DateTime? // when the archive pass stored the ruling's document in R2
+
+    Acts DecisionAct[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([instance, date])
+    @@index([specialty])
+}
+
+// An act a decision judges, one row per act, read out of the ruling's stored document by the
+// archive pass (sources/courconstitutionnelle.ma/acts): the mention kept as the ruling made it —
+// kind in the corpus' index vocabulary (services/index/types.ts), number exactly as cited, the
+// words around the citation — and the act's work identity as the citation graph's naming
+// convention reads it (doctype, number with dashes; services/akn/refs), so a resolution like
+// the refs pass (enrichers/refs.ts) can walk these edges to the corpus' own acts through the
+// resolved* columns: null while the act they name has not resolved against the corpus, the
+// reference still names its work.
+model DecisionAct {
+    id String @id @default(uuid())
+
+    sourceId Int
+    Decision Decision @relation(fields: [sourceId], references: [sourceId], onDelete: Cascade)
+
+    kind String // "loi organique" | "loi": which of the two the ruling judged
+    number String // the act's own number exactly as the ruling cites it: "026.26", "93-29"
+    mention String // the ruling's words around the citation, as stored, for review
+
+    targetDoctype String // the FRBR naming convention's act type: "loi" (organic laws are lois there too)
+    targetNumber String // the work's number as the convention writes it (dashes, zeros gone): "26-26"
+
+    // The corpus' own act the number resolved to, when exactly one answers: the edge that can
+    // be walked. Null while unresolved.
+    resolvedLanguage String?
+    resolvedNumber   String?
+    resolvedPosition Int?
+
+    createdAt DateTime @default(now())
+
+    @@unique([sourceId, number])
+    @@index([targetDoctype, targetNumber])
+    @@index([resolvedLanguage, resolvedNumber, resolvedPosition])
+}
+
 // The research site's own
 
 
@@ -503,6 +576,41 @@ model RuleDocument {
   updatedAt DateTime @updatedAt
 
   @@id([language, number, position])
+}
+
+// A quasi-normative procurement document listed by marchespublics.gov.ma (the Portail Marocain
+// des Marchés Publics): one row per language version of one entry of the portal's Veille juridique
+// & réglementaire page (sources/marchespublics.gov.ma) — the cahiers des charges and the rest of
+// the instruments normative for every bidder that the Bulletin officiel stopped publishing in the
+// law 53-13 era, and which lives on the portal now. Keyed by the PDF's own name on the portal and
+// the version's language (its link's label: Version.Ar, Version.Fr, Version.En), never by an issue
+// number of the editions' keyspace: a cahier des charges or a convention is not a gazette issue.
+// The PDF is kept in R2 under `marchespublics/<name>.pdf`
+// (sources/marchespublics.gov.ma/documents.ts), a key space of the module's own; versions that
+// share a file share the key.
+model ProcurementDocument {
+    name     String // the PDF's own name on the portal, without .pdf ("3574-13-ar", "Decree_Public_procurement_ENG_version")
+    language String // ar | fr | en: the version's link label, not an edition of the Bulletin officiel
+
+    section  String // the listing page's section the entry sits in ("Cahiers de charge", ...)
+    position Int // 1-based position of the entry within its section, as listed
+    title    String // the entry's description of the instrument, as listed
+    url      String // the PDF on marchespublics.gov.ma, absolute
+
+    hash   String // of the listing entry the fields above come from
+    seenAt DateTime // the last listing pass that included the document
+
+    // marchespublics.gov.ma's entry, when it no longer matches `hash`:
+    // { hash, name, section, position, title, url }. The fields above are kept as they are, for
+    // the backoffice to review the change.
+    change    Json?
+    changedAt DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@id([name, language])
+    @@index([section, position])
 }
 
 // The site's research projects: what journal.omg.ma itself researches (the ontology, the citation

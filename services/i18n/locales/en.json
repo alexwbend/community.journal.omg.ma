@@ -198,11 +198,19 @@
         "names": {
           "listing": "listing",
           "archive": "archive"
+        },
+        "extras": {
+          "resolved": "resolved"
         }
       },
       "models": {
         "heading": "The paid calls",
         "calls": "call(s)"
+      },
+      "pipelines": {
+        "heading": "Pipelines",
+        "note": "every DAG the orchestrator runs, read from its definition — new ones appear here on their own",
+        "manual": "on demand"
       }
     },
     "rules": {

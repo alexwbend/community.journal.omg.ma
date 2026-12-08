@@ -1,64 +1,51 @@
 import { useTranslation } from "react-i18next";
 import { useFormat } from "../../../services/i18n/format";
-import type { Report, Stage, Throughput } from "./report";
+import type { Report, Stage } from "./report";
 
 // The pipeline as an animated graph: the stages as nodes in the corpus' own flow order — the
-// backlog each stage still owes as its number (how many readings, indexes, extractions…
-// remaining), the week's throughput as a sparkline, and the delivered pace as dots marching
-// along each edge, following what the stage it feeds finished over the last day. Drawn by hand
-// in SVG (no graph library): the pipeline is one fixed small DAG — source, the enrichment
-// stages, the passes that sweep what they left — so the layout is written once here as
-// coordinates, in reading order: three rows (the reading branch over, the citations branch
-// under) and a lane at the bottom for the review loop's three dashed paths — the flag-raising
-// stages (index, location, texts) feed the review stage, where a person's decisions on core's
-// flags are applied. The pacing comes from the report itself (`flow`, derived from core's own
-// timestamps), and the page's refresh re-renders it; SMIL's animateMotion carries the dots, so
-// no JavaScript runs per frame.
+// backlog each stage still owes (how many readings, indexes, extractions… remaining), the week's
+// throughput as a sparkline, and the delivered pace as dots marching along each edge, following
+// what the stage it feeds finished over the last day.
+//
+// The graph lays itself out from what the report tells of each stage (`core/services/stage/report.ts`,
+// the table core maintains with the pipeline): a stage sits a column past the stages whose output
+// it queues behind, rows spread inside a column, so a stage a PR lands places itself — no
+// coordinates to keep here. Loop stages (fed through the flagged feedback) park after the flow,
+// their edges drawn as dashed arcs rising into them from under the graph. Drawn by hand in SVG
+// (no graph library): SMIL's animateMotion carries the dots, so no JavaScript runs per frame.
 
-// The graph's palette, matching the page's cards: emerald for a stage done, sky for one with a
-// queue standing at work, amber for one stalled, red for one that owes a look at failures.
+// The graph's palette, matching the page's cards.
 const COLORS = { active: "#0284c7", done: "#059669", stale: "#d97706", failed: "#dc2626", route: "#e7e5e4", loop: "#d6d3d1", ink: "#404040", muted: "#8c8c8c" } as const;
 
-// Node centres: columns 135 apart, three rows; the node a stage owns is 110 × 104 around it.
-const NODES = {
-    listing: [70, 200],
-    archive: [205, 200],
-    inspection: [340, 200],
-    reading: [475, 70],
-    index: [475, 330],
-    location: [610, 200],
-    texts: [745, 200],
-    akn: [880, 200],
-    refs: [1015, 70],
-    rules: [1015, 330],
-    review: [1150, 330],
+// What each label means in the page's words (backoffice.pipeline.*): what each node's number is.
+const LABELS = {
+    issues: "backoffice.pipeline.source.issues",
+    awaiting: "backoffice.pipeline.source.awaiting",
+    remaining: "backoffice.pipeline.flow.remaining",
+    edges: "backoffice.pipeline.refs.edges",
+    decisions: "backoffice.pipeline.flow.decisions",
 } as const;
-type NodeId = keyof typeof NODES;
 
-// The corpus' flow: each edge carries the pace of the stage that receives it (price of a shared
-// intake — location is fed by reading and index both — halved over its two edges).
-const EDGES: { to: NodeId; path: string; share?: number }[] = [
-    { to: "archive", path: "M 125 200 L 150 200" },
-    { to: "inspection", path: "M 260 200 L 285 200" },
-    { to: "reading", path: "M 395 200 C 430 200, 385 70, 420 70" },
-    { to: "index", path: "M 395 200 C 430 200, 385 330, 420 330" },
-    { to: "location", path: "M 530 70 C 565 70, 520 200, 555 200", share: 2 },
-    { to: "location", path: "M 530 330 C 565 330, 520 200, 555 200", share: 2 },
-    { to: "texts", path: "M 665 200 L 690 200" },
-    { to: "akn", path: "M 800 200 L 825 200" },
-    { to: "refs", path: "M 935 200 C 970 200, 925 70, 960 70" },
-    { to: "rules", path: "M 935 200 C 970 200, 925 330, 960 330" },
-];
+const HALF_WIDTH = 55; // a node is 110 wide, 104 tall, around its centre
+const HALF_HEIGHT = 52;
+const COLUMN = 135; // the columns' pitch; a node's edge reaches ±55, so 25 stand between
 
-// The review loop's three dashed paths — from each flag-raising stage's underside, along the
-// lane beneath the graph, rising into the review node's underside. Dots never march here: an
-// applied decision deletes itself (services/flags), so the review stage leaves no throughput
-// behind — its backlog is its story.
-const LOOPS = [
-    "M 475 382 C 475 476, 1125 476, 1125 382",
-    "M 610 252 C 610 480, 1150 480, 1150 382",
-    "M 745 252 C 745 500, 1175 500, 1175 382",
-];
+// A node's accent colour: the state the stage is in, the story the whole page tells.
+function accentOf(stage: Stage): string {
+    if (stage.label === "remaining")
+        return stage.failed > 0 ? COLORS.failed : stage.stale ? COLORS.stale : stage.queue + stage.awaiting > 0 ? COLORS.active : COLORS.done;
+    if (stage.label === "decisions") return stage.headline > 0 ? COLORS.stale : COLORS.done;
+    if (stage.label === "awaiting") return stage.headline > 0 ? COLORS.active : COLORS.done;
+    return COLORS.done;
+}
+
+// The rows a column spreads its nodes over: one on the spine, two or three on the standing
+// rows, more spread evenly — the loop column stacks from the flow outwards.
+const rowsOf = (count: number): number[] =>
+    count === 1 ? [200] : count === 2 ? [70, 330] : count === 3 ? [70, 200, 330] : Array.from({ length: count }, (_, index) => 40 + (340 * index) / (count - 1));
+
+const parkRowsOf = (count: number): number[] =>
+    count === 1 ? [330] : count === 2 ? [330, 70] : count === 3 ? [330, 200, 70] : Array.from({ length: count }, (_, index) => 380 - (340 * index) / (count - 1));
 
 // The week of finished work as a sparkline's points: 96 wide, 20 tall, newest at the right.
 function sparkline(cx: number, cy: number, hourly: number[] | undefined): string | null {
@@ -73,54 +60,76 @@ export default function Flow({ report }: { report: Report }) {
     const { t } = useTranslation();
     const format = useFormat();
 
-    // What each node says: its number and its label, its stage row when it has one (the bar and
-    // the backlog bucket), and its accent colour. The source, refs and review nodes stand outside
-    // the stages table, with numbers of their own.
-    const node = (id: NodeId): { title: string; count: number; label: string; stage?: Stage; flow?: Throughput; accent: string } => {
-        const stage = (report.stages as Partial<Record<NodeId, Stage>>)[id];
-        const flow = (report.flow.stages as Partial<Record<NodeId, Throughput>>)[id];
-        const backlog = stage ? stage.queue + stage.awaiting : 0;
-        const accent = stage
-            ? stage.failed > 0
-                ? COLORS.failed
-                : stage.stale
-                  ? COLORS.stale
-                  : backlog > 0
-                    ? COLORS.active
-                    : COLORS.done
-            : id === "listing"
-              ? report.source.stale || report.source.changed > 0
-                  ? COLORS.stale
-                  : COLORS.done
-              : id === "archive"
-                ? report.source.awaiting > 0
-                  ? COLORS.active
-                  : COLORS.done
-                : id === "review"
-                  ? report.review.queue > 0
-                    ? COLORS.stale
-                    : COLORS.done
-                  : COLORS.done;
-        switch (id) {
-            case "listing":
-                return { title: t("backoffice.pipeline.flow.names.listing"), count: report.source.issues, label: t("backoffice.pipeline.source.issues"), flow, accent };
-            case "archive":
-                return { title: t("backoffice.pipeline.flow.names.archive"), count: report.source.awaiting, label: t("backoffice.pipeline.source.awaiting"), accent };
-            case "refs":
-                return { title: t("backoffice.pipeline.stages.refs"), count: report.refs.edges, label: t("backoffice.pipeline.refs.edges"), flow, accent };
-            case "review":
-                return { title: t("backoffice.pipeline.stages.review"), count: report.review.queue, label: t("backoffice.pipeline.flow.decisions"), accent };
-            default:
-                return {
-                    title: t(`backoffice.pipeline.stages.${id}`),
-                    count: backlog,
-                    label: t("backoffice.pipeline.flow.remaining"),
-                    stage,
-                    flow,
-                    accent,
-                };
-        }
+    // The layout, from the declarations. Layers: a stage sits a column past the stage it queues
+    // behind the most; a loop stage parks after the whole flow. Cycles would stack nothing — the
+    // guard parks them with the loop column instead of recursing for ever.
+    const ids = Object.keys(report.stages);
+    const layers: Record<string, number> = {};
+    const layerOf = (id: string): number => {
+        if (id in layers) return layers[id]!;
+        layers[id] = Infinity; // a dependency seen again: the cycle parks
+        const stage = report.stages[id];
+        layers[id] = stage && !stage.loop ? 1 + Math.max(-1, ...stage.depends.map(layerOf)) : Infinity;
+        return layers[id]!;
     };
+    for (const id of ids) layerOf(id);
+    const flowsAt = Math.max(-1, ...ids.filter((id) => Number.isFinite(layers[id])).map((id) => layers[id]!));
+    const parkAt = flowsAt + 1;
+    for (const id of ids) if (!Number.isFinite(layers[id])) layers[id] = parkAt;
+
+    const columns = new Map<number, Stage[]>();
+    for (const id of ids) {
+        const column = layers[id]!;
+        columns.set(column, [...(columns.get(column) ?? []), report.stages[id]!]);
+    }
+    const placed = [...columns.entries()].flatMap(([column, members]) => {
+        const rows = column === parkAt ? parkRowsOf(members.length) : rowsOf(members.length);
+        return members.map((stage, index) => ({ stage, cx: 70 + COLUMN * column, cy: rows[index % rows.length]! }));
+    });
+    const at = (id: string) => placed.find((node) => node.stage.id === id);
+
+    // The edges, as the declarations draw them: a straight lane between neighbours on a row, a
+    // bezier across rows. Loop edges rise from a lane under the graph into the park's underside.
+    const edges: { path: string; source: Stage; target: Stage; loop: boolean }[] = [];
+    const loops: { path: string; target: Stage }[] = [];
+    let lane = placed.reduce((max, node) => Math.max(max, node.cy + HALF_HEIGHT), 0) + 45;
+    for (const node of placed) {
+        for (const id of node.stage.depends) {
+            const from = at(id);
+            if (!from) continue; // a dependency that is not a stage's node: no edge to draw
+            if (node.stage.loop) {
+                // Each arc enters the park a little aside the last, the lane under them deepening.
+                const entry = node.cx + (loops.filter((looped) => looped.target === node.stage).length % 3 - 1) * 25;
+                loops.push({
+                    path: `M ${from.cx} ${from.cy + HALF_HEIGHT} C ${from.cx} ${lane}, ${entry} ${lane}, ${entry} ${node.cy + HALF_HEIGHT}`,
+                    target: node.stage,
+                });
+                lane += 25;
+            } else {
+                edges.push({
+                    source: from.stage,
+                    target: node.stage,
+                    loop: false,
+                    path:
+                        from.cy === node.cy
+                            ? `M ${from.cx + HALF_WIDTH} ${from.cy} L ${node.cx - HALF_WIDTH} ${node.cy}`
+                            : `M ${from.cx + HALF_WIDTH} ${from.cy} C ${from.cx + HALF_WIDTH + 35} ${from.cy}, ${node.cx - HALF_WIDTH - 35} ${node.cy}, ${node.cx - HALF_WIDTH} ${node.cy}`,
+                });
+            }
+        }
+    }
+    const maxColumn = Math.max(-1, ...placed.map((node) => layers[node.stage.id]!));
+    const width = 70 + COLUMN * maxColumn + HALF_WIDTH + 15;
+    const height = lane + 25;
+
+    // A node's title: the graph's own short name for a stage (backoffice.pipeline.flow.names, where
+    // the source DAG's listing and archive each stand alone instead of the card's combined word),
+    // falling through to the stage's name and finally core's English, so a stage a PR lands still
+    // names itself.
+    const nameOf = (stage: Stage) =>
+        t(`backoffice.pipeline.flow.names.${stage.id}`, {
+            defaultValue: t(`backoffice.pipeline.stages.${stage.id}`, { defaultValue: stage.name }),
+        });
 
     return (
         <div className="flex flex-col gap-2">
@@ -131,33 +140,35 @@ export default function Flow({ report }: { report: Report }) {
             {/* A chart keeps its reading order whatever the page's direction; the overflow lets it
                 scroll on narrow panes instead of shrinking labels into noise. */}
             <div dir="ltr" className="overflow-x-auto">
-                <svg viewBox="0 0 1220 500" role="img" aria-label={t("backoffice.pipeline.flow.heading")} className="block min-w-[960px] w-full h-auto">
-                    {LOOPS.map((path) => (
-                        <path key={path} d={path} fill="none" stroke={COLORS.loop} strokeWidth={1.5} strokeDasharray="4 4" />
+                <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t("backoffice.pipeline.flow.heading")} className="block min-w-[960px] w-full h-auto">
+                    {loops.map((loop) => (
+                        <path key={loop.path} d={loop.path} fill="none" stroke={COLORS.loop} strokeWidth={1.5} strokeDasharray="4 4" />
                     ))}
-                    {EDGES.map(({ to, path, share }) => {
-                        // The edge carries the receiving stage's delivered pace: no dots when it stood
-                        // still, more — and faster — the more it finished.
-                        const delivered = ((report.flow.stages as Partial<Record<NodeId, Throughput>>)[to]?.lastDay ?? 0) / (share ?? 1);
+                    {edges.map((edge) => {
+                        // The edge carries the receiving stage's delivered pace; a stage fed by
+                        // several takes them a share each. No dots when it stood still — the
+                        // march itself is the report.
+                        const flow = report.flow.stages[edge.target.id];
+                        const delivered = flow ? flow.lastDay / edge.target.depends.length : 0;
                         const dots = delivered > 0 ? 1 + Math.min(3, Math.floor(Math.sqrt(delivered) / 3)) : 0;
                         const duration = Math.max(1.1, Math.min(16, 16 / (1 + delivered / 12)));
                         return (
-                            <g key={path}>
-                                <path d={path} fill="none" stroke={COLORS.route} strokeWidth={2} strokeLinecap="round" />
+                            <g key={edge.path}>
+                                <path d={edge.path} fill="none" stroke={COLORS.route} strokeWidth={2} strokeLinecap="round" />
                                 {Array.from({ length: dots }, (_, dot) => (
                                     <circle key={dot} r={3} fill={COLORS.active} opacity={0.8}>
-                                        <animateMotion dur={`${duration.toFixed(1)}s`} begin={`${(-(duration * dot) / dots).toFixed(1)}s`} repeatCount="indefinite" path={path} />
+                                        <animateMotion dur={`${duration.toFixed(1)}s`} begin={`${(-(duration * dot) / dots).toFixed(1)}s`} repeatCount="indefinite" path={edge.path} />
                                     </circle>
                                 ))}
                             </g>
                         );
                     })}
-                    {(Object.keys(NODES) as NodeId[]).map((id) => {
-                        const [cx, cy] = NODES[id];
-                        const { title, count, label, stage, flow, accent } = node(id);
-                        const points = sparkline(cx, cy, flow?.hourly);
-                        const bar =
-                            stage && stage.total > 0
+                    {placed.map(({ stage, cx, cy }) => {
+                        const accent = accentOf(stage);
+                        const hourly = report.flow.stages[stage.id]?.hourly;
+                        const points = sparkline(cx, cy, hourly);
+                        const sections =
+                            stage.label === "remaining" && stage.total > 0
                                 ? [
                                       { count: stage.done, fill: "#10b981" },
                                       { count: stage.queue + stage.awaiting, fill: "#38bdf8" },
@@ -171,22 +182,24 @@ export default function Flow({ report }: { report: Report }) {
                                   }, [] as { x: number; width: number; fill: string }[])
                                 : [];
                         return (
-                            <g key={id}>
-                                <rect x={cx - 55} y={cy - 52} width={110} height={104} rx={8} fill="#ffffff" stroke="#e5e5e5" />
-                                <rect x={cx - 55} y={cy - 52} width={110} height={4} rx={2} fill={accent} />
+                            <g key={stage.id}>
+                                <rect x={cx - HALF_WIDTH} y={cy - HALF_HEIGHT} width={HALF_WIDTH * 2} height={HALF_HEIGHT * 2} rx={8} fill="#ffffff" stroke="#e5e5e5" />
+                                <rect x={cx - HALF_WIDTH} y={cy - HALF_HEIGHT} width={HALF_WIDTH * 2} height={4} rx={2} fill={accent} />
                                 <text x={cx} y={cy - 36} textAnchor="middle" fontSize={11} fill={COLORS.ink}>
-                                    {title}
+                                    {nameOf(stage)}
                                 </text>
                                 <text x={cx} y={cy - 12} textAnchor="middle" fontSize={17} fontWeight={600} fill={COLORS.ink}>
-                                    {format.number(count)}
+                                    {format.number(stage.headline)}
                                 </text>
-                                <text x={cx} y={cy + 4} textAnchor="middle" fontSize={9} fill={COLORS.muted} fontFamily="inherit">
-                                    {label}
+                                <text x={cx} y={cy + 4} textAnchor="middle" fontSize={9} fill={COLORS.muted}>
+                                    {t(LABELS[stage.label])}
                                 </text>
                                 <text x={cx} y={cy + 16} textAnchor="middle" fontSize={9} fill={COLORS.muted}>
-                                    {flow
-                                        ? flow.lastDay > 0
-                                            ? `${t("backoffice.pipeline.flow.rate", { count: format.number(flow.lastDay) })} ${flow.lastDay > flow.previousDay ? "↑" : flow.lastDay < flow.previousDay ? "↓" : ""}`
+                                    {hourly
+                                        ? report.flow.stages[stage.id]!.lastDay > 0
+                                            ? `${t("backoffice.pipeline.flow.rate", {
+                                                  count: format.number(report.flow.stages[stage.id]!.lastDay),
+                                              })} ${report.flow.stages[stage.id]!.lastDay > report.flow.stages[stage.id]!.previousDay ? "↑" : report.flow.stages[stage.id]!.lastDay < report.flow.stages[stage.id]!.previousDay ? "↓" : ""}`
                                             : t("backoffice.pipeline.flow.idle")
                                         : "—"}
                                 </text>
@@ -196,9 +209,16 @@ export default function Flow({ report }: { report: Report }) {
                                 ) : (
                                     <line x1={cx - 48} y1={cy + 44} x2={cx + 48} y2={cy + 44} stroke="#e5e5e5" strokeWidth={1} strokeDasharray="2 3" />
                                 )}
-                                {bar.map((section, at) => (
-                                    <rect key={at} x={section.x} y={cy + 46} width={section.width} height={5} fill={section.fill} />
+                                {sections.map((section, index) => (
+                                    <rect key={index} x={section.x} y={cy + 46} width={section.width} height={5} fill={section.fill} />
                                 ))}
+                                {stage.label !== "remaining" && (
+                                    <text x={cx} y={cy + 49} textAnchor="middle" fontSize={9} fill={COLORS.muted}>
+                                        {Object.entries(stage.extras)
+                                            .map(([key, value]) => `${t(`backoffice.pipeline.flow.extras.${key}`)} ${format.number(value)}`)
+                                            .join(" · ")}
+                                    </text>
+                                )}
                             </g>
                         );
                     })}

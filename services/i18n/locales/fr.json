@@ -198,11 +198,19 @@
         "names": {
           "listing": "listing",
           "archive": "archivage"
+        },
+        "extras": {
+          "resolved": "résolues"
         }
       },
       "models": {
         "heading": "Les appels payants",
         "calls": "appel(s)"
+      },
+      "pipelines": {
+        "heading": "Pipelines",
+        "note": "chaque DAG que l'orchestrateur exécute, lu depuis sa définition — les nouveaux apparaissent ici d'eux-mêmes",
+        "manual": "à la demande"
       }
     },
     "rules": {

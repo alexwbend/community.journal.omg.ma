@@ -30,6 +30,10 @@ COPY services ./services
 COPY core/sources/sgg.gov.ma/editions.ts ./core/sources/sgg.gov.ma/editions.ts
 COPY core/services/index ./core/services/index
 COPY core/services/flags ./core/services/flags
+# The stages' own report table (services/stage/report.ts): the api renders whatever core declares.
+COPY core/services/stage ./core/services/stage
+# The DAGs themselves: the report parses them (services/stage/dags.ts) for the pipelines overview.
+COPY core/pipeline/dags ./core/pipeline/dags
 COPY core/services/models/prices.ts ./core/services/models/prices.ts
 COPY core/ontology ./core/ontology
 CMD ["node", "--import", "tsx", "--import", "./instrumentation.ts", "index.ts"]

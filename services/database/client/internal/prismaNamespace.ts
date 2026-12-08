@@ -409,6 +409,9 @@ export const ModelName = {
   AknDocument: 'AknDocument',
   Ref: 'Ref',
   RuleDocument: 'RuleDocument',
+  AdalaText: 'AdalaText',
+  AdalaRelease: 'AdalaRelease',
+  CrossCheck: 'CrossCheck',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
   ChatMessage: 'ChatMessage',
@@ -431,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1323,6 +1326,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AdalaText: {
+      payload: Prisma.$AdalaTextPayload<ExtArgs>
+      fields: Prisma.AdalaTextFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdalaTextFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdalaTextFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>
+        }
+        findFirst: {
+          args: Prisma.AdalaTextFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdalaTextFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>
+        }
+        findMany: {
+          args: Prisma.AdalaTextFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>[]
+        }
+        create: {
+          args: Prisma.AdalaTextCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>
+        }
+        createMany: {
+          args: Prisma.AdalaTextCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdalaTextCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>[]
+        }
+        delete: {
+          args: Prisma.AdalaTextDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>
+        }
+        update: {
+          args: Prisma.AdalaTextUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>
+        }
+        deleteMany: {
+          args: Prisma.AdalaTextDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdalaTextUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdalaTextUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>[]
+        }
+        upsert: {
+          args: Prisma.AdalaTextUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaTextPayload>
+        }
+        aggregate: {
+          args: Prisma.AdalaTextAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdalaText>
+        }
+        groupBy: {
+          args: Prisma.AdalaTextGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdalaTextGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdalaTextCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdalaTextCountAggregateOutputType> | number
+        }
+      }
+    }
+    AdalaRelease: {
+      payload: Prisma.$AdalaReleasePayload<ExtArgs>
+      fields: Prisma.AdalaReleaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdalaReleaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdalaReleaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>
+        }
+        findFirst: {
+          args: Prisma.AdalaReleaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdalaReleaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>
+        }
+        findMany: {
+          args: Prisma.AdalaReleaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>[]
+        }
+        create: {
+          args: Prisma.AdalaReleaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>
+        }
+        createMany: {
+          args: Prisma.AdalaReleaseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdalaReleaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>[]
+        }
+        delete: {
+          args: Prisma.AdalaReleaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>
+        }
+        update: {
+          args: Prisma.AdalaReleaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>
+        }
+        deleteMany: {
+          args: Prisma.AdalaReleaseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdalaReleaseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdalaReleaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>[]
+        }
+        upsert: {
+          args: Prisma.AdalaReleaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdalaReleasePayload>
+        }
+        aggregate: {
+          args: Prisma.AdalaReleaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdalaRelease>
+        }
+        groupBy: {
+          args: Prisma.AdalaReleaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdalaReleaseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdalaReleaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdalaReleaseCountAggregateOutputType> | number
+        }
+      }
+    }
+    CrossCheck: {
+      payload: Prisma.$CrossCheckPayload<ExtArgs>
+      fields: Prisma.CrossCheckFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CrossCheckFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CrossCheckFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>
+        }
+        findFirst: {
+          args: Prisma.CrossCheckFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CrossCheckFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>
+        }
+        findMany: {
+          args: Prisma.CrossCheckFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>[]
+        }
+        create: {
+          args: Prisma.CrossCheckCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>
+        }
+        createMany: {
+          args: Prisma.CrossCheckCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CrossCheckCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>[]
+        }
+        delete: {
+          args: Prisma.CrossCheckDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>
+        }
+        update: {
+          args: Prisma.CrossCheckUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>
+        }
+        deleteMany: {
+          args: Prisma.CrossCheckDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CrossCheckUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CrossCheckUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>[]
+        }
+        upsert: {
+          args: Prisma.CrossCheckUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrossCheckPayload>
+        }
+        aggregate: {
+          args: Prisma.CrossCheckAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCrossCheck>
+        }
+        groupBy: {
+          args: Prisma.CrossCheckGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CrossCheckGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CrossCheckCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CrossCheckCountAggregateOutputType> | number
+        }
+      }
+    }
     ResearchProject: {
       payload: Prisma.$ResearchProjectPayload<ExtArgs>
       fields: Prisma.ResearchProjectFieldRefs
@@ -2114,6 +2339,77 @@ export const RuleDocumentScalarFieldEnum = {
 export type RuleDocumentScalarFieldEnum = (typeof RuleDocumentScalarFieldEnum)[keyof typeof RuleDocumentScalarFieldEnum]
 
 
+export const AdalaTextScalarFieldEnum = {
+  path: 'path',
+  name: 'name',
+  language: 'language',
+  lawNumber: 'lawNumber',
+  lawTypeId: 'lawTypeId',
+  lawType: 'lawType',
+  themeId: 'themeId',
+  theme: 'theme',
+  folderId: 'folderId',
+  folder: 'folder',
+  object: 'object',
+  keywords: 'keywords',
+  date: 'date',
+  uploadedAt: 'uploadedAt',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdalaTextScalarFieldEnum = (typeof AdalaTextScalarFieldEnum)[keyof typeof AdalaTextScalarFieldEnum]
+
+
+export const AdalaReleaseScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  object: 'object',
+  lawNumber: 'lawNumber',
+  related: 'related',
+  keywords: 'keywords',
+  filePath: 'filePath',
+  fileName: 'fileName',
+  lawTypeId: 'lawTypeId',
+  lawType: 'lawType',
+  themeId: 'themeId',
+  theme: 'theme',
+  mainFolderParentId: 'mainFolderParentId',
+  hijriDate: 'hijriDate',
+  gregorianDate: 'gregorianDate',
+  sggPublishingDate: 'sggPublishingDate',
+  publishingDate: 'publishingDate',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdalaReleaseScalarFieldEnum = (typeof AdalaReleaseScalarFieldEnum)[keyof typeof AdalaReleaseScalarFieldEnum]
+
+
+export const CrossCheckScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  path: 'path',
+  uploadedAt: 'uploadedAt',
+  similarity: 'similarity',
+  outcome: 'outcome',
+  checkedAt: 'checkedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CrossCheckScalarFieldEnum = (typeof CrossCheckScalarFieldEnum)[keyof typeof CrossCheckScalarFieldEnum]
+
+
 export const ResearchProjectScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -2538,6 +2834,9 @@ export type GlobalOmitConfig = {
   aknDocument?: Prisma.AknDocumentOmit
   ref?: Prisma.RefOmit
   ruleDocument?: Prisma.RuleDocumentOmit
+  adalaText?: Prisma.AdalaTextOmit
+  adalaRelease?: Prisma.AdalaReleaseOmit
+  crossCheck?: Prisma.CrossCheckOmit
   researchProject?: Prisma.ResearchProjectOmit
   chatConversation?: Prisma.ChatConversationOmit
   chatMessage?: Prisma.ChatMessageOmit

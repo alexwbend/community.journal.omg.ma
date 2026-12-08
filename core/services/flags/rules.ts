@@ -9,7 +9,7 @@
 //   note     informational, no action
 export type Severity = "serious" | "warning" | "note"
 export type SubjectKind = "entry" | "text" // one flag model for both; later "issue"
-export type Stage = "index" | "texts" | "location"
+export type Stage = "index" | "texts" | "location" | "crosscheck"
 
 export interface Rule {
     code: string
@@ -49,6 +49,10 @@ export const RULES: readonly Rule[] = [
     { code: "printed-pages-differ", subject: "text", stage: "texts", severity: "warning", meaning: "The extracted text's pages do not match the index's." },
     // A free note digits.solutions wrote about an extraction (other:<note>): the note goes to detail.
     { code: "other", subject: "text", stage: "texts", severity: "note", meaning: "A free note about the extraction (in detail)." },
+    // The cross-check against adala.justice.gov.ma's consolidated reading of the same law
+    // (enrichers/crosscheck.ts): text codes, stage crosscheck.
+    { code: "adala-opening-differs", subject: "text", stage: "crosscheck", severity: "warning", meaning: "The body's opening words do not match adala.justice.gov.ma's consolidated reading of the same law number." },
+    { code: "adala-unread", subject: "text", stage: "crosscheck", severity: "note", meaning: "The cross-check could not read the matched adala.justice.gov.ma version: the PDF is not in storage, or has no readable text layer." },
 ] as const
 
 export const CODES = RULES.map((rule) => rule.code)

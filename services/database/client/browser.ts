@@ -78,6 +78,21 @@ export type Ref = Prisma.RefModel
  */
 export type RuleDocument = Prisma.RuleDocumentModel
 /**
+ * Model AdalaText
+ * 
+ */
+export type AdalaText = Prisma.AdalaTextModel
+/**
+ * Model AdalaRelease
+ * 
+ */
+export type AdalaRelease = Prisma.AdalaReleaseModel
+/**
+ * Model CrossCheck
+ * 
+ */
+export type CrossCheck = Prisma.CrossCheckModel
+/**
  * Model ResearchProject
  * 
  */

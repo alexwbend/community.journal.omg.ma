@@ -16,8 +16,11 @@
     "location:development": "LOCATION_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/location.ts",
     "texts:development": "TEXTS_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/texts.ts",
     "akn:development": "AKN_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/akn.ts",
+    "crosscheck:development": "CROSSCHECK_ONCE=drain bun --env-file=secrets/pipeline.development.env sources/adala.justice.gov.ma/crosscheck.ts",
     "refs:development": "REFS_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/refs.ts",
     "rules:development": "RULES_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/rules.ts",
+    "adala-listing:development": "bun --env-file=secrets/pipeline.development.env sources/adala.justice.gov.ma/index.ts",
+    "adala-archive:development": "bun --env-file=secrets/pipeline.development.env sources/adala.justice.gov.ma/archive.ts",
     "review:development": "REVIEW_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/review.ts",
     "seed:development": "bun --env-file=secrets/pipeline.development.env sources/digits.solutions/seed.ts"
   },

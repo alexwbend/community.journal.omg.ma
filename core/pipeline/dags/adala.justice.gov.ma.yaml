@@ -1,0 +1,36 @@
+description: |
+  Cross-check corpus acquisition from adala.justice.gov.ma, the Ministry of Justice legal portal:
+  the consolidated in-force texts (one R2 object per published version, adala/<path>) and the
+  المستجدات feed (publication rows). The listing pass reconciles both fountains with the
+  stored rows (new ones created, changed ones flagged); the archive pass then stores every PDF
+  not yet in R2; the cross-check drain then compares our parsed texts against the newest
+  consolidated reading of the same law number (CrossCheck rows, the crosscheck flags).
+tags: [ingestion]
+working_dir: /app
+# An hour after the sgg.gov.ma pass (04:00): the Bulletin first, the portal reading of it after.
+schedule: "0 5 * * *"
+# A tick that fires while a run is still going is skipped, and after downtime only the latest
+# missed tick runs.
+overlap_policy: latest
+timeout_sec: 21600
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: adala.justice.gov.ma texts + feed → AdalaText (versions), AdalaRelease (publications)
+    command: bun run sources/adala.justice.gov.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: adala files not yet in R2 → R2 (adala/<path>)
+    command: bun run sources/adala.justice.gov.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]
+
+  - id: crosscheck
+    description: "Our parsed bodies against the newest consolidated reading of the same law number → CrossCheck, the crosscheck flags; free, drains until its queue is empty"
+    command: bun run sources/adala.justice.gov.ma/crosscheck.ts
+    env:
+      - CROSSCHECK_ONCE: drain
+    signal_on_stop: SIGTERM
+    depends: [listing, archive]

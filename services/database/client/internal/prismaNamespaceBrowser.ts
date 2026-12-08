@@ -65,6 +65,7 @@ export const ModelName = {
   AknDocument: 'AknDocument',
   Ref: 'Ref',
   RuleDocument: 'RuleDocument',
+  ProcurementDocument: 'ProcurementDocument',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
   ChatMessage: 'ChatMessage',
@@ -359,6 +360,24 @@ export const RuleDocumentScalarFieldEnum = {
 } as const
 
 export type RuleDocumentScalarFieldEnum = (typeof RuleDocumentScalarFieldEnum)[keyof typeof RuleDocumentScalarFieldEnum]
+
+
+export const ProcurementDocumentScalarFieldEnum = {
+  name: 'name',
+  language: 'language',
+  section: 'section',
+  position: 'position',
+  title: 'title',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProcurementDocumentScalarFieldEnum = (typeof ProcurementDocumentScalarFieldEnum)[keyof typeof ProcurementDocumentScalarFieldEnum]
 
 
 export const ResearchProjectScalarFieldEnum = {

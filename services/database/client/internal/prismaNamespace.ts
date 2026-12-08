@@ -411,6 +411,7 @@ export const ModelName = {
   AknDocument: 'AknDocument',
   Ref: 'Ref',
   RuleDocument: 'RuleDocument',
+  ProcurementDocument: 'ProcurementDocument',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
   ChatMessage: 'ChatMessage',
@@ -433,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "decision" | "decisionAct" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "decision" | "decisionAct" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1473,6 +1474,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProcurementDocument: {
+      payload: Prisma.$ProcurementDocumentPayload<ExtArgs>
+      fields: Prisma.ProcurementDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProcurementDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProcurementDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.ProcurementDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProcurementDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.ProcurementDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.ProcurementDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.ProcurementDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProcurementDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.ProcurementDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>
+        }
+        update: {
+          args: Prisma.ProcurementDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProcurementDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProcurementDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProcurementDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProcurementDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcurementDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.ProcurementDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProcurementDocument>
+        }
+        groupBy: {
+          args: Prisma.ProcurementDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProcurementDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProcurementDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProcurementDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
     ResearchProject: {
       payload: Prisma.$ResearchProjectPayload<ExtArgs>
       fields: Prisma.ResearchProjectFieldRefs
@@ -2301,6 +2376,24 @@ export const RuleDocumentScalarFieldEnum = {
 export type RuleDocumentScalarFieldEnum = (typeof RuleDocumentScalarFieldEnum)[keyof typeof RuleDocumentScalarFieldEnum]
 
 
+export const ProcurementDocumentScalarFieldEnum = {
+  name: 'name',
+  language: 'language',
+  section: 'section',
+  position: 'position',
+  title: 'title',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProcurementDocumentScalarFieldEnum = (typeof ProcurementDocumentScalarFieldEnum)[keyof typeof ProcurementDocumentScalarFieldEnum]
+
+
 export const ResearchProjectScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -2727,6 +2820,7 @@ export type GlobalOmitConfig = {
   aknDocument?: Prisma.AknDocumentOmit
   ref?: Prisma.RefOmit
   ruleDocument?: Prisma.RuleDocumentOmit
+  procurementDocument?: Prisma.ProcurementDocumentOmit
   researchProject?: Prisma.ResearchProjectOmit
   chatConversation?: Prisma.ChatConversationOmit
   chatMessage?: Prisma.ChatMessageOmit

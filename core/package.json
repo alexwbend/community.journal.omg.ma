@@ -10,6 +10,8 @@
     "migrate:development": "bun --env-file=secrets/pipeline.development.env run prisma migrate dev",
     "listing:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/index.ts",
     "archive:development": "bun --env-file=secrets/pipeline.development.env sources/sgg.gov.ma/archive.ts",
+    "marchespublics-listing:development": "bun --env-file=secrets/pipeline.development.env sources/marchespublics.gov.ma/index.ts",
+    "marchespublics-archive:development": "bun --env-file=secrets/pipeline.development.env sources/marchespublics.gov.ma/archive.ts",
     "court:listing:development": "bun --env-file=secrets/pipeline.development.env sources/courconstitutionnelle.ma/index.ts",
     "court:archive:development": "bun --env-file=secrets/pipeline.development.env sources/courconstitutionnelle.ma/archive.ts",
     "inspection:development": "INSPECTION_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/inspection.ts",

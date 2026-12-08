@@ -67,7 +67,7 @@ a `Stop`. A missing key is never a request's failure and never spends a row's at
 | --- | --- | --- |
 | `vision` | `google/gemini-3.8-flash`, `claude-sonnet-5-5` | images; stand-ins at most $10/MTok output |
 | `akn`, `akn-retry` | `claude-sonnet-5-5`, `z-ai/glm-5.3-flash`; `claude-opus-5-5`, `z-ai/glm-5.3` | the gate judges every answer |
-| `rules`, `rules-retry` | `z-ai/glm-5.3-flash`, `claude-sonnet-5-5`; `z-ai/glm-5.3`, `claude-opus-5-5` | the gate judges every answer |
+| `rules`, `rules-retry` | `z-ai/glm-5.3-flash`, `claude-sonnet-5-5`; `claude-opus-5-5`, `z-ai/glm-5.3` | the gate judges every answer |
 
 The rules are checked when a lane is read, and a lane that breaks them throws:
 

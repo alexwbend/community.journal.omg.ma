@@ -39,9 +39,10 @@ export const LANES = {
     // A parsed text's first conversion to Akoma Ntoso, then its retry with the gate's findings.
     akn: { models: ["claude-sonnet-5-5", "z-ai/glm-5.3-flash"], legacy: "AKN_MODEL" },
     "akn-retry": { models: ["claude-opus-5-5", "z-ai/glm-5.3"], legacy: "AKN_RETRY_MODEL" },
-    // A stored act's LegalRuleML companion, then its retry.
+    // A stored act's LegalRuleML companion, then its retry: what GLM's first reading gets wrong goes
+    // to Claude with the gate's findings, as akn's retry does.
     rules: { models: ["z-ai/glm-5.3-flash", "claude-sonnet-5-5"], legacy: "RULES_MODEL" },
-    "rules-retry": { models: ["z-ai/glm-5.3", "claude-opus-5-5"], legacy: "RULES_RETRY_MODEL" },
+    "rules-retry": { models: ["claude-opus-5-5", "z-ai/glm-5.3"], legacy: "RULES_RETRY_MODEL" },
 } satisfies Record<string, Lane>
 
 export type LaneName = keyof typeof LANES

@@ -28,6 +28,7 @@ env_passthrough:
   - DATABASE_URL
 env_passthrough_prefixes:
   - R2_
+  - REGULATOR_
   - SGG_
   - MARCHESPUBLICS_
   - COURT_

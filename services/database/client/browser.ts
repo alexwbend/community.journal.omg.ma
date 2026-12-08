@@ -23,6 +23,11 @@ export * from './enums.ts';
  */
 export type Cursor = Prisma.CursorModel
 /**
+ * Model RegulatorDocument
+ * 
+ */
+export type RegulatorDocument = Prisma.RegulatorDocumentModel
+/**
  * Model Issue
  * 
  */

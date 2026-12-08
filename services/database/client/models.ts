@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Cursor.ts'
+export type * from './models/RegulatorDocument.ts'
 export type * from './models/Issue.ts'
 export type * from './models/Page.ts'
 export type * from './models/Entry.ts'

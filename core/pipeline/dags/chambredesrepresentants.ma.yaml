@@ -1,0 +1,27 @@
+description: |
+  Acquisition of the lower house's legislative works from chambredesrepresentants.ma —
+  bills, proposals and their documents (the versions of a text as tabled, referred,
+  amended and adopted, and the committee reports on it). The listing pass walks the
+  house's listings and each work's own page, reconciling the corpus (Work, Version);
+  the archive pass then stores every document not yet in R2, under the parliament
+  layout (parliament/<site>/<work>/<position>.<ext>).
+tags: [ingestion]
+working_dir: /app
+# A tick that fires while a run is still going is skipped, and after downtime only the latest
+# missed tick runs. Half past four: after the Bulletin officiel's own acquisition began.
+schedule: "30 4 * * *"
+overlap_policy: latest
+timeout_sec: 21600
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: chambredesrepresentants.ma listings → Work (new, changed), Version (documents)
+    command: bun run sources/chambredesrepresentants.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: Version documents not yet in R2 → R2 (parliament/chambredesrepresentants.ma/…)
+    command: bun run sources/chambredesrepresentants.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]

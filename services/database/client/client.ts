@@ -67,6 +67,16 @@ export type Entry = Prisma.EntryModel
  */
 export type Text = Prisma.TextModel
 /**
+ * Model Work
+ * 
+ */
+export type Work = Prisma.WorkModel
+/**
+ * Model Version
+ * 
+ */
+export type Version = Prisma.VersionModel
+/**
  * Model Flag
  * 
  */

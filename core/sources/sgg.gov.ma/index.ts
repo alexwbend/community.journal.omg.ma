@@ -11,10 +11,10 @@
 // Running a pass twice is harmless. The `sgg.gov.ma` DAG runs it daily, then archives the PDFs
 // (archive.ts).
 //
-//   bun run sources/sgg.gov.ma/index.ts [ar|fr]   (both editions when omitted)
+//   bun run sources/sgg.gov.ma/index.ts [ar|fr|ar-conventions|fr-conventions]   (every edition when omitted)
 import { createHash } from "node:crypto"
 import db from "../../services/database"
-import { EDITIONS, LANGUAGES, isLanguage, type Language } from "./editions"
+import { EDITIONS, EDITION_KEYS, isEdition, type Edition } from "./editions"
 
 const SITE = "https://www.sgg.gov.ma"
 
@@ -50,7 +50,7 @@ function hash(listed: Listed): string {
 }
 
 // sgg.gov.ma is slow and sometimes times out: retry a few times before giving up.
-async function fetchListing(language: Language, attempts = 3): Promise<Entry[]> {
+async function fetchListing(language: Edition, attempts = 3): Promise<Entry[]> {
     for (let attempt = 1; ; attempt++) {
         try {
             return await requestListing(language)
@@ -62,7 +62,7 @@ async function fetchListing(language: Language, attempts = 3): Promise<Entry[]> 
     }
 }
 
-async function requestListing(language: Language): Promise<Entry[]> {
+async function requestListing(language: Edition): Promise<Entry[]> {
     const edition = EDITIONS[language]
     const response = await fetch(`${SITE}${edition.path}/DesktopModules/MVC/TableListBO/BO/AjaxMethod?_=${Date.now()}`, {
         headers: {
@@ -80,7 +80,7 @@ async function requestListing(language: Language): Promise<Entry[]> {
     return response.json() as Promise<Entry[]>
 }
 
-async function reconcile(language: Language) {
+async function reconcile(language: Edition) {
     const listed = new Map<string, Listed>()
     for (const entry of await fetchListing(language)) {
         const issue = normalize(entry)
@@ -95,7 +95,7 @@ async function reconcile(language: Language) {
     const known = new Map(stored.map((issue) => [issue.number, issue]))
 
     const now = new Date()
-    const created: (Listed & { language: Language; hash: string; seenAt: Date })[] = []
+    const created: (Listed & { language: Edition; hash: string; seenAt: Date })[] = []
     const seen: string[] = []
     const changed: { number: string; change: { hash: string; sourceId: number; number: string; date: string; url: string } }[] = []
 
@@ -127,13 +127,13 @@ async function reconcile(language: Language) {
 }
 
 const requested = process.argv[2]
-if (requested !== undefined && !isLanguage(requested)) {
-    console.error(`Usage: bun run sources/sgg.gov.ma/index.ts [${LANGUAGES.join("|")}]`)
+if (requested !== undefined && !isEdition(requested)) {
+    console.error(`Usage: bun run sources/sgg.gov.ma/index.ts [${EDITION_KEYS.join("|")}]`)
     process.exit(2)
 }
 
 let failed = false
-for (const language of requested ? [requested] : LANGUAGES) {
+for (const language of requested ? [requested] : EDITION_KEYS) {
     try {
         await reconcile(language)
     } catch (error) {

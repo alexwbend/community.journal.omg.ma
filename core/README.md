@@ -28,7 +28,7 @@ npm run development:stop
 ```
 
 Log in with `PIPELINE_USERNAME` / `PIPELINE_PASSWORD` from
-`secrets/pipeline.development.env`. The `sgg.gov.ma` DAG runs daily at 04:00
+`secrets/pipeline.development.env`. The `sgg.gov.ma` DAG runs daily at 21:00
 (Africa/Casablanca): the listing pass, then the archive pass. The `marchespublics.gov.ma` DAG
 runs daily at 05:00, likewise: the listing pass over the portal's Veille juridique &
 réglementaire page, then the archive pass. The `enrichment` DAG runs
@@ -38,8 +38,8 @@ to run it straight away.
 A single stage can also run on the machine, against the same settings:
 
 ```bash
-npm run listing:development -- [ar|fr]   # one listing pass, both editions when omitted
-npm run archive:development -- [ar|fr]   # one archive pass
+npm run listing:development -- [ar|fr|ar-conventions|fr-conventions]   # one listing pass, every edition when omitted
+npm run archive:development -- [ar|fr|ar-conventions|fr-conventions]   # one archive pass
 npm run marchespublics-listing:development   # one listing pass over marchespublics.gov.ma's documents
 npm run marchespublics-archive:development   # one archive pass over them
 npm run inspection:development           # inspects pending issues until none is left (drain)

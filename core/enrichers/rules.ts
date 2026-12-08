@@ -125,10 +125,10 @@ export async function convertCandidates(acts: Act[], write = true): Promise<Outc
             skipDuplicates: true,
         })
     }
-    if (requests.length) {
-        const missing = noKey(requests[0]!.model)
-        if (missing) throw new Stop(missing)
-    }
+    // Every request's model, not only the batch's first, names the key it needs: one that is
+    // missing stops the stage politely, its own message, and the queue waits.
+    const keyless = [...new Set(requests.map((request) => noKey(request.model)).filter((message): message is string => message !== null))]
+    if (keyless.length) throw new Stop(keyless.join("; "))
     try {
         const summary = await models.submit(requests)
         outcome.submitted = summary.submitted

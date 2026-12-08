@@ -1,4 +1,14 @@
+# Never sent to the build. node_modules at any depth (core's bun install is 400 MB of context),
+# the built SPA, git's and git-crypt's own state, and the env files: production reads .env.application.production
+# for the SPA build, and the containers take their secrets as compose env_file, not as image files.
 node_modules
+**/node_modules
 dist
 .git
+.git-crypt
 secrets
+core/secrets
+laboratory
+core/bench
+.DS_Store
+**/.DS_Store

@@ -1,0 +1,348 @@
+import { useQuery } from "@tanstack/react-query";
+import { Alert, Button, Card, Space, Spin, Table, Tag, Tooltip, Typography } from "antd";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+import { API } from "../../../services/api";
+import Center from "../../../components/Center";
+import { useFormat } from "../../../services/i18n/format";
+import { textPath } from "../texts";
+import Flow from "./flow";
+import type { Report } from "./report";
+
+// The pipeline's report (/pipeline, resources/pipeline.ts): the corpus read back as core's stages
+// leave it — one card a stage, stacked flow bars of what is done, queued, held and failed — the
+// answer to "did it progress, where is it blocked, what needs our eye" without opening Dagu.
+// Dagu stays the machine room (the header button); this page is the walk past the machine floor:
+// the verdict in one line, the stages in the pipeline's own order, the failures as a worklist
+// that links straight to the issue or text each one is about.
+//
+// Every number is one read of the corpus database, so the page refreshes itself (30 s) and the
+// verdicts read: a stage that finished nothing with a queue standing is stalled — the heart rate
+// the corpus itself records, one `last` stamp per stage.
+
+// The enrichment DAG's stages (core/pipeline/dags/enrichment.yaml), in the corpus' flow order.
+const STAGES = ["inspection", "reading", "index", "location", "texts", "akn", "rules"] as const;
+
+// Where a failure's subject is reviewed: an issue in the gazette, a text on its own page.
+// "ar/7554-bis" is an issue; "ar/7185#3" a text — the key core's enrichers log, position first.
+function subjectPath(subject: string): string {
+    const hash = subject.indexOf("#");
+    const issue = hash === -1 ? subject : subject.slice(0, hash);
+    const position = hash === -1 ? "" : subject.slice(hash + 1);
+    const slash = issue.indexOf("/");
+    const language = issue.slice(0, slash);
+    const number = issue.slice(slash + 1);
+    return language && number
+        ? position
+            ? textPath(language, number, Number(position))
+            : `/backoffice/gazette/${language}/${encodeURIComponent(number)}`
+        : "/backoffice/gazette";
+}
+
+// What the bar is made of, in one place: the colour, the label, the bucket.
+const SECTIONS = [
+    { bucket: "done" as const, dot: "bg-emerald-500", bar: "bg-emerald-500", key: "done" },
+    { bucket: "queue" as const, dot: "bg-sky-500", bar: "bg-sky-500", key: "queued" },
+    { bucket: "held" as const, dot: "bg-stone-300", bar: "bg-stone-300", key: "held" },
+    { bucket: "failed" as const, dot: "bg-red-500", bar: "bg-red-500", key: "failed" },
+];
+
+export default function Pipeline() {
+    const { t } = useTranslation();
+    const format = useFormat();
+    const query = useQuery({
+        queryKey: ["pipeline", "report"],
+        queryFn: async (): Promise<Report> => {
+            const response = await fetch(new URL("/pipeline", API));
+            if (!response.ok) throw new Error(`Failed to load the pipeline report: ${response.status}`);
+            return response.json();
+        },
+        refetchInterval: 30_000,
+    });
+
+    if (query.isPending) {
+        return (
+            <Center>
+                <Spin />
+            </Center>
+        );
+    }
+
+    if (query.isError) {
+        return <Alert type="error" showIcon message={t("backoffice.pipeline.heading")} description={(query.error as Error).message} />;
+    }
+
+    const report = query.data!;
+
+    // The verdict, from the report's own signals: a provider that stopped billing blocks its paid
+    // stages outright (a ModelPause stands until a probe gets through); a stage whose queue stands
+    // with no finished work inside its window has stopped moving; anything failed is a piece of
+    // work — rows, batches, flagged listing changes — waiting for a person; and otherwise it is
+    // either working through its queues or standing idle with everything drained.
+    const paused = report.pauses.length > 0;
+    const stalled = STAGES.filter((id) => report.stages[id].stale).map((id) => t(`backoffice.pipeline.stages.${id}`));
+    const toLook =
+        STAGES.reduce((sum, id) => sum + report.stages[id].failures.length, 0) +
+        (report.source.changed > 0 ? 1 : 0) +
+        report.batches.stuck.length +
+        report.batches.failed.length;
+    const kind = paused || stalled.length > 0 || report.source.stale ? "blocked" : toLook > 0 ? "attention" : STAGES.some((id) => report.stages[id].queue > 0) ? "running" : "drained";
+
+    // The failures as one worklist, worst first: each stage's failed rows by message, the listing
+    // changes flagged for review, and the providers' failed or stuck batches. Links walk straight
+    // to the subject being talked about.
+    const failures = [
+        ...STAGES.flatMap((id) => report.stages[id].failures.map((failure) => ({ stage: t(`backoffice.pipeline.stages.${id}`), ...failure }))),
+        ...(report.source.changed > 0
+            ? [{ stage: t("backoffice.pipeline.stages.listing"), count: report.source.changed, message: t("backoffice.pipeline.changed"), subjects: report.source.examples }]
+            : []),
+        ...report.batches.stuck.map((batch) => ({
+            stage: t(`backoffice.pipeline.stages.${batch.purpose === "akn" ? "akn" : "rules"}`),
+            count: batch.items,
+            message: t("backoffice.pipeline.stuckBatch", { id: batch.id }),
+            subjects: [],
+        })),
+        ...report.batches.failed.map((batch) => ({
+            stage: t(`backoffice.pipeline.stages.${batch.purpose === "akn" ? "akn" : "rules"}`),
+            count: batch.items,
+            message: batch.error ? `${t("backoffice.pipeline.failedBatch", { id: batch.id })}: ${batch.error}` : t("backoffice.pipeline.failedBatch", { id: batch.id }),
+            subjects: [],
+        })),
+    ];
+
+    // The blocks spelled out in the banner: each pause and each stalled stage by name.
+    const blockers = report.pauses.map((pause) => ({
+        key: pause.provider,
+        line: t("backoffice.pipeline.paused", { provider: pause.provider, reason: pause.reason, when: format.moment(pause.since) }),
+    }));
+    if (stalled.length > 0) blockers.push({ key: "stalled", line: t("backoffice.pipeline.blocked", { stages: stalled.join(", ") }) });
+    if (report.source.stale) blockers.push({ key: "source", line: t("backoffice.pipeline.sourceStale") });
+
+    return (
+        <div className="flex flex-col gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                    <h1 className="text-xl">{t("backoffice.pipeline.heading")}</h1>
+                    <span className="text-neutral-500">{t("backoffice.pipeline.note")}</span>
+                </div>
+                <Space>
+                    <Button onClick={() => query.refetch()} loading={query.isFetching}>
+                        {t("backoffice.pipeline.refresh")}
+                    </Button>
+                    <Button href={`${API}/backoffice/pipeline`} target="_blank">
+                        {t("backoffice.pipeline.orchestrator")}
+                    </Button>
+                </Space>
+            </div>
+
+            <Alert
+                type={kind === "blocked" ? "error" : kind === "attention" ? "warning" : kind === "running" ? "info" : "success"}
+                showIcon
+                message={<span className="text-base">{t(`backoffice.pipeline.verdict.${kind}`)}</span>}
+                description={
+                    <div className="flex flex-col gap-1">
+                        {kind === "attention" && t("backoffice.pipeline.attention", { count: toLook })}
+                        {kind === "running" &&
+                            t("backoffice.pipeline.running", {
+                                queued: format.number(STAGES.reduce((sum, id) => sum + report.stages[id].queue + report.stages[id].awaiting, 0)),
+                            })}
+                        {kind === "drained" && t("backoffice.pipeline.drained")}
+                        {blockers.map((blocker) => (
+                            <span key={blocker.key}>{blocker.line}</span>
+                        ))}
+                        <span className="text-neutral-500">{t("backoffice.pipeline.asOf", { when: format.moment(report.at) })}</span>
+                    </div>
+                }
+            />
+
+            {/* The big picture first: the whole pipeline as an animated graph — each stage's
+                backlog and the week's throughput, the dots on the edges marching at the pace the
+                stages delivered over the last day. */}
+            <Flow report={report} />
+
+            {/* The pipeline's floor: the acquisition DAG's card, then the enrichment stages in the
+                corpus' own flow order, then the two passes that sweep what the enrichment left. */}
+            <div className="flex flex-wrap gap-3">
+                <Card
+                    size="small"
+                    title={<span>{t("backoffice.pipeline.stages.listing")}</span>}
+                    className="min-w-60 grow basis-72"
+                    extra={report.source.stale ? <Tag color="error">{t("backoffice.pipeline.stale")}</Tag> : undefined}
+                >
+                    <div className="flex flex-col gap-1 text-sm">
+                        <span>
+                            <span className="font-mono">{format.number(report.source.issues)}</span> {t("backoffice.pipeline.source.issues")}
+                        </span>
+                        <span>
+                            <span className={`font-mono ${report.source.changed > 0 ? "text-red-500" : ""}`}>{format.number(report.source.changed)}</span>{" "}
+                            {t("backoffice.pipeline.source.changed")}
+                        </span>
+                        <span>
+                            <span className="font-mono">{format.number(report.source.awaiting)}</span> {t("backoffice.pipeline.source.awaiting")}
+                        </span>
+                        <Typography.Text type="secondary" className="text-xs">
+                            {t("backoffice.pipeline.source.last", { when: report.source.last ? format.moment(report.source.last) : t("backoffice.pipeline.never") })}
+                        </Typography.Text>
+                    </div>
+                </Card>
+
+                {STAGES.map((id) => {
+                    const stage = report.stages[id];
+                    const sections = SECTIONS.map((section) => ({ ...section, count: stage[section.bucket] }));
+                    return (
+                        <Card
+                            key={id}
+                            size="small"
+                            title={
+                                <Tooltip title={t(`backoffice.pipeline.descriptions.${id}`)}>
+                                    <span>{t(`backoffice.pipeline.stages.${id}`)}</span>
+                                </Tooltip>
+                            }
+                            className="min-w-60 grow basis-72"
+                            extra={
+                                stage.failed > 0 ? (
+                                    <Tag color="error">
+                                        {t("backoffice.pipeline.counts.failed")} {format.number(stage.failed)}
+                                    </Tag>
+                                ) : stage.stale ? (
+                                    <Tag color="warning">{t("backoffice.pipeline.stale")}</Tag>
+                                ) : stage.queue === 0 ? (
+                                    <Tag color="success">{t("backoffice.pipeline.drainedTag")}</Tag>
+                                ) : undefined
+                            }
+                        >
+                            <div className="flex flex-col gap-2">
+                                <Tooltip
+                                    title={sections
+                                        .filter((section) => section.count > 0)
+                                        .map((section) => `${t(`backoffice.pipeline.counts.${section.key}`)}: ${format.number(section.count)}`)
+                                        .join(" · ")}
+                                >
+                                    <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+                                        {sections.map((section) => (
+                                            <div key={section.key} className={section.bar} style={{ width: `${(section.count / Math.max(stage.total, 1)) * 100}%` }} />
+                                        ))}
+                                    </div>
+                                </Tooltip>
+                                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-500">
+                                    {sections.map((section) => (
+                                        <span key={section.key} className="flex items-center gap-1">
+                                            <span className={`inline-block h-2 w-2 rounded-full ${section.dot}`} />
+                                            <span className="font-mono">{format.number(section.count)}</span> {t(`backoffice.pipeline.counts.${section.key}`)}
+                                        </span>
+                                    ))}
+                                    {stage.awaiting > 0 && (
+                                        <span className="text-sky-500">
+                                            {t("backoffice.pipeline.awaiting", { count: format.number(stage.awaiting) })}
+                                        </span>
+                                    )}
+                                </div>
+                                <Typography.Text type="secondary" className="text-xs">
+                                    {t("backoffice.pipeline.last", { when: stage.last ? format.moment(stage.last) : t("backoffice.pipeline.never") })}
+                                </Typography.Text>
+                            </div>
+                        </Card>
+                    );
+                })}
+
+                <Card size="small" title={t("backoffice.pipeline.stages.refs")} className="min-w-60 grow basis-72">
+                    <div className="flex flex-col gap-1 text-sm">
+                        <span>
+                            <span className="font-mono">{format.number(report.refs.edges)}</span> {t("backoffice.pipeline.refs.edges")},{" "}
+                            <span className="font-mono">{format.number(report.refs.resolved)}</span> {t("backoffice.pipeline.refs.resolved")}
+                        </span>
+                        <Typography.Text type="secondary" className="text-xs">
+                            {t("backoffice.pipeline.last", { when: report.refs.last ? format.moment(report.refs.last) : t("backoffice.pipeline.never") })}
+                        </Typography.Text>
+                    </div>
+                </Card>
+
+                <Card size="small" title={t("backoffice.pipeline.stages.review")} className="min-w-60 grow basis-72">
+                    <div className="flex flex-col gap-1 text-sm">
+                        <span>
+                            <Link to="/backoffice/flags" className="font-mono">
+                                {format.number(report.review.queue)}
+                            </Link>{" "}
+                            {t("backoffice.pipeline.review.queue")}
+                        </span>
+                    </div>
+                </Card>
+            </div>
+
+            {/* The worklist: every failure the corpus records, grouped as rows, each subject a
+                link to the place it is dealt with. */}
+            <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-4">
+                    <h2 className="text-base">{t("backoffice.pipeline.errors.heading")}</h2>
+                    {failures.length === 0 && (
+                        <Typography.Text type="secondary">{t("backoffice.pipeline.errors.none")}</Typography.Text>
+                    )}
+                </div>
+                {failures.length > 0 && (
+                    <Table
+                        rowKey={(row) => `${row.stage}:${row.message}:${row.count}`}
+                        size="small"
+                        pagination={false}
+                        dataSource={failures}
+                        columns={[
+                            { title: t("backoffice.pipeline.errors.stage"), dataIndex: "stage", width: 140 },
+                            { title: t("backoffice.pipeline.errors.count"), dataIndex: "count", width: 90, render: (count: number) => <span className="font-mono">{format.number(count)}</span> },
+                            {
+                                title: t("backoffice.pipeline.errors.message"),
+                                dataIndex: "message",
+                                render: (message: string | null) => <span dir="auto" className="text-xs">{message ?? "–"}</span>,
+                            },
+                            {
+                                title: t("backoffice.pipeline.errors.where"),
+                                dataIndex: "subjects",
+                                render: (subjects: string[]) => (
+                                    <span className="flex flex-wrap gap-x-3" dir="ltr">
+                                        {subjects.map((subject) => (
+                                            <Link key={subject} to={subjectPath(subject)} className="font-mono text-xs">
+                                                {subject}
+                                            </Link>
+                                        ))}
+                                    </span>
+                                ),
+                            },
+                        ]}
+                    />
+                )}
+            </div>
+
+            {/* The corpus' ledgers, compact: the flags awaiting review (the flag queue's own
+                filters, one link per severity), what is in flight at the providers, and what the
+                paid calls have cost. */}
+            <div className="flex flex-wrap gap-3">
+                <Card size="small" title={t("backoffice.pipeline.flags.heading")} className="min-w-60 grow basis-72">
+                    <Space wrap>
+                        {["serious", "warning", "note"].map((severity) => (
+                            <Link key={severity} to={`/backoffice/flags?severity=${severity}&state=open`}>
+                                <Tag color={severity === "serious" ? "error" : severity === "warning" ? "warning" : "default"} className="me-0">
+                                    {t(`backoffice.flags.severities.${severity}`)} {format.number(report.flags[severity] ?? 0)}
+                                </Tag>
+                            </Link>
+                        ))}
+                    </Space>
+                </Card>
+                <Card size="small" title={t("backoffice.pipeline.batches.heading")} className="min-w-60 grow basis-72">
+                    <span className="text-sm">
+                        <span className="font-mono">{format.number(report.batches.waiting)}</span> {t("backoffice.pipeline.batches.waiting")}
+                        {report.batches.skipped > 0 && (
+                            <span>
+                                {" "}
+                                · <span className="font-mono">{format.number(report.batches.skipped)}</span> {t("backoffice.pipeline.batches.skipped")}
+                            </span>
+                        )}
+                    </span>
+                </Card>
+                <Card size="small" title={t("backoffice.pipeline.models.heading")} className="min-w-60 grow basis-72">
+                    <span className="text-sm">
+                        <span className="font-mono">{format.number(report.models.calls)}</span> {t("backoffice.pipeline.models.calls")} ·{" "}
+                        <span className="font-mono">${format.number(report.models.spentUsd)}</span>
+                    </span>
+                </Card>
+            </div>
+        </div>
+    );
+}

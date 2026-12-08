@@ -27,9 +27,11 @@ model Cursor {
   updatedAt DateTime @updatedAt
 }
 
-// An issue of the Bulletin officiel in one of its editions: `ar` (the Arabic general edition) or
-// `fr` (the French official translation), as listed by sgg.gov.ma (sources/sgg.gov.ma). The issue
-// number ("7559", "7554-bis") identifies it within its edition.
+// An issue of the Bulletin officiel in one of its editions, as listed by sgg.gov.ma
+// (sources/sgg.gov.ma): the general editions `ar` (Arabic) and `fr` (French official translation),
+// or the international conventions editions `ar-conventions` and `fr-conventions` — the keys of
+// EDITIONS (sources/sgg.gov.ma/editions.ts), whose comments decide the modelling. The issue
+// number ("7559", "7554-bis") identifies an issue within its edition only.
 model Issue {
   language String
   number   String

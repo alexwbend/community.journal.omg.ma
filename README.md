@@ -7,17 +7,28 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
   - `/` landing page (`features/landing`), public;
   - `/explorer` public explorer (`features/explorer`), own layout; it checks for an existing session (Keycloak
     `check-sso`, `public/silent-check-sso.html`) without forcing a sign-in;
-  - `/backoffice` (`features/backoffice`: sidebar layout, `gazette/`, `documents/`), behind `Guard`: it starts
+  - `/backoffice` (`features/backoffice`: sidebar layout, `gazette/`, `documents/`, and the corpus review screens —
+    entries, texts, acts, ontology, rule companions, flags, research — plus the pipeline report below), behind `Guard`: it starts
     the sign-in when there is no session and shows a 403 to users without the backoffice role.
     The old `/gazette` and `/documents` paths redirect to `/backoffice/...`.
+  - The pipeline's report, at `/backoffice/pipeline` in the backoffice: the corpus database read back as core's stages leave
+    it — one card a stage (`listing · archive`, inspection, reading, index, location, extraction, conversion, companions,
+    citations, review), each bar stacking what is done, queued, held and failed — so the operators can see without opening
+    Dagu whether the pipeline is progressing, what is blocking it (a provider that stopped billing, a queue no longer moving,
+    a batch interrupted in flight) and which failures to tackle. `GET /pipeline` (the api serving it,
+    `resources/pipeline.ts`) is one read of the corpus: per-stage queues and stamps, the failed rows grouped by their
+    message with links to the issues and texts they are about, the flags' open count and the paid calls' spend. Deliberately
+    not JSON:API and out of the openapi, like the throwaway coverage tracker whose place it took. All the numbers refresh
+    themselves; a stage whose queue stands while its last finished work keeps getting older is called stalled, and a
+    provider pause blocks its stages in plain sight.
   - Dagu's own UI (runs, history, queue, terminal) hangs off the backoffice home page: the **api** proxies it at
-    `/backoffice/pipeline` on its own origin (`https://api.journal.openmoroccangovernment.site/backoffice/pipeline`).
+    `/backoffice/pipeline` on its own origin (`https://api.journal.openmoroccangovernment.site/backoffice/pipeline`) —
+    the machine room the report points to, for the run's own log.
     `resources/pipeline-ui.ts` is a dumb pipe to core's pipeline container — Dagu's subpath hosting (`base_path` in
     `core/pipeline/config.yaml`) keeps paths untouched and websockets riding along — and Dagu's own basic auth, the
     credentials of `core/secrets/pipeline.env`, is the only wall there, by choice: whoever answers the browser's
     prompt is one shared operator, not an identified user. `PIPELINE_URL` in `secrets/api.env*` overrides the
-    pipeline address for development (`http://localhost:8080`). The throwaway coverage tracker the page first
-    served (`GET /pipeline`) has been retired.
+    pipeline address for development (`http://localhost:8080`).
 - `index.ts`, `resources/`, `services/`: the API (Express, run with Node through tsx), reading the corpus
   database through Prisma (`services/database`) and object storage (`services/storage`).
 - `core/`: the pipeline (Bun, Dagu, Postgres), which owns the corpus database: its schema, its migrations and

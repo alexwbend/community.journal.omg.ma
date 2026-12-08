@@ -106,7 +106,104 @@
   },
   "backoffice": {
     "pipeline": {
-      "orchestrator": "Orchestrateur (Dagu)"
+      "orchestrator": "Orchestrateur (Dagu)",
+      "report": "Rapport du pipeline",
+      "heading": "Le pipeline",
+      "note": "les étapes de core : progression, blocages, ce qui demande un œil",
+      "refresh": "rafraîchir",
+      "asOf": "à {{when}} — rafraîchi toutes les 30 s",
+      "verdict": {
+        "blocked": "Bloqué",
+        "attention": "À examiner",
+        "running": "Travaille ses files",
+        "drained": "Files vidées"
+      },
+      "attention": "{{count}} groupe(s) de défaillances à examiner dans la liste ci-dessous",
+      "running": "{{queued}} ligne(s) en attente dans les files des étapes",
+      "drained": "La file de chaque étape est vide ; la prochaine échéance n'a rien à prendre.",
+      "paused": "{{provider}} a cessé de facturer — {{reason}} (depuis {{when}}) ; ses étapes payantes attendent qu'une sonde passe",
+      "blocked": "{{stages}} ne bougent plus : une file est là et rien n'a abouti dans la fenêtre",
+      "sourceStale": "La source n'a pas fait sa passe de listing depuis plus d'un jour.",
+      "stale": "à l'arrêt",
+      "drainedTag": "vidée",
+      "never": "jamais encore",
+      "last": "dernier : {{when}}",
+      "awaiting": "{{count}} en vol chez le fournisseur",
+      "changed": "l'entrée du listing de sgg.gov.ma a changé sous le(s) numéro(s) signalé(s)",
+      "stuckBatch": "le lot {{id}} a été interrompu pendant sa soumission ; impossible de savoir si le fournisseur le détient",
+      "failedBatch": "le lot {{id}} a échoué",
+      "counts": {
+        "done": "fait",
+        "queued": "en file",
+        "held": "en attente",
+        "failed": "échoué"
+      },
+      "stages": {
+        "listing": "listing · archivage",
+        "inspection": "inspection",
+        "reading": "lecture",
+        "index": "l'index",
+        "location": "localisation",
+        "texts": "extraction",
+        "akn": "conversion",
+        "rules": "compagnons",
+        "refs": "citations",
+        "review": "relecture"
+      },
+      "descriptions": {
+        "inspection": "Le PDF de chaque numéro archivé, lu en place : ses pages, sa couche, et la présence d'un index.",
+        "reading": "La couche textuelle de chaque page inspectée, dans l'ordre de lecture — jamais payée.",
+        "index": "La table des matières du numéro, une entrée par texte publié.",
+        "location": "Les pages imprimées de chaque entrée retrouvées dans le PDF, et où commence chaque texte.",
+        "texts": "Les corps des textes coupés dans les pages lues, avec les contrôles d'ouverture et de clôture.",
+        "akn": "Chaque texte analysé, converti en sa loi Akoma Ntoso, au contrôle du schéma et de la fidélité.",
+        "rules": "Le compagnon LegalRuleML de chaque loi stockée : la lecture normative de la charge de travail."
+      },
+      "source": {
+        "issues": "numéro(s)",
+        "changed": "modifiés sur sgg.gov.ma",
+        "awaiting": "sans leur PDF dans R2",
+        "last": "dernière passe : {{when}}"
+      },
+      "refs": {
+        "edges": "arêtes",
+        "resolved": "résolues"
+      },
+      "review": {
+        "queue": "décision(s) sur des signalements en attente d'application"
+      },
+      "errors": {
+        "heading": "Erreurs à traiter",
+        "none": "Rien n'a échoué — rien à examiner.",
+        "stage": "étape",
+        "count": "lignes",
+        "message": "ce qu'elle a dit",
+        "where": "où"
+      },
+      "flags": {
+        "heading": "Signalements ouverts"
+      },
+      "batches": {
+        "heading": "Les fournisseurs",
+        "waiting": "requête(s) en lots chez le fournisseur",
+        "skipped": "ignorées depuis une semaine"
+      },
+      "flow": {
+        "heading": "Le flux",
+        "note": "la semaine nœud par nœud : ce que chaque étape doit encore, l'allure à laquelle elle a livré — les points qui marchent suivent le dernier jour ; la boucle pointillée est la file de relecture",
+        "remaining": "restant(s)",
+        "decisions": "décision(s) en attente",
+        "rate": "{{count}}/jour",
+        "idle": "au repos",
+        "names": {
+          "listing": "listing",
+          "archive": "archivage"
+        }
+      },
+      "models": {
+        "heading": "Les appels payants",
+        "calls": "appel(s)"
+      }
     },
     "rules": {
       "heading": "Documents LegalRuleML",
@@ -167,7 +264,8 @@
       "akns": "Documents Akoma Ntoso",
       "research": "Projets de recherche",
       "ontology": "Vocabulaire de concepts",
-      "rules": "Compagnons de règles"
+      "rules": "Compagnons de règles",
+      "pipeline": "Pipeline"
     },
     "gazette": {
       "title": "Bulletin officiel",

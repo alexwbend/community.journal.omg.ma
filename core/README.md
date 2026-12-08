@@ -36,8 +36,8 @@ to run it straight away.
 A single stage can also run on the machine, against the same settings:
 
 ```bash
-npm run listing:development -- [ar|fr]   # one listing pass, both editions when omitted
-npm run archive:development -- [ar|fr]   # one archive pass
+npm run listing:development -- [ar|fr|ar-conventions|fr-conventions]   # one listing pass, every edition when omitted
+npm run archive:development -- [ar|fr|ar-conventions|fr-conventions]   # one archive pass
 npm run inspection:development           # inspects pending issues until none is left (drain)
 npm run reading:development              # reads the text layer of inspected issues (drain)
 npm run location:development             # locates the entries of read, indexed issues (drain)

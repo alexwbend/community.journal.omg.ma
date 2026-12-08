@@ -38,27 +38,34 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
 ## Gazette archive
 
 core acquires the Bulletin officiel from sgg.gov.ma (`core/sources/sgg.gov.ma`, DAG `sgg.gov.ma`) once a day,
-in two editions, and keeps every issue's PDF in the R2 bucket (`R2_BUCKET_NAME`):
+in its four editions, and keeps every issue's PDF in the R2 bucket (`R2_BUCKET_NAME`):
 
 | key | edition | sgg.gov.ma module |
 |-----|---------|-------------------|
 | `ar/<number>.pdf` | Arabic, general edition (النشرة العامة), 1913– | 3111 |
 | `fr/<number>.pdf` | French, official translation (Édition de traduction officielle), 1912– | 2873 |
+| `ar-conventions/<number>.pdf` | Arabic, international conventions edition (نشرة الاتفاقيات الدولية), 2018– | 3110 |
+| `fr-conventions/<number>.pdf` | French, international conventions edition (Édition des conventions internationales), 2018– | 3076 |
 
-`<number>` is the issue number as sgg.gov.ma lists it, e.g. `7559` or `7554-bis`; numbers are shared across
-editions. This layout is what other projects (digits.solutions) read the gazette through. A few issues listed
-by sgg.gov.ma have no PDF there (404, or a corrupt file) and are missing from the bucket; the daily archive
-pass retries them. An issue whose listing entry changes on sgg.gov.ma is flagged (`change`, `changedAt`), not
-overwritten.
+`<number>` is the issue number as sgg.gov.ma lists it, e.g. `7559` or `7554-bis`; the two general editions share
+that numbering (a number and its translation), while the conventions editions carry their own numbering from
+no 1 (December 2018). Since 2018 the general editions publish only a ratified treaty's ratification law; the
+treaty text itself is published in the conventions edition, its own series. This layout is what other projects
+(digits.solutions) read the gazette through. A few issues listed by sgg.gov.ma have no PDF there (404, or a
+corrupt file) and are missing from the bucket; the daily archive pass retries them. An issue whose listing entry
+changes on sgg.gov.ma is flagged (`change`, `changedAt`), not overwritten.
+
+What the corpus acquires and what it deliberately leaves out is decided in
+[`core/sources/sgg.gov.ma/README.md`](core/sources/sgg.gov.ma/README.md).
 
 The api serves, as JSON:API 1.1, the issues under `/issues` (`/issues/<language>/<number>`, plus `/akn`, `/akn.xml`, `/akn.html` for Akoma Ntoso) and the entries of their indexes under `/entries` (`/entries/<language>/<number>/<position>`; one entry per text an issue publishes). The texts themselves are under `/texts` (same ids as their entries; the body comes with a single text, or as plain text at `…/body.txt`). The plumbing both share is `resources/jsonapi.ts`. The OpenAPI description is `openapi.yaml`, served at `GET /openapi.yaml`; its Swagger UI is the api's `/docs` page, which is where the landing page's “API documentation” button sends people.
 
-Run the listing or the archive pass by hand, for one edition or both:
+Run the listing or the archive pass by hand, for one edition or all of them:
 
 ```bash
 cd core
-npm run listing:development -- [ar|fr]
-npm run archive:development -- [ar|fr]
+npm run listing:development -- [ar|fr|ar-conventions|fr-conventions]
+npm run archive:development -- [ar|fr|ar-conventions|fr-conventions]
 ```
 
 ## Run

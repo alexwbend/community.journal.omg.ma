@@ -1,7 +1,8 @@
 description: |
-  Acquisition of the Bulletin officiel from sgg.gov.ma, both editions. The listing pass
-  reconciles each edition's listing with the stored issues (new ones created, changed ones
-  flagged); the archive pass then stores every PDF not yet in R2.
+  Acquisition of the Bulletin officiel from sgg.gov.ma, every edition (EDITIONS,
+  sources/sgg.gov.ma/editions.ts). The listing pass reconciles each edition's listing with the
+  stored issues (new ones created, changed ones flagged); the archive pass then stores every PDF
+  not yet in R2.
 tags: [ingestion]
 working_dir: /app
 schedule: "0 4 * * *"

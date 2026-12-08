@@ -1,0 +1,39 @@
+description: |
+  Acquisition of the regulator portals: each portal's listing pass reconciles its whole
+  listing with the stored RegulatorDocument rows (new ones created, changed ones flagged);
+  the archive pass then stores every listed file not yet in R2, under regulators/<portal>/
+  (which cannot collide with the gazette's ar/ and fr/ keyspace).
+  Shipped: bam.ma (from the bank's own reachable route, www.bkam.ma — the bam.ma zone itself
+  resolves only from Morocco) and ammc.ma (the issue's ammc.gov.ma is gone from DNS).
+  impots.gov.ma is parked with its blocker stated at sources/impots.gov.ma/index.ts;
+  acaps.ma and anrt.ma are probed, reachable and left for the next run of the coverage.
+tags: [ingestion]
+working_dir: /app
+# Half an hour after the Bulletin officiel (sgg.gov.ma.yaml), still inside the night window.
+schedule: "30 4 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: bam-listing
+    description: "www.bkam.ma reglementation pages → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/bam.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: bam-archive
+    description: "RegulatorDocument (bam.ma) files not yet in R2 → R2 (regulators/bam.ma/…)"
+    command: bun run sources/bam.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [bam-listing]
+
+  - id: ammc-listing
+    description: "www.ammc.ma circulaires and decisions listings → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/ammc.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: ammc-archive
+    description: "RegulatorDocument (ammc.ma) files not yet in R2 → R2 (regulators/ammc.ma/…)"
+    command: bun run sources/ammc.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [ammc-listing]

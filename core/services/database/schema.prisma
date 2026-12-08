@@ -27,6 +27,49 @@ model Cursor {
   updatedAt DateTime @updatedAt
 }
 
+// A document a regulator publishes outside the Bulletin officiel, as one of the regulator
+// portals lists it (sources/<portal>/ for each). Regulator documents are not gazette issues:
+// this model shares nothing with Issue — not the keys, not the pipeline (no enricher owns a
+// column here), and its R2 objects live under `regulators/<portal>/`, which cannot collide
+// with the gazette's `ar/` and `fr/` keyspace.
+// One row per file the portal lists, keyed by the file's URL path within the portal (`id`): the
+// portals list no issue numbers, so the file's own address is the document's identity — a
+// re-uploaded file under a new address is a new document, an entry that changes under the
+// same address is flagged (`change`), never overwritten. States (hash/seenAt/change/changedAt)
+// follow sources/sgg.gov.ma's Issue semantics, so passes stay idempotent and resumable.
+//
+// Portals (source modules, shared plumbing in sources/shared/regulators.ts):
+//   bam.ma    — shipped: bam.ma's DNS zone resolves only from Morocco (geo-fenced), so its
+//               module reads the bank's own globally reachable site, www.bkam.ma
+//   ammc.ma   — shipped: the issue's ammc.gov.ma is gone from DNS (NXDOMAIN); the AMMC's
+//               live site is www.ammc.ma, reachable
+//   acaps.ma and anrt.ma are probed reachable and scoped for the next run of this coverage;
+//   tax.gov.ma (the DGI's notes circulaires) is parked: sources/impots.gov.ma/index.ts states
+//   why no pass is shipped.
+model RegulatorDocument {
+  portal String // the module's portal key: "bam.ma", "ammc.ma", "acaps.ma", "anrt.ma"
+  id     String // the file's URL path within the portal, decoded; stable while it stays listed
+
+  title   String
+  section String? // the listing section as the module names it (its own spelling per portal)
+  date    DateTime? // the date the listing carries for the document, when it carries one
+  url     String // the file on the portal, absolute
+
+  hash   String // of the listing entry the fields above come from
+  seenAt DateTime // the last listing pass that included the document
+
+  // The portal's entry, when it no longer matches `hash`: { hash, title, section, date, url }.
+  // The fields above are kept as they are, for the backoffice to review the change.
+  change    Json?
+  changedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([portal, id])
+  @@index([portal, seenAt])
+}
+
 // An issue of the Bulletin officiel in one of its editions: `ar` (the Arabic general edition) or
 // `fr` (the French official translation), as listed by sgg.gov.ma (sources/sgg.gov.ma). The issue
 // number ("7559", "7554-bis") identifies it within its edition.

@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Cursor: 'Cursor',
+  RegulatorDocument: 'RegulatorDocument',
   Issue: 'Issue',
   Page: 'Page',
   Entry: 'Entry',
@@ -95,6 +96,24 @@ export const CursorScalarFieldEnum = {
 } as const
 
 export type CursorScalarFieldEnum = (typeof CursorScalarFieldEnum)[keyof typeof CursorScalarFieldEnum]
+
+
+export const RegulatorDocumentScalarFieldEnum = {
+  portal: 'portal',
+  id: 'id',
+  title: 'title',
+  section: 'section',
+  date: 'date',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RegulatorDocumentScalarFieldEnum = (typeof RegulatorDocumentScalarFieldEnum)[keyof typeof RegulatorDocumentScalarFieldEnum]
 
 
 export const IssueScalarFieldEnum = {

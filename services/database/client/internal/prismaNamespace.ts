@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Cursor: 'Cursor',
+  RegulatorDocument: 'RegulatorDocument',
   Issue: 'Issue',
   Page: 'Page',
   Entry: 'Entry',
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "flag" | "flagDecision" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -506,6 +507,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CursorCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CursorCountAggregateOutputType> | number
+        }
+      }
+    }
+    RegulatorDocument: {
+      payload: Prisma.$RegulatorDocumentPayload<ExtArgs>
+      fields: Prisma.RegulatorDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RegulatorDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RegulatorDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.RegulatorDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RegulatorDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.RegulatorDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.RegulatorDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.RegulatorDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RegulatorDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.RegulatorDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>
+        }
+        update: {
+          args: Prisma.RegulatorDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.RegulatorDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RegulatorDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RegulatorDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.RegulatorDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegulatorDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.RegulatorDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRegulatorDocument>
+        }
+        groupBy: {
+          args: Prisma.RegulatorDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RegulatorDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RegulatorDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RegulatorDocumentCountAggregateOutputType> | number
         }
       }
     }
@@ -1889,6 +1964,24 @@ export const CursorScalarFieldEnum = {
 export type CursorScalarFieldEnum = (typeof CursorScalarFieldEnum)[keyof typeof CursorScalarFieldEnum]
 
 
+export const RegulatorDocumentScalarFieldEnum = {
+  portal: 'portal',
+  id: 'id',
+  title: 'title',
+  section: 'section',
+  date: 'date',
+  url: 'url',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RegulatorDocumentScalarFieldEnum = (typeof RegulatorDocumentScalarFieldEnum)[keyof typeof RegulatorDocumentScalarFieldEnum]
+
+
 export const IssueScalarFieldEnum = {
   language: 'language',
   number: 'number',
@@ -2314,20 +2407,6 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -2338,6 +2417,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -2527,6 +2620,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   cursor?: Prisma.CursorOmit
+  regulatorDocument?: Prisma.RegulatorDocumentOmit
   issue?: Prisma.IssueOmit
   page?: Prisma.PageOmit
   entry?: Prisma.EntryOmit

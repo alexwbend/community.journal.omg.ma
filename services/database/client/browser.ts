@@ -78,6 +78,11 @@ export type Ref = Prisma.RefModel
  */
 export type RuleDocument = Prisma.RuleDocumentModel
 /**
+ * Model ProcurementDocument
+ * 
+ */
+export type ProcurementDocument = Prisma.ProcurementDocumentModel
+/**
  * Model ResearchProject
  * 
  */

@@ -416,6 +416,41 @@ model RuleDocument {
   @@id([language, number, position])
 }
 
+// A quasi-normative procurement document listed by marchespublics.gov.ma (the Portail Marocain
+// des Marchés Publics): one row per language version of one entry of the portal's Veille juridique
+// & réglementaire page (sources/marchespublics.gov.ma) — the cahiers des charges and the rest of
+// the instruments normative for every bidder that the Bulletin officiel stopped publishing in the
+// law 53-13 era, and which lives on the portal now. Keyed by the PDF's own name on the portal and
+// the version's language (its link's label: Version.Ar, Version.Fr, Version.En), never by an issue
+// number of the editions' keyspace: a cahier des charges or a convention is not a gazette issue.
+// The PDF is kept in R2 under `marchespublics/<name>.pdf`
+// (sources/marchespublics.gov.ma/documents.ts), a key space of the module's own; versions that
+// share a file share the key.
+model ProcurementDocument {
+    name     String // the PDF's own name on the portal, without .pdf ("3574-13-ar", "Decree_Public_procurement_ENG_version")
+    language String // ar | fr | en: the version's link label, not an edition of the Bulletin officiel
+
+    section  String // the listing page's section the entry sits in ("Cahiers de charge", ...)
+    position Int // 1-based position of the entry within its section, as listed
+    title    String // the entry's description of the instrument, as listed
+    url      String // the PDF on marchespublics.gov.ma, absolute
+
+    hash   String // of the listing entry the fields above come from
+    seenAt DateTime // the last listing pass that included the document
+
+    // marchespublics.gov.ma's entry, when it no longer matches `hash`:
+    // { hash, name, section, position, title, url }. The fields above are kept as they are, for
+    // the backoffice to review the change.
+    change    Json?
+    changedAt DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@id([name, language])
+    @@index([section, position])
+}
+
 // The site's research projects: what journal.omg.ma itself researches (the ontology, the citation
 // graph, ...), maintained from the backoffice. Not corpus — core's stages never touch them; the
 // api is their writer for the backoffice, the only writer besides the application — see

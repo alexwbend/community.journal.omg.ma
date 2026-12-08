@@ -71,6 +71,9 @@ export const ModelName = {
   Ref: 'Ref',
   RuleDocument: 'RuleDocument',
   ProcurementDocument: 'ProcurementDocument',
+  AdalaText: 'AdalaText',
+  AdalaRelease: 'AdalaRelease',
+  CrossCheck: 'CrossCheck',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
   ChatMessage: 'ChatMessage',
@@ -476,6 +479,77 @@ export const ProcurementDocumentScalarFieldEnum = {
 } as const
 
 export type ProcurementDocumentScalarFieldEnum = (typeof ProcurementDocumentScalarFieldEnum)[keyof typeof ProcurementDocumentScalarFieldEnum]
+
+
+export const AdalaTextScalarFieldEnum = {
+  path: 'path',
+  name: 'name',
+  language: 'language',
+  lawNumber: 'lawNumber',
+  lawTypeId: 'lawTypeId',
+  lawType: 'lawType',
+  themeId: 'themeId',
+  theme: 'theme',
+  folderId: 'folderId',
+  folder: 'folder',
+  object: 'object',
+  keywords: 'keywords',
+  date: 'date',
+  uploadedAt: 'uploadedAt',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdalaTextScalarFieldEnum = (typeof AdalaTextScalarFieldEnum)[keyof typeof AdalaTextScalarFieldEnum]
+
+
+export const AdalaReleaseScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  object: 'object',
+  lawNumber: 'lawNumber',
+  related: 'related',
+  keywords: 'keywords',
+  filePath: 'filePath',
+  fileName: 'fileName',
+  lawTypeId: 'lawTypeId',
+  lawType: 'lawType',
+  themeId: 'themeId',
+  theme: 'theme',
+  mainFolderParentId: 'mainFolderParentId',
+  hijriDate: 'hijriDate',
+  gregorianDate: 'gregorianDate',
+  sggPublishingDate: 'sggPublishingDate',
+  publishingDate: 'publishingDate',
+  hash: 'hash',
+  seenAt: 'seenAt',
+  change: 'change',
+  changedAt: 'changedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdalaReleaseScalarFieldEnum = (typeof AdalaReleaseScalarFieldEnum)[keyof typeof AdalaReleaseScalarFieldEnum]
+
+
+export const CrossCheckScalarFieldEnum = {
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  path: 'path',
+  uploadedAt: 'uploadedAt',
+  similarity: 'similarity',
+  outcome: 'outcome',
+  checkedAt: 'checkedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CrossCheckScalarFieldEnum = (typeof CrossCheckScalarFieldEnum)[keyof typeof CrossCheckScalarFieldEnum]
 
 
 export const ResearchProjectScalarFieldEnum = {

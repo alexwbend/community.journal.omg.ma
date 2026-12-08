@@ -118,6 +118,21 @@ export type RuleDocument = Prisma.RuleDocumentModel
  */
 export type ProcurementDocument = Prisma.ProcurementDocumentModel
 /**
+ * Model AdalaText
+ * 
+ */
+export type AdalaText = Prisma.AdalaTextModel
+/**
+ * Model AdalaRelease
+ * 
+ */
+export type AdalaRelease = Prisma.AdalaReleaseModel
+/**
+ * Model CrossCheck
+ * 
+ */
+export type CrossCheck = Prisma.CrossCheckModel
+/**
  * Model ResearchProject
  * 
  */

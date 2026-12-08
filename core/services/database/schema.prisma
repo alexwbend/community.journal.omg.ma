@@ -213,6 +213,7 @@ model Entry {
   @@index([language, number])
   @@index([type])
   @@index([date])
+  @@index([textNumber]) // the cross-check pairing: its queue asks by the text's own number
 }
 
 // The body of a text published in an issue: one per Entry, with the same key. Filled by the
@@ -263,6 +264,8 @@ model Text {
   seededAt DateTime? // when the seed imported it
 
   AknDocument AknDocument?
+
+  CrossCheck CrossCheck?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -723,6 +726,152 @@ model ProcurementDocument {
 
     @@id([name, language])
     @@index([section, position])
+}
+
+// One version of a consolidated in-force text of adala.justice.gov.ma, the Ministry of Justice
+// legal portal — a corpus alongside the Bulletin officiel, kept by the adala listing pass
+// (sources/adala.justice.gov.ma). In-force versions are not entries of an issue: like the
+// corpus's Issue is one Bulletin number in one edition, this model is the portal's own unit —
+// a published file. The Issue and its Entry rows are untouched by it.
+//
+// How adala presents a text's versions (probed, 2026-12-08): the portal serves a text as a file,
+// `uploads/<y>/<m>/<d>/<name>-<upload epoch ms>.pdf`, and that file is all the identity a text
+// ever gets — the index of consolidated texts (`/search`) and the مستجدات feed (`/new_releases`)
+// both present a text that way, and a revision ("صيغة محينة" — updated form, in the file's name)
+// is a new uploaded file: a new path, a new version. The portal has no page that lists a law's
+// versions; the versions are the files, and the two listing fountains that include them:
+//   search index   the files the index names today (8,408: laws, decrees, dahir, circulars,
+//                  royal letters, bilateral conventions, AR and FR) — one row per file
+//   releases feed the files-as-published: 7,305 publication rows, each with its own file and
+//                  dates (a row keeps its original publishing date, yet carries the file of a
+//                  later revision — its file pointer is swapped in place as revisions upload)
+// The columns below, date-wise: `uploadedAt` is the version's as-of — the upload instant in the
+// path's suffix, null on the portal's older `uploads/adala/<slug>.pdf` paths that carried no
+// stamp; `date` is the index's gregorianDate, the version's publication date in principle; the
+// act's own date lives in `object`, the citation with its dates in words. The version set of one
+// law is the rows that share its `lawNumber` ("2.22.431") — trim when matching, the portal pads
+// with trailing spaces. Files are not forever: re-uploaded laws keep the old path in the index
+// while the file itself is gone (the archive pass reports those missing, and retries daily).
+// The listing reconciles by `hash`, like the sgg.gov.ma listing: same hash → seenAt moves;
+// different hash → `change` holds the new entry, the fields above are never overwritten.
+model AdalaText {
+  path   String @id // the portal's own file path: uploads/2026/11/27/….pdf
+  name   String? // the portal's reading name of the text
+  language String // ar | fr (the portal uppercases; the corpus lowercases)
+
+  lawNumber String? // the law's own number ("2.25.271"), trimmed; many texts have none
+  lawTypeId Int? // the portal's kind (LawType.id)
+  lawType   String? // its name: مرسوم, ظهير, قرار, منشور, Dahir, Décret…; "(نسخ)" marks a replaced text
+  themeId   Int? // the portal's theme facet
+  theme     String? // its name
+  folderId  Int? // the portal's folder (fileRessource.id)
+  folder    String? // its name: النصوص التشريعية والتنظيمية, مناشير و دوريات…
+
+  object   String? // the full citation: number, dates in words, subject
+  keywords String?
+  date      DateTime? @db.Date // the index's gregorianDate: the version's publication date
+  uploadedAt DateTime? // the version's as-of: the upload epoch in the path suffix, when it has one
+
+  hash   String // of the listing entry the fields above come from
+  seenAt DateTime // the last listing pass that included the file
+
+  change    Json? // when the entry no longer matches `hash`: { hash, …fields }, for review
+  changedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lawNumber])
+  @@index([language])
+  @@index([uploadedAt])
+}
+
+// One row of adala.justice.gov.ma's مستجدات feed — a publication event, not a version: the
+// feed announces texts as the portal puts them out, and its history is the corpus's window onto
+// which version was current when (the "reliably beats the BO PDF index" freshness source). A row
+// keeps its first `publishingDate` forever, yet its file pointers follow the revisions of the
+// text it announces: probed, decree 2.22.431's row — published 2024-01-05 — now carries the
+// November 2026 "صيغة محينة" file with an `sggPublishingDate` of 2026-11-16. That in-place swap
+// is why this model's own identity is the feed row id, not its file: reconcile hashes the
+// row, files swap, `change` holds the swapped entry without overwriting (the version history of
+// the file itself lives in AdalaText, keyed by path). Dates: `publishingDate` is when the portal
+// published the row, `sggPublishingDate` when the SGG did (its Bulletin officiel date, midnight
+// timestamps), `gregorianDate` the feed's own Gregorian column (observed equal to
+// sggPublishingDate), `hijriDate` as given (mostly null).
+model AdalaRelease {
+  id Int @id // the feed row's own id
+
+  title   String? // the short announcement title
+  object  String? // the full citation as announced
+  lawNumber String? // the law's own number, trimmed (null: circulars, reports…)
+  related  String? // the number of the text it relates to, when the announcement names one
+  keywords String?
+
+  // The file the announcement rode on:
+  filePath String // the portal's file path (→ AdalaText.path): loose — the feed names files the index never did
+  fileName String? // the portal's name for it
+
+  lawTypeId Int? // the portal's kind (LawType.id)
+  lawType   String? // its name
+  themeId   Int? // the portal's theme facet
+  theme     String? // its name
+  mainFolderParentId Int? // the portal's top folder (1 Textes juridiques, 280 مناشير و دوريات…)
+
+  hijriDate       String?  // as given
+  gregorianDate   DateTime? @db.Date
+  sggPublishingDate DateTime? // when the SGG published it (BO date)
+  publishingDate    DateTime? // when the portal published the row
+
+  hash   String // of the feed entry the fields above come from
+  seenAt DateTime // the feed walk pass that last included the row
+
+  change    Json?
+  changedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lawNumber])
+  @@index([filePath])
+  @@index([sggPublishingDate])
+}
+
+// One comparison this run made: our parsed body of a law (a Text) against
+// adala.justice.gov.ma's consolidated reading of the same law number — the parsing QA the
+// acquired corpus exists for (the acquisition lives in sources/adala.justice.gov.ma; this is
+// the check itself, placed as an enricher, the pipeline's shape for a comparison that reads
+// storage and writes flags: enrichers/crosscheck.ts). Keyed like the text it checked; `path`
+// names the exact version of the consolidated law (AdalaText — so the version's own `uploadedAt`
+// is `uploadedAt` here too, the as-of of the comparison), `similarity` the word-level match of
+// our body's opening that the comparison found, `outcome` what it could do:
+//   compared    similarity stands (a low one flags the text: `adala-opening-differs`)
+//   unread      the version's PDF is not in storage or has no readable text layer (Flag
+//               `adala-unread`, a note: the archive pass will retry it)
+// A row exists only where a pairing was found (our Entry's textNumber equals the portal's
+// lawNumber, same language, exact match — deeper pairing formats are left to the later pass).
+// The queue derives from this row: a text is checked when it has none, when the latest version
+// its law number resolves to has moved on (`path` changed), or when its body changed
+// (`checkedAt` older than the text's updatedAt). Everything else of the comparison — section-level
+// diffs, amendment-aware structure, as-of state transitions recorded per version — is deliberately
+// deferred: this row is the raw material for it.
+model CrossCheck {
+  language String
+  number   String
+  position Int
+
+  Text Text @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
+
+  path       String // AdalaText.path: the consolidated version compared against
+  uploadedAt DateTime? // that version's as-of (copied for the record)
+  similarity Float? // bigram similarity of the opening, 0–1, when the version read
+  outcome    String // compared | unread
+  checkedAt  DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([language, number, position])
+  @@index([path])
 }
 
 // The site's research projects: what journal.omg.ma itself researches (the ontology, the citation

@@ -1,12 +1,13 @@
-// The rule companion, read: the LegalRuleML document exactly as stored (there is no renderer
-// for companions yet — the reading IS the document, monospaced), the gate's verdict beside it,
-// and its own gate: download as `application/legalruleml+xml`, share by URL, walk to the act it
-// interprets. One of the three faces of a text's review screen.
+// The rule companion, read: the LegalRuleML document parsed in the browser into its statements by
+// provision (components/rules), with the document exactly as stored in a tab beside, the gate's
+// verdict above, and its own gate: download as `application/legalruleml+xml`, share by URL, walk to
+// the act it interprets. One of the three faces of a text's review screen.
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Space, Spin, Tag, Tooltip, Typography } from "antd";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import { API } from "../../../services/api";
+import Companion from "../../../components/rules/Companion";
 import type { Rule } from "./index";
 
 function suffix(language: string, number: string, position: string | number): string {
@@ -44,7 +45,7 @@ export default function Review(properties: { language: string; number: string; p
                 </Tooltip>
                 <Space wrap>
                     <Tooltip title={t("backoffice.rules.obligations")}>
-                        <Tag color="blue">{attributes.obligations}</Tag>
+                        <Tag color="blue" className="me-0">{attributes.obligations}</Tag>
                     </Tooltip>
                     <Tooltip title={t("backoffice.rules.permissions")}>
                         <Tag color="green">{attributes.permissions}</Tag>
@@ -70,9 +71,7 @@ export default function Review(properties: { language: string; number: string; p
             ) : document.isError ? (
                 <Alert type="error" showIcon message={(document.error as Error).message} />
             ) : (
-                <pre dir="ltr" className="h-[60vh] overflow-auto border border-neutral-200 p-4 text-xs leading-5 whitespace-pre-wrap">
-                    {document.data}
-                </pre>
+                <Companion xml={document.data} language={language} />
             )}
         </div>
     )

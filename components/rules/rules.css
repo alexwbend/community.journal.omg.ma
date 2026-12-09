@@ -1,0 +1,167 @@
+/*
+ * The LegalRuleML reader (Companion.tsx): statements as cards on the theme's variables, laid out to
+ * wrap — nothing is a fixed height, nothing crops. IRIs are monospace and isolated left to right
+ * (.iri, index.css) even inside Arabic.
+ */
+
+.rule-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.rule-group > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-block-end: 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+.rule-group h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.rule-act-link {
+  margin-inline-start: auto;
+}
+.rule-statements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+
+.rule-statement {
+  min-inline-size: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.rule-statement[data-modality="Obligation"] {
+  border-inline-start-color: var(--accent);
+}
+.rule-statement[data-modality="Permission"] {
+  border-inline-start-color: var(--valid);
+}
+.rule-statement[data-modality="Prohibition"] {
+  border-inline-start-color: var(--fail);
+}
+.rule-statement > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0;
+}
+.rule-key {
+  color: var(--muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.rule-caption {
+  margin: 0;
+  font-weight: 500;
+}
+.rule-statement p {
+  margin: 0;
+}
+
+.rule-statement dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+.rule-statement dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-block-start: 0.15rem;
+}
+.rule-statement dd {
+  margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .rule-statement dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+  .rule-statement dd {
+    margin-block-end: 0.4rem;
+  }
+}
+
+.rule-iri {
+  display: inline-block;
+  padding: 0 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  font-size: 0.8125rem;
+  cursor: help;
+  overflow-wrap: anywhere;
+}
+.rule-iri:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.rule-full {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.rule-var {
+  font-family: var(--font-mono);
+  font-style: italic;
+  color: var(--accent);
+  unicode-bidi: isolate;
+}
+.rule-var::before {
+  content: "?";
+}
+.rule-bearer {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-inline-end: 0.5rem;
+}
+.rule-atom {
+  overflow-wrap: anywhere;
+}
+.rule-punctuation {
+  color: var(--muted);
+}
+.rule-combined ul {
+  margin: 0.1rem 0 0;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+.rule-combined li + li {
+  margin-block-start: 0.25rem;
+}
+.rule-raw {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* The document as it is stored, wrapped: long lines break instead of cropping. */
+.rule-source {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sunken);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}

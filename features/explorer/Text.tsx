@@ -56,9 +56,9 @@ export default function Text() {
     const view = act && searchParameters.get("view") === "akn" ? "akn" : "text";
 
     return (
-        <article className="max-w-3xl mx-auto flex flex-col gap-6">
+        <article className="max-w-5xl mx-auto flex flex-col gap-6 min-w-0">
             <header className="flex flex-col gap-3">
-                <div className="text-sm text-neutral-500 flex flex-wrap gap-2">
+                <div className="text-sm text-[var(--muted)] flex flex-wrap gap-2">
                     <Link to="/explorer">{t("explorer.heading")}</Link>
                     <span>/</span>
                     <Link to={issuePath(language, number)}>{t("explorer.issueNumber", { number })}</Link>
@@ -67,7 +67,7 @@ export default function Text() {
                 <h1 className="text-2xl leading-10" dir="auto">
                     {attributes.title ?? t("explorer.untitled")}
                 </h1>
-                <div className="flex flex-wrap items-center gap-2 text-neutral-500">
+                <div className="flex flex-wrap items-center gap-2 text-[var(--muted)]">
                     {attributes.type && <Tag className="me-0">{typeName(attributes.type)}</Tag>}
                     {attributes.textNumber && <span dir="ltr">{attributes.textNumber}</span>}
                     {attributes.date && <span>{format.day(attributes.date)}</span>}
@@ -85,6 +85,7 @@ export default function Text() {
             </header>
             {act && (
                 <Segmented
+                    className="self-start max-w-full overflow-x-auto"
                     value={view}
                     onChange={(value) => setSearchParameters(value === "akn" ? { view: "akn" } : {})}
                     options={[
@@ -94,15 +95,15 @@ export default function Text() {
                 />
             )}
             {view === "akn" && act ? (
-                <div className="border-t border-neutral-200 pt-6" dir={language === "ar" ? "rtl" : "ltr"} lang={language}>
+                <div className="border-t border-[var(--line)] pt-6 min-w-0">
                     <Act language={language} number={number} position={position} meta={act.meta} />
                 </div>
             ) : (
-            <div dir={language === "ar" ? "rtl" : "ltr"} lang={language} className="text-lg leading-9 border-t border-neutral-200 pt-6">
+            <div dir={language === "ar" ? "rtl" : "ltr"} lang={language} className="law mx-auto w-full border-t border-[var(--line)] pt-6">
                 {attributes.lines.map((line, index) => {
                     const page = line.match(PAGE);
                     return page ? (
-                        <div key={index} className="my-4 text-center text-xs text-neutral-400" dir="ltr">
+                        <div key={index} className="my-4 text-center text-xs text-[var(--muted)]" dir="ltr">
                             — {page[1]} —
                         </div>
                     ) : (

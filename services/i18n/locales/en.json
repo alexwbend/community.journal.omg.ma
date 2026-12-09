@@ -321,7 +321,41 @@
       "total": "{{total}} companion(s)",
       "view": "rules",
       "download": "download",
-      "loadFailed": "The rule companion could not be read ({{status}})."
+      "loadFailed": "The rule companion could not be read ({{status}}).",
+      "modality": {
+        "Obligation": "Obligation",
+        "Permission": "Permission",
+        "Prohibition": "Prohibition"
+      },
+      "reader": {
+        "reading": "Reading",
+        "source": "Source",
+        "statementSource": "Source of this statement",
+        "unassigned": "Not tied to a provision",
+        "article": "Article {{number}}",
+        "statements": "{{count}} statement(s)",
+        "inAct": "See in the act",
+        "bearer": "Bearer",
+        "if": "If",
+        "then": "Then",
+        "allOf": "all of:",
+        "anyOf": "any of:",
+        "not": "not",
+        "unreadable": "Not read ({{name}}); its source:",
+        "partial": "Part of this statement is not read; its source follows.",
+        "notReadable": "This document could not be read as LegalRuleML; see its source.",
+        "empty": "This companion states no statement.",
+        "overrides": "{{over}} prevails over {{under}}",
+        "reparation": "Penalty {{penalty}} applies to {{target}}",
+        "types": {
+          "prescriptive": "prescriptive",
+          "constitutive": "constitutive",
+          "penalty": "penalty",
+          "reparation": "reparation",
+          "override": "override",
+          "other": "other"
+        }
+      }
     },
     "ontology": {
       "heading": "The concept vocabulary",
@@ -468,6 +502,10 @@
         "none": "This issue has no index.",
         "review": "The index of this issue was read without entries and needs review.",
         "error": "Reading the index of this issue failed."
+      },
+      "reader": {
+        "xml": "XML",
+        "rendered": "Rendered"
       }
     },
     "entries": {
@@ -520,7 +558,8 @@
       "readings": {
         "layer": "text layer",
         "vision": "vision"
-      }
+      },
+      "showSource": "show the source"
     },
     "flags": {
       "heading": "Flags",
@@ -693,6 +732,17 @@
       "fidelity": "fidelity",
       "precision": "precision",
       "source": "converted by {{source}}"
+    },
+    "contents": "Contents",
+    "copyLink": "Copy the link to this provision",
+    "linkCopied": "Link copied",
+    "ref": {
+      "resolving": "Looking up the cited act…",
+      "open": "Open the text of",
+      "work": "Work of the corpus:",
+      "none": "No work of the corpus matches the reference",
+      "ambiguous": "{{count}} works match the reference, none is chosen:",
+      "unsearchable": "This kind of act is too numerous to look up from here:"
     }
   }
 }

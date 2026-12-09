@@ -8,6 +8,15 @@ const api = express();
 api.set("query parser", "extended");
 
 api.use(cors());
+
+// Dagu's own UI under this api's origin at /backoffice/pipeline (resources/pipeline-ui.ts),
+// behind Dagu's basic auth — the wall — and nothing of ours. Mounted before express.json: a
+// parsed body is consumed, and the proxy would forward a POST (start, enqueue, retry) with a
+// Content-Length and no body, which Dagu waits on until the request fails.
+import pipelineUi from "./resources/pipeline-ui";
+
+api.use(pipelineUi);
+
 // JSON:API 1.1 documents come as application/vnd.api+json; plain application/json is taken too.
 api.use(express.json({ type: ["application/json", "application/vnd.api+json"] }));
 
@@ -52,12 +61,6 @@ api.use("/registry", registry);
 import works from "./resources/works";
 
 api.use("/works", works);
-
-// Dagu's own UI under this api's origin at /backoffice/pipeline (resources/pipeline-ui.ts),
-// behind Dagu's basic auth — the wall — and nothing of ours.
-import pipelineUi from "./resources/pipeline-ui";
-
-api.use(pipelineUi);
 
 // The pipeline's report (the corpus read back as core's stages leave it), for the backoffice's
 // pipeline page. Deliberately not JSON:API; resources/pipeline.ts says why.

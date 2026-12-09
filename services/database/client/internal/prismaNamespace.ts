@@ -426,7 +426,8 @@ export const ModelName = {
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
-  ModelPause: 'ModelPause'
+  ModelPause: 'ModelPause',
+  SourceDocument: 'SourceDocument'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -442,7 +443,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause"
+    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "sourceDocument"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2666,6 +2667,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SourceDocument: {
+      payload: Prisma.$SourceDocumentPayload<ExtArgs>
+      fields: Prisma.SourceDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SourceDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SourceDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.SourceDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SourceDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.SourceDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.SourceDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.SourceDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SourceDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.SourceDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>
+        }
+        update: {
+          args: Prisma.SourceDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SourceDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SourceDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SourceDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SourceDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.SourceDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSourceDocument>
+        }
+        groupBy: {
+          args: Prisma.SourceDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SourceDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3261,6 +3336,33 @@ export const ModelPauseScalarFieldEnum = {
 export type ModelPauseScalarFieldEnum = (typeof ModelPauseScalarFieldEnum)[keyof typeof ModelPauseScalarFieldEnum]
 
 
+export const SourceDocumentScalarFieldEnum = {
+  kind: 'kind',
+  key: 'key',
+  source: 'source',
+  type: 'type',
+  name: 'name',
+  actor: 'actor',
+  status: 'status',
+  pending: 'pending',
+  work: 'work',
+  expression: 'expression',
+  language: 'language',
+  date: 'date',
+  version: 'version',
+  number: 'number',
+  title: 'title',
+  url: 'url',
+  file: 'file',
+  seenAt: 'seenAt',
+  hash: 'hash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SourceDocumentScalarFieldEnum = (typeof SourceDocumentScalarFieldEnum)[keyof typeof SourceDocumentScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3600,6 +3702,7 @@ export type GlobalOmitConfig = {
   modelBatch?: Prisma.ModelBatchOmit
   modelBatchItem?: Prisma.ModelBatchItemOmit
   modelPause?: Prisma.ModelPauseOmit
+  sourceDocument?: Prisma.SourceDocumentOmit
 }
 
 /* Types for Logging */

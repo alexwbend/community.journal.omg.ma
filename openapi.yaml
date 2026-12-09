@@ -20,6 +20,7 @@ tags:
   - name: refs
   - name: ontology
   - name: flags
+  - name: registry
   - name: research
 paths:
   /issues:
@@ -688,6 +689,164 @@ paths:
             application/yaml:
               schema:
                 type: string
+  /registry:
+    get:
+      tags: [registry]
+      operationId: listRegistry
+      summary: List every document the corpus acquired
+      description: |
+        One resource per document the corpus acquired, whatever its source: a Bulletin officiel issue and each
+        of its index entries, a bill-tracking document, a version of a parliamentary work, a Cour
+        constitutionnelle decision, a regulator's file, a procurement file, an adala consolidated text. Each is
+        typed the way Akoma Ntoso types a document: `type` is the document element (one of the schema's twelve),
+        `name` its declared local type (FRBRsubtype), `actor` the body whose own numbering the number is. Its
+        Work and Expression IRIs are minted only once their parts are known; until then `status` is
+        `identity-pending` and `pending` names what is missing.
+      parameters:
+        - name: filter[kind]
+          in: query
+          description: One or more (comma-separated) source models.
+          schema:
+            type: string
+            example: entry,decision
+        - name: filter[source]
+          in: query
+          description: One or more (comma-separated) source modules, e.g. `sgg.gov.ma`, `courconstitutionnelle.ma`.
+          schema:
+            type: string
+        - name: filter[type]
+          in: query
+          description: One or more (comma-separated) Akoma Ntoso document types.
+          schema:
+            type: string
+            example: act,judgment
+        - name: filter[name]
+          in: query
+          description: One or more (comma-separated) declared names, e.g. `dahir`, `decret`, `projet-de-loi`.
+          schema:
+            type: string
+        - name: filter[actor]
+          in: query
+          description: One or more (comma-separated) declared actors, e.g. `cour-constitutionnelle`.
+          schema:
+            type: string
+        - name: filter[status]
+          in: query
+          description: One or more (comma-separated) of `identified`, `identity-pending`, `type-unknown`.
+          schema:
+            type: string
+        - name: filter[pending]
+          in: query
+          description: What the identity waits for — `date`, `number`, `numbering` or `work`.
+          schema:
+            type: string
+        - name: filter[language]
+          in: query
+          description: One or more (comma-separated) languages, `ar`, `fr`, `en`.
+          schema:
+            type: string
+        - name: filter[work]
+          in: query
+          description: A Work IRI, exactly — every expression of one work, across sources.
+          schema:
+            type: string
+            example: /akn/ma/act/dahir/2014-08-22/1-14-146
+        - name: filter[number]
+          in: query
+          description: Substring of the document's own number.
+          schema:
+            type: string
+        - name: filter[title]
+          in: query
+          description: Substring of the title, case-insensitive.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: |
+            Comma-separated `kind`, `key`, `date` (the document's own), `version` (the expression's), `updated`,
+            each optionally prefixed by `-` for descending.
+          schema:
+            type: string
+            default: "kind,key"
+      responses:
+        "200":
+          description: A page of registered documents.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/RegistryCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /registry/counts:
+    get:
+      tags: [registry]
+      operationId: countRegistry
+      summary: Count the registry by type, name, source, kind, language and status
+      description: Every combination that holds documents, with its count. Not paginated.
+      parameters:
+        - name: filter[kind]
+          in: query
+          schema:
+            type: string
+        - name: filter[source]
+          in: query
+          schema:
+            type: string
+        - name: filter[type]
+          in: query
+          schema:
+            type: string
+        - name: filter[status]
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The counts.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/RegistryCounts"
+        "400":
+          $ref: "#/components/responses/Error"
+  /registry/{kind}/{key}:
+    get:
+      tags: [registry]
+      operationId: getRegistered
+      summary: Get one registered document
+      description: By its source model and that model's own key, which may contain slashes (`entry/ar/6291/1`).
+      parameters:
+        - name: kind
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [issue, entry, bill, version, decision, regulator, procurement, adala]
+        - name: key
+          in: path
+          required: true
+          description: The source row's own key, slashes kept.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The document.
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  jsonapi:
+                    $ref: "#/components/schemas/JsonApi"
+                  data:
+                    $ref: "#/components/schemas/Registered"
+        "404":
+          $ref: "#/components/responses/Error"
   /flags:
     get:
       tags: [flags]
@@ -1967,6 +2126,139 @@ components:
               description: Acts matching the filters, over all pages.
         links:
           $ref: "#/components/schemas/IssueCollection/properties/links"
+    Registered:
+      type: object
+      required: [type, id, attributes, links]
+      properties:
+        type:
+          const: registry
+        id:
+          type: string
+          description: "`<kind>/<key>`."
+          example: entry/ar/6291/1
+        attributes:
+          type: object
+          properties:
+            kind:
+              type: string
+            key:
+              type: string
+            source:
+              type: string
+            type:
+              type: [string, "null"]
+              description: The Akoma Ntoso document type; null when the source row does not say what it is.
+            name:
+              type: [string, "null"]
+              description: The declared local type (FRBRsubtype and the element's name attribute).
+            labels:
+              type: [object, "null"]
+              description: The name's labels — `ar`, `fr`, `en` — and its type.
+            actor:
+              type: [string, "null"]
+            actorLabels:
+              type: [object, "null"]
+            status:
+              type: string
+              enum: [identified, identity-pending, type-unknown]
+            pending:
+              type: array
+              items:
+                type: string
+                enum: [date, number, numbering, work]
+            work:
+              type: [string, "null"]
+              example: /akn/ma/act/dahir/2014-08-22/1-14-146
+            expression:
+              type: [string, "null"]
+              example: /akn/ma/act/dahir/2014-08-22/1-14-146/ara@2014-09-15
+            language:
+              type: [string, "null"]
+            date:
+              type: [string, "null"]
+              format: date
+            version:
+              type: [string, "null"]
+              format: date
+            number:
+              type: [string, "null"]
+            title:
+              type: [string, "null"]
+            url:
+              type: [string, "null"]
+              description: The document on its source.
+            file:
+              type: [string, "null"]
+              description: The R2 key its source module's archive pass keeps it under.
+            seenAt:
+              type: [string, "null"]
+              format: date-time
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    RegistryCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Registered"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    RegistryCounts:
+      type: object
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        meta:
+          type: object
+          properties:
+            total:
+              type: integer
+              description: Documents counted, over every combination.
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                const: registryCounts
+              id:
+                type: string
+              attributes:
+                type: object
+                properties:
+                  documentType:
+                    type: [string, "null"]
+                  name:
+                    type: [string, "null"]
+                  source:
+                    type: string
+                  kind:
+                    type: string
+                  language:
+                    type: [string, "null"]
+                  status:
+                    type: string
+                  count:
+                    type: integer
     Ref:
       type: object
       required: [type, id, attributes, relationships, links]

@@ -80,7 +80,8 @@ export const ModelName = {
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
-  ModelPause: 'ModelPause'
+  ModelPause: 'ModelPause',
+  SourceDocument: 'SourceDocument'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -653,6 +654,33 @@ export const ModelPauseScalarFieldEnum = {
 } as const
 
 export type ModelPauseScalarFieldEnum = (typeof ModelPauseScalarFieldEnum)[keyof typeof ModelPauseScalarFieldEnum]
+
+
+export const SourceDocumentScalarFieldEnum = {
+  kind: 'kind',
+  key: 'key',
+  source: 'source',
+  type: 'type',
+  name: 'name',
+  actor: 'actor',
+  status: 'status',
+  pending: 'pending',
+  work: 'work',
+  expression: 'expression',
+  language: 'language',
+  date: 'date',
+  version: 'version',
+  number: 'number',
+  title: 'title',
+  url: 'url',
+  file: 'file',
+  seenAt: 'seenAt',
+  hash: 'hash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SourceDocumentScalarFieldEnum = (typeof SourceDocumentScalarFieldEnum)[keyof typeof SourceDocumentScalarFieldEnum]
 
 
 export const SortOrder = {

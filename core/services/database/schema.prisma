@@ -1018,3 +1018,54 @@ model ModelPause {
   lastProbeAt DateTime @default(now())
   probes      Int      @default(0)
 }
+
+// The registry: one row per document the corpus acquired, whatever its source, typed the way
+// Akoma Ntoso types a document (services/akn/vocabulary.ts) — the common face over the source
+// tables, which it never replaces. Filled by the registry collector (enrichers/registry.ts), a
+// sweep over every source table that recomputes each row (services/registry) and writes only
+// what changed: the table is the collector's own, and re-runs write nothing.
+//
+// One row per document as its source publishes it: a gazette issue and each of its index
+// entries (counted whether or not its body is extracted), a bill-tracking document, a version of
+// a parliamentary work, a decision, a regulator's file, a procurement file, an adala file.
+//
+// `status` says how far the vocabulary took it: `identified` (its Work and Expression IRIs are
+// minted), `identity-pending` (typed, but the IRI's parts are not all known — `pending` names
+// what is missing: date, number, numbering, work) or `type-unknown` (the row does not say what it
+// is). An IRI is never minted from a guess: one that changed later would break links and exports.
+model SourceDocument {
+  kind String // the source model: issue | entry | bill | version | decision | regulator | procurement | adala
+  key  String // the source row's own key, as its model identifies it: "ar/7500", "ar/7500/3", "4/2161"…
+
+  source String // the module that acquired it: sgg.gov.ma, chambredesrepresentants.ma, bam.ma…
+
+  type    String? // the Akoma Ntoso document type
+  name    String? // its declared name (FRBRsubtype)
+  actor   String? // the declared actor, when the number is the body's own
+  status  String // identified | identity-pending | type-unknown
+  pending String? // what the identity waits for, comma-separated: date, number, numbering, work
+
+  work       String? // the Work IRI
+  expression String? // the Expression IRI
+
+  language String? // ar | fr | en
+  date     DateTime? @db.Date // the document's own date, as the Work IRI takes it
+  version  DateTime? @db.Date // the expression's date (publication, upload, sitting)
+  number   String? // the document's own number, as its source gives it
+  title    String?
+  url      String? // the document on its source, absolute
+  file     String? // the R2 key its source module's archive pass keeps it under (stored or not yet)
+  seenAt   DateTime? // the source row's last listing pass
+
+  hash String // of every column above: the collector's compare
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([kind, key])
+  @@index([type, name])
+  @@index([source])
+  @@index([status])
+  @@index([work])
+  @@index([language])
+}

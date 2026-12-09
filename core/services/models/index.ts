@@ -12,8 +12,8 @@
 //   no credit is not a crash  a provider that refuses to bill is paused (ModelPause): calls wait,
 //                             one probe every MODEL_PROBE_MS (15 min) checks the credit, and they
 //                             resume by themselves. The stage keeps running meanwhile
-//   a run has a limit         once this process has spent MODEL_BUDGET_USD, calls throw
-//                             BudgetReached, which ends the stage cleanly (services/stage)
+//
+// Spending limits are the provider's (set in its console), not this service's.
 //
 // Transient failures (429, 5xx, dropped connections) are retried in provider.ts, as long as
 // retry-after asks. The tables are described in README.md, for stages in other languages.
@@ -46,9 +46,6 @@ export {
     type Provider,
     type Reply,
 } from "./provider"
-
-// The run reached MODEL_BUDGET_USD. A Stop: runStage logs it and the run succeeds.
-export class BudgetReached extends Stop {}
 
 // A request went to a model whose provider cannot be called (no key), or a lane has no model that
 // can. A Stop, never a failure: no request was sent, so nothing spends a row's attempts on it —
@@ -130,7 +127,6 @@ export interface ModelsOptions {
     providers?: Record<string, Provider> // by name; default Anthropic and OpenRouter
     prices?: Record<string, Price> // default PRICES
     lanes?: Record<string, Lane> // default LANES
-    budgetUsd?: number | null // default MODEL_BUDGET_USD; null: no limit
     probeMs?: number // default MODEL_PROBE_MS, else 15 minutes
     maxTries?: number // default MODEL_MAX_TRIES, else 3
     signal?: AbortSignal // gives up waiting for credit; default: the stage's SIGINT/SIGTERM
@@ -224,7 +220,6 @@ export function createModels(options: ModelsOptions = {}): Models {
     const providers = options.providers ?? { anthropic: anthropic(), hetzner: hetzner(), openrouter: openrouter(), "digits.solutions": imported() }
     const prices = options.prices ?? PRICES
     const lanes = options.lanes ?? LANES
-    const budgetUsd = options.budgetUsd !== undefined ? options.budgetUsd : number("MODEL_BUDGET_USD", null)
     const probeMs = options.probeMs ?? number("MODEL_PROBE_MS", 15 * 60_000)!
     const maxTries = options.maxTries ?? number("MODEL_MAX_TRIES", 3)!
     const signal = options.signal ?? stopped
@@ -297,13 +292,6 @@ export function createModels(options: ModelsOptions = {}): Models {
     async function inFlight(request: ModelRequest): Promise<boolean> {
         const { key } = prepare(request)
         return (await db.modelBatchItem.count({ where: { ...key, state: "submitted" } })) > 0
-    }
-
-    function checkBudget(): void {
-        if (budgetUsd !== null && spent >= budgetUsd)
-            throw new BudgetReached(
-                `spending limit reached: $${spent.toFixed(4)} spent this run, MODEL_BUDGET_USD=${budgetUsd}; stopping`,
-            )
     }
 
     // --- Credit -------------------------------------------------------------------------------
@@ -408,7 +396,6 @@ export function createModels(options: ModelsOptions = {}): Models {
         if (hit) return hit
         checkAvailable(prepared.provider, request.model)
         for (;;) {
-            checkBudget()
             await whilePaused(prepared.provider)
             let reply
             try {
@@ -506,7 +493,6 @@ export function createModels(options: ModelsOptions = {}): Models {
             }
             if (current.length) parts.push(current)
             for (const part of parts) {
-                checkBudget()
                 summary.batches.push(await submitBatch(provider, group[0]!.key.purpose, part))
                 summary.submitted += part.length
             }

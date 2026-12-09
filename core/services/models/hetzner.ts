@@ -2,7 +2,7 @@
 // Completions API over the models Hetzner serves — GLM 5.3 and its flash variant (the flash also
 // reads images), Kolibri 1, and BGE-M3 for embeddings (a lane of its own, not this provider's).
 // Plain fetch, like the other providers here: no batch half exists on Hetzner today, so bulk work
-// drains through call() — the models service keeps its cache (nothing paid twice), budget cap and
+// drains through call() — the models service keeps its cache (nothing paid twice) and
 // credit-pause semantics around whichever provider serves the request.
 //
 //   POST /v1/chat/completions    messages (system + user, images as image_url parts)

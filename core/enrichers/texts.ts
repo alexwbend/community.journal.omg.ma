@@ -3,7 +3,7 @@
 // its checks as flags of stage `texts`. Free: it reads what inspection, reading and location
 // stored, and a page the free reader cannot read marks the text `needs-vision` and leaves the
 // reading for later, on demand and under a budget (decided) — a run pays for nothing unless
-// TEXTS_VISION=true lets the page reader buy the range's vision pages (MODEL_BUDGET_USD caps it).
+// TEXTS_VISION=true lets the page reader buy the range's vision pages.
 //
 // Locations are taken from locate's own reading (locateIssue, without writing), so the queue and
 // an issue named on the command line share one path; where digits.solutions extracted a body too,
@@ -179,7 +179,7 @@ async function run(language: Language, number: string): Promise<void> {
         const started = Date.now()
         log(label, await extractIssue(language, number, !DRY), Date.now() - started)
     } catch (error) {
-        if (error instanceof Stop) throw error // the budget, or no vision model with a key: the run ends cleanly
+        if (error instanceof Stop) throw error // no vision model with a key: the run ends cleanly
         console.error(`texts: ${label}: ${(error as Error).message}`)
     }
 }

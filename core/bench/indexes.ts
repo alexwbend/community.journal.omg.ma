@@ -19,7 +19,7 @@
 //
 // Every page is asked in the reader's own words (services/pages/vision: the prompt, the answer's
 // PRINTED_PAGE protocol), paid through services/models — BENCH_MODEL (default the reader's
-// google/gemini-3.8-flash), BENCH_BUDGET_USD (default 5) caps the run — and filed under a
+// google/gemini-3.8-flash) — and filed under a
 // `bench/<language>/<issue>#p<page>` subject, so the production cache stays clean. --dry pays for
 // nothing: it lists the issues, the pages and what digits' measurement charged per page, and
 // checks the ground truth is where it expects it.
@@ -29,7 +29,7 @@
 // page, the exact Gregorian date, and the mean title similarity.
 import { join } from "node:path"
 import db from "../services/database"
-import { BudgetReached, type ModelRequest, createModels } from "../services/models"
+import { type ModelRequest, createModels } from "../services/models"
 import { LANES, PRICES, laneModels } from "../services/models"
 import { type Language, key as pdfKey } from "../sources/sgg.gov.ma/editions"
 import { withDocument } from "../services/pdf"
@@ -39,7 +39,6 @@ import { scanIssue, type ParsedEntry, type Reading } from "../services/index/gra
 import { SOURCE } from "../sources/digits.solutions/map"
 
 const MODEL = process.env.BENCH_MODEL ?? laneModels("vision", PRICES, LANES)[0]!
-const BUDGET = Number(process.env.BENCH_BUDGET_USD ?? 5)
 const DRY = process.argv.includes("--dry")
 
 // digits.solutions' rendered bench (its pages folder), and the scanned issues for the production
@@ -165,7 +164,7 @@ async function pages(issue: { language: Language; number: string; pages: number 
     ).value
 }
 
-const models = createModels({ budgetUsd: BUDGET })
+const models = createModels()
 
 // The bench: one issue's pages asked of the model, parsed by the grammar, scored.
 async function run(issue: { language: Language; number: string }): Promise<void> {
@@ -211,13 +210,8 @@ async function run(issue: { language: Language; number: string }): Promise<void>
 
 const issues = [...RENDERED, ...SCANNED]
 console.log(
-    `index vision bench: ${RENDERED.length} rendered issues, ${SCANNED.length} scanned ones, MODEL=${MODEL}, budget $${BUDGET}${DRY ? ", dry run" : ""}`,
+    `index vision bench: ${RENDERED.length} rendered issues, ${SCANNED.length} scanned ones, MODEL=${MODEL}${DRY ? ", dry run" : ""}`,
 )
-try {
-    for (const issue of issues) await run(issue)
-} catch (error) {
-    if (!(error instanceof BudgetReached)) throw error
-    console.log(`budget reached: ${error.message}`)
-}
+for (const issue of issues) await run(issue)
 console.log(`paid: $${models.spent.toFixed(4)}`)
 await db.$disconnect()

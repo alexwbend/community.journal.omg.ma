@@ -193,7 +193,7 @@ async function batch(): Promise<number> {
     } catch (error) {
         if (!(error instanceof Stop)) throw error
         console.log(`akn: ${(error as Error).message}`)
-        return 0 // the budget, or no key after all: stopped cleanly, the queue waits
+        return 0 // no key after all: stopped cleanly, the queue waits
     }
 }
 

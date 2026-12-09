@@ -1,6 +1,6 @@
 // The models core may call, which provider serves each, and what each costs: USD per million
 // tokens (MTok). A model must be listed here to be called, so a typo in a stage never reaches a
-// paid API, and every call's cost can be counted against MODEL_BUDGET_USD.
+// paid API, and every call's cost is counted.
 //
 // Sources, read on 2026-12-01:
 //   Anthropic   https://platform.claude.com/docs/en/about-claude/pricing (model pricing, batch
@@ -9,7 +9,7 @@
 //
 // OpenRouter reports what it charged in each response (`usage.cost`); that figure is used when
 // present, and the rates below only when it is missing. Anthropic reports tokens only, so its
-// rates here are what the cache and the budget count. Check them when a price changes.
+// rates here are what the cache counts. Check them when a price changes.
 
 export type ProviderName = "anthropic" | "openrouter" | (string & {})
 
@@ -64,8 +64,8 @@ export const PRICES: Record<string, Price> = {
     "google/gemini-3.8-flash": { provider: "openrouter", images: true, input: 0.825, output: 4.125, cacheWrite: 0.0417, cacheRead: 0.0825 },
     // Hetzner's inference service: priced through model bundles the console meters (today the
     // listing reports 0.0000 per token, and the account's bundles carry it), so the run's meter of
-    // these stays $0 — the budget cap holds the more important line here: MODEL_BUDGET_USD and the
-    // pause machinery still fire when Hetzner answers that the bundle is spent. GLM 5.3 also
+    // these stays $0. The pause machinery still fires when Hetzner answers that the bundle is
+    // spent. GLM 5.3 also
     // reads images, which opens the vision lanes; BGE-M3 is the embedding model for retrieval.
     "z-ai/glm-5.3": { provider: "hetzner", input: 0, output: 0 },
     "z-ai/glm-5.3-flash": { provider: "hetzner", input: 0, output: 0 },

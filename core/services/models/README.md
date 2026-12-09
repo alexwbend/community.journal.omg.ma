@@ -3,11 +3,11 @@
 Paid model calls for the stages: vision (scanned indexes, page transcription) through
 OpenRouter, conversion to Akoma Ntoso through Anthropic's Message Batches API. Every call goes
 through this module so that nothing is paid twice, bulk work runs at batch prices, running out of
-credit pauses instead of crashing, and a run never spends more than `MODEL_BUDGET_USD`.
+credit pauses instead of crashing. Spending limits are the provider's, set in its console.
 
 | File | What it holds |
 | --- | --- |
-| `index.ts` | `call`, `cached`, `latest`, `submit`, `poll`, `resolve`: the cache, batch state, credit pauses, the budget and the lanes' choice. |
+| `index.ts` | `call`, `cached`, `latest`, `submit`, `poll`, `resolve`: the cache, batch state, credit pauses and the lanes' choice. |
 | `lanes.ts` | Which models may answer each kind of work, in order, and the rules a stand-in must meet. |
 | `attempts.ts` | `settle`: gated work in attempts, one lane per attempt (the akn and rules enrichers). |
 | `prices.ts` | The models core may call, their provider, whether they read images, and their price (USD per MTok), with sources. |
@@ -110,11 +110,8 @@ already did.
   (Claude Haiku 5.5 or Qwen 3.7 Flash, 16 output tokens at most) and logs one line; when it goes
   through, the row is deleted and every waiting call resumes. The stage keeps running all along,
   so Dagu shows it running, and a SIGTERM ends the wait cleanly.
-- **Budget.** `MODEL_BUDGET_USD` caps what one process pays (calls and collected batches). Once
-  reached, `call` and `submit` throw `BudgetReached`, a `Stop`: `runStage` logs
-  `spending limit reached: $… spent this run, MODEL_BUDGET_USD=…; stopping` and the run succeeds.
-  Calls already in flight finish, and a submitted batch is paid when it is collected, so a run can
-  end slightly above the limit.
+- **No budget.** The service sets no spending limit of its own: a cap is the provider's, set in its
+  console, and reaching it is a refusal to bill like any other (above).
 - **Transient errors** (408, 409, 429, 5xx, 529, dropped connections) are retried up to six times
   with exponential backoff, or after the delay `retry-after` gives. Creating a batch is never
   retried after a dropped connection, since the provider may already have it.
@@ -123,7 +120,6 @@ already did.
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `HETZNER_KEY` | | Whichever are set decide what each lane resolves to. |
 | `MODELS_<LANE>` | `lanes.ts` | A lane's models, in order, comma-separated. |
-| `MODEL_BUDGET_USD` | no limit | Per process. |
 | `MODEL_PROBE_MS` | `900000` (15 min) | |
 | `MODEL_MAX_TRIES` | `3` | Failed tries of a batch request. |
 

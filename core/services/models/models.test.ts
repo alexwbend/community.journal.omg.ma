@@ -5,8 +5,8 @@
 //   bun --env-file=secrets/pipeline.development.env test services/models
 import { afterAll, expect, test } from "bun:test"
 import db from "../database"
-import { Stop, runStage } from "../stage"
-import { BudgetReached, Unavailable, createModels, type ModelRequest, type ModelsOptions } from "."
+import { Stop } from "../stage"
+import { Unavailable, createModels, type ModelRequest, type ModelsOptions } from "."
 import { settle } from "./attempts"
 import { FakeProvider } from "./fake"
 
@@ -23,7 +23,6 @@ function models(fake: FakeProvider, options: ModelsOptions = {}) {
         providers: { [PROVIDER]: fake },
         // 1000 input and 500 output tokens per answer: $0.002, or $0.001 in a batch.
         prices: { [MODEL]: { provider: PROVIDER, input: 1, output: 2, batch: 0.5 } },
-        budgetUsd: null,
         probeMs: 20,
         maxTries: 3,
         signal: new AbortController().signal,
@@ -72,7 +71,6 @@ function laned(first: FakeProvider, other: FakeProvider) {
             [OTHER_MODEL]: { provider: OTHER, input: 1, output: 2 },
         },
         lanes: { work: { models: [MODEL, OTHER_MODEL] }, retry: { models: [OTHER_MODEL] } },
-        budgetUsd: null,
         probeMs: 20,
         maxTries: 3,
         signal: new AbortController().signal,
@@ -220,31 +218,6 @@ test("a stop signal ends the wait for credit", async () => {
     controller.abort()
     await expect(answer).rejects.toBeInstanceOf(Stop)
     await db.modelPause.deleteMany({ where: { provider: PROVIDER } })
-})
-
-test("the run stops cleanly at MODEL_BUDGET_USD", async () => {
-    const fake = new FakeProvider(PROVIDER)
-    const { models: instance } = models(fake, { budgetUsd: 0.005 })
-
-    // $0.002 each: the third call takes the run past $0.005, the fourth is refused.
-    for (const page of [1, 2, 3]) await instance.call(request("budget", `ar/8#p${page}`))
-    await expect(instance.call(request("budget", "ar/8#p4"))).rejects.toBeInstanceOf(BudgetReached)
-    expect(fake.calls).toBe(3)
-    await expect(instance.submit([request("budget", "ar/8#p5")])).rejects.toBeInstanceOf(BudgetReached)
-
-    // Cached answers stay free past the limit.
-    expect((await instance.call(request("budget", "ar/8#p1"))).cached).toBe(true)
-
-    // In a stage, the limit ends the run without failing it.
-    const { models: staged } = models(new FakeProvider(PROVIDER), { budgetUsd: 0.005 })
-    let page = 0
-    process.env.MODELS_TEST_ONCE = "drain"
-    const total = await runStage("MODELS_TEST", async () => {
-        await staged.call(request("budget-stage", `ar/9#p${++page}`))
-        return 1
-    })
-    delete process.env.MODELS_TEST_ONCE
-    expect(total).toBe(3)
 })
 
 test("a lane stands its next model in for one without a key, or out of credit", async () => {

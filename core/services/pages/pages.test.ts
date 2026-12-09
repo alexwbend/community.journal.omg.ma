@@ -38,7 +38,6 @@ function reader(model: string = MODEL) {
     const models = createModels({
         providers: { [PROVIDER]: fake, "digits.solutions": imported() },
         prices: { [MODEL]: { provider: PROVIDER, input: 1, output: 2 }, [model]: { provider: PROVIDER, input: 1, output: 2 } },
-        budgetUsd: null,
         signal: new AbortController().signal,
         log: () => {},
     })

@@ -197,7 +197,7 @@ async function run(language: Language, number: string): Promise<void> {
         const started = Date.now()
         log(label, await locateIssue(language, number), Date.now() - started)
     } catch (error) {
-        if (error instanceof Stop) throw error // the budget, or no vision model with a key: the issue keeps its attempts
+        if (error instanceof Stop) throw error // no vision model with a key: the issue keeps its attempts
         console.error(`location: ${label}: ${(error as Error).message}`)
         await db.issue.update({
             where: { language_number: { language, number } },

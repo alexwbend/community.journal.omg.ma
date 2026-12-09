@@ -22,7 +22,7 @@
 //     — the issue's printed pages, from the pages' printed numbers and the entries
 //     (services/index/grammar.ts, scan.py's offset vote). Whatever was written puts the issue
 //     back to the location enricher's queue. A read that parses no entry is an error to try
-//     again; a thrown Stop (the budget) ends the run cleanly.
+//     again; a thrown Stop (no model with a key, a SIGTERM) ends the run cleanly.
 //
 // Running it again changes nothing: a row, the issue or a flag is written only where it differs.
 //
@@ -121,8 +121,7 @@ export async function indexIssue(language: Language, number: string, write = tru
     // imports included) — a vision read is paid for only when the free pass cannot see the whole
     // index: a page of it nobody could read (an image cover), or none of the starting pages shows
     // a heading on an issue inspection could not rule the index out of. The paid pass reads no
-    // more of the issue than the index needs — the body is location's and texts' to ask for —
-    // and the run's budget (MODEL_BUDGET_USD) caps what the batch spends.
+    // more of the issue than the index needs — the body is location's and texts' to ask for.
     let readings = await read(READ_PAGES, { vision: false })
     let scan = parse(readings)
     const blocked = () =>
@@ -301,7 +300,7 @@ async function run(language: Language, number: string, write = true): Promise<vo
         const started = Date.now()
         log(label, await indexIssue(language, number, write), Date.now() - started)
     } catch (error) {
-        // The budget, or no vision model with a key: the run ends cleanly and the issue keeps its
+        // No vision model with a key: the run ends cleanly and the issue keeps its
         // attempts — nothing was wrong with it (6,380 issues spent theirs on a missing key once).
         if (error instanceof Stop) throw error
         if (write) {

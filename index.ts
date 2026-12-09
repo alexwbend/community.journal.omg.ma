@@ -43,6 +43,11 @@ import rules from "./resources/rules";
 
 api.use("/rules", rules);
 
+// The registry: every acquired document, typed the Akoma Ntoso way (resources/registry.ts).
+import registry from "./resources/registry";
+
+api.use("/registry", registry);
+
 // Dagu's own UI under this api's origin at /backoffice/pipeline (resources/pipeline-ui.ts),
 // behind Dagu's basic auth — the wall — and nothing of ours.
 import pipelineUi from "./resources/pipeline-ui";

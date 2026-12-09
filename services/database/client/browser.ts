@@ -167,3 +167,8 @@ export type ModelBatchItem = Prisma.ModelBatchItemModel
  * 
  */
 export type ModelPause = Prisma.ModelPauseModel
+/**
+ * Model SourceDocument
+ * 
+ */
+export type SourceDocument = Prisma.SourceDocumentModel

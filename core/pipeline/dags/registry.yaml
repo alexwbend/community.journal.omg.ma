@@ -1,0 +1,23 @@
+description: |
+  The registry collector. One free sweep over every source table (the Bulletin officiel's issues
+  and index entries, sgg.gov.ma's bill tracking, the parliament sites' versions, the Cour
+  constitutionnelle's decisions, the regulator portals, marchespublics.gov.ma, adala): each row
+  typed the way Akoma Ntoso types a document (services/akn/vocabulary.ts), its Work and
+  Expression IRIs minted once their parts are known, and compared by hash with the registry —
+  new rows created, changed ones rewritten, rows whose source row is gone deleted. The source
+  modules are untouched: the registry follows them on its own schedule, and a sweep that finds
+  nothing changed writes nothing.
+tags: [enrichment]
+working_dir: /app
+schedule: "40 * * * *"
+overlap_policy: latest
+timeout_sec: 3600
+hist_retention_days: 14
+
+steps:
+  - id: registry
+    description: "Every source table → SourceDocument (type, name, actor, Work and Expression IRIs, provenance)"
+    command: bun run enrichers/registry.ts
+    env:
+      - REGISTRY_ONCE: drain
+    signal_on_stop: SIGTERM

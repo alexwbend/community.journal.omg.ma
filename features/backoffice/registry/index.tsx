@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import { useFormat } from "../../../services/i18n/format";
 import { PENDING, STATUSES, STATUS_COLORS, TYPES, UNKNOWN, get, iri, useCounts, type Count, type Entry } from "./data";
+import PageHeader from "../../../components/PageHeader";
 
 const SORTS = ["kind", "key", "date", "version", "updated"] as const;
 const DEFAULT_SORT = "kind,key";
@@ -96,7 +97,7 @@ function Facet({ title, options, selected, onChange, single }: {
                 >
                     <span className="inline-flex justify-between gap-2 min-w-40">
                         <span>{option.label}</span>
-                        {option.count !== undefined && <span className="text-neutral-500 tabular-nums">{format.number(option.count)}</span>}
+                        {option.count !== undefined && <span className="text-[var(--muted)] tabular-nums">{format.number(option.count)}</span>}
                     </span>
                 </Checkbox>
             ))}
@@ -216,17 +217,21 @@ export default function Registry() {
 
     return (
         <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <h1 className="text-xl">{t("backoffice.registry.heading")}</h1>
-                <Input.Search
-                    className="w-60"
-                    placeholder={t("backoffice.registry.searchTitle")}
-                    allowClear
-                    value={draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    onSearch={(value) => update({ title: value.trim(), page: 1 })}
-                />
-            </div>
+            <PageHeader
+                title={t("backoffice.registry.heading")}
+                actions={
+                    <>
+                        <Input.Search
+                            className="w-60"
+                            placeholder={t("backoffice.registry.searchTitle")}
+                            allowClear
+                            value={draft}
+                            onChange={(event) => setDraft(event.target.value)}
+                            onSearch={(value) => update({ title: value.trim(), page: 1 })}
+                        />
+                    </>
+                }
+            />
             <div className="flex gap-4 items-start">
                 <aside className="w-56 shrink-0 flex flex-col gap-4">
                     {DIMENSIONS.map((dimension) => (

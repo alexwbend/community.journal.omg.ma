@@ -387,7 +387,9 @@
     "guard": {
       "forbidden": "Your account does not have access to the backoffice.",
       "home": "Home",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "title": "No access",
+      "switch": "Sign in with another account"
     },
     "menu": {
       "registry": "Registry",
@@ -399,7 +401,12 @@
       "research": "Research projects",
       "ontology": "Concept vocabulary",
       "rules": "Rule companions",
-      "pipeline": "Pipeline"
+      "pipeline": "Pipeline",
+      "overview": "Overview",
+      "orchestrator": "Orchestrator (Dagu)",
+      "open": "Open the backoffice menu",
+      "collapse": "Collapse the menu",
+      "expand": "Expand the menu"
     },
     "gazette": {
       "title": "Gazette",
@@ -716,6 +723,14 @@
         "doc": "Document",
         "unknown": "Untyped"
       }
+    },
+    "groups": {
+      "corpus": "Corpus",
+      "knowledge": "Knowledge",
+      "operations": "Operations"
+    },
+    "home": {
+      "lead": "The corpus as the pipeline has acquired and identified it so far."
     }
   },
   "act": {
@@ -743,6 +758,20 @@
       "none": "No work of the corpus matches the reference",
       "ambiguous": "{{count}} works match the reference, none is chosen:",
       "unsearchable": "This kind of act is too numerous to look up from here:"
+    }
+  },
+  "shell": {
+    "experiences": "Experiences",
+    "menu": "Menu",
+    "tagline": "Moroccan law, read from its sources."
+  },
+  "account": {
+    "menu": "Account",
+    "manage": "Manage account",
+    "roles": {
+      "backoffice": "Backoffice access",
+      "professional": "Professional access",
+      "reader": "Reader"
     }
   }
 }

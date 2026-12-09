@@ -1,6 +1,6 @@
 import { API } from "../../../services/api";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Button, Descriptions, Result, Segmented, Space, Spin, Tag } from "antd";
+import { Alert, Button, Descriptions, Result, Segmented, Spin, Tag } from "antd";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router";
 import Act from "../../../components/Act";
@@ -12,6 +12,8 @@ import { useFormat } from "../../../services/i18n/format";
 import type { Text as Listed } from ".";
 import StateTag from "./state";
 import FlagTag from "../flags/tags";
+import { ExportOutlined } from "@ant-design/icons";
+import PageHeader from "../../../components/PageHeader";
 
 // A text with its lines (the single resource of the api, see openapi.yaml).
 interface Text extends Listed {
@@ -86,34 +88,33 @@ export default function Text() {
 
     return (
         <div className="flex flex-col gap-4 min-w-0">
-            <header className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex flex-col gap-1 min-w-0">
-                    <div className="text-xs text-[var(--muted)] flex flex-wrap gap-2">
-                        <Link to="/backoffice/texts">{t("backoffice.texts.heading")}</Link>
-                        <span>/</span>
-                        <Link to={`/backoffice/gazette/${language}/${encodeURIComponent(number)}?tab=entries`}>
-                            {t("backoffice.issue.issueNumber", { number })}
-                        </Link>
-                        <span>/ #{attributes.position}</span>
-                    </div>
-                    <h1 className="text-xl" dir="auto">
-                        {attributes.title ?? t("backoffice.texts.untitled")}
-                    </h1>
-                    <div className="flex flex-wrap items-center gap-2">
-                        {attributes.type && <Tag className="me-0">{attributes.type}</Tag>}
-                        {attributes.textNumber && <span dir="ltr">{attributes.textNumber}</span>}
-                        {attributes.date && <span className="text-[var(--muted)]">{format.day(attributes.date)}</span>}
-                        <StateTag state={attributes.state} />
-                        {attributes.checks.map((flag, index) => (
-                            <FlagTag key={`${flag.code}-${index}`} flag={flag} />
-                        ))}
-                    </div>
+            <header className="flex flex-col gap-3 min-w-0">
+                <nav className="text-sm text-[var(--muted)] flex flex-wrap items-center gap-1.5">
+                    <Link to="/backoffice/texts" className="!text-[var(--muted)] hover:!text-[var(--ink)]">{t("backoffice.texts.heading")}</Link>
+                    <span>/</span>
+                    <Link to={`/backoffice/gazette/${language}/${encodeURIComponent(number)}?tab=entries`} className="!text-[var(--muted)] hover:!text-[var(--ink)]">
+                        {t("backoffice.issue.issueNumber", { number })}
+                    </Link>
+                    <span>/</span>
+                    <span>#{attributes.position}</span>
+                </nav>
+                <PageHeader
+                    title={attributes.title ?? t("backoffice.texts.untitled")}
+                    actions={
+                        <Button href={new URL(links.body, API).toString()} target="_blank" rel="noopener noreferrer" icon={<ExportOutlined />}>
+                            {t("backoffice.texts.plain")}
+                        </Button>
+                    }
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                    {attributes.type && <Tag className="!me-0">{attributes.type}</Tag>}
+                    {attributes.textNumber && <span dir="ltr">{attributes.textNumber}</span>}
+                    {attributes.date && <span className="text-[var(--muted)]">{format.day(attributes.date)}</span>}
+                    <StateTag state={attributes.state} />
+                    {attributes.checks.map((flag, index) => (
+                        <FlagTag key={`${flag.code}-${index}`} flag={flag} />
+                    ))}
                 </div>
-                <Space>
-                    <Button href={new URL(links.body, API).toString()} target="_blank" rel="noopener noreferrer">
-                        {t("backoffice.texts.plain")}
-                    </Button>
-                </Space>
             </header>
             <Descriptions
                 size="small"

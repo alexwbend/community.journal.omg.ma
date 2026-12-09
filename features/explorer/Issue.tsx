@@ -7,6 +7,7 @@ import Center from "../../components/Center";
 import { useFormat } from "../../services/i18n/format";
 import Entries from "./Entries";
 import { get, pdf, type Collection, type Entry, type Issue as Resource } from "./api";
+import PageHeader from "../../components/PageHeader";
 
 const SIZE = 50;
 
@@ -49,20 +50,16 @@ export default function Issue() {
 
     return (
         <div className="max-w-4xl mx-auto flex flex-col gap-6">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex flex-col gap-1">
-                    <Link to={`/explorer${language === "fr" ? "?language=fr" : ""}`} className="text-sm text-neutral-500">
-                        {t("explorer.heading")}
-                    </Link>
-                    <h1 className="text-2xl">{t("explorer.issueNumber", { number: attributes.number })}</h1>
-                    <span className="text-neutral-500">
-                        {t(`common.editions.${language === "fr" ? "fr" : "ar"}`)} · {format.day(attributes.date)}
-                    </span>
-                </div>
-                <Button href={pdf(issue.data.data)} target="_blank" rel="noopener noreferrer">
-                    {t("explorer.pdf")}
-                </Button>
-            </div>
+            <PageHeader
+                back={{ to: `/explorer${language === "fr" ? "?language=fr" : ""}`, label: t("explorer.heading") }}
+                title={t("explorer.issueNumber", { number: attributes.number })}
+                description={`${t(`common.editions.${language === "fr" ? "fr" : "ar"}`)} · ${format.day(attributes.date)}`}
+                actions={
+                    <Button href={pdf(issue.data.data)} target="_blank" rel="noopener noreferrer">
+                        {t("explorer.pdf")}
+                    </Button>
+                }
+            />
             {attributes.entries === 0 ? (
                 <Alert type="info" showIcon message={t("explorer.noContents")} />
             ) : (

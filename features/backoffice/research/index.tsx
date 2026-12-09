@@ -5,6 +5,7 @@ import { Button, Form, Input, message, Modal, Popconfirm, Switch, Table, Tag } f
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "../../../services/i18n/format";
+import PageHeader from "../../../components/PageHeader";
 
 // A research project as the api lists it (JSON:API resource, see openapi.yaml): what
 // journal.omg.ma itself researches, shown on the research page while `active` is set.
@@ -145,22 +146,24 @@ export default function Research() {
 
     return (
         <div className="h-full flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <h1 className="text-xl">{t("backoffice.research.heading")}</h1>
-                    <span className="text-neutral-500">{t("backoffice.research.note")}</span>
-                </div>
-                <Button
-                    type="primary"
-                    icon={<PlusOutlined />}
-                    onClick={() => {
-                        form.setFieldsValue({ title: "", description: "", url: "", body: "", active: true });
-                        setEditing(null);
-                    }}
-                >
-                    {t("backoffice.research.add")}
-                </Button>
-            </div>
+            <PageHeader
+                title={t("backoffice.research.heading")}
+                description={t("backoffice.research.note")}
+                actions={
+                    <>
+                        <Button
+                            type="primary"
+                            icon={<PlusOutlined />}
+                            onClick={() => {
+                                form.setFieldsValue({ title: "", description: "", url: "", body: "", active: true });
+                                setEditing(null);
+                            }}
+                        >
+                            {t("backoffice.research.add")}
+                        </Button>
+                    </>
+                }
+            />
             <Table<Project>
                 rowKey="id"
                 size="middle"
@@ -188,7 +191,7 @@ export default function Research() {
                                     icon={<DownOutlined />}
                                     onClick={() => move.mutate({ project, neighbour: rows[index + 1]! })}
                                 />
-                                <span className="text-neutral-500 ms-2">{project.attributes.position}</span>
+                                <span className="text-[var(--muted)] ms-2">{project.attributes.position}</span>
                             </div>
                         ),
                     },
@@ -288,7 +291,7 @@ export default function Research() {
                         <Switch />
                     </Form.Item>
                 </Form>
-                {save.isError && <p className="text-red-500">{(save.error as Error).message}</p>}
+                {save.isError && <p className="text-[var(--fail)]">{(save.error as Error).message}</p>}
             </Modal>
         </div>
     );

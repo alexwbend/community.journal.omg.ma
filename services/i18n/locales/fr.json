@@ -387,7 +387,9 @@
     "guard": {
       "forbidden": "Votre compte n'a pas accès au back-office.",
       "home": "Accueil",
-      "signOut": "Se déconnecter"
+      "signOut": "Se déconnecter",
+      "title": "Accès refusé",
+      "switch": "Se connecter avec un autre compte"
     },
     "menu": {
       "registry": "Registre",
@@ -399,7 +401,12 @@
       "research": "Projets de recherche",
       "ontology": "Vocabulaire de concepts",
       "rules": "Compagnons de règles",
-      "pipeline": "Pipeline"
+      "pipeline": "Pipeline",
+      "overview": "Vue d’ensemble",
+      "orchestrator": "Orchestrateur (Dagu)",
+      "open": "Ouvrir le menu du backoffice",
+      "collapse": "Replier le menu",
+      "expand": "Déplier le menu"
     },
     "gazette": {
       "title": "Bulletin officiel",
@@ -716,6 +723,14 @@
         "doc": "Document",
         "unknown": "Sans type"
       }
+    },
+    "groups": {
+      "corpus": "Corpus",
+      "knowledge": "Connaissance",
+      "operations": "Opérations"
+    },
+    "home": {
+      "lead": "Le corpus tel que le pipeline l’a acquis et identifié jusqu’ici."
     }
   },
   "act": {
@@ -743,6 +758,20 @@
       "none": "Aucune œuvre du corpus ne correspond à la référence",
       "ambiguous": "{{count}} œuvres correspondent à la référence, aucune n'est retenue :",
       "unsearchable": "Ce type de texte est trop nombreux pour être recherché d'ici :"
+    }
+  },
+  "shell": {
+    "experiences": "Espaces",
+    "menu": "Menu",
+    "tagline": "Le droit marocain, lu à ses sources."
+  },
+  "account": {
+    "menu": "Compte",
+    "manage": "Gérer le compte",
+    "roles": {
+      "backoffice": "Accès au backoffice",
+      "professional": "Accès professionnel",
+      "reader": "Lecteur"
     }
   }
 }

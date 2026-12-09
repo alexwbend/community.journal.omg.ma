@@ -14,7 +14,7 @@ import type { Artifact, Report, Stage } from "./report";
 
 type State = "failed" | "stale" | "active" | "done";
 
-const DOTS: Record<State, string> = { failed: "bg-red-500", stale: "bg-amber-500", active: "bg-sky-500", done: "bg-emerald-500" };
+const DOTS: Record<State, string> = { failed: "bg-[var(--fail)]", stale: "bg-[var(--warn)]", active: "bg-[var(--accent)]", done: "bg-[var(--valid)]" };
 
 // The state of the stages an artifact comes out of, worst first: what the dot beside it says.
 function stateOf(stages: Stage[]): State {
@@ -63,7 +63,7 @@ export default function Story({ report }: { report: Report }) {
                     <p className="m-0 text-sm leading-relaxed">
                         {fill(t(`backoffice.pipeline.artifacts.${artifact.id}.story`, { defaultValue: artifact.story }), artifact.figures)}
                     </p>
-                    <span className="text-xs text-neutral-500">
+                    <span className="text-xs text-[var(--muted)]">
                         <span dir="ltr" className="font-mono">
                             {artifact.where}
                         </span>{" "}
@@ -86,14 +86,14 @@ export default function Story({ report }: { report: Report }) {
         <section className="flex flex-col gap-3">
             <div className="flex flex-wrap items-baseline gap-4">
                 <h2 className="text-base">{t("backoffice.pipeline.story.heading")}</h2>
-                <span className="text-xs text-neutral-500">{t("backoffice.pipeline.story.note")}</span>
+                <span className="text-xs text-[var(--muted)]">{t("backoffice.pipeline.story.note")}</span>
             </div>
             <ol className="m-0 flex list-none flex-col gap-4 p-0">{report.artifacts.map((artifact, index) => paragraph(artifact, index + 1))}</ol>
             {others.length > 0 && (
                 <div className="flex flex-col gap-2">
                     <div className="flex flex-wrap items-baseline gap-4">
                         <h3 className="text-sm font-medium">{t("backoffice.pipeline.story.others")}</h3>
-                        <span className="text-xs text-neutral-500">{t("backoffice.pipeline.story.othersNote")}</span>
+                        <span className="text-xs text-[var(--muted)]">{t("backoffice.pipeline.story.othersNote")}</span>
                     </div>
                     <ul className="m-0 flex list-none flex-col gap-2 p-0">
                         {others.map(({ pipeline, steps }) => (
@@ -104,7 +104,7 @@ export default function Story({ report }: { report: Report }) {
                                     </span>{" "}
                                     — <span dir="ltr">{firstSentence(pipeline.description)}</span>
                                 </span>
-                                <span className="text-xs text-neutral-500" dir="ltr">
+                                <span className="text-xs text-[var(--muted)]" dir="ltr">
                                     {steps
                                         .map((step) =>
                                             step.count === null

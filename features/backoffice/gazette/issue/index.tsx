@@ -1,6 +1,6 @@
 import { API } from "../../../../services/api";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Button, Descriptions, Result, Space, Spin, Tabs, Tag } from "antd";
+import { Alert, Button, Descriptions, Result, Spin, Tabs, Tag } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router";
@@ -9,6 +9,8 @@ import Center from "../../../../components/Center";
 import AkomaNtoso from "./AkomaNtoso";
 import Read from "./Read";
 import Entries from "../../entries/Table";
+import { ExportOutlined } from "@ant-design/icons";
+import PageHeader from "../../../../components/PageHeader";
 
 // The issue resource of the api (JSON:API, see openapi.yaml).
 export interface Issue {
@@ -82,30 +84,26 @@ export default function Issue() {
 
     return (
         <div className="h-full flex flex-col gap-4">
-            <header className="flex items-center justify-between gap-4">
-                <div className="flex flex-col">
-                    <Link to="/backoffice/gazette" className="text-xs text-neutral-500">
-                        {t("backoffice.issue.gazette")}
-                    </Link>
-                    <h1 className="text-xl">
-                        {t("backoffice.issue.issueNumber", { number: attributes.number })} <Tag>{t(`common.editions.${language === "fr" ? "fr" : "ar"}`)}</Tag>{" "}
-                        <span className="text-neutral-500 text-base">{format.day(attributes.date)}</span>
-                    </h1>
-                </div>
-                <Space>
-                    <Button href={links.source} target="_blank" rel="noopener noreferrer">
-                        sgg.gov.ma
-                    </Button>
-                    <Button
-                        href={links.archive}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        disabled={!archived}
-                    >
-                        {t("backoffice.issue.archivedCopy")}
-                    </Button>
-                </Space>
-            </header>
+            <PageHeader
+                back={{ to: "/backoffice/gazette", label: t("backoffice.issue.gazette") }}
+                title={t("backoffice.issue.issueNumber", { number: attributes.number })}
+                meta={
+                    <>
+                        <Tag className="!me-0">{t(`common.editions.${language === "fr" ? "fr" : "ar"}`)}</Tag>
+                        <span className="text-[var(--muted)]">{format.day(attributes.date)}</span>
+                    </>
+                }
+                actions={
+                    <>
+                        <Button href={links.source} target="_blank" rel="noopener noreferrer" icon={<ExportOutlined />}>
+                            sgg.gov.ma
+                        </Button>
+                        <Button href={links.archive} target="_blank" rel="noopener noreferrer" disabled={!archived}>
+                            {t("backoffice.issue.archivedCopy")}
+                        </Button>
+                    </>
+                }
+            />
             <Tabs
                 activeKey={tab}
                 onChange={(key) => setParameters(key === "preview" ? {} : { tab: key }, { replace: true })}

@@ -2,10 +2,11 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Input, Segmented } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import { useFormat } from "../../services/i18n/format";
 import Entries from "./Entries";
 import { get, type Collection, type Entry } from "./api";
+import PageHeader from "../../components/PageHeader";
 
 const SIZE = 20;
 
@@ -43,12 +44,7 @@ export default function Search() {
 
     return (
         <div className="max-w-4xl mx-auto flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link to="/explorer" className="text-sm text-neutral-500">
-                    {t("explorer.heading")}
-                </Link>
-                <h1 className="text-2xl">{t("explorer.search")}</h1>
-            </div>
+            <PageHeader back={{ to: "/explorer", label: t("explorer.heading") }} title={t("explorer.search")} />
             <Input.Search
                 size="large"
                 placeholder={t("explorer.searchTexts")}
@@ -66,7 +62,7 @@ export default function Search() {
                     ]}
                     onChange={(value) => update({ language: value, page: 1 })}
                 />
-                {query.data && <span className="text-neutral-500">{t("explorer.results", { total: format.number(query.data.meta.total) })}</span>}
+                {query.data && <span className="text-[var(--muted)]">{t("explorer.results", { total: format.number(query.data.meta.total) })}</span>}
             </div>
             {title !== "" && (
                 <Entries

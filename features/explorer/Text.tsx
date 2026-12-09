@@ -64,7 +64,7 @@ export default function Text() {
                     <Link to={issuePath(language, number)}>{t("explorer.issueNumber", { number })}</Link>
                     {issue.data && <span>· {format.day(issue.data.data.attributes.date)}</span>}
                 </div>
-                <h1 className="text-2xl leading-10" dir="auto">
+                <h1 className="m-0 text-2xl font-semibold leading-10" dir="auto">
                     {attributes.title ?? t("explorer.untitled")}
                 </h1>
                 <div className="flex flex-wrap items-center gap-2 text-[var(--muted)]">

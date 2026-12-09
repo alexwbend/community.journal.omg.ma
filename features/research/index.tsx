@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { API } from "../../services/api";
 import Layout from "../site/Layout";
+import PageHeader from "../../components/PageHeader";
 
 // A research project as the api lists it (JSON:API resource, see openapi.yaml): what journal.omg.ma
 // itself researches, as the backoffice maintains it.
@@ -38,14 +39,11 @@ export default function Research() {
 
     return (
         <Layout>
-            <section className="flex flex-col gap-4 max-w-3xl">
-                <h1 className="text-3xl font-bold">{t("research.heading")}</h1>
-                <p className="text-xl">{t("research.lead")}</p>
-            </section>
+            <PageHeader size="hero" title={t("research.heading")} description={t("research.lead")} />
             {query.isError ? (
-                <p className="text-red-500">{t("research.unavailable")}</p>
+                <p className="text-[var(--fail)]">{t("research.unavailable")}</p>
             ) : query.isSuccess && query.data.data.length === 0 ? (
-                <p className="text-neutral-500">{t("research.none")}</p>
+                <p className="text-[var(--muted)]">{t("research.none")}</p>
             ) : (
                 <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {query.data?.data.map((project) => (

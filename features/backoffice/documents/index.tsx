@@ -6,6 +6,7 @@ import Center from "../../../components/Center";
 import Create from "./Create";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import PageHeader from "../../../components/PageHeader";
 
 function Thumbnail(properties: { document: unknown }) {
     return (
@@ -33,10 +34,7 @@ export default function Documents() {
 
     return (
         <div className="h-full flex flex-col gap-8">
-            <div className="flex items-center justify-between">
-                <h1 className="text-xl">{t("backoffice.documents.title")}</h1>
-                <Create />
-            </div>
+            <PageHeader title={t("backoffice.documents.title")} actions={<Create />} />
             <div className="flex flex-col gap-4 grow">
                 {query.data?.length === 0 && (
                     <Center>

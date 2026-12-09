@@ -1,47 +1,31 @@
-import { Button } from "antd";
 import { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
-import LanguageSwitcher from "../../components/LanguageSwitcher";
-import { API } from "../../services/api";
-import { useSession } from "../../services/identity";
+import { Mark } from "../../components/shell/Brand";
+import TopBar from "../../components/shell/TopBar";
 
-// The site's own pages — the landing page and the research page — share one layout: the header
-// under which the project presents itself, and the footer back to omg.ma. What is not the site's
-// (the explorer, the backoffice) keeps its own.
-export default function Layout({ children }: { children: ReactNode }) {
-    const { t } = useTranslation();
-    const { client, signedIn, backoffice } = useSession();
-
+// The site's own pages (landing, research, chat) under the platform's one bar, and the footer back
+// to omg.ma. `wide` lets a page use the width (the chat's two panes).
+export default function Layout({ children, wide }: { children: ReactNode; wide?: boolean }) {
     return (
         <div className="min-h-screen flex flex-col">
-            <header className="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-neutral-200">
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <span className="font-bold">journal.omg.ma</span>
-                    <Link to="/explorer">{t("common.explorer")}</Link>
-                    <Link to="/research">{t("common.research")}</Link>
-                    {signedIn && <Link to="/chat">{t("common.chat")}</Link>}
-                    {/* The api's Swagger UI (its /docs page); the raw /openapi.yaml stays for machines. */}
-                    <a href={`${API}/docs`} target="_blank">{t("common.apiDocumentation")}</a>
-                </div>
-                <div className="flex flex-wrap items-center gap-4">
-                    <LanguageSwitcher />
-                    {backoffice && <Link to="/backoffice">{t("common.backoffice")}</Link>}
-                    {signedIn ? (
-                        <Button onClick={() => client.logout({ redirectUri: window.location.origin })}>
-                            {t("common.signOut")}
-                        </Button>
-                    ) : (
-                        <Button onClick={() => client.login({ redirectUri: window.location.origin })}>
-                            {t("common.signIn")}
-                        </Button>
-                    )}
-                </div>
-            </header>
-            <main className="grow w-full max-w-5xl mx-auto px-4 py-10 flex flex-col gap-10">{children}</main>
-            <footer className="p-4 border-t border-neutral-200 text-center text-neutral-500">
-                <a href="https://omg.ma" className="text-inherit">{t("common.omg")}</a>
-            </footer>
+            <TopBar />
+            <main className={`grow w-full ${wide ? "max-w-7xl" : "max-w-5xl"} mx-auto px-4 md:px-6 py-10 flex flex-col gap-10`}>{children}</main>
+            <Footer />
         </div>
+    );
+}
+
+export function Footer() {
+    const { t } = useTranslation();
+    return (
+        <footer className="border-t border-[var(--line)] bg-[var(--surface)]">
+            <div className="max-w-5xl mx-auto px-4 md:px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--muted)]">
+                <a href="https://omg.ma" className="inline-flex items-center gap-2 !text-[var(--muted)] hover:!text-[var(--ink)]">
+                    <Mark size={18} />
+                    {t("common.omg")}
+                </a>
+                <span>{t("shell.tagline")}</span>
+            </div>
+        </footer>
     );
 }

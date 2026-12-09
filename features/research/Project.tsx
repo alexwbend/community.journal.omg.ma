@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "antd";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { API } from "../../services/api";
 import Layout from "../site/Layout";
 import NotFound from "../NotFound";
+import PageHeader from "../../components/PageHeader";
 
 // A research project as its single resource serves it (JSON:API, see openapi.yaml): the fields of
 // its card, and `body` — the project's page, in markdown — which the lists omit.
@@ -50,7 +51,7 @@ export default function ProjectPage() {
         if (failure.status === 404) return <NotFound />;
         return (
             <Layout>
-                <p className="text-red-500">{t("research.unavailable")}</p>
+                <p className="text-[var(--fail)]">{t("research.unavailable")}</p>
             </Layout>
         );
     }
@@ -63,8 +64,7 @@ export default function ProjectPage() {
     return (
         <Layout>
             <section className="flex flex-col gap-6 max-w-3xl">
-                <Link to="/research" className="text-neutral-500">{t("research.back")}</Link>
-                <h1 dir="auto" className="text-3xl font-bold">{title}</h1>
+                <PageHeader size="hero" back={{ to: "/research", label: t("research.back") }} title={title} />
                 {body ? (
                     <div className="markdown" dir="auto">
                         <Markdown remarkPlugins={[remarkGfm]}>{body}</Markdown>

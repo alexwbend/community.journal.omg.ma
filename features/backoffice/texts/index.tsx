@@ -7,6 +7,7 @@ import { Link, useSearchParams } from "react-router";
 import { useFormat } from "../../../services/i18n/format";
 import StateTag, { STATES, type State } from "./state";
 import FlagTag, { type OpenFlag, SEVERITY_ORDER, useRules } from "../flags/tags";
+import PageHeader from "../../../components/PageHeader";
 
 // A text as the api lists it (JSON:API resource without its lines, see openapi.yaml).
 export interface Text {
@@ -111,56 +112,62 @@ export default function Texts() {
 
     return (
         <div className="h-full flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <h1 className="text-xl">{t("backoffice.texts.heading")}</h1>
-                    <Segmented
-                        value={language}
-                        options={[
-                            { label: t("common.editions.ar"), value: "ar" },
-                            { label: t("common.editions.fr"), value: "fr" },
-                        ]}
-                        onChange={(value) => update({ language: value, page: 1 })}
-                    />
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                    <Select<string>
-                        className="w-44"
-                        allowClear
-                        placeholder={t("backoffice.texts.state")}
-                        value={state}
-                        options={STATES.map((value) => ({ value, label: t(`backoffice.texts.states.${value}`) }))}
-                        onChange={(value) => update({ state: value, page: 1 })}
-                    />
-                    <Select<string>
-                        className="w-56"
-                        allowClear
-                        placeholder={t("backoffice.texts.check")}
-                        value={check}
-                        options={(textRules ?? []).map((rule) => ({ value: rule.code, label: t(`backoffice.flags.codes.${rule.code}`) }))}
-                        onChange={(value) => update({ check: value, page: 1 })}
-                    />
-                    <Select<string>
-                        className="w-44"
-                        allowClear
-                        placeholder={t("backoffice.texts.reading")}
-                        value={vision}
-                        options={[
-                            { value: "false", label: t("backoffice.texts.readings.layer") },
-                            { value: "true", label: t("backoffice.texts.readings.vision") },
-                        ]}
-                        onChange={(value) => update({ vision: value, page: 1 })}
-                    />
-                    <Input.Search
-                        className="w-60"
-                        placeholder={t("backoffice.entries.title")}
-                        allowClear
-                        value={draft}
-                        onChange={(event) => setDraft(event.target.value)}
-                        onSearch={(value) => update({ title: value.trim(), page: 1 })}
-                    />
-                </div>
-            </div>
+            <PageHeader
+                title={t("backoffice.texts.heading")}
+                meta={
+                    <>
+                        <Segmented
+                            value={language}
+                            options={[
+                                { label: t("common.editions.ar"), value: "ar" },
+                                { label: t("common.editions.fr"), value: "fr" },
+                            ]}
+                            onChange={(value) => update({ language: value, page: 1 })}
+                        />
+                    </>
+                }
+                actions={
+                    <>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Select<string>
+                                className="w-44"
+                                allowClear
+                                placeholder={t("backoffice.texts.state")}
+                                value={state}
+                                options={STATES.map((value) => ({ value, label: t(`backoffice.texts.states.${value}`) }))}
+                                onChange={(value) => update({ state: value, page: 1 })}
+                            />
+                            <Select<string>
+                                className="w-56"
+                                allowClear
+                                placeholder={t("backoffice.texts.check")}
+                                value={check}
+                                options={(textRules ?? []).map((rule) => ({ value: rule.code, label: t(`backoffice.flags.codes.${rule.code}`) }))}
+                                onChange={(value) => update({ check: value, page: 1 })}
+                            />
+                            <Select<string>
+                                className="w-44"
+                                allowClear
+                                placeholder={t("backoffice.texts.reading")}
+                                value={vision}
+                                options={[
+                                    { value: "false", label: t("backoffice.texts.readings.layer") },
+                                    { value: "true", label: t("backoffice.texts.readings.vision") },
+                                ]}
+                                onChange={(value) => update({ vision: value, page: 1 })}
+                            />
+                            <Input.Search
+                                className="w-60"
+                                placeholder={t("backoffice.entries.title")}
+                                allowClear
+                                value={draft}
+                                onChange={(event) => setDraft(event.target.value)}
+                                onSearch={(value) => update({ title: value.trim(), page: 1 })}
+                            />
+                        </div>
+                    </>
+                }
+            />
             <Table<Text>
                 rowKey="id"
                 size="middle"

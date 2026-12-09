@@ -1,6 +1,6 @@
 import { Bubble, Conversations, Sender } from "@ant-design/x";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Button, Modal, Tag, message } from "antd";
+import { Button, Modal, Spin, Tag, message } from "antd";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -8,6 +8,7 @@ import { useFormat } from "../../services/i18n/format";
 import { useSession } from "../../services/identity";
 import Layout from "../site/Layout";
 import { type Citation, ask as askEngine, createConversation, deleteConversation, listConversations, readConversation } from "./history";
+import PageHeader from "../../components/PageHeader";
 
 // The professional's window over the corpus. The engine composes every answer server-side —
 // confined to what the corpus holds, cited back to it, streamed delta by delta (resources/chat.ts
@@ -108,9 +109,9 @@ export default function Chat() {
             to={`/explorer/${encodeURIComponent(entry.language)}/${encodeURIComponent(entry.issue)}/${entry.position}`}
             className="no-underline text-inherit"
         >
-            <div className="border border-neutral-200 rounded px-3 py-2 max-w-xs">
+            <div className="border border-[var(--line)] rounded px-3 py-2 max-w-xs">
                 <div dir="auto" className="text-sm line-clamp-2">{entry.title ?? t("chat.untitled")}</div>
-                <div dir="auto" className="text-xs text-neutral-500">
+                <div dir="auto" className="text-xs text-[var(--muted)]">
                     #{entry.issue} · {entry.position}
                     {entry.date && <> · {format.day(entry.date)}</>}
                 </div>
@@ -171,7 +172,7 @@ export default function Chat() {
         <div className="flex flex-col gap-4 w-64 shrink-0">
             <Button onClick={() => { setCurrent(undefined); setMessages([]); }}>{t("chat.newChat")}</Button>
             {conversations.isError ? (
-                <p className="text-red-500">{t("chat.loadFailed")}</p>
+                <p className="text-[var(--fail)]">{t("chat.loadFailed")}</p>
             ) : (
                 <Conversations
                     items={(conversations.data ?? []).map((conversation) => ({
@@ -190,50 +191,48 @@ export default function Chat() {
     );
 
     // The session check has not finished: nothing to say yet, not even a locked door.
-    if (checking) return null;
+    if (checking) {
+        return (
+            <Layout>
+                <div className="grow flex items-center justify-center"><Spin /></div>
+            </Layout>
+        );
+    }
 
     if (!signedIn || !professional) {
         return (
             <Layout>
-                <section className="flex flex-col gap-4 max-w-3xl">
-                    <h1 className="text-3xl font-bold">{t("chat.heading")}</h1>
-                    {!signedIn ? (
-                        <>
-                            <p className="text-xl">{t("chat.locked")}</p>
-                            <div>
-                                <Button type="primary" onClick={() => client.login({ redirectUri: window.location.origin + "/chat" })}>
-                                    {t("common.signIn")}
-                                </Button>
-                            </div>
-                        </>
-                    ) : (
-                        <>
-                            <p className="text-xl">{t("chat.notProfessional")}</p>
-                            <div>
-                                <Button onClick={() => client.logout({ redirectUri: window.location.origin })}>
-                                    {t("common.signOut")}
-                                </Button>
-                            </div>
-                        </>
-                    )}
+                <section className="flex flex-col gap-6 max-w-3xl">
+                    <PageHeader
+                        size="hero"
+                        title={t("chat.heading")}
+                        description={t(signedIn ? "chat.notProfessional" : "chat.locked")}
+                    />
+                    <div>
+                        {!signedIn ? (
+                            <Button type="primary" onClick={() => client.login({ redirectUri: window.location.origin + "/chat" })}>
+                                {t("common.signIn")}
+                            </Button>
+                        ) : (
+                            <Button onClick={() => client.logout({ redirectUri: window.location.href })}>
+                                {t("backoffice.guard.switch")}
+                            </Button>
+                        )}
+                    </div>
                 </section>
             </Layout>
         );
     }
 
     return (
-        <Layout>
-            <section className="flex flex-col grow gap-4">
-                <div className="flex items-center gap-3">
-                    <h1 className="text-3xl font-bold">{t("chat.heading")}</h1>
-                    <Tag>{t("chat.engine")}</Tag>
-                </div>
-                <p className="max-w-3xl">{t("chat.lead")}</p>
+        <Layout wide>
+            <section className="flex flex-col grow gap-6">
+                <PageHeader title={t("chat.heading")} meta={<Tag className="!me-0">{t("chat.engine")}</Tag>} description={t("chat.lead")} />
                 <div className="grow flex flex-col-reverse md:flex-row gap-6 min-h-0">
                     <div className="min-w-0 grow flex flex-col gap-4 max-w-3xl">
                         <div className="grow min-h-80 overflow-y-auto pe-1">
                             {messages.length === 0 ? (
-                                <p className="text-neutral-500">{t("chat.welcome")}</p>
+                                <p className="text-[var(--muted)]">{t("chat.welcome")}</p>
                             ) : (
                                 <Bubble.List
                                     items={items}

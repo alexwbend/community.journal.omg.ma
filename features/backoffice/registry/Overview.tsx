@@ -6,7 +6,7 @@ import { Link } from "react-router";
 import { useFormat } from "../../../services/i18n/format";
 import { STATUSES, STATUS_COLORS, TYPES, UNKNOWN, registryPath, useCounts } from "./data";
 
-const DOT: Record<string, string> = { green: "#52c41a", orange: "#fa8c16", red: "#f5222d" };
+const DOT: Record<string, string> = { green: "var(--valid)", orange: "var(--warn)", red: "var(--fail)" };
 
 export default function Overview() {
     const { t } = useTranslation();
@@ -24,45 +24,47 @@ export default function Overview() {
     const total = (type: string) => STATUSES.reduce((sum, status) => sum + (cells.get(`${type}/${status}`) ?? 0), 0);
 
     return (
-        <div className="flex flex-col gap-2">
-            <div className="flex items-baseline justify-between gap-4 max-w-3xl">
-                <h2 className="text-lg">
+        <section className="flex flex-col gap-3 max-w-4xl rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--surface)] p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 className="m-0 text-base font-semibold">
                     <Link to="/backoffice/registry">{t("backoffice.registry.heading")}</Link>
                 </h2>
-                <span className="text-neutral-500 text-sm">{t("backoffice.registry.overview")}</span>
+                <span className="text-[var(--muted)] text-sm">{t("backoffice.registry.overview")}</span>
             </div>
-            <table className="text-sm border-collapse w-full max-w-3xl">
+            <div className="overflow-x-auto">
+            <table className="text-sm border-collapse w-full">
                 <thead>
-                    <tr className="border-b border-neutral-300">
-                        <th className="py-1 pe-4 text-start font-normal">{t("backoffice.registry.columns.type")}</th>
+                    <tr className="border-b border-[var(--line)]">
+                        <th className="py-2 pe-4 text-start font-normal text-[var(--muted)]">{t("backoffice.registry.columns.type")}</th>
                         {STATUSES.map((status) => (
-                            <th key={status} className="py-1 px-2 text-end font-normal">
+                            <th key={status} className="py-2 px-2 text-end font-normal text-[var(--muted)] whitespace-nowrap">
                                 <span className="inline-block size-2 rounded-full me-1" style={{ background: DOT[STATUS_COLORS[status] ?? ""] }} />
                                 {t(`backoffice.registry.status.${status}`)}
                             </th>
                         ))}
-                        <th className="py-1 ps-2 text-end font-normal">{t("backoffice.registry.all")}</th>
+                        <th className="py-2 ps-2 text-end font-normal text-[var(--muted)]">{t("backoffice.registry.all")}</th>
                     </tr>
                 </thead>
                 <tbody>
                     {types.map((type) => (
-                        <tr key={type} className="border-b border-neutral-100">
-                            <td className="py-1 pe-4">{t(`backoffice.registry.types.${type}`, type)}</td>
+                        <tr key={type} className="border-b border-[var(--line)] last:border-b-0">
+                            <td className="py-2 pe-4">{t(`backoffice.registry.types.${type}`, type)}</td>
                             {STATUSES.map((status) => {
                                 const count = cells.get(`${type}/${status}`);
                                 return (
-                                    <td key={status} className="py-1 px-2 text-end tabular-nums">
-                                        {count ? <Link to={registryPath({ type, status })}>{format.number(count)}</Link> : <span className="text-neutral-300">·</span>}
+                                    <td key={status} className="py-2 px-2 text-end tabular-nums">
+                                        {count ? <Link to={registryPath({ type, status })}>{format.number(count)}</Link> : <span className="text-[var(--line)]">·</span>}
                                     </td>
                                 );
                             })}
-                            <td className="py-1 ps-2 text-end tabular-nums">
+                            <td className="py-2 ps-2 text-end tabular-nums">
                                 <Link to={registryPath({ type })}>{format.number(total(type))}</Link>
                             </td>
                         </tr>
                     ))}
                 </tbody>
             </table>
-        </div>
+            </div>
+        </section>
     );
 }

@@ -42,7 +42,7 @@ export default function Entries(properties: Properties) {
                 return (
                     <List.Item>
                         <div className="flex flex-col gap-1 min-w-0 w-full">
-                            <div className="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+                            <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]">
                                 {attributes.type && <Tag className="me-0">{typeName(attributes.type)}</Tag>}
                                 {attributes.textNumber && <span dir="ltr">{attributes.textNumber}</span>}
                                 {attributes.date && <span>{format.day(attributes.date)}</span>}
@@ -60,7 +60,7 @@ export default function Entries(properties: Properties) {
                                     <span>{title}</span>
                                 )}
                             </div>
-                            {!available && <span className="text-xs text-neutral-400">{t("explorer.notAvailable")}</span>}
+                            {!available && <span className="text-xs text-[var(--muted)]">{t("explorer.notAvailable")}</span>}
                         </div>
                     </List.Item>
                 );

@@ -9,6 +9,7 @@ import { textPath } from "../texts";
 import Flow from "./flow";
 import Story from "./story";
 import type { Report, Stage } from "./report";
+import PageHeader from "../../../components/PageHeader";
 
 // The pipeline's report (/pipeline, resources/pipeline.ts): the corpus read back as core's stages
 // leave it — one card a stage, stacked flow bars of what is done, queued, held and failed — the
@@ -39,10 +40,10 @@ function subjectPath(subject: string): string {
 
 // What the bar is made of, in one place: the colour, the label, the bucket.
 const SECTIONS = [
-    { bucket: "done" as const, dot: "bg-emerald-500", bar: "bg-emerald-500", key: "done" },
-    { bucket: "queue" as const, dot: "bg-sky-500", bar: "bg-sky-500", key: "queued" },
-    { bucket: "held" as const, dot: "bg-stone-300", bar: "bg-stone-300", key: "held" },
-    { bucket: "failed" as const, dot: "bg-red-500", bar: "bg-red-500", key: "failed" },
+    { bucket: "done" as const, dot: "bg-[var(--valid)]", bar: "bg-[var(--valid)]", key: "done" },
+    { bucket: "queue" as const, dot: "bg-[var(--accent)]", bar: "bg-[var(--accent)]", key: "queued" },
+    { bucket: "held" as const, dot: "bg-[var(--muted)]", bar: "bg-[var(--muted)]", key: "held" },
+    { bucket: "failed" as const, dot: "bg-[var(--fail)]", bar: "bg-[var(--fail)]", key: "failed" },
 ];
 
 export default function Pipeline() {
@@ -137,20 +138,22 @@ export default function Pipeline() {
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <h1 className="text-xl">{t("backoffice.pipeline.heading")}</h1>
-                    <span className="text-neutral-500">{t("backoffice.pipeline.note")}</span>
-                </div>
-                <Space>
-                    <Button onClick={() => query.refetch()} loading={query.isFetching}>
-                        {t("backoffice.pipeline.refresh")}
-                    </Button>
-                    <Button href={`${API}/backoffice/pipeline`} target="_blank">
-                        {t("backoffice.pipeline.orchestrator")}
-                    </Button>
-                </Space>
-            </div>
+            <PageHeader
+                title={t("backoffice.pipeline.heading")}
+                description={t("backoffice.pipeline.note")}
+                actions={
+                    <>
+                        <Space>
+                            <Button onClick={() => query.refetch()} loading={query.isFetching}>
+                                {t("backoffice.pipeline.refresh")}
+                            </Button>
+                            <Button href={`${API}/backoffice/pipeline`} target="_blank">
+                                {t("backoffice.pipeline.orchestrator")}
+                            </Button>
+                        </Space>
+                    </>
+                }
+            />
 
             <Alert
                 type={kind === "blocked" ? "error" : kind === "attention" ? "warning" : kind === "running" ? "info" : "success"}
@@ -167,7 +170,7 @@ export default function Pipeline() {
                         {blockers.map((blocker) => (
                             <span key={blocker.key}>{blocker.line}</span>
                         ))}
-                        <span className="text-neutral-500">{t("backoffice.pipeline.asOf", { when: format.moment(report.at) })}</span>
+                        <span className="text-[var(--muted)]">{t("backoffice.pipeline.asOf", { when: format.moment(report.at) })}</span>
                     </div>
                 }
             />
@@ -195,7 +198,7 @@ export default function Pipeline() {
                             <span className="font-mono">{format.number(report.source.issues)}</span> {t("backoffice.pipeline.source.issues")}
                         </span>
                         <span>
-                            <span className={`font-mono ${report.source.changed > 0 ? "text-red-500" : ""}`}>{format.number(report.source.changed)}</span>{" "}
+                            <span className={`font-mono ${report.source.changed > 0 ? "text-[var(--fail)]" : ""}`}>{format.number(report.source.changed)}</span>{" "}
                             {t("backoffice.pipeline.source.changed")}
                         </span>
                         <span>
@@ -244,7 +247,7 @@ export default function Pipeline() {
                                         ))}
                                     </div>
                                 </Tooltip>
-                                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-500">
+                                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted)]">
                                     {sections.map((section) => (
                                         <span key={section.key} className="flex items-center gap-1">
                                             <span className={`inline-block h-2 w-2 rounded-full ${section.dot}`} />
@@ -252,7 +255,7 @@ export default function Pipeline() {
                                         </span>
                                     ))}
                                     {stage.awaiting > 0 && (
-                                        <span className="text-sky-500">
+                                        <span className="text-[var(--accent)]">
                                             {t("backoffice.pipeline.awaiting", { count: format.number(stage.awaiting) })}
                                         </span>
                                     )}
@@ -341,7 +344,7 @@ export default function Pipeline() {
             <div className="flex flex-col gap-2">
                 <div className="flex items-baseline gap-4">
                     <h2 className="text-base">{t("backoffice.pipeline.pipelines.heading")}</h2>
-                    <span className="text-xs text-neutral-500">{t("backoffice.pipeline.pipelines.note")}</span>
+                    <span className="text-xs text-[var(--muted)]">{t("backoffice.pipeline.pipelines.note")}</span>
                 </div>
                 <div className="flex flex-wrap gap-3">
                     {report.pipelines.map((pipeline) => (
@@ -368,7 +371,7 @@ export default function Pipeline() {
                                         <Tooltip title={step.description ?? ""}>
                                             <span className="font-mono text-xs">{step.id}</span>
                                         </Tooltip>
-                                        <span className="flex items-baseline gap-2 whitespace-nowrap text-xs text-neutral-500">
+                                        <span className="flex items-baseline gap-2 whitespace-nowrap text-xs text-[var(--muted)]">
                                             {step.count !== null && <span className="font-mono">{format.number(step.count)}</span>}
                                             {step.last && <span>{format.moment(step.last)}</span>}
                                         </span>

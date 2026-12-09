@@ -7,6 +7,7 @@ import { API } from "../../services/api";
 import { locale } from "../../services/i18n";
 import { useFormat } from "../../services/i18n/format";
 import Layout from "../site/Layout";
+import PageHeader from "../../components/PageHeader";
 
 // The Akoma Ntoso document types the registry counts, in the order they are shown.
 const TYPES = ["act", "judgment", "bill", "debate", "debateReport", "statement", "doc", "officialGazette"] as const;
@@ -151,10 +152,7 @@ export default function Landing() {
 
     return (
         <Layout>
-            <section className="flex flex-col gap-4 max-w-3xl">
-                <h1 className="text-4xl font-semibold leading-tight">{t("landing.hero.title")}</h1>
-                <p className="text-lg leading-relaxed">{t("landing.hero.text")}</p>
-            </section>
+            <PageHeader size="hero" title={t("landing.hero.title")} description={t("landing.hero.text")} />
             <CountsStrip />
             <Example />
             <Section title={t("landing.method.title")}>

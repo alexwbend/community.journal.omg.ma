@@ -11,6 +11,7 @@ import { Link, useSearchParams } from "react-router";
 import { API } from "../../../services/api";
 import { useFormat } from "../../../services/i18n/format";
 import { textPath } from "../texts";
+import PageHeader from "../../../components/PageHeader";
 
 // One rule companion (the /rules resource), with the act's readable face repeated.
 export interface Rule {
@@ -104,40 +105,46 @@ export default function Rules() {
 
     return (
         <div className="h-full flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <h1 className="text-xl">{t("backoffice.rules.heading")}</h1>
-                    <Segmented
-                        value={language}
-                        options={[
-                            { label: t("common.editions.ar"), value: "ar" },
-                            { label: t("common.editions.fr"), value: "fr" },
-                        ]}
-                        onChange={(value) => update({ language: value, page: 1 })}
-                    />
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                    <Select<string>
-                        className="w-44"
-                        allowClear
-                        placeholder={t("backoffice.akns.validity")}
-                        value={valid}
-                        options={[
-                            { value: "true", label: t("act.gate.valid") },
-                            { value: "false", label: t("act.gate.invalid") },
-                        ]}
-                        onChange={(value) => update({ valid: value, page: 1 })}
-                    />
-                    <Input.Search
-                        className="w-60"
-                        placeholder={t("backoffice.entries.title")}
-                        allowClear
-                        value={search}
-                        onChange={(event) => setSearch(event.target.value)}
-                        onSearch={(value) => update({ title: value.trim(), page: 1 })}
-                    />
-                </div>
-            </div>
+            <PageHeader
+                title={t("backoffice.rules.heading")}
+                meta={
+                    <>
+                        <Segmented
+                            value={language}
+                            options={[
+                                { label: t("common.editions.ar"), value: "ar" },
+                                { label: t("common.editions.fr"), value: "fr" },
+                            ]}
+                            onChange={(value) => update({ language: value, page: 1 })}
+                        />
+                    </>
+                }
+                actions={
+                    <>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Select<string>
+                                className="w-44"
+                                allowClear
+                                placeholder={t("backoffice.akns.validity")}
+                                value={valid}
+                                options={[
+                                    { value: "true", label: t("act.gate.valid") },
+                                    { value: "false", label: t("act.gate.invalid") },
+                                ]}
+                                onChange={(value) => update({ valid: value, page: 1 })}
+                            />
+                            <Input.Search
+                                className="w-60"
+                                placeholder={t("backoffice.entries.title")}
+                                allowClear
+                                value={search}
+                                onChange={(event) => setSearch(event.target.value)}
+                                onSearch={(value) => update({ title: value.trim(), page: 1 })}
+                            />
+                        </div>
+                    </>
+                }
+            />
             <Table<Rule>
                 rowKey="id"
                 size="middle"

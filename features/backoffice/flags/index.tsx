@@ -8,6 +8,7 @@ import { useFormat } from "../../../services/i18n/format";
 import { useSession } from "../../../services/identity";
 import { textPath } from "../texts";
 import FlagTag, { detailText } from "./tags";
+import PageHeader from "../../../components/PageHeader";
 
 // A flag as the api lists it (JSON:API resource, see openapi.yaml): one rule one of core's stages
 // failed on one subject — an entry of an issue's index, or the text the entry announces — and the
@@ -124,50 +125,52 @@ export default function Queue() {
 
     return (
         <div className="h-full flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <h1 className="text-xl">{t("backoffice.flags.heading")}</h1>
-                    <span className="text-neutral-500">{t("backoffice.flags.queue")}</span>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                    <Segmented
-                        value={language ?? ANY}
-                        options={[
-                            { label: t("backoffice.flags.any"), value: ANY },
-                            { label: t("common.editions.ar"), value: "ar" },
-                            { label: t("common.editions.fr"), value: "fr" },
-                        ]}
-                        onChange={(value) => update({ language: value === ANY ? undefined : (value as string), page: 1 })}
-                    />
-                    <Select<string>
-                        className="w-40"
-                        value={state}
-                        options={[
-                            { value: ANY, label: t("backoffice.flags.any") },
-                            ...STATES.map((value) => ({ value, label: t(`backoffice.flags.states.${value}`) })),
-                        ]}
-                        onChange={(value) => update({ state: value as Filters["state"], page: 1 })}
-                    />
-                    <Select<string>
-                        className="w-36"
-                        value={subject}
-                        options={[
-                            { value: ANY, label: t("backoffice.flags.any") },
-                            ...SUBJECTS.map((value) => ({ value, label: t(`backoffice.flags.subjects.${value}`) })),
-                        ]}
-                        onChange={(value) => update({ subject: value as Filters["subject"], page: 1 })}
-                    />
-                    <Select<string>
-                        className="w-36"
-                        value={severity}
-                        options={[
-                            { value: ANY, label: t("backoffice.flags.any") },
-                            ...SEVERITIES.map((value) => ({ value, label: t(`backoffice.flags.severities.${value}`) })),
-                        ]}
-                        onChange={(value) => update({ severity: value as Filters["severity"], page: 1 })}
-                    />
-                </div>
-            </div>
+            <PageHeader
+                title={t("backoffice.flags.heading")}
+                description={t("backoffice.flags.queue")}
+                actions={
+                    <>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Segmented
+                                value={language ?? ANY}
+                                options={[
+                                    { label: t("backoffice.flags.any"), value: ANY },
+                                    { label: t("common.editions.ar"), value: "ar" },
+                                    { label: t("common.editions.fr"), value: "fr" },
+                                ]}
+                                onChange={(value) => update({ language: value === ANY ? undefined : (value as string), page: 1 })}
+                            />
+                            <Select<string>
+                                className="w-40"
+                                value={state}
+                                options={[
+                                    { value: ANY, label: t("backoffice.flags.any") },
+                                    ...STATES.map((value) => ({ value, label: t(`backoffice.flags.states.${value}`) })),
+                                ]}
+                                onChange={(value) => update({ state: value as Filters["state"], page: 1 })}
+                            />
+                            <Select<string>
+                                className="w-36"
+                                value={subject}
+                                options={[
+                                    { value: ANY, label: t("backoffice.flags.any") },
+                                    ...SUBJECTS.map((value) => ({ value, label: t(`backoffice.flags.subjects.${value}`) })),
+                                ]}
+                                onChange={(value) => update({ subject: value as Filters["subject"], page: 1 })}
+                            />
+                            <Select<string>
+                                className="w-36"
+                                value={severity}
+                                options={[
+                                    { value: ANY, label: t("backoffice.flags.any") },
+                                    ...SEVERITIES.map((value) => ({ value, label: t(`backoffice.flags.severities.${value}`) })),
+                                ]}
+                                onChange={(value) => update({ severity: value as Filters["severity"], page: 1 })}
+                            />
+                        </div>
+                    </>
+                }
+            />
             <Table<Flag>
                 rowKey="id"
                 size="middle"
@@ -295,8 +298,8 @@ export default function Queue() {
                         <p className="me-0">
                             <FlagTag flag={dismissing.attributes} />
                         </p>
-                        <p className="text-neutral-500">{t("backoffice.flags.dismissNote")}</p>
-                        {decide.isError && <p className="text-red-500">{(decide.error as Error)?.message}</p>}
+                        <p className="text-[var(--muted)]">{t("backoffice.flags.dismissNote")}</p>
+                        {decide.isError && <p className="text-[var(--fail)]">{(decide.error as Error)?.message}</p>}
                         <Input.TextArea value={note} onChange={(event) => setNote(event.target.value)} placeholder={t("backoffice.flags.note")} rows={2} />
                     </div>
                 )}

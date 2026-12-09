@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { API } from "../../../services/api";
 import { textPath } from "../texts";
+import PageHeader from "../../../components/PageHeader";
 
 interface Concept {
     pref: Record<string, string>
@@ -96,25 +97,29 @@ export default function Ontology() {
 
     return (
         <div className="h-full flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <h1 className="text-xl">{t("backoffice.ontology.heading")}</h1>
-                <Space wrap>
-                    <Input.Search
-                        className="w-72"
-                        placeholder={t("backoffice.ontology.search")}
-                        allowClear
-                        value={search}
-                        onChange={(event) => setSearch(event.target.value)}
-                    />
-                    {corpus.data && (
-                        <Tooltip title={t("backoffice.ontology.coverageExplains")}>
-                            <Typography.Text type="secondary">
-                                {t("backoffice.ontology.coverage", { annotated: corpus.data.acts.annotated, total: corpus.data.acts.total })}
-                            </Typography.Text>
-                        </Tooltip>
-                    )}
-                </Space>
-            </div>
+            <PageHeader
+                title={t("backoffice.ontology.heading")}
+                actions={
+                    <>
+                        <Space wrap>
+                            <Input.Search
+                                className="w-72"
+                                placeholder={t("backoffice.ontology.search")}
+                                allowClear
+                                value={search}
+                                onChange={(event) => setSearch(event.target.value)}
+                            />
+                            {corpus.data && (
+                                <Tooltip title={t("backoffice.ontology.coverageExplains")}>
+                                    <Typography.Text type="secondary">
+                                        {t("backoffice.ontology.coverage", { annotated: corpus.data.acts.annotated, total: corpus.data.acts.total })}
+                                    </Typography.Text>
+                                </Tooltip>
+                            )}
+                        </Space>
+                    </>
+                }
+            />
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 grow min-h-0">
                 <div className="flex flex-col gap-2 min-h-0">
                     {vocabulary.isError && <Alert type="error" showIcon message={(vocabulary.error as Error).message} />}

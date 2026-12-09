@@ -1,6 +1,8 @@
+import { DeploymentUnitOutlined, ExportOutlined } from "@ant-design/icons";
 import { Button } from "antd";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import PageHeader from "../../components/PageHeader";
 import { API } from "../../services/api";
 import Overview from "./registry/Overview";
 
@@ -14,17 +16,22 @@ import Overview from "./registry/Overview";
 export default function Home() {
     const { t } = useTranslation();
     return (
-        <div className="flex flex-col gap-4">
-            <h1 className="text-xl">{t("backoffice.title")}</h1>
+        <div className="flex flex-col gap-6">
+            <PageHeader
+                title={t("backoffice.menu.overview")}
+                description={t("backoffice.home.lead")}
+                actions={
+                    <>
+                        <Link to="/backoffice/pipeline">
+                            <Button icon={<DeploymentUnitOutlined />}>{t("backoffice.pipeline.report")}</Button>
+                        </Link>
+                        <Button href={`${API}/backoffice/pipeline`} target="_blank" icon={<ExportOutlined />}>
+                            {t("backoffice.pipeline.orchestrator")}
+                        </Button>
+                    </>
+                }
+            />
             <Overview />
-            <div className="flex flex-wrap gap-2">
-                <Link to="/backoffice/pipeline">
-                    <Button>{t("backoffice.pipeline.report")}</Button>
-                </Link>
-                <Button href={`${API}/backoffice/pipeline`} target="_blank">
-                    {t("backoffice.pipeline.orchestrator")}
-                </Button>
-            </div>
         </div>
     );
 }

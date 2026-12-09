@@ -18,7 +18,7 @@ import type { Report, Stage } from "./report";
 // (no graph library): SMIL's animateMotion carries the dots, so no JavaScript runs per frame.
 
 // The graph's palette, matching the page's cards.
-const COLORS = { active: "#0284c7", done: "#059669", stale: "#d97706", failed: "#dc2626", route: "#e7e5e4", loop: "#d6d3d1", ink: "#404040", muted: "#8c8c8c" } as const;
+const COLORS = { active: "var(--accent)", done: "var(--valid)", stale: "var(--warn)", failed: "var(--fail)", route: "var(--line)", loop: "var(--line)", ink: "var(--ink)", muted: "var(--muted)" } as const;
 
 // What each label means in the page's words (backoffice.pipeline.*): what each node's number is.
 const LABELS = {
@@ -209,14 +209,14 @@ export default function Flow({ report }: { report: Report }) {
         <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center gap-4">
                 <h2 className="text-base">{t("backoffice.pipeline.flow.heading")}</h2>
-                <span className="text-xs text-neutral-500">{t("backoffice.pipeline.flow.note")}</span>
+                <span className="text-xs text-[var(--muted)]">{t("backoffice.pipeline.flow.note")}</span>
             </div>
             {/* A chart keeps its reading order whatever the page's direction; the overflow lets it
                 scroll on narrow panes instead of shrinking labels into noise. */}
             <div dir="ltr" className="overflow-x-auto">
                 <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t("backoffice.pipeline.flow.heading")} className="block min-w-[960px] w-full h-auto">
                     {bands.map((bandTop) => (
-                        <line key={bandTop} x1={10} y1={bandTop - 4} x2={width - 10} y2={bandTop - 4} stroke="#f0f0f0" strokeWidth={1} />
+                        <line key={bandTop} x1={10} y1={bandTop - 4} x2={width - 10} y2={bandTop - 4} stroke="var(--line)" strokeWidth={1} />
                     ))}
                     {lanes.map((laneLabel) => (
                         <text key={laneLabel.dag} x={laneLabel.x} y={laneLabel.y} fontSize={11} fill={COLORS.muted} fontFamily="ui-monospace, monospace">
@@ -252,10 +252,10 @@ export default function Flow({ report }: { report: Report }) {
                         const sections =
                             stage.label === "remaining" && stage.total > 0
                                 ? [
-                                      { count: stage.done, fill: "#10b981" },
-                                      { count: stage.queue + stage.awaiting, fill: "#38bdf8" },
-                                      { count: stage.held, fill: "#d6d3d1" },
-                                      { count: stage.failed, fill: "#ef4444" },
+                                      { count: stage.done, fill: "var(--valid)" },
+                                      { count: stage.queue + stage.awaiting, fill: "var(--accent)" },
+                                      { count: stage.held, fill: "var(--muted)" },
+                                      { count: stage.failed, fill: "var(--fail)" },
                                   ].reduce((segments, section) => {
                                       const width = (96 * section.count) / stage.total;
                                       if (width <= 0) return segments;
@@ -265,7 +265,7 @@ export default function Flow({ report }: { report: Report }) {
                                 : [];
                         return (
                             <g key={stage.id}>
-                                <rect x={cx - HALF_WIDTH} y={cy - HALF_HEIGHT} width={HALF_WIDTH * 2} height={HALF_HEIGHT * 2} rx={8} fill="#ffffff" stroke="#e5e5e5" />
+                                <rect x={cx - HALF_WIDTH} y={cy - HALF_HEIGHT} width={HALF_WIDTH * 2} height={HALF_HEIGHT * 2} rx={8} fill="var(--surface)" stroke="var(--line)" />
                                 <rect x={cx - HALF_WIDTH} y={cy - HALF_HEIGHT} width={HALF_WIDTH * 2} height={4} rx={2} fill={accent} />
                                 <text x={cx} y={cy - 36} textAnchor="middle" fontSize={11} fill={COLORS.ink}>
                                     {nameOf(stage)}
@@ -285,11 +285,11 @@ export default function Flow({ report }: { report: Report }) {
                                             : t("backoffice.pipeline.flow.idle")
                                         : "—"}
                                 </text>
-                                <line x1={cx - 48} y1={cy + 44} x2={cx + 48} y2={cy + 44} stroke="#f0f0f0" strokeWidth={1} />
+                                <line x1={cx - 48} y1={cy + 44} x2={cx + 48} y2={cy + 44} stroke="var(--line)" strokeWidth={1} />
                                 {points ? (
                                     <polyline points={points} fill="none" stroke={accent} strokeWidth={1.5} strokeLinejoin="round" />
                                 ) : (
-                                    <line x1={cx - 48} y1={cy + 44} x2={cx + 48} y2={cy + 44} stroke="#e5e5e5" strokeWidth={1} strokeDasharray="2 3" />
+                                    <line x1={cx - 48} y1={cy + 44} x2={cx + 48} y2={cy + 44} stroke="var(--line)" strokeWidth={1} strokeDasharray="2 3" />
                                 )}
                                 {sections.map((section, index) => (
                                     <rect key={index} x={section.x} y={cy + 46} width={section.width} height={5} fill={section.fill} />

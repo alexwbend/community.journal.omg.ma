@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import { useFormat } from "../../../services/i18n/format";
+import PageHeader from "../../../components/PageHeader";
 
 const STATUSES = ["listed", "changed", "unlisted"] as const;
 const LAYERS = ["text", "scan", "mixed"] as const;
@@ -121,32 +122,38 @@ export default function Gazette() {
 
     return (
         <div className="h-full flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <h1 className="text-xl">{t("backoffice.gazette.title")}</h1>
-                    <Segmented
-                        value={language}
-                        options={[
-                            { label: t("common.editions.ar"), value: "ar" },
-                            { label: t("common.editions.fr"), value: "fr" },
-                        ]}
-                        onChange={(value) => update({ language: value, page: 1 })}
-                    />
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                    {filter("status", status, STATUSES, (value) => t(`backoffice.issue.statuses.${value}`))}
-                    {filter("layer", layer, LAYERS, (value) => t(`backoffice.gazette.layers.${value}`))}
-                    {filter("index", index, INDEXES, (value) => t(`backoffice.gazette.indexes.${value}`))}
-                    <Input.Search
-                        className="max-w-xs"
-                        placeholder={t("backoffice.gazette.searchPlaceholder")}
-                        allowClear
-                        value={draft}
-                        onChange={(event) => setDraft(event.target.value)}
-                        onSearch={(value) => update({ search: value.trim(), page: 1 })}
-                    />
-                </div>
-            </div>
+            <PageHeader
+                title={t("backoffice.gazette.title")}
+                meta={
+                    <>
+                        <Segmented
+                            value={language}
+                            options={[
+                                { label: t("common.editions.ar"), value: "ar" },
+                                { label: t("common.editions.fr"), value: "fr" },
+                            ]}
+                            onChange={(value) => update({ language: value, page: 1 })}
+                        />
+                    </>
+                }
+                actions={
+                    <>
+                        <div className="flex flex-wrap items-center gap-2">
+                            {filter("status", status, STATUSES, (value) => t(`backoffice.issue.statuses.${value}`))}
+                            {filter("layer", layer, LAYERS, (value) => t(`backoffice.gazette.layers.${value}`))}
+                            {filter("index", index, INDEXES, (value) => t(`backoffice.gazette.indexes.${value}`))}
+                            <Input.Search
+                                className="max-w-xs"
+                                placeholder={t("backoffice.gazette.searchPlaceholder")}
+                                allowClear
+                                value={draft}
+                                onChange={(event) => setDraft(event.target.value)}
+                                onSearch={(value) => update({ search: value.trim(), page: 1 })}
+                            />
+                        </div>
+                    </>
+                }
+            />
             <Table<Issue>
                 rowKey="id"
                 size="middle"
@@ -201,7 +208,7 @@ export default function Gazette() {
                             issue.attributes.layer ? (
                                 <Tag>{t(`backoffice.gazette.layers.${issue.attributes.layer}`)}</Tag>
                             ) : (
-                                <span className="text-neutral-400">{t("backoffice.gazette.notInspected")}</span>
+                                <span className="text-[var(--muted)]">{t("backoffice.gazette.notInspected")}</span>
                             ),
                     },
                     {

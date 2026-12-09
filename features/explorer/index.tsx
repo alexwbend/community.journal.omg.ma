@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { useFormat } from "../../services/i18n/format";
 import { get, issuePath, type Collection, type Issue } from "./api";
+import PageHeader from "../../components/PageHeader";
 
 const SIZE = 20;
 
@@ -42,10 +43,7 @@ export default function Explorer() {
 
     return (
         <div className="max-w-4xl mx-auto flex flex-col gap-6">
-            <div className="flex flex-col gap-2">
-                <h1 className="text-2xl">{t("explorer.heading")}</h1>
-                <p className="text-neutral-500">{t("explorer.lead")}</p>
-            </div>
+            <PageHeader title={t("explorer.heading")} description={t("explorer.lead")} />
             <Input.Search
                 size="large"
                 placeholder={t("explorer.searchTexts")}
@@ -89,7 +87,7 @@ export default function Explorer() {
                             <Link to={issuePath(attributes.language, attributes.number)} className="text-base">
                                 {t("explorer.issueNumber", { number: attributes.number })}
                             </Link>
-                            <span className="text-neutral-500">
+                            <span className="text-[var(--muted)]">
                                 {format.day(attributes.date)}
                                 {attributes.entries > 0 && ` · ${t("explorer.textsCount", { total: format.number(attributes.entries) })}`}
                             </span>

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import Entries from "./Table";
 import { SEVERITY_ORDER, useRules } from "../flags/tags";
+import PageHeader from "../../../components/PageHeader";
 
 // The types most entries carry (core/services/index/types.ts holds the whole vocabulary). They are French
 // words whatever the edition, and shown as stored.
@@ -50,56 +51,62 @@ export default function Index() {
 
     return (
         <div className="h-full flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <h1 className="text-xl">{t("backoffice.entries.heading")}</h1>
-                    <Segmented
-                        value={language}
-                        options={[
-                            { label: t("common.editions.ar"), value: "ar" },
-                            { label: t("common.editions.fr"), value: "fr" },
-                        ]}
-                        onChange={(value) => update({ language: value, page: 1 })}
-                    />
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                    <Select<string>
-                        className="w-44"
-                        allowClear
-                        placeholder={t("backoffice.entries.type")}
-                        value={type}
-                        options={TYPES.map((value) => ({ value, label: value }))}
-                        onChange={(value) => update({ type: value, page: 1 })}
-                    />
-                    <Select<string>
-                        className="w-52"
-                        allowClear
-                        placeholder={t("backoffice.entries.flags")}
-                        value={flag}
-                        options={[
-                            { value: ANY, label: t("backoffice.entries.anyFlag") },
-                            ...(entryRules ?? []).map((rule) => ({ value: rule.code, label: t(`backoffice.flags.codes.${rule.code}`) })),
-                        ]}
-                        onChange={(value) => update({ flag: value, page: 1 })}
-                    />
-                    <Input.Search
-                        className="w-44"
-                        placeholder={t("backoffice.entries.textNumber")}
-                        allowClear
-                        value={numberDraft}
-                        onChange={(event) => setNumberDraft(event.target.value)}
-                        onSearch={(value) => update({ number: value.trim(), page: 1 })}
-                    />
-                    <Input.Search
-                        className="w-60"
-                        placeholder={t("backoffice.entries.title")}
-                        allowClear
-                        value={titleDraft}
-                        onChange={(event) => setTitleDraft(event.target.value)}
-                        onSearch={(value) => update({ title: value.trim(), page: 1 })}
-                    />
-                </div>
-            </div>
+            <PageHeader
+                title={t("backoffice.entries.heading")}
+                meta={
+                    <>
+                        <Segmented
+                            value={language}
+                            options={[
+                                { label: t("common.editions.ar"), value: "ar" },
+                                { label: t("common.editions.fr"), value: "fr" },
+                            ]}
+                            onChange={(value) => update({ language: value, page: 1 })}
+                        />
+                    </>
+                }
+                actions={
+                    <>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Select<string>
+                                className="w-44"
+                                allowClear
+                                placeholder={t("backoffice.entries.type")}
+                                value={type}
+                                options={TYPES.map((value) => ({ value, label: value }))}
+                                onChange={(value) => update({ type: value, page: 1 })}
+                            />
+                            <Select<string>
+                                className="w-52"
+                                allowClear
+                                placeholder={t("backoffice.entries.flags")}
+                                value={flag}
+                                options={[
+                                    { value: ANY, label: t("backoffice.entries.anyFlag") },
+                                    ...(entryRules ?? []).map((rule) => ({ value: rule.code, label: t(`backoffice.flags.codes.${rule.code}`) })),
+                                ]}
+                                onChange={(value) => update({ flag: value, page: 1 })}
+                            />
+                            <Input.Search
+                                className="w-44"
+                                placeholder={t("backoffice.entries.textNumber")}
+                                allowClear
+                                value={numberDraft}
+                                onChange={(event) => setNumberDraft(event.target.value)}
+                                onSearch={(value) => update({ number: value.trim(), page: 1 })}
+                            />
+                            <Input.Search
+                                className="w-60"
+                                placeholder={t("backoffice.entries.title")}
+                                allowClear
+                                value={titleDraft}
+                                onChange={(event) => setTitleDraft(event.target.value)}
+                                onSearch={(value) => update({ title: value.trim(), page: 1 })}
+                            />
+                        </div>
+                    </>
+                }
+            />
             <Entries
                 issue
                 page={page}

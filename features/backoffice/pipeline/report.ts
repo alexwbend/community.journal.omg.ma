@@ -8,8 +8,10 @@ export interface Stage {
     describe: string | null;
     depends: string[]; // the stages whose output this one queues behind: the graph's edges
     loop: boolean; // fed through the flagged feedback: its edges draw as the dashed loop
-    label: "issues" | "awaiting" | "remaining" | "edges" | "decisions";
+    label: "issues" | "awaiting" | "remaining" | "edges" | "decisions" | "rows" | "uncounted";
     batchPurpose: string | null;
+    dag: string; // the DAG the step runs in (core/pipeline/dags/<dag>.yaml)
+    discovered: boolean; // read off the DAG alone, no declaration: the graph draws it in its DAG's lane
     queue: number; // picked up on the next pass
     awaiting: number; // of the queue, the requests sitting in a provider's batches
     held: number; // parked: an earlier stage has not reached them yet
@@ -43,11 +45,23 @@ export interface Pipeline {
     steps: { id: string; description: string | null; depends: string[]; count: number | null; last: string | null }[];
 }
 
+// One artifact of the corpus as the report tells it (core/services/stage/report.ts, ARTIFACTS): its
+// story is a paragraph with {figure} slots the page fills from `figures`, bold.
+export interface Artifact {
+    id: string;
+    name: string; // English; backoffice.pipeline.artifacts.<id>.name overrides
+    where: string; // the tables (and R2 keys) it lives in
+    madeBy: string[]; // the stages (ids of `stages`) that make it
+    story: string; // English; backoffice.pipeline.artifacts.<id>.story overrides, same slots
+    figures: Record<string, number>;
+}
+
 export interface Report {
     at: string;
     source: { issues: number; changed: number; examples: string[]; awaiting: number; last: string | null; stale: boolean };
     stages: Record<string, Stage>;
     pipelines: Pipeline[];
+    artifacts: Artifact[];
     batches: {
         waiting: number;
         skipped: number;

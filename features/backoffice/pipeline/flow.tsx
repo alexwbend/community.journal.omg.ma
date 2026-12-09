@@ -11,7 +11,10 @@ import type { Report, Stage } from "./report";
 // the table core maintains with the pipeline): a stage sits a column past the stages whose output
 // it queues behind, rows spread inside a column, so a stage a PR lands places itself — no
 // coordinates to keep here. Loop stages (fed through the flagged feedback) park after the flow,
-// their edges drawn as dashed arcs rising into them from under the graph. Drawn by hand in SVG
+// their edges drawn as dashed arcs rising into them from under the graph. Below the flow, every
+// DAG step no declaration claims (`discovered`, read off core/pipeline/dags by the api) runs in a
+// lane of its own DAG, laid out by the DAG's own `depends` — a DAG a PR adds draws itself here
+// before anyone declares it. Drawn by hand in SVG
 // (no graph library): SMIL's animateMotion carries the dots, so no JavaScript runs per frame.
 
 // The graph's palette, matching the page's cards.
@@ -24,6 +27,8 @@ const LABELS = {
     remaining: "backoffice.pipeline.flow.remaining",
     edges: "backoffice.pipeline.refs.edges",
     decisions: "backoffice.pipeline.flow.decisions",
+    rows: "backoffice.pipeline.flow.rows",
+    uncounted: "backoffice.pipeline.flow.uncounted",
 } as const;
 
 const HALF_WIDTH = 55; // a node is 110 wide, 104 tall, around its centre
@@ -36,6 +41,9 @@ function accentOf(stage: Stage): string {
         return stage.failed > 0 ? COLORS.failed : stage.stale ? COLORS.stale : stage.queue + stage.awaiting > 0 ? COLORS.active : COLORS.done;
     if (stage.label === "decisions") return stage.headline > 0 ? COLORS.stale : COLORS.done;
     if (stage.label === "awaiting") return stage.headline > 0 ? COLORS.active : COLORS.done;
+    // A discovered step is green once its table holds rows, grey while it has none (or no count).
+    if (stage.label === "rows") return stage.headline > 0 ? COLORS.done : COLORS.loop;
+    if (stage.label === "uncounted") return COLORS.loop;
     return COLORS.done;
 }
 
@@ -63,7 +71,7 @@ export default function Flow({ report }: { report: Report }) {
     // The layout, from the declarations. Layers: a stage sits a column past the stage it queues
     // behind the most; a loop stage parks after the whole flow. Cycles would stack nothing — the
     // guard parks them with the loop column instead of recursing for ever.
-    const ids = Object.keys(report.stages);
+    const ids = Object.keys(report.stages).filter((id) => !report.stages[id]!.discovered);
     const layers: Record<string, number> = {};
     const layerOf = (id: string): number => {
         if (id in layers) return layers[id]!;
@@ -118,9 +126,75 @@ export default function Flow({ report }: { report: Report }) {
             }
         }
     }
-    const maxColumn = Math.max(-1, ...placed.map((node) => layers[node.stage.id]!));
-    const width = 70 + COLUMN * maxColumn + HALF_WIDTH + 15;
-    const height = lane + 25;
+
+    // The DAGs' own lanes, under the flow and its loop: each DAG whose steps no declaration claims,
+    // its steps a column past the steps of the same lane they wait on, rows stacked when two share a
+    // column (regulators' two portals). Lanes pack side by side, left to right, inside the flow's
+    // own width, a new band below when the next would not fit; each lane's name stands over it.
+    const LANE_HEADER = 22;
+    const ROW = HALF_HEIGHT * 2 + 14;
+    const LANE_GAP = 40;
+    const flowWidth = 70 + COLUMN * Math.max(0, ...placed.map((node) => layers[node.stage.id]!)) + HALF_WIDTH + 15;
+    const lanes: { dag: string; x: number; y: number }[] = [];
+    const bands: number[] = [];
+    let top = lane + 20;
+    let left = 15;
+    let band = 0;
+    const discovered = Object.values(report.stages).filter((stage) => stage.discovered);
+    for (const dag of [...new Set(discovered.map((stage) => stage.dag))]) {
+        const members = discovered.filter((stage) => stage.dag === dag);
+        const inLane = new Set(members.map((stage) => stage.id));
+        const depth: Record<string, number> = {};
+        const depthOf = (id: string): number => {
+            if (id in depth) return depth[id]!;
+            depth[id] = 0; // a cycle stops here
+            const stage = report.stages[id]!;
+            depth[id] = 1 + Math.max(-1, ...stage.depends.filter((dep) => inLane.has(dep)).map(depthOf));
+            return depth[id]!;
+        };
+        const slots = new Map<number, number>();
+        const cells = members.map((stage) => {
+            const column = depthOf(stage.id);
+            const row = slots.get(column) ?? 0;
+            slots.set(column, row + 1);
+            return { stage, column, row };
+        });
+        const columns = Math.max(...cells.map((cell) => cell.column)) + 1;
+        const laneWidth = HALF_WIDTH * 2 + COLUMN * (columns - 1);
+        const laneHeight = LANE_HEADER + ROW * Math.max(...slots.values());
+        if (left > 15 && left + laneWidth > flowWidth) {
+            top += band + 10;
+            left = 15;
+            band = 0;
+        }
+        if (left === 15) bands.push(top);
+        for (const cell of cells) {
+            placed.push({ stage: cell.stage, cx: left + HALF_WIDTH + COLUMN * cell.column, cy: top + LANE_HEADER + HALF_HEIGHT + ROW * cell.row });
+            layers[cell.stage.id] = 0; // inside the flow's width by construction
+        }
+        lanes.push({ dag, x: left, y: top + 14 });
+        left += laneWidth + LANE_GAP;
+        band = Math.max(band, laneHeight);
+    }
+    if (lanes.length > 0) top += band;
+    for (const node of placed.filter((placedNode) => placedNode.stage.discovered)) {
+        for (const id of node.stage.depends) {
+            const from = at(id);
+            if (!from) continue;
+            edges.push({
+                source: from.stage,
+                target: node.stage,
+                loop: false,
+                path:
+                    from.cy === node.cy
+                        ? `M ${from.cx + HALF_WIDTH} ${from.cy} L ${node.cx - HALF_WIDTH} ${node.cy}`
+                        : `M ${from.cx + HALF_WIDTH} ${from.cy} C ${from.cx + HALF_WIDTH + 35} ${from.cy}, ${node.cx - HALF_WIDTH - 35} ${node.cy}, ${node.cx - HALF_WIDTH} ${node.cy}`,
+            });
+        }
+    }
+
+    const width = flowWidth;
+    const height = (lanes.length > 0 ? top : lane) + 25;
 
     // A node's title: the graph's own short name for a stage (backoffice.pipeline.flow.names, where
     // the source DAG's listing and archive each stand alone instead of the card's combined word),
@@ -141,6 +215,14 @@ export default function Flow({ report }: { report: Report }) {
                 scroll on narrow panes instead of shrinking labels into noise. */}
             <div dir="ltr" className="overflow-x-auto">
                 <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t("backoffice.pipeline.flow.heading")} className="block min-w-[960px] w-full h-auto">
+                    {bands.map((bandTop) => (
+                        <line key={bandTop} x1={10} y1={bandTop - 4} x2={width - 10} y2={bandTop - 4} stroke="#f0f0f0" strokeWidth={1} />
+                    ))}
+                    {lanes.map((laneLabel) => (
+                        <text key={laneLabel.dag} x={laneLabel.x} y={laneLabel.y} fontSize={11} fill={COLORS.muted} fontFamily="ui-monospace, monospace">
+                            {laneLabel.dag}
+                        </text>
+                    ))}
                     {loops.map((loop) => (
                         <path key={loop.path} d={loop.path} fill="none" stroke={COLORS.loop} strokeWidth={1.5} strokeDasharray="4 4" />
                     ))}
@@ -189,7 +271,7 @@ export default function Flow({ report }: { report: Report }) {
                                     {nameOf(stage)}
                                 </text>
                                 <text x={cx} y={cy - 12} textAnchor="middle" fontSize={17} fontWeight={600} fill={COLORS.ink}>
-                                    {format.number(stage.headline)}
+                                    {stage.label === "uncounted" ? "—" : format.number(stage.headline)}
                                 </text>
                                 <text x={cx} y={cy + 4} textAnchor="middle" fontSize={9} fill={COLORS.muted}>
                                     {t(LABELS[stage.label])}

@@ -7,6 +7,7 @@ import Center from "../../../components/Center";
 import { useFormat } from "../../../services/i18n/format";
 import { textPath } from "../texts";
 import Flow from "./flow";
+import Story from "./story";
 import type { Report, Stage } from "./report";
 
 // The pipeline's report (/pipeline, resources/pipeline.ts): the corpus read back as core's stages
@@ -170,6 +171,10 @@ export default function Pipeline() {
                     </div>
                 }
             />
+
+            {/* The corpus in prose first: artifact by artifact, what exists and what is owed — the
+                reading view; the graph and the cards below are the machine view of the same. */}
+            <Story report={report} />
 
             {/* The big picture first: the whole pipeline as an animated graph — each stage's
                 backlog and the week's throughput, the dots on the edges marching at the pace the

@@ -201,7 +201,9 @@
         },
         "extras": {
           "resolved": "resolved"
-        }
+        },
+        "rows": "row(s)",
+        "uncounted": "not counted yet"
       },
       "models": {
         "heading": "The paid calls",
@@ -211,6 +213,59 @@
         "heading": "Pipelines",
         "note": "every DAG the orchestrator runs, read from its definition — new ones appear here on their own",
         "manual": "on demand"
+      },
+      "story": {
+        "heading": "The corpus, artifact by artifact",
+        "note": "what each artifact of the pipeline is, how much of it exists and how much is still owed",
+        "madeBy": "made by {{stages}}",
+        "others": "Other sources",
+        "othersNote": "acquired by their own DAGs; nothing downstream reads them yet",
+        "step": "{{step}}: {{count}} row(s), last {{when}}",
+        "stepUncounted": "{{step}}: not counted",
+        "states": {
+          "failed": "something failed: see the worklist",
+          "stale": "stalled: a queue stands and nothing finished",
+          "active": "being worked through",
+          "done": "up to date"
+        }
+      },
+      "artifacts": {
+        "issues": {
+          "name": "Bulletin officiel issues",
+          "story": "sgg.gov.ma lists {total} issues of the Bulletin officiel across {editions} editions. {archived} of their PDFs are stored in R2; {waiting} still wait for theirs, and {changed} changed on the site after we stored them."
+        },
+        "pages": {
+          "name": "Pages and their text layer",
+          "story": "{inspected} issues have been opened and inspected, giving {pages} pages. {images} of those pages are printed as images — they carry no text layer, so only a paid vision read can open them. The text layer has been read for {read} issues; {readable} pages read as text in their edition's language."
+        },
+        "index": {
+          "name": "Indexes",
+          "story": "The index — each issue's table of contents — has been read for {indexed} issues ({review} of them stored under review), yielding {entries} entries: one per published text, with its type, issuer, number, date, title and printed pages. {none} issues print no index; {waiting} inspected issues still wait for theirs, and {failed} failed every try."
+        },
+        "location": {
+          "name": "Located texts",
+          "story": "Location matches each entry's printed pages to the PDF's own. {located} issues have every entry located and {partial} only some (the rest are flagged), so {textsLocated} of {texts} texts know the pages they start and end on. {waiting} issues are ready and waiting for location."
+        },
+        "documents": {
+          "name": "Documents",
+          "story": "Each located text's body is cut from the read pages and checked at its opening and its closing. Of {texts} texts, {extracted} are extracted and passed both checks, {review} were extracted with something for a person to look at, {vision} start on an image page and wait for a paid vision read, {pending} are still to extract, and {failed} failed."
+        },
+        "akn": {
+          "name": "Akoma Ntoso acts",
+          "story": "{acts} extracted texts have been converted to Akoma Ntoso acts — XML carrying the act's structure and metadata — of which {valid} pass the schema and the fidelity gate (on average {fidelity}% of the source's words kept in order) and {invalid} were refused. {waiting} extracted texts wait for conversion, {inflight} are at a provider now, and {overlong} are too long to convert in one answer."
+        },
+        "rules": {
+          "name": "LegalRuleML companions",
+          "story": "{companions} acts have a LegalRuleML companion ({valid} valid): their norms read out as {obligations} obligations, {permissions} permissions and {prohibitions} prohibitions, each anchored to the act's own provisions. {waiting} stored acts wait for theirs; {inflight} are at a provider now."
+        },
+        "citations": {
+          "name": "Citations",
+          "story": "The acts cite other texts {refs} times (from {citing} acts); {resolved} of those references resolve to an act already in the corpus — the edges of the citation graph."
+        },
+        "review": {
+          "name": "Flags and review",
+          "story": "Index, location and extraction raise a flag wherever one of their checks fails: {open} flags are open ({serious} serious, {warning} warnings), each pointing at an entry or a text. {decisions} decisions taken in the backoffice wait for the review stage to apply them."
+        }
       }
     },
     "rules": {

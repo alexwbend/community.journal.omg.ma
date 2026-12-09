@@ -4,7 +4,7 @@ import { handler } from "./jsonapi";
 // The stages the report renders, declared by core with the pipeline itself: each entry's numbers
 // are SQL over core's own tables, so a stage a PR lands declares itself there once and appears —
 // verdict, graph, cards, worklist — without this file changing.
-import { REPORTS, STEP_LEDGERS } from "../core/services/stage/report";
+import { ARTIFACTS, REPORTS, STEP_LEDGERS } from "../core/services/stage/report";
 // The DAGs themselves, parsed from core/pipeline/dags at request time: the pipelines overview
 // lists every DAG and step the YAML holds, so a DAG a PR adds — or a step added to one — appears
 // without this file changing. Counts come from STEP_LEDGERS where the report can read them.
@@ -46,6 +46,8 @@ interface Stage {
     loop: boolean; // fed through the flagged feedback: its edges draw as the dashed loop
     label: string; // what the number the stage carries is (backoffice.pipeline.flow.labels.<label>)
     batchPurpose: string | null; // the batch purpose whose failed items join this stage's worklist
+    dag: string; // the DAG the step runs in (core/pipeline/dags/<dag>.yaml)
+    discovered: boolean; // read off the DAG alone (no declaration): the graph draws it in its DAG's own lane
     queue: number;
     awaiting: number;
     held: number;
@@ -213,6 +215,8 @@ router.get(
                     loop: declaration.loop ?? false,
                     label: declaration.label,
                     batchPurpose: declaration.batchPurpose ?? null,
+                    dag: declaration.dag,
+                    discovered: false,
                     queue,
                     awaiting,
                     held: derivedHeld,
@@ -271,8 +275,72 @@ router.get(
         // DAG and every step the YAML lists, each step's count and last run where STEP_LEDGERS can
         // read one from core's tables. A DAG the team adds — or a step added to one — is here on the
         // next read with no edit to this file; a declaration only gives it its number.
+        // The DAG steps no declaration claims, read off the YAML alone, become stages of their own
+        // (id "<dag>/<step>", since every source DAG has its own listing and archive): the graph
+        // draws each DAG's in a lane of its own under the curated flow, edges from the DAG's own
+        // `depends`, the number and the throughput from STEP_LEDGERS when it has them. A DAG a PR
+        // adds is in the graph on the next read; a declaration in REPORTS only moves it into the flow.
+        const declared = new Set(REPORTS.map((declaration) => `${declaration.dag}:${declaration.id}`));
+        const parsed = dags();
+        const discovered = await Promise.all(
+            parsed.flatMap((dag) =>
+                dag.steps
+                    .filter((step) => !declared.has(`${dag.id}:${step.id}`))
+                    .map(async (step): Promise<{ stage: Stage; hourly: number[] | null }> => {
+                        const ledger = STEP_LEDGERS[`${dag.id}:${step.id}`];
+                        const [count, last, hourly] = await Promise.all([
+                            ledger ? integer(ledger.count) : Promise.resolve(0),
+                            ledger ? moment(ledger.last) : Promise.resolve(null),
+                            ledger?.flow ? throughput(ledger.flow) : Promise.resolve(null),
+                        ]);
+                        // A step it waits on is a declared stage (its bare id) or a step of the same lane.
+                        const linked = (id: string) => (declared.has(`${dag.id}:${id}`) ? id : `${dag.id}/${id}`);
+                        return {
+                            hourly,
+                            stage: {
+                                id: `${dag.id}/${step.id}`,
+                                name: step.id,
+                                describe: step.description,
+                                depends: step.depends.map(linked),
+                                loop: false,
+                                label: ledger ? "rows" : "uncounted",
+                                batchPurpose: null,
+                                dag: dag.id,
+                                discovered: true,
+                                queue: 0,
+                                awaiting: 0,
+                                held: 0,
+                                failed: 0,
+                                done: count,
+                                total: count,
+                                states: {},
+                                headline: count,
+                                last,
+                                stale: false,
+                                extras: {},
+                                failures: [],
+                            },
+                        };
+                    }),
+            ),
+        );
+
+        // The report in prose: each artifact core declares (ARTIFACTS), its figures read the one way.
+        const artifacts = await Promise.all(
+            ARTIFACTS.map(async (artifact) => ({
+                id: artifact.id,
+                name: artifact.name,
+                where: artifact.where,
+                madeBy: artifact.madeBy,
+                story: artifact.story,
+                figures: Object.fromEntries(
+                    await Promise.all(Object.entries(artifact.figures).map(async ([key, sql]) => [key, await integer(sql)] as const)),
+                ),
+            })),
+        );
+
         const pipelines = await Promise.all(
-            dags().map(async (dag) => ({
+            parsed.map(async (dag) => ({
                 id: dag.id,
                 description: dag.description,
                 schedule: dag.schedule,
@@ -298,7 +366,9 @@ router.get(
                     stale: issues > 0 && (!seen._max.seenAt || at - seen._max.seenAt.getTime() > SOURCE_STALE),
                 },
                 // The report, in core's declaration order — the pages read top to bottom.
-                stages: Object.fromEntries(stages.map((stage) => [stage.id, stage])),
+                stages: Object.fromEntries([...stages, ...discovered.map((entry) => entry.stage)].map((stage) => [stage.id, stage])),
+                // The corpus artifact by artifact, in prose — the page's opening section.
+                artifacts,
                 // Every DAG and step, discovered from the YAML — the pipelines overview.
                 pipelines,
                 batches: { waiting: waitingItems, skipped: skippedItems, stuck: stuckBatches, failed: failedBatches },
@@ -307,12 +377,13 @@ router.get(
                 models: { calls, spentUsd: Number((Number(spent._sum.costUsd ?? 0)).toFixed(2)) },
                 flow: {
                     hours: HOURS,
-                    stages: Object.fromEntries(
-                        REPORTS.flatMap((declaration, index) => {
+                    stages: Object.fromEntries([
+                        ...REPORTS.flatMap((declaration, index) => {
                             const { hourly } = flows[index] ?? {};
                             return hourly ? [[declaration.id, pace(hourly)] as const] : [];
                         }),
-                    ),
+                        ...discovered.flatMap((entry) => (entry.hourly ? [[entry.stage.id, pace(entry.hourly)] as const] : [])),
+                    ]),
                 },
             }),
         );

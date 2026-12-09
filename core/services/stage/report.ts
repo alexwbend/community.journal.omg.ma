@@ -62,10 +62,13 @@ export interface Ledger {
     flow?: Flow;
 }
 
-export type Label = "issues" | "awaiting" | "remaining" | "edges" | "decisions";
+// "rows" and "uncounted" are the steps the DAGs hold that no entry below declares (resources/pipeline.ts
+// draws them from the YAML): a step STEP_LEDGERS counts says "rows", one it does not says "uncounted".
+export type Label = "issues" | "awaiting" | "remaining" | "edges" | "decisions" | "rows" | "uncounted";
 
 export interface StageReport {
     id: string; // the DAG step's id (core/pipeline/dags) — the report orders itself by this list
+    dag: string; // the DAG the step runs in (core/pipeline/dags/<dag>.yaml): every DAG step no entry claims joins the graph on its own
     name: string; // English; the application's i18n key overrides (backoffice.pipeline.stages.<id>)
     describe?: string; // English, one line of what the stage does; the i18n key overrides likewise
     depends: string[]; // the stages whose output this one queues behind: the graph's edges
@@ -84,6 +87,7 @@ export const REPORTS: readonly StageReport[] = [
     // waiting for theirs (the inspection stage set them aside: waiting).
     {
         id: "listing",
+        dag: "sgg.gov.ma",
         name: "listing",
         describe: "sgg.gov.ma's listing reconciled with the stored issues: new ones created, changed ones flagged.",
         depends: [],
@@ -95,6 +99,7 @@ export const REPORTS: readonly StageReport[] = [
     },
     {
         id: "archive",
+        dag: "sgg.gov.ma",
         name: "archive",
         describe: "The listed issues' PDFs stored in R2, under <language>/<number>.pdf.",
         depends: ["listing"],
@@ -111,6 +116,7 @@ export const REPORTS: readonly StageReport[] = [
     // body helps most) and the pages read.
     {
         id: "inspection",
+        dag: "enrichment",
         name: "inspection",
         describe: "Each archived issue's PDF read in place: its pages, its layer, and whether it opens with an index.",
         depends: ["archive"],
@@ -136,6 +142,7 @@ export const REPORTS: readonly StageReport[] = [
     },
     {
         id: "reading",
+        dag: "enrichment",
         name: "reading",
         describe: "The text layer of every inspected page, in reading order — never paid for.",
         depends: ["inspection"],
@@ -161,6 +168,7 @@ export const REPORTS: readonly StageReport[] = [
     },
     {
         id: "index",
+        dag: "enrichment",
         name: "index reading",
         describe: "The issue's table of contents, one entry per published text.",
         depends: ["inspection"],
@@ -186,6 +194,7 @@ export const REPORTS: readonly StageReport[] = [
     },
     {
         id: "location",
+        dag: "enrichment",
         name: "location",
         describe: "Each entry's printed pages found in the PDF, and where each text starts.",
         depends: ["reading", "index"],
@@ -214,6 +223,7 @@ export const REPORTS: readonly StageReport[] = [
     // starts (only located rows are its queue); needs-vision waits for a paid reading.
     {
         id: "texts",
+        dag: "enrichment",
         name: "extraction",
         describe: "The texts' bodies cut from the read pages, with the opening and closing checks.",
         depends: ["location"],
@@ -245,6 +255,7 @@ export const REPORTS: readonly StageReport[] = [
     // items join the worklist under the stage that sent them.
     {
         id: "akn",
+        dag: "enrichment",
         name: "conversion",
         describe: "Each parsed text converted to its Akoma Ntoso act, gated on the schema and fidelity.",
         depends: ["texts"],
@@ -275,6 +286,7 @@ export const REPORTS: readonly StageReport[] = [
     },
     {
         id: "rules",
+        dag: "enrichment",
         name: "companions",
         describe: "Each stored act's LegalRuleML companion: the norm reading of the workload.",
         depends: ["akn"],
@@ -294,6 +306,7 @@ export const REPORTS: readonly StageReport[] = [
     // changed, so it has no queue of its own — the edges are what it left behind.
     {
         id: "refs",
+        dag: "enrichment",
         name: "citations",
         describe: "Every stored act's references read out of its document, resolved against the corpus' own acts.",
         depends: ["akn"],
@@ -310,6 +323,7 @@ export const REPORTS: readonly StageReport[] = [
     // applies — and deletes, so it leaves no throughput behind).
     {
         id: "review",
+        dag: "enrichment",
         name: "review",
         describe: "The backoffice's decisions on core's flags, applied to the flags themselves.",
         depends: ["index", "location", "texts"],
@@ -329,7 +343,9 @@ export const REPORTS: readonly StageReport[] = [
 // entry here still appears in the overview from what the DAG says — it simply carries no number.
 // A shared table (Version across the three parliament DAGs, RegulatorDocument across the portals)
 // is narrowed by the column that says whose row it is (`source`, `portal`).
-export const STEP_LEDGERS: Record<string, { count: string; last: string }> = {
+// `flow`, where a step's table dates each row the step made (a createdAt, not a seenAt every pass
+// moves), gives the step its throughput, and the graph its marching dots.
+export const STEP_LEDGERS: Record<string, { count: string; last: string; flow?: Flow }> = {
     "sgg.gov.ma:listing": {
         count: `SELECT count(*)::int AS value FROM "Issue"`,
         last: `SELECT max("seenAt") AS value FROM "Issue"`,
@@ -341,6 +357,7 @@ export const STEP_LEDGERS: Record<string, { count: string; last: string }> = {
     "sgg.gov.ma:bills-reading": {
         count: `SELECT count(*)::int AS value FROM "BillPage"`,
         last: `SELECT max("readAt") AS value FROM "BillPage"`,
+        flow: { table: `"BillPage"`, column: `"readAt"` },
     },
     "adala.justice.gov.ma:listing": {
         count: `SELECT count(*)::int AS value FROM "AdalaText"`,
@@ -349,6 +366,7 @@ export const STEP_LEDGERS: Record<string, { count: string; last: string }> = {
     "adala.justice.gov.ma:crosscheck": {
         count: `SELECT count(*)::int AS value FROM "CrossCheck"`,
         last: `SELECT max("checkedAt") AS value FROM "CrossCheck"`,
+        flow: { table: `"CrossCheck"`, column: `"checkedAt"` },
     },
     "courconstitutionnelle.ma:listing": {
         count: `SELECT count(*)::int AS value FROM "Decision"`,
@@ -357,6 +375,7 @@ export const STEP_LEDGERS: Record<string, { count: string; last: string }> = {
     "courconstitutionnelle.ma:archive": {
         count: `SELECT count(*)::int AS value FROM "DecisionAct"`,
         last: `SELECT max("createdAt") AS value FROM "DecisionAct"`,
+        flow: { table: `"DecisionAct"`, column: `"createdAt"` },
     },
     "marchespublics.gov.ma:listing": {
         count: `SELECT count(*)::int AS value FROM "ProcurementDocument"`,
@@ -365,14 +384,17 @@ export const STEP_LEDGERS: Record<string, { count: string; last: string }> = {
     "parlement.ma:listing": {
         count: `SELECT count(*)::int AS value FROM "Version" WHERE "source" = 'parlement.ma'`,
         last: `SELECT max("seenAt") AS value FROM "Version" WHERE "source" = 'parlement.ma'`,
+        flow: { table: `"Version"`, column: `"createdAt"`, tail: `AND "source" = 'parlement.ma'` },
     },
     "chambredesrepresentants.ma:listing": {
         count: `SELECT count(*)::int AS value FROM "Version" WHERE "source" = 'chambredesrepresentants.ma'`,
         last: `SELECT max("seenAt") AS value FROM "Version" WHERE "source" = 'chambredesrepresentants.ma'`,
+        flow: { table: `"Version"`, column: `"createdAt"`, tail: `AND "source" = 'chambredesrepresentants.ma'` },
     },
     "chambredesconseillers.ma:listing": {
         count: `SELECT count(*)::int AS value FROM "Version" WHERE "source" = 'chambredesconseillers.ma'`,
         last: `SELECT max("seenAt") AS value FROM "Version" WHERE "source" = 'chambredesconseillers.ma'`,
+        flow: { table: `"Version"`, column: `"createdAt"`, tail: `AND "source" = 'chambredesconseillers.ma'` },
     },
     "regulators:bam-listing": {
         count: `SELECT count(*)::int AS value FROM "RegulatorDocument" WHERE "portal" = 'bam.ma'`,
@@ -383,3 +405,194 @@ export const STEP_LEDGERS: Record<string, { count: string; last: string }> = {
         last: `SELECT max("seenAt") AS value FROM "RegulatorDocument" WHERE "portal" = 'ammc.ma'`,
     },
 };
+
+// The report in prose: the corpus told artifact by artifact, in the pipeline's own order — what each
+// artifact is, where it lives, which stages make it, and how much of it exists and is still owed —
+// so the report reads as the pipeline's architect thinks of it (issues, pages, indexes, documents,
+// Akoma Ntoso acts, LegalRuleML companions, citations, flags) rather than as stage counters. Each
+// `figures` entry is one integer (… AS value) over core's own tables; `story` is the English
+// paragraph with {figure} slots the page fills, bold. Put the paragraph in every locale of the
+// application too (backoffice.pipeline.artifacts.<id>.{name,story} in en, fr and ar, same slots): its
+// i18n falls back to French, so a story in fr alone would show in French to an English reader. `madeBy` names the stages (REPORTS ids)
+// whose state colours the paragraph. An artifact a new stage produces declares itself here once.
+export interface Artifact {
+    id: string;
+    name: string; // English; i18n: backoffice.pipeline.artifacts.<id>.name
+    where: string; // where it lives: the tables (and R2 keys) — technical, never translated
+    madeBy: string[];
+    figures: Record<string, Integer>;
+    story: string;
+}
+
+const count = (from: string) => `SELECT count(*)::int AS value FROM ${from}`;
+const total = (expression: string, from: string) => `SELECT coalesce(${expression}, 0)::int AS value FROM ${from}`;
+
+export const ARTIFACTS: readonly Artifact[] = [
+    {
+        id: "issues",
+        name: "Bulletin officiel issues",
+        where: "Issue rows · the PDF in R2 at <language>/<number>.pdf",
+        madeBy: ["listing", "archive"],
+        figures: {
+            total: count(`"Issue"`),
+            editions: `SELECT count(DISTINCT language)::int AS value FROM "Issue"`,
+            archived: count(`"Issue" WHERE "inspectionState" <> 'waiting'`),
+            waiting: count(`"Issue" WHERE "inspectionState" = 'waiting'`),
+            changed: count(`"Issue" WHERE "changedAt" IS NOT NULL`),
+        },
+        story:
+            "sgg.gov.ma lists {total} issues of the Bulletin officiel across {editions} editions. {archived} of their PDFs are stored in R2; " +
+            "{waiting} still wait for theirs, and {changed} changed on the site after we stored them.",
+    },
+    {
+        id: "pages",
+        name: "Pages and their text layer",
+        where: "Page rows, one per PDF page (words, printed page number, lines in reading order)",
+        madeBy: ["inspection", "reading"],
+        figures: {
+            inspected: count(`"Issue" WHERE "inspectionState" = 'ok'`),
+            pages: count(`"Page"`),
+            images: count(`"Page" WHERE image`),
+            read: count(`"Issue" WHERE "readingState" = 'ok'`),
+            readable: count(`"Page" WHERE readable`),
+        },
+        story:
+            "{inspected} issues have been opened and inspected, giving {pages} pages. {images} of those pages are printed as images — " +
+            "they carry no text layer, so only a paid vision read can open them. The text layer has been read for {read} issues; " +
+            "{readable} pages read as text in their edition's language.",
+    },
+    {
+        id: "index",
+        name: "Indexes",
+        where: "Entry rows, one per published text (type, issuer, number, date, title, printed pages)",
+        madeBy: ["index"],
+        figures: {
+            indexed: count(`"Issue" WHERE "indexState" IN ('ok', 'review')`),
+            review: count(`"Issue" WHERE "indexState" = 'review'`),
+            entries: count(`"Entry"`),
+            none: count(`"Issue" WHERE "indexState" = 'none'`),
+            waiting: count(
+                `"Issue" WHERE "inspectionState" = 'ok' AND ("indexState" = 'pending' OR ("indexState" = 'error' AND "indexAttempts" < 3))`,
+            ),
+            failed: count(`"Issue" WHERE "indexState" = 'error' AND "indexAttempts" >= 3`),
+        },
+        story:
+            "The index — each issue's table of contents — has been read for {indexed} issues ({review} of them stored under review), " +
+            "yielding {entries} entries: one per published text, with its type, issuer, number, date, title and printed pages. " +
+            "{none} issues print no index; {waiting} inspected issues still wait for theirs, and {failed} failed every try.",
+    },
+    {
+        id: "location",
+        name: "Located texts",
+        where: "Text.pdfStart and Text.pdfEnd · Issue.locationState",
+        madeBy: ["location"],
+        figures: {
+            located: count(`"Issue" WHERE "locationState" = 'ok'`),
+            partial: count(`"Issue" WHERE "locationState" = 'partial'`),
+            textsLocated: count(`"Text" WHERE "pdfStart" IS NOT NULL`),
+            texts: count(`"Text"`),
+            waiting: count(
+                `"Issue" WHERE "indexState" IN ('ok', 'review') AND "readingState" = 'ok' ` +
+                    `AND ("locationState" = 'pending' OR ("locationState" = 'error' AND "locationAttempts" < 3))`,
+            ),
+        },
+        story:
+            "Location matches each entry's printed pages to the PDF's own. {located} issues have every entry located and {partial} only some " +
+            "(the rest are flagged), so {textsLocated} of {texts} texts know the pages they start and end on. " +
+            "{waiting} issues are ready and waiting for location.",
+    },
+    {
+        id: "documents",
+        name: "Documents",
+        where: "Text rows (body lines, characters, articles, opening and closing)",
+        madeBy: ["texts"],
+        figures: {
+            texts: count(`"Text"`),
+            extracted: count(`"Text" WHERE state = 'ok'`),
+            review: count(`"Text" WHERE state = 'review'`),
+            vision: count(`"Text" WHERE state = 'needs-vision'`),
+            pending: count(`"Text" WHERE state = 'pending'`),
+            failed: count(`"Text" WHERE state = 'error'`),
+        },
+        story:
+            "Each located text's body is cut from the read pages and checked at its opening and its closing. Of {texts} texts, " +
+            "{extracted} are extracted and passed both checks, {review} were extracted with something for a person to look at, " +
+            "{vision} start on an image page and wait for a paid vision read, {pending} are still to extract, and {failed} failed.",
+    },
+    {
+        id: "akn",
+        name: "Akoma Ntoso acts",
+        where: "AknDocument rows (xml, valid, fidelity, precision)",
+        madeBy: ["akn"],
+        figures: {
+            acts: count(`"AknDocument"`),
+            valid: count(`"AknDocument" WHERE valid`),
+            invalid: count(`"AknDocument" WHERE NOT valid`),
+            fidelity: total(`round(avg(fidelity))`, `"AknDocument" WHERE valid`),
+            waiting: count(
+                `"Text" t WHERE t.state = 'ok' AND t."chars" IS NOT NULL AND t."chars" <= 40000 AND NOT EXISTS ` +
+                    `(SELECT 1 FROM "AknDocument" a WHERE a.language = t.language AND a.number = t.number AND a.position = t.position)`,
+            ),
+            overlong: count(
+                `"Text" t WHERE t.state = 'ok' AND t."chars" > 40000 AND NOT EXISTS ` +
+                    `(SELECT 1 FROM "AknDocument" a WHERE a.language = t.language AND a.number = t.number AND a.position = t.position)`,
+            ),
+            inflight: count(`"ModelBatchItem" WHERE purpose = 'akn' AND state = 'submitted'`),
+        },
+        story:
+            "{acts} extracted texts have been converted to Akoma Ntoso acts — XML carrying the act's structure and metadata — of which " +
+            "{valid} pass the schema and the fidelity gate (on average {fidelity}% of the source's words kept in order) and {invalid} were refused. " +
+            "{waiting} extracted texts wait for conversion, {inflight} are at a provider now, and {overlong} are too long to convert in one answer.",
+    },
+    {
+        id: "rules",
+        name: "LegalRuleML companions",
+        where: "RuleDocument rows (xml, obligations, permissions, prohibitions)",
+        madeBy: ["rules"],
+        figures: {
+            companions: count(`"RuleDocument"`),
+            valid: count(`"RuleDocument" WHERE valid`),
+            obligations: total(`sum(obligations)`, `"RuleDocument"`),
+            permissions: total(`sum(permissions)`, `"RuleDocument"`),
+            prohibitions: total(`sum(prohibitions)`, `"RuleDocument"`),
+            waiting: count(
+                `"AknDocument" a WHERE NOT EXISTS ` +
+                    `(SELECT 1 FROM "RuleDocument" r WHERE r.language = a.language AND r.number = a.number AND r.position = a.position)`,
+            ),
+            inflight: count(`"ModelBatchItem" WHERE purpose = 'rules' AND state = 'submitted'`),
+        },
+        story:
+            "{companions} acts have a LegalRuleML companion ({valid} valid): their norms read out as {obligations} obligations, " +
+            "{permissions} permissions and {prohibitions} prohibitions, each anchored to the act's own provisions. " +
+            "{waiting} stored acts wait for theirs; {inflight} are at a provider now.",
+    },
+    {
+        id: "citations",
+        name: "Citations",
+        where: "Ref rows (href, the act it resolves to)",
+        madeBy: ["refs"],
+        figures: {
+            refs: count(`"Ref"`),
+            citing: `SELECT count(DISTINCT (language, number, position))::int AS value FROM "Ref"`,
+            resolved: count(`"Ref" WHERE "resolvedLanguage" IS NOT NULL`),
+        },
+        story:
+            "The acts cite other texts {refs} times (from {citing} acts); {resolved} of those references resolve to an act already in the corpus — " +
+            "the edges of the citation graph.",
+    },
+    {
+        id: "review",
+        name: "Flags and review",
+        where: "Flag rows (on an entry or a text) · FlagDecision rows (the review stage's queue)",
+        madeBy: ["review"],
+        figures: {
+            open: count(`"Flag" WHERE state = 'open'`),
+            serious: count(`"Flag" WHERE state = 'open' AND severity = 'serious'`),
+            warning: count(`"Flag" WHERE state = 'open' AND severity = 'warning'`),
+            decisions: count(`"FlagDecision"`),
+        },
+        story:
+            "Index, location and extraction raise a flag wherever one of their checks fails: {open} flags are open ({serious} serious, " +
+            "{warning} warnings), each pointing at an entry or a text. {decisions} decisions taken in the backoffice wait for the review stage to apply them.",
+    },
+] as const;

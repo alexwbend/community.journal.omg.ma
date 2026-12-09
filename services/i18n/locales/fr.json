@@ -201,7 +201,9 @@
         },
         "extras": {
           "resolved": "résolues"
-        }
+        },
+        "rows": "ligne(s)",
+        "uncounted": "pas encore compté"
       },
       "models": {
         "heading": "Les appels payants",
@@ -211,6 +213,59 @@
         "heading": "Pipelines",
         "note": "chaque DAG que l'orchestrateur exécute, lu depuis sa définition — les nouveaux apparaissent ici d'eux-mêmes",
         "manual": "à la demande"
+      },
+      "story": {
+        "heading": "Le corpus, artefact par artefact",
+        "note": "ce qu'est chaque artefact du pipeline, combien il en existe et combien reste à faire",
+        "madeBy": "produit par {{stages}}",
+        "others": "Autres sources",
+        "othersNote": "acquises par leurs propres DAG ; rien en aval ne les lit encore",
+        "step": "{{step}} : {{count}} ligne(s), dernière fois {{when}}",
+        "stepUncounted": "{{step}} : non compté",
+        "states": {
+          "failed": "un échec : voir la liste ci-dessous",
+          "stale": "à l'arrêt : une file attend et rien n'aboutit",
+          "active": "en cours de traitement",
+          "done": "à jour"
+        }
+      },
+      "artifacts": {
+        "issues": {
+          "name": "Numéros du Bulletin officiel",
+          "story": "sgg.gov.ma liste {total} numéros du Bulletin officiel répartis sur {editions} éditions. {archived} de leurs PDF sont stockés dans R2 ; {waiting} attendent encore le leur, et {changed} ont changé sur le site après leur stockage."
+        },
+        "pages": {
+          "name": "Pages et leur couche texte",
+          "story": "{inspected} numéros ont été ouverts et inspectés, soit {pages} pages. {images} de ces pages sont imprimées comme des images : sans couche texte, seule une lecture vision payante peut les ouvrir. La couche texte a été lue pour {read} numéros ; {readable} pages se lisent comme du texte dans la langue de leur édition."
+        },
+        "index": {
+          "name": "Index",
+          "story": "L'index — la table des matières de chaque numéro — a été lu pour {indexed} numéros (dont {review} enregistrés en relecture), soit {entries} entrées : une par texte publié, avec son type, son émetteur, son numéro, sa date, son titre et ses pages imprimées. {none} numéros n'impriment pas d'index ; {waiting} numéros inspectés attendent encore le leur, et {failed} ont échoué à chaque essai."
+        },
+        "location": {
+          "name": "Textes localisés",
+          "story": "La localisation fait correspondre les pages imprimées de chaque entrée à celles du PDF. {located} numéros ont toutes leurs entrées localisées et {partial} seulement certaines (les autres sont signalées) : {textsLocated} textes sur {texts} connaissent les pages où ils commencent et finissent. {waiting} numéros sont prêts et attendent la localisation."
+        },
+        "documents": {
+          "name": "Documents",
+          "story": "Le corps de chaque texte localisé est découpé dans les pages lues, puis vérifié à son ouverture et à sa clôture. Sur {texts} textes, {extracted} sont extraits et ont passé les deux contrôles, {review} ont été extraits avec un point à faire vérifier, {vision} commencent sur une page image et attendent une lecture vision payante, {pending} restent à extraire, et {failed} ont échoué."
+        },
+        "akn": {
+          "name": "Actes Akoma Ntoso",
+          "story": "{acts} textes extraits ont été convertis en actes Akoma Ntoso — du XML portant la structure et les métadonnées de l'acte — dont {valid} passent le schéma et le contrôle de fidélité (en moyenne {fidelity} % des mots de la source conservés dans l'ordre) et {invalid} ont été refusés. {waiting} textes extraits attendent leur conversion, {inflight} sont chez un fournisseur en ce moment, et {overlong} sont trop longs pour être convertis en une seule réponse."
+        },
+        "rules": {
+          "name": "Compagnons LegalRuleML",
+          "story": "{companions} actes ont un compagnon LegalRuleML ({valid} valides) : leurs normes lues en {obligations} obligations, {permissions} permissions et {prohibitions} interdictions, chacune ancrée aux dispositions de l'acte. {waiting} actes stockés attendent le leur ; {inflight} sont chez un fournisseur en ce moment."
+        },
+        "citations": {
+          "name": "Citations",
+          "story": "Les actes citent d'autres textes {refs} fois (depuis {citing} actes) ; {resolved} de ces références renvoient à un acte déjà présent dans le corpus — les arêtes du graphe des citations."
+        },
+        "review": {
+          "name": "Signalements et relecture",
+          "story": "L'index, la localisation et l'extraction lèvent un signalement dès qu'un de leurs contrôles échoue : {open} signalements sont ouverts ({serious} graves, {warning} avertissements), chacun pointant une entrée ou un texte. {decisions} décisions prises dans le backoffice attendent que l'étape de relecture les applique."
+        }
       }
     },
     "rules": {

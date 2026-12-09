@@ -67,6 +67,34 @@ services:
       traefik.http.routers.journal-omg-ma-api.rule: Host(`api.journal.openmoroccangovernment.site`)
       traefik.http.routers.journal-omg-ma-api.entrypoints: websecure
       traefik.http.routers.journal-omg-ma-api.tls.certresolver: letsencrypt
+      # A stopgap until there is a usage policy: a cap per client IP on everything the api serves,
+      # so the corpus cannot be harvested in bulk. Generous for a person reading (bursts of 60, then
+      # 2 a second), a wall for a scraper; Traefik answers 429 above it. The api host is not behind
+      # Cloudflare, so the source address Traefik sees is the client's.
+      traefik.http.routers.journal-omg-ma-api.middlewares: journal-omg-ma-api-limit
+      traefik.http.middlewares.journal-omg-ma-api-limit.ratelimit.average: "120"
+      traefik.http.middlewares.journal-omg-ma-api-limit.ratelimit.period: 1m
+      traefik.http.middlewares.journal-omg-ma-api-limit.ratelimit.burst: "60"
+      traefik.http.routers.journal-omg-ma-api.service: journal-omg-ma-api
+      # Each router counts on its own. The chat calls a model on every question: a tighter cap.
+      traefik.http.routers.journal-omg-ma-api-chat.rule: Host(`api.journal.openmoroccangovernment.site`) && PathPrefix(`/chat`)
+      traefik.http.routers.journal-omg-ma-api-chat.entrypoints: websecure
+      traefik.http.routers.journal-omg-ma-api-chat.tls.certresolver: letsencrypt
+      traefik.http.routers.journal-omg-ma-api-chat.service: journal-omg-ma-api
+      traefik.http.routers.journal-omg-ma-api-chat.middlewares: journal-omg-ma-api-chat-limit
+      traefik.http.middlewares.journal-omg-ma-api-chat-limit.ratelimit.average: "30"
+      traefik.http.middlewares.journal-omg-ma-api-chat-limit.ratelimit.period: 1m
+      traefik.http.middlewares.journal-omg-ma-api-chat-limit.ratelimit.burst: "15"
+      # Dagu's UI (resources/pipeline-ui.ts) polls on its own and sits behind basic auth: a looser
+      # cap of its own, still enough to slow a guess at its password.
+      traefik.http.routers.journal-omg-ma-api-dagu.rule: Host(`api.journal.openmoroccangovernment.site`) && PathPrefix(`/backoffice/pipeline`)
+      traefik.http.routers.journal-omg-ma-api-dagu.entrypoints: websecure
+      traefik.http.routers.journal-omg-ma-api-dagu.tls.certresolver: letsencrypt
+      traefik.http.routers.journal-omg-ma-api-dagu.service: journal-omg-ma-api
+      traefik.http.routers.journal-omg-ma-api-dagu.middlewares: journal-omg-ma-api-dagu-limit
+      traefik.http.middlewares.journal-omg-ma-api-dagu-limit.ratelimit.average: "600"
+      traefik.http.middlewares.journal-omg-ma-api-dagu-limit.ratelimit.period: 1m
+      traefik.http.middlewares.journal-omg-ma-api-dagu-limit.ratelimit.burst: "200"
       # Must match PORT in secrets/api.env.
       traefik.http.services.journal-omg-ma-api.loadbalancer.server.port: "3001"
 

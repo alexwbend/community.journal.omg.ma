@@ -39,22 +39,58 @@
     }
   },
   "landing": {
-    "title": "La législation marocaine, lisible par les logiciels",
-    "summary": "journal.omg.ma transforme le Bulletin officiel (الجريدة الرسمية) en législation structurée et lisible par machine : tous les textes publiés par le Bulletin officiel depuis 1912, en arabe et en français, sous forme de documents dont les parties (articles, visas, dates, signataires) sont lisibles par les logiciels, avec des références qui relient chaque texte à ceux qu'il cite. Les documents suivent Akoma Ntoso, la norme internationale pour les textes juridiques.",
-    "explore": {
-      "title": "Explorer",
-      "text": "Lire, parcourir et rechercher la législation marocaine : dahirs, décrets, arrêtés et tous les autres textes du Bulletin officiel.",
-      "action": "Ouvrir l'explorateur"
+    "hero": {
+      "title": "Le droit officiel marocain, en documents structurés",
+      "text": "Tous les textes juridiques officiels marocains, en arabe et en français, sous forme de documents Akoma Ntoso structurés, dotés d'identifiants et de provenance. Ils sont ouverts à tous par une API."
     },
-    "build": {
-      "title": "Développer",
-      "text": "L'API met les mêmes documents à la disposition de vos propres logiciels. Des clés permettent un usage programmatique, et l'API est documentée avec OpenAPI.",
-      "action": "Documentation de l'API"
+    "counts": {
+      "title": "Le corpus en chiffres",
+      "total": "Documents",
+      "types": "Par type de document",
+      "sources": "Par source",
+      "identified": "Identifiés",
+      "identifiedShare": "{{share}} des documents ont un identifiant attribué ({{identified}} sur {{total}}).",
+      "loading": "Chargement des chiffres…",
+      "error": "Les chiffres n'ont pas pu être chargés. Réessayez plus tard.",
+      "retry": "Réessayer",
+      "type": {
+        "act": "Textes",
+        "judgment": "Décisions",
+        "bill": "Projets de loi",
+        "debate": "Débats",
+        "debateReport": "Comptes rendus de débats",
+        "statement": "Déclarations",
+        "doc": "Autres documents",
+        "officialGazette": "Numéros du Bulletin officiel",
+        "other": "Sans type"
+      }
     },
-    "corpus": {
-      "title": "Le corpus",
-      "text": "Les éditions arabe et française du Bulletin officiel sont récupérées chaque jour sur sgg.gov.ma, le site du Secrétariat général du gouvernement.",
-      "count": "{{formattedCount}} numéros en {{edition}}"
+    "example": {
+      "title": "Une loi, de bout en bout",
+      "text": "Le dahir n° 1-14-146 promulgue la loi n° 81-14. Publié au Bulletin officiel n° 6291 du {{date}}, il modifie l'intitulé du livre V et l'article 546 de la loi n° 15-95 formant code de commerce.",
+      "titleAr": "ظهير شريف رقم 1.14.146 صادر في 25 من شوال 1435 (22 أغسطس 2014) بتنفيذ القانون رقم 81.14 …",
+      "iriLabel": "Identifiant",
+      "step": {
+        "gazetteAr": "Bulletin officiel n° 6291, édition arabe, {{date}}",
+        "gazetteFr": "Bulletin officiel n° 6291, édition française, {{date}}",
+        "act": "Texte Akoma Ntoso",
+        "references": "Références sortantes : loi n° 15-95 (code de commerce) et dahir n° 1-96-83"
+      },
+      "open": "Ouvrir dans l'explorateur"
+    },
+    "method": {
+      "title": "Méthode",
+      "provenance": "Chaque document conserve sa source officielle et sa provenance.",
+      "graph": "Un graphe de citations relie chaque texte à ceux qu'il cite.",
+      "eurovoc": "Les textes sont indexés avec l'ontologie EuroVoc.",
+      "rules": "Les règles sont extraites en LegalRuleML.",
+      "gate": "Une porte de conversion mesure la validité au schéma et la fidélité à la source."
+    },
+    "links": {
+      "title": "Pour commencer",
+      "explorer": "L'explorateur",
+      "api": "Documentation de l'API",
+      "source": "Code source"
     }
   },
   "research": {

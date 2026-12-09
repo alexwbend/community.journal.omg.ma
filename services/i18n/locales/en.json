@@ -39,22 +39,58 @@
     }
   },
   "landing": {
-    "title": "Morocco's legislation, readable by software",
-    "summary": "journal.omg.ma turns the Bulletin officiel (الجريدة الرسمية) into structured, machine-readable legislation: every text the gazette has published since 1912, in Arabic and French, as documents whose parts (articles, citations, dates, signatories) software can read, with references linking each text to the texts it cites. The documents follow Akoma Ntoso, the international standard for legal texts.",
-    "explore": {
-      "title": "Explore",
-      "text": "Read, navigate and search Moroccan legislation: dahirs, decrees, orders and every other text of the Bulletin officiel.",
-      "action": "Open the explorer"
+    "hero": {
+      "title": "Morocco's official law, as structured documents",
+      "text": "Every official Moroccan legal text, in Arabic and French, as structured Akoma Ntoso documents with identifiers and provenance. Open to everyone through an API."
     },
-    "build": {
-      "title": "Build",
-      "text": "The API serves the same documents to your own software. Keys allow programmatic use, and the API is documented with OpenAPI.",
-      "action": "API documentation"
+    "counts": {
+      "title": "The corpus in numbers",
+      "total": "Documents",
+      "types": "By document type",
+      "sources": "By source",
+      "identified": "Identified",
+      "identifiedShare": "{{share}} of documents have a minted identifier ({{identified}} of {{total}}).",
+      "loading": "Loading the counts…",
+      "error": "The counts could not be loaded. Try again later.",
+      "retry": "Retry",
+      "type": {
+        "act": "Acts",
+        "judgment": "Judgments",
+        "bill": "Bills",
+        "debate": "Debates",
+        "debateReport": "Debate reports",
+        "statement": "Statements",
+        "doc": "Other documents",
+        "officialGazette": "Gazette issues",
+        "other": "Untyped"
+      }
     },
-    "corpus": {
-      "title": "The corpus",
-      "text": "The Arabic and French editions of the Bulletin officiel are acquired every day from sgg.gov.ma, the website of the General Secretariat of the Government.",
-      "count": "{{formattedCount}} issues in {{edition}}"
+    "example": {
+      "title": "One law, end to end",
+      "text": "Dahir n° 1-14-146 promulgates loi n° 81-14. Published in Bulletin officiel n° 6291 on {{date}}, it amends the heading of Book V and article 546 of loi n° 15-95, the Code de commerce.",
+      "titleAr": "ظهير شريف رقم 1.14.146 صادر في 25 من شوال 1435 (22 أغسطس 2014) بتنفيذ القانون رقم 81.14 …",
+      "iriLabel": "Identifier",
+      "step": {
+        "gazetteAr": "Bulletin officiel n° 6291, Arabic edition, {{date}}",
+        "gazetteFr": "Bulletin officiel n° 6291, French edition, {{date}}",
+        "act": "Akoma Ntoso act",
+        "references": "References out: loi n° 15-95 (Code de commerce) and dahir n° 1-96-83"
+      },
+      "open": "Open in the explorer"
+    },
+    "method": {
+      "title": "Method",
+      "provenance": "Every document keeps its official source and its provenance.",
+      "graph": "A citation graph links each text to the texts it cites.",
+      "eurovoc": "Texts are indexed with the EuroVoc ontology.",
+      "rules": "Rules are extracted as LegalRuleML.",
+      "gate": "A conversion gate measures both schema validity and fidelity to the source."
+    },
+    "links": {
+      "title": "Start here",
+      "explorer": "The explorer",
+      "api": "API documentation",
+      "source": "Source code"
     }
   },
   "research": {

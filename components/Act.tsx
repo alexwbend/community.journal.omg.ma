@@ -198,7 +198,12 @@ export function ActReader(properties: {
         container.addEventListener("focusout", hide);
         container.addEventListener("click", click);
         container.addEventListener("keydown", key);
+        // The tip is placed where the reference was when shown: any scroll (the page's, or a pane's)
+        // moves the reference from under it, and no mouseout follows — so it leaves.
+        const away = () => setTip(null);
+        window.addEventListener("scroll", away, { capture: true, passive: true });
         return () => {
+            window.removeEventListener("scroll", away, { capture: true });
             container.removeEventListener("mouseover", show);
             container.removeEventListener("focusin", show);
             container.removeEventListener("mouseout", hide);

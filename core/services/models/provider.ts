@@ -77,6 +77,10 @@ export class ModelError extends Error {
     }
 }
 
+// The provider did not answer: timeouts, dropped connections or 5xx outlived every retry. Not the
+// request's fault: a lane sends it to its next model (services/models/attempts.ts).
+export class Unreachable extends ModelError {}
+
 // A request that may or may not have reached the provider: the connection dropped or timed out
 // after it was sent. Thrown instead of retrying when the request is not idempotent (creating a
 // batch), since sending it again could pay for it twice.
@@ -139,7 +143,7 @@ export async function send(
             failure = new Transient(`${url}: ${(error as Error).message}`)
         }
         if (!(failure instanceof Transient)) throw failure
-        if (attempt >= attempts) throw new ModelError(`${failure.message} (after ${attempts} attempts)`)
+        if (attempt >= attempts) throw new Unreachable(`${failure.message} (after ${attempts} attempts)`)
         const backoff = Math.min(60_000, baseMs * 2 ** (attempt - 1)) * (0.75 + Math.random() / 2)
         await new Promise((resolve) => setTimeout(resolve, failure.retryAfterMs ?? backoff))
     }

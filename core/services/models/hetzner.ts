@@ -77,7 +77,10 @@ function classify(status: number, headers: Headers, reply: any): Error | undefin
     return new ModelError(`hetzner ${status}: ${note}`, status)
 }
 
-export function hetzner(options: HetznerOptions = {}): Provider {
+export function hetzner(given: HetznerOptions = {}): Provider {
+    // Two tries, not six: a Hetzner that times out (minutes a try) hands its lane to the next
+    // model (attempts.ts: Unreachable) instead of holding the run for half an hour.
+    const options: HetznerOptions = { attempts: 2, ...given }
     const baseUrl = options.baseUrl ?? process.env.HETZNER_INFERENCE_URL ?? "https://inference.hetzner.com/v1"
 
     function headers(): Record<string, string> {

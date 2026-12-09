@@ -39,6 +39,7 @@ export {
     ModelError,
     OutcomeUnknown,
     Transient,
+    Unreachable,
     type BatchApi,
     type BatchResult,
     type ModelImage,
@@ -114,8 +115,9 @@ export interface Models {
     lane(name: string): string[]
     // The model a lane uses now: its first whose provider has a key and is not paused for credit;
     // with every callable one paused, the first callable (its calls wait for credit); with none
-    // callable, no model and the reason. A stand-in is logged once per process.
-    resolve(name: string): Promise<Choice>
+    // callable, no model and the reason. A stand-in is logged once per process. `unreachable`:
+    // models whose provider stopped answering this run (attempts.ts), passed over like no key.
+    resolve(name: string, unreachable?: ReadonlySet<string>): Promise<Choice>
     // Whether the model's provider has a Batch API (submit), or is called one request at a time.
     batchable(model: string): boolean
     // USD paid by this process so far (calls and collected batches; cache hits are free).
@@ -254,13 +256,17 @@ export function createModels(options: ModelsOptions = {}): Models {
 
     const announced = new Set<string>()
 
-    async function resolve(name: string): Promise<Choice> {
+    async function resolve(name: string, unreachable?: ReadonlySet<string>): Promise<Choice> {
         const models = lane(name)
         const passed: string[] = []
         const callable: { model: string; provider: Provider }[] = []
         for (const model of models) {
             const provider = providers[prices[model]!.provider]
-            const reason = provider ? (provider.available?.() ?? null) : `no provider ${prices[model]!.provider}`
+            const reason = unreachable?.has(model)
+                ? `${prices[model]!.provider} did not answer this run`
+                : provider
+                  ? (provider.available?.() ?? null)
+                  : `no provider ${prices[model]!.provider}`
             if (reason) passed.push(`${model}: ${reason}`)
             else callable.push({ model, provider: provider! })
         }

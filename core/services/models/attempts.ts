@@ -11,7 +11,7 @@
 // caller can move its window past every row that did not pass (no row is looked at twice in a run,
 // and nothing ahead of the queue holds the rest back).
 import type { ModelResult, Models } from "./index"
-import type { ModelRequest } from "./provider"
+import { Unreachable, type ModelRequest } from "./provider"
 
 export type Verdict<V> = { ok: true; value: V } | { ok: false; findings: string }
 
@@ -45,10 +45,13 @@ export async function settle<T, V>(
     let submitted = 0
     let called = 0
 
-    // Each lane resolved once per settlement: one model for the whole window.
+    // Each lane resolved once per settlement: one model for the whole window — until its provider
+    // stops answering (Unreachable): the model is passed over from then on, the lane resolved
+    // again, and the rows it failed go round to the next model (Hetzner down → Claude).
+    const unreachable = new Set<string>()
     const choices = new Map<string, ReturnType<Models["resolve"]>>()
     const choose = (lane: string) => {
-        if (!choices.has(lane)) choices.set(lane, models.resolve(lane))
+        if (!choices.has(lane)) choices.set(lane, models.resolve(lane, unreachable))
         return choices.get(lane)!
     }
 
@@ -112,8 +115,18 @@ export async function settle<T, V>(
                 for (;;) {
                     const at = cursor++
                     if (at >= calls.length) return
-                    await models.call(calls[at]!.request)
-                    called++
+                    const { request } = calls[at]!
+                    try {
+                        await models.call(request)
+                        called++
+                    } catch (error) {
+                        if (!(error instanceof Unreachable)) throw error
+                        if (!unreachable.has(request.model)) {
+                            unreachable.add(request.model)
+                            choices.clear()
+                            console.log(`models: ${request.model} unreachable (${error.message}); its lane moves on`)
+                        }
+                    }
                 }
             }),
         )

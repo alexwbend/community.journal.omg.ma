@@ -238,7 +238,7 @@ export default function Pipeline() {
                                         .map((section) => `${t(`backoffice.pipeline.counts.${section.key}`)}: ${format.number(section.count)}`)
                                         .join(" · ")}
                                 >
-                                    <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+                                    <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[var(--line)]">
                                         {sections.map((section) => (
                                             <div key={section.key} className={section.bar} style={{ width: `${(section.count / Math.max(stage.total, 1)) * 100}%` }} />
                                         ))}

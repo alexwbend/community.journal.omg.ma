@@ -124,7 +124,7 @@ export default function Ontology() {
                         scroll={{ x: "max-content", y: "55vh" }}
                         loading={vocabulary.isPending || corpus.isFetching}
                         dataSource={matches}
-                        rowClassName={(record) => (record.id === selected ? "bg-neutral-100" : "")}
+                        rowClassName={(record) => (record.id === selected ? "bg-[var(--accent-soft)]" : "")}
                         pagination={false}
                         onRow={(record) => ({ onClick: () => setSelected(record.id) })}
                         columns={[

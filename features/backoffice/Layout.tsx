@@ -6,7 +6,7 @@ export default function Layout() {
     const { t } = useTranslation();
     return (
         <div className="flex h-screen">
-            <div className="w-64 shrink-0 bg-neutral-100 flex flex-col gap-4 justify-center p-4">
+            <div className="w-64 shrink-0 bg-[var(--sunken)] border-e border-[var(--line)] flex flex-col gap-4 justify-center p-4">
                 <Link to="/backoffice/registry">
                     {t("backoffice.menu.registry")}
                 </Link>

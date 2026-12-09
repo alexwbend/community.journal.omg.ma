@@ -36,4 +36,13 @@ COPY core/services/stage ./core/services/stage
 COPY core/pipeline/dags ./core/pipeline/dags
 COPY core/services/models/prices.ts ./core/services/models/prices.ts
 COPY core/ontology ./core/ontology
+# The registry (resources/registry.ts): the Akoma Ntoso vocabulary, the registry's kinds, and the
+# pure modules those import — nothing that touches Bun, the database or the network.
+COPY core/services/akn/vocabulary.ts core/services/akn/classify.ts ./core/services/akn/
+COPY core/services/registry/index.ts ./core/services/registry/index.ts
+COPY core/services/parliament/parse.ts ./core/services/parliament/parse.ts
+COPY core/sources/sgg.gov.ma/legislation.ts ./core/sources/sgg.gov.ma/legislation.ts
+COPY core/sources/courconstitutionnelle.ma/site.ts ./core/sources/courconstitutionnelle.ma/site.ts
+COPY core/sources/marchespublics.gov.ma/documents.ts ./core/sources/marchespublics.gov.ma/documents.ts
+COPY core/sources/adala.justice.gov.ma/site.ts ./core/sources/adala.justice.gov.ma/site.ts
 CMD ["node", "--import", "tsx", "--import", "./instrumentation.ts", "index.ts"]

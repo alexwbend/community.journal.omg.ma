@@ -8,3 +8,6 @@ secrets
 # Not documentation: the conversion's prompt is a runtime asset (services/akn/convert.ts).
 !services/akn/prompt.md
 !services/rules/prompt.md
+# The image generates core's client itself (Dockerfile: prisma generate); a local, possibly stale
+# client must not overwrite it through `COPY services services`.
+services/database/client

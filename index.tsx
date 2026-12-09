@@ -24,6 +24,7 @@ import Gazette from "./features/backoffice/gazette";
 import Issue from "./features/backoffice/gazette/issue";
 import Entries from "./features/backoffice/entries";
 import Texts from "./features/backoffice/texts";
+import Registry from "./features/backoffice/registry";
 import Akns from "./features/backoffice/akns";
 import Ontology from "./features/backoffice/ontology";
 import Rules from "./features/backoffice/rules";
@@ -49,6 +50,7 @@ function Application() {
       <Route path="/backoffice" element={<Guard />}>
         <Route element={<BackofficeLayout />}>
           <Route index element={<Backoffice />} />
+          <Route path="registry" element={<Registry />} />
           <Route path="documents" element={<Documents />} />
           <Route path="documents/:identifier" element={<Document />} />
           <Route path="gazette" element={<Gazette />} />

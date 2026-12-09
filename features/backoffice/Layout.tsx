@@ -7,6 +7,9 @@ export default function Layout() {
     return (
         <div className="flex h-screen">
             <div className="w-64 shrink-0 bg-neutral-100 flex flex-col gap-4 justify-center p-4">
+                <Link to="/backoffice/registry">
+                    {t("backoffice.menu.registry")}
+                </Link>
                 <Link to="/backoffice/gazette">
                     {t("backoffice.menu.gazette")}
                 </Link>

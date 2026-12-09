@@ -320,6 +320,7 @@
       "signOut": "تسجيل الخروج"
     },
     "menu": {
+      "registry": "السجل",
       "gazette": "الجريدة الرسمية",
       "entries": "المداخل",
       "texts": "النصوص",
@@ -573,6 +574,73 @@
       "deleteConfirm": "حذف مشروع البحث هذا؟ ستتوقف صفحة البحث عن عرضه.",
       "createTitle": "مشروع بحث جديد",
       "editTitle": "تعديل مشروع البحث"
+    },
+    "registry": {
+      "heading": "السجل",
+      "overview": "الوثائق حسب نوع أكوما نتوسو وحالتها",
+      "all": "الكل",
+      "clear": "مسح",
+      "searchTitle": "العنوان",
+      "total": "{{total}} وثيقة",
+      "openSource": "فتح المصدر",
+      "openText": "فتح النص",
+      "openIssue": "فتح العدد",
+      "facets": {
+        "type": "نوع أكوما نتوسو",
+        "source": "المصدر",
+        "status": "الحالة",
+        "language": "اللغة",
+        "pending": "سبب الانتظار"
+      },
+      "status": {
+        "identified": "مُعرَّفة",
+        "identity-pending": "الهوية قيد الانتظار",
+        "type-unknown": "النوع غير معروف"
+      },
+      "pending": {
+        "date": "التاريخ",
+        "number": "الرقم",
+        "numbering": "الترقيم",
+        "work": "العمل"
+      },
+      "columns": {
+        "iri": "المعرّف (IRI)",
+        "type": "النوع",
+        "kind": "الصنف",
+        "source": "المصدر",
+        "language": "اللغة",
+        "date": "التاريخ",
+        "number": "الرقم",
+        "title": "العنوان",
+        "status": "الحالة"
+      },
+      "fields": {
+        "key": "المفتاح",
+        "name": "الاسم المصرَّح به",
+        "actor": "جهة الترقيم",
+        "work": "العمل",
+        "expression": "التعبير",
+        "version": "النسخة",
+        "url": "رابط المصدر",
+        "file": "الملف",
+        "seenAt": "آخر ظهور",
+        "updatedAt": "آخر تحديث"
+      },
+      "types": {
+        "amendmentList": "قائمة التعديلات",
+        "officialGazette": "الجريدة الرسمية",
+        "documentCollection": "مجموعة وثائق",
+        "act": "نص تشريعي",
+        "bill": "مشروع نص",
+        "debateReport": "محضر مناقشات",
+        "debate": "مناقشة",
+        "statement": "بيان",
+        "amendment": "تعديل",
+        "judgment": "حكم",
+        "portion": "جزء",
+        "doc": "وثيقة",
+        "unknown": "بدون نوع"
+      }
     }
   },
   "act": {

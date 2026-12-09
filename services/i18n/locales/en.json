@@ -320,6 +320,7 @@
       "signOut": "Sign out"
     },
     "menu": {
+      "registry": "Registry",
       "gazette": "Gazette",
       "entries": "Entries",
       "texts": "Texts",
@@ -573,6 +574,73 @@
       "deleteConfirm": "Delete this research project? The research page stops listing it.",
       "createTitle": "New research project",
       "editTitle": "Edit the research project"
+    },
+    "registry": {
+      "heading": "Registry",
+      "overview": "Documents by Akoma Ntoso type and status",
+      "all": "All",
+      "clear": "clear",
+      "searchTitle": "Title",
+      "total": "{{total}} documents",
+      "openSource": "Open the source",
+      "openText": "Open the text",
+      "openIssue": "Open the issue",
+      "facets": {
+        "type": "Akoma Ntoso type",
+        "source": "Source",
+        "status": "Status",
+        "language": "Language",
+        "pending": "Pending reason"
+      },
+      "status": {
+        "identified": "Identified",
+        "identity-pending": "Identity pending",
+        "type-unknown": "Type unknown"
+      },
+      "pending": {
+        "date": "date",
+        "number": "number",
+        "numbering": "numbering",
+        "work": "work"
+      },
+      "columns": {
+        "iri": "IRI",
+        "type": "Type",
+        "kind": "Kind",
+        "source": "Source",
+        "language": "Language",
+        "date": "Date",
+        "number": "Number",
+        "title": "Title",
+        "status": "Status"
+      },
+      "fields": {
+        "key": "Key",
+        "name": "Declared name",
+        "actor": "Numbering actor",
+        "work": "Work",
+        "expression": "Expression",
+        "version": "Version",
+        "url": "Source URL",
+        "file": "File",
+        "seenAt": "Last seen",
+        "updatedAt": "Updated"
+      },
+      "types": {
+        "amendmentList": "Amendment list",
+        "officialGazette": "Official gazette",
+        "documentCollection": "Document collection",
+        "act": "Act",
+        "bill": "Bill",
+        "debateReport": "Debate report",
+        "debate": "Debate",
+        "statement": "Statement",
+        "amendment": "Amendment",
+        "judgment": "Judgment",
+        "portion": "Portion",
+        "doc": "Document",
+        "unknown": "Untyped"
+      }
     }
   },
   "act": {

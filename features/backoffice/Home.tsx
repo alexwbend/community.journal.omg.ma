@@ -2,6 +2,7 @@ import { Button } from "antd";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { API } from "../../services/api";
+import Overview from "./registry/Overview";
 
 // The backoffice's front door. The corpus surfaces hang off the sidebar; the pipeline is not one
 // of them — its report is (/backoffice/pipeline, the corpus read back as core's stages leave it:
@@ -15,6 +16,7 @@ export default function Home() {
     return (
         <div className="flex flex-col gap-4">
             <h1 className="text-xl">{t("backoffice.title")}</h1>
+            <Overview />
             <div className="flex flex-wrap gap-2">
                 <Link to="/backoffice/pipeline">
                     <Button>{t("backoffice.pipeline.report")}</Button>

@@ -320,6 +320,7 @@
       "signOut": "Se déconnecter"
     },
     "menu": {
+      "registry": "Registre",
       "gazette": "Bulletin officiel",
       "entries": "Entrées",
       "texts": "Textes",
@@ -573,6 +574,73 @@
       "deleteConfirm": "Supprimer ce projet de recherche ? La page Recherche ne l'affichera plus.",
       "createTitle": "Nouveau projet de recherche",
       "editTitle": "Modifier le projet de recherche"
+    },
+    "registry": {
+      "heading": "Registre",
+      "overview": "Documents par type Akoma Ntoso et par statut",
+      "all": "Tous",
+      "clear": "effacer",
+      "searchTitle": "Titre",
+      "total": "{{total}} documents",
+      "openSource": "Ouvrir la source",
+      "openText": "Ouvrir le texte",
+      "openIssue": "Ouvrir le numéro",
+      "facets": {
+        "type": "Type Akoma Ntoso",
+        "source": "Source",
+        "status": "Statut",
+        "language": "Langue",
+        "pending": "Motif d’attente"
+      },
+      "status": {
+        "identified": "Identifié",
+        "identity-pending": "Identité en attente",
+        "type-unknown": "Type inconnu"
+      },
+      "pending": {
+        "date": "date",
+        "number": "numéro",
+        "numbering": "numérotation",
+        "work": "œuvre"
+      },
+      "columns": {
+        "iri": "IRI",
+        "type": "Type",
+        "kind": "Nature",
+        "source": "Source",
+        "language": "Langue",
+        "date": "Date",
+        "number": "Numéro",
+        "title": "Titre",
+        "status": "Statut"
+      },
+      "fields": {
+        "key": "Clé",
+        "name": "Nom déclaré",
+        "actor": "Autorité de numérotation",
+        "work": "Œuvre",
+        "expression": "Expression",
+        "version": "Version",
+        "url": "URL de la source",
+        "file": "Fichier",
+        "seenAt": "Dernière vue",
+        "updatedAt": "Mis à jour"
+      },
+      "types": {
+        "amendmentList": "Liste d’amendements",
+        "officialGazette": "Journal officiel",
+        "documentCollection": "Recueil de documents",
+        "act": "Acte",
+        "bill": "Projet de texte",
+        "debateReport": "Compte rendu de débats",
+        "debate": "Débat",
+        "statement": "Déclaration",
+        "amendment": "Amendement",
+        "judgment": "Jugement",
+        "portion": "Portion",
+        "doc": "Document",
+        "unknown": "Sans type"
+      }
     }
   },
   "act": {

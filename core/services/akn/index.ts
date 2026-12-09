@@ -3,8 +3,10 @@
 // Akoma Ntoso 3.0 schema, then fidelity to the source text, both ways. Ported from its
 // laboratory/corpus/akn/check.py, with its rules:
 //
-//   schema     xmllint against tooling.omg.ma's akomantoso30.xsd (AKN_SERVICE validates the
-//              ranges; the path resolves next to journal.omg.ma, as check.py's did)
+//   schema     xmllint against the OASIS Standard akomantoso30.xsd (2018), vendored beside this
+//              file (schema/, with the xml.xsd it imports) so the image carries it; AKN_XSD
+//              overrides. A schema that cannot be read stops the run: a missing file is ours,
+//              never the answer's fault, so no paid answer is rejected for it
 //   words      everything compares words, not characters: page markers ([page 12]) out, the
 //              markdown-table syntax of vision transcriptions out (line breaks in cells,
 //              separator rows), harakat and tatweel out
@@ -13,10 +15,12 @@
 //   fidelity   difflib's matching blocks without autojunk: the share of source words kept, in
 //              order, and the share of document words that come from the source (nothing added)
 import { spawnSync } from "node:child_process"
-import { join } from "node:path"
+import { existsSync } from "node:fs"
+import { fileURLToPath } from "node:url"
 
-// tooling.omg.ma sits beside journal.omg.ma (check.py's expanduser("~", …), as a relative path).
-const SCHEMA = process.env.AKN_XSD ?? join(import.meta.dir, "..", "..", "..", "..", "tooling.omg.ma", "akomantoso", "laboratory", "schemas", "akomantoso30.xsd")
+// Vendored, as the rules gate vendors LegalRuleML's (services/rules/schema): the gate runs where
+// the pipeline runs, and tooling.omg.ma is not there.
+const SCHEMA = process.env.AKN_XSD ?? fileURLToPath(new URL("./schema/akomantoso30.xsd", import.meta.url))
 
 // The words of a text, as check.py reckons them.
 const PAGE_MARKER = /\[page \d+\]/g
@@ -125,8 +129,9 @@ export interface Check {
 
 // Validity against the OASIS schema (xmllint reads the document on stdin).
 export function validate(xml: string): { valid: boolean; error: string | null } {
-    const result = spawnSync("xmllint", ["--noout", "--schema", SCHEMA, "-"], { input: xml, encoding: "utf8" })
-    if (result.error) throw new Error(`xmmlint could not run: ${result.error.message}`)
+    if (!existsSync(SCHEMA)) throw new Error(`akn: the Akoma Ntoso schema is missing at ${SCHEMA}`)
+    const result = spawnSync("xmllint", ["--nonet", "--noout", "--schema", SCHEMA, "-"], { input: xml, encoding: "utf8" })
+    if (result.error) throw new Error(`xmllint could not run: ${result.error.message}`)
     const errors = (result.stderr ?? "").split("\n").filter((line) => line && !line.includes("validates"))
     return { valid: result.status === 0, error: errors.join(" | ").slice(0, 400) || null }
 }

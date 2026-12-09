@@ -94,6 +94,13 @@ test("regulators, procurement, adala", () => {
     expect(circular.expression).toBe(`${circular.work}/fra@2024-02-01`)
     expect(circular.key).toBe("ammc.ma/sites/default/files/circ-01-24.pdf")
 
+    // A national act a portal reposts waits for the gazette's work: the listing date is no act's date.
+    const decree = ofRegulatorRow({ portal: "bam.ma", id: "/d.pdf", title: "Décret n° 2-14-500 du 20 août 2014", section: "textes", date: d("2024-06-01"), url: "u", seenAt }, null)
+    expect(decree).toMatchObject({ type: "act", name: "decret", actor: null, status: "identity-pending", pending: "date,work", work: null, number: "2-14-500" })
+    expect(decree.version).toEqual(d("2024-06-01"))
+    const reposted = ofProcurementRow({ name: "2-12-349", language: "fr", section: "Réglementation", title: "Décret n° 2-12-349 relatif aux marchés publics", url: "u", seenAt })
+    expect(reposted).toMatchObject({ name: "decret", status: "identity-pending", pending: "date,work" })
+
     const cahier = ofProcurementRow({ name: "ccag-travaux-fr", language: "fr", section: "Cahiers de charge", title: "CCAG travaux", url: "u", seenAt })
     expect(cahier).toMatchObject({ type: "doc", name: "cahier-des-charges", status: "identity-pending", pending: "date,number", file: "marchespublics/ccag-travaux-fr.pdf" })
 

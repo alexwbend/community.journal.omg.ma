@@ -196,3 +196,13 @@ export type ModelPause = Prisma.ModelPauseModel
  * 
  */
 export type SourceDocument = Prisma.SourceDocumentModel
+/**
+ * Model WorkResolution
+ * 
+ */
+export type WorkResolution = Prisma.WorkResolutionModel
+/**
+ * Model WorkRelation
+ * 
+ */
+export type WorkRelation = Prisma.WorkRelationModel

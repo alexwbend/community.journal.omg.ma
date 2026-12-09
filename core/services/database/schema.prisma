@@ -1069,3 +1069,79 @@ model SourceDocument {
   @@index([work])
   @@index([language])
 }
+
+// The work hub (services/hub): one legal work and all its expressions across sources, and the
+// relations between works. Two tables, both the hub stage's own (enrichers/hub.ts, a step after
+// the registry collector in pipeline/dags/registry.yaml): it recomputes them from the registry,
+// CrossCheck, DecisionAct and Ref, compares by hash, and writes only what changed — re-runs
+// write nothing. The registry stays the only writer of SourceDocument: a repost the hub attaches
+// keeps its registry row `identity-pending`, and the work page (GET /works/{iri}) joins the two.
+//
+// The resolution is deterministic: number and type (the declared name, the number with its
+// typography gone), then date — and only when exactly one work answers. Zero or several: the
+// question is recorded with its candidates, for review; none is picked. Who may answer: the
+// Bulletin officiel's identified acts (nationally numbered, no actor) and the laws their dahirs
+// promulgate; reposts never seed a work.
+
+// A registry row waiting on its work (a repost of a national act: adala's consolidated versions,
+// the regulator and procurement portals' copies), and what the hub made of it. Keyed like the
+// registry row. `attached`: exactly one work answered — `work` is it, `expression` the row's
+// Expression IRI under it (null when the row's language or version date is unknown), `evidence`
+// how: `crosscheck` (adala: CrossCheck paired the version with a gazette text of that work, and
+// the number rule did not disagree), `number` (same declared name and number), `number+date`
+// (several answered by number; the row's publication date left one). `ambiguous`: several
+// answered — `candidates` lists them, `reason` says how. `unmatched`: none did.
+model WorkResolution {
+  kind String // SourceDocument.kind
+  key  String // SourceDocument.key
+
+  outcome    String // attached | ambiguous | unmatched
+  work       String? // the Work IRI, when attached
+  expression String? // the row's Expression IRI under it
+  evidence   String? // crosscheck | number | number+date
+  candidates String[] // every work that answered, sorted
+  reason     String? // why not attached
+
+  hash String // of the columns above
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([kind, key])
+  @@index([work])
+  @@index([outcome])
+}
+
+// A relation between two works, as a source states it, resolved when exactly one work answers.
+// `subject` is the Work IRI it goes out of; `target` what the source names (a Work IRI, or a
+// reference in the citation graph's dateless form, /akn/ma/act/loi/15-95); `object` the work it
+// resolved to (null while unmatched or ambiguous; `candidates` then says which answered).
+// Relations (services/hub RELATIONS), AKN's own name where it has one:
+//   hasAttachment  a dahir → the law it promulgates, carried as its attachment (AKN
+//                  <references>/<hasAttachment>); stated by the dahir's title, minted with the
+//                  dahir's date as the converted acts do
+//   enactedAs      a bill → the act its adopted text became (same number, the enacted name, an act
+//                  dated on or after the bill); plain: AKN has no element for it
+//   judges         a Cour constitutionnelle decision → an act it rules on (DecisionAct); plain
+//   cites          an act → an act it cites (Ref); plain: AKN's activeRef/passiveRef mean
+//                  modifies / is modified by, which a citation is not
+// `evidence`: the registry rows that state it, [{ kind, key, cited? }] (cited: as they cite it).
+model WorkRelation {
+  subject  String
+  relation String // hasAttachment | enactedAs | judges | cites
+  target   String
+
+  outcome    String // resolved | ambiguous | unmatched
+  object     String?
+  candidates String[]
+  evidence   Json
+
+  hash String // of the columns above
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([subject, relation, target])
+  @@index([object])
+  @@index([relation, outcome])
+}

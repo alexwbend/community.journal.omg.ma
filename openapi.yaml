@@ -21,6 +21,7 @@ tags:
   - name: ontology
   - name: flags
   - name: registry
+  - name: works
   - name: research
 paths:
   /issues:
@@ -845,6 +846,82 @@ paths:
                     $ref: "#/components/schemas/JsonApi"
                   data:
                     $ref: "#/components/schemas/Registered"
+        "404":
+          $ref: "#/components/responses/Error"
+  /works:
+    get:
+      tags: [works]
+      operationId: listWorks
+      summary: List the corpus' works, with their expressions counted
+      description: |
+        Every Work IRI the corpus knows: the registry's identified documents (their own work), the works the
+        hub stage attached reposts to, and the laws promulgating dahirs carry as their attachment. Each with
+        the number of its expressions across sources and the sources they come from.
+      parameters:
+        - name: filter[type]
+          in: query
+          description: One or more (comma-separated) Akoma Ntoso document types.
+          schema:
+            type: string
+            example: act,bill
+        - name: filter[name]
+          in: query
+          description: One or more (comma-separated) declared names, e.g. `dahir`, `loi`, `projet-de-loi`.
+          schema:
+            type: string
+        - name: filter[actor]
+          in: query
+          description: One or more (comma-separated) declared actors, e.g. `cour-constitutionnelle`.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: Comma-separated `iri`, `expressions` (the count), each optionally prefixed by `-` for descending.
+          schema:
+            type: string
+            default: iri
+      responses:
+        "200":
+          description: A page of works.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/WorkCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+  /works/{iri}:
+    get:
+      tags: [works]
+      operationId: getWork
+      summary: Get one work, its expressions across sources in time order, and its relations
+      description: |
+        The work hub's page for one legal work, its Work IRI as the path:
+        `/works/akn/ma/act/dahir/2014-08-22/1-14-146`. `included` holds its expressions — every registry row
+        that is this work in some language at some version, whatever the source, ordered by version date
+        (undated last) — and its relations out and in. An expression's `role` says how it belongs:
+        `original` (the registry minted this work for it), `repost` (the hub attached it: adala's
+        consolidated versions, the regulator and procurement portals' copies; `evidence` says how) or
+        `attachment` (the publication of the act that carries this work as its attachment: a dahir and the
+        law it promulgates). The resolution never guesses: a repost or a relation that several works answer
+        is left unresolved, and when this work is among them it is listed under `meta.ambiguous` (reposts)
+        or in the relations in, with outcome `ambiguous`.
+      parameters:
+        - name: iri
+          in: path
+          required: true
+          description: The Work IRI without its leading slash, slashes kept.
+          schema:
+            type: string
+            example: akn/ma/act/loi/2014-08-22/81-14
+      responses:
+        "200":
+          description: The work.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/WorkDocument"
         "404":
           $ref: "#/components/responses/Error"
   /flags:
@@ -2222,6 +2299,252 @@ components:
               type: integer
         links:
           $ref: "#/components/schemas/IssueCollection/properties/links"
+    WorkIdentity:
+      type: object
+      description: A Work IRI read back (AKN Naming Convention, /akn/<country>/<type>/<name>/[<actor>/]<date>/<number>).
+      properties:
+        iri:
+          type: string
+          example: /akn/ma/act/loi/2014-08-22/81-14
+        country:
+          type: string
+        documentType:
+          type: string
+        name:
+          type: string
+        labels:
+          type: object
+          description: The name's labels — `ar`, `fr`, `en` — and its type.
+        actor:
+          type: [string, "null"]
+        actorLabels:
+          type: [object, "null"]
+        date:
+          type: string
+        number:
+          type: [string, "null"]
+          description: As the IRI carries it (dashes); null for `nn`.
+    Work:
+      type: object
+      properties:
+        type:
+          const: works
+        id:
+          type: string
+          description: The Work IRI.
+        attributes:
+          allOf:
+            - $ref: "#/components/schemas/WorkIdentity"
+            - type: object
+              properties:
+                expressions:
+                  type: integer
+                  description: Its expressions across sources.
+                sources:
+                  type: array
+                  items:
+                    type: string
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    WorkCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Work"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    WorkExpression:
+      type: object
+      description: One expression of the work, as a registry row (its `links.self` is the row in /registry).
+      properties:
+        type:
+          const: expressions
+        id:
+          type: string
+          description: The registry row, `<kind>/<key>`.
+        attributes:
+          type: object
+          properties:
+            role:
+              type: string
+              enum: [original, repost, attachment]
+            expression:
+              type: [string, "null"]
+              description: The Expression IRI under this work; null when the row's language or version date is unknown.
+              example: /akn/ma/act/loi/2014-08-22/81-14/ara@2014-09-15
+            evidence:
+              type: string
+              description: |
+                How it belongs: `registry` (original), `hasAttachment` (attachment), or for a repost `crosscheck`
+                (adala's pairing with a gazette text), `number` (same declared name and number, one work answered)
+                or `number+date` (several answered; the row's publication date left one).
+            kind:
+              type: string
+            key:
+              type: string
+            source:
+              type: string
+            documentType:
+              type: [string, "null"]
+            name:
+              type: [string, "null"]
+            status:
+              type: string
+              description: The registry row's own status; a repost stays `identity-pending` there.
+            language:
+              type: [string, "null"]
+            version:
+              type: [string, "null"]
+              format: date
+              description: The expression's date — the order of the list.
+            date:
+              type: [string, "null"]
+              format: date
+            number:
+              type: [string, "null"]
+            title:
+              type: [string, "null"]
+            url:
+              type: [string, "null"]
+            file:
+              type: [string, "null"]
+            seenAt:
+              type: [string, "null"]
+              format: date-time
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    WorkRelation:
+      type: object
+      description: |
+        A relation between two works, as a source states it, resolved when exactly one work answers.
+        `hasAttachment` (AKN's own: a dahir and the law it promulgates), `enactedAs` (a bill and the act it
+        became), `judges` (a Cour constitutionnelle decision and an act it rules on), `cites` (an act and an
+        act it cites).
+      properties:
+        type:
+          const: workRelations
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            subject:
+              type: string
+              description: The Work IRI the relation goes out of.
+            relation:
+              type: string
+              enum: [hasAttachment, enactedAs, judges, cites]
+            target:
+              type: string
+              description: What the source names — a Work IRI, or a dateless reference to resolve (/akn/ma/act/loi/15-95).
+            outcome:
+              type: string
+              enum: [resolved, ambiguous, unmatched]
+            object:
+              type: [string, "null"]
+              description: The work it resolved to.
+            candidates:
+              type: array
+              items:
+                type: string
+              description: Every work that answered; several when ambiguous.
+            evidence:
+              type: array
+              description: The registry rows that state it.
+              items:
+                type: object
+                properties:
+                  kind:
+                    type: string
+                  key:
+                    type: string
+                  cited:
+                    type: string
+                    description: As they cite it.
+            updatedAt:
+              type: string
+              format: date-time
+    WorkDocument:
+      type: object
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: object
+          properties:
+            type:
+              const: works
+            id:
+              type: string
+            attributes:
+              allOf:
+                - $ref: "#/components/schemas/WorkIdentity"
+                - type: object
+                  properties:
+                    expressions:
+                      type: integer
+                    sources:
+                      type: array
+                      items:
+                        type: string
+                    languages:
+                      type: array
+                      items:
+                        type: string
+            relationships:
+              type: object
+              properties:
+                expressions:
+                  description: In time order (version date, undated last).
+                  type: object
+                relationsOut:
+                  type: object
+                relationsIn:
+                  type: object
+        included:
+          type: array
+          items:
+            oneOf:
+              - $ref: "#/components/schemas/WorkExpression"
+              - $ref: "#/components/schemas/WorkRelation"
+        meta:
+          type: object
+          properties:
+            ambiguous:
+              type: array
+              description: Reposts the hub left unattached because this work and others answered — for review.
+              items:
+                type: object
+                properties:
+                  kind:
+                    type: string
+                  key:
+                    type: string
+                  reason:
+                    type: string
+                  candidates:
+                    type: array
+                    items:
+                      type: string
+                  registry:
+                    type: string
     RegistryCounts:
       type: object
       properties:

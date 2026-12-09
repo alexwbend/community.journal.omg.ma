@@ -427,7 +427,9 @@ export const ModelName = {
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
   ModelPause: 'ModelPause',
-  SourceDocument: 'SourceDocument'
+  SourceDocument: 'SourceDocument',
+  WorkResolution: 'WorkResolution',
+  WorkRelation: 'WorkRelation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -443,7 +445,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "sourceDocument"
+    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "sourceDocument" | "workResolution" | "workRelation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2741,6 +2743,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WorkResolution: {
+      payload: Prisma.$WorkResolutionPayload<ExtArgs>
+      fields: Prisma.WorkResolutionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkResolutionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkResolutionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkResolutionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkResolutionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>
+        }
+        findMany: {
+          args: Prisma.WorkResolutionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>[]
+        }
+        create: {
+          args: Prisma.WorkResolutionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>
+        }
+        createMany: {
+          args: Prisma.WorkResolutionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkResolutionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkResolutionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>
+        }
+        update: {
+          args: Prisma.WorkResolutionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkResolutionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkResolutionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkResolutionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkResolutionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkResolutionPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkResolutionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkResolution>
+        }
+        groupBy: {
+          args: Prisma.WorkResolutionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkResolutionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkResolutionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkResolutionCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkRelation: {
+      payload: Prisma.$WorkRelationPayload<ExtArgs>
+      fields: Prisma.WorkRelationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkRelationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkRelationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkRelationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkRelationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>
+        }
+        findMany: {
+          args: Prisma.WorkRelationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>[]
+        }
+        create: {
+          args: Prisma.WorkRelationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>
+        }
+        createMany: {
+          args: Prisma.WorkRelationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkRelationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkRelationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>
+        }
+        update: {
+          args: Prisma.WorkRelationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkRelationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkRelationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkRelationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkRelationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkRelationPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkRelationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkRelation>
+        }
+        groupBy: {
+          args: Prisma.WorkRelationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkRelationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkRelationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkRelationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3363,6 +3513,39 @@ export const SourceDocumentScalarFieldEnum = {
 export type SourceDocumentScalarFieldEnum = (typeof SourceDocumentScalarFieldEnum)[keyof typeof SourceDocumentScalarFieldEnum]
 
 
+export const WorkResolutionScalarFieldEnum = {
+  kind: 'kind',
+  key: 'key',
+  outcome: 'outcome',
+  work: 'work',
+  expression: 'expression',
+  evidence: 'evidence',
+  candidates: 'candidates',
+  reason: 'reason',
+  hash: 'hash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkResolutionScalarFieldEnum = (typeof WorkResolutionScalarFieldEnum)[keyof typeof WorkResolutionScalarFieldEnum]
+
+
+export const WorkRelationScalarFieldEnum = {
+  subject: 'subject',
+  relation: 'relation',
+  target: 'target',
+  outcome: 'outcome',
+  object: 'object',
+  candidates: 'candidates',
+  evidence: 'evidence',
+  hash: 'hash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkRelationScalarFieldEnum = (typeof WorkRelationScalarFieldEnum)[keyof typeof WorkRelationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3703,6 +3886,8 @@ export type GlobalOmitConfig = {
   modelBatchItem?: Prisma.ModelBatchItemOmit
   modelPause?: Prisma.ModelPauseOmit
   sourceDocument?: Prisma.SourceDocumentOmit
+  workResolution?: Prisma.WorkResolutionOmit
+  workRelation?: Prisma.WorkRelationOmit
 }
 
 /* Types for Logging */

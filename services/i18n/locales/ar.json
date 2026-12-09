@@ -321,7 +321,41 @@
       "total": "{{total}} وثيقة",
       "view": "قواعد القانون",
       "download": "تنزيل",
-      "loadFailed": "تعذّر عرض وثيقة القواعد ({{status}})."
+      "loadFailed": "تعذّر عرض وثيقة القواعد ({{status}}).",
+      "modality": {
+        "Obligation": "التزام",
+        "Permission": "إذن",
+        "Prohibition": "منع"
+      },
+      "reader": {
+        "reading": "القراءة",
+        "source": "المصدر",
+        "statementSource": "مصدر هذه القاعدة",
+        "unassigned": "غير مرتبطة بحكم",
+        "article": "المادة {{number}}",
+        "statements": "{{count}} قاعدة",
+        "inAct": "عرض في النص",
+        "bearer": "المخاطَب",
+        "if": "إذا",
+        "then": "فإنّ",
+        "allOf": "جميع الشروط:",
+        "anyOf": "أحد الشروط:",
+        "not": "ليس",
+        "unreadable": "لم تُقرأ ({{name}})؛ مصدرها:",
+        "partial": "جزء من هذه القاعدة لم يُقرأ؛ مصدرها أدناه.",
+        "notReadable": "تعذّرت قراءة هذه الوثيقة بوصفها LegalRuleML؛ انظر مصدرها.",
+        "empty": "لا تتضمن هذه الوثيقة أي قاعدة.",
+        "overrides": "{{over}} تَرجُح على {{under}}",
+        "reparation": "العقوبة {{penalty}} تنطبق على {{target}}",
+        "types": {
+          "prescriptive": "إلزامية",
+          "constitutive": "منشئة",
+          "penalty": "عقوبة",
+          "reparation": "جبر",
+          "override": "استثناء",
+          "other": "أخرى"
+        }
+      }
     },
     "ontology": {
       "heading": "مكنز المفاهيم القانونية",
@@ -468,6 +502,10 @@
         "none": "ليس لهذا العدد فهرس.",
         "review": "قُرئ فهرس هذا العدد دون مداخل ويحتاج إلى مراجعة.",
         "error": "تعذّرت قراءة فهرس هذا العدد."
+      },
+      "reader": {
+        "xml": "XML",
+        "rendered": "العرض"
       }
     },
     "entries": {
@@ -520,7 +558,8 @@
       "readings": {
         "layer": "الطبقة النصية",
         "vision": "رؤية"
-      }
+      },
+      "showSource": "عرض المصدر"
     },
     "flags": {
       "heading": "الإشارات",
@@ -693,6 +732,17 @@
       "fidelity": "الأمانة",
       "precision": "الدقة",
       "source": "حوّله {{source}}"
+    },
+    "contents": "الفهرس",
+    "copyLink": "نسخ رابط هذا الحكم",
+    "linkCopied": "تم نسخ الرابط",
+    "ref": {
+      "resolving": "جارٍ البحث عن النص المحال إليه…",
+      "open": "فتح نص",
+      "work": "عمل في المدونة:",
+      "none": "لا يوجد في المدونة عمل يطابق هذه الإحالة",
+      "ambiguous": "يطابق الإحالةَ {{count}} أعمال ولم يُختر أي منها:",
+      "unsearchable": "عدد هذا النوع من النصوص كبير جداً للبحث عنه من هنا:"
     }
   }
 }

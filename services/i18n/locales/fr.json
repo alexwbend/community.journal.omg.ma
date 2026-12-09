@@ -321,7 +321,41 @@
       "total": "{{total}} compagnon(s)",
       "view": "règles",
       "download": "télécharger",
-      "loadFailed": "Le compagnon de règles n'a pas pu être lu ({{status}})."
+      "loadFailed": "Le compagnon de règles n'a pas pu être lu ({{status}}).",
+      "modality": {
+        "Obligation": "Obligation",
+        "Permission": "Permission",
+        "Prohibition": "Interdiction"
+      },
+      "reader": {
+        "reading": "Lecture",
+        "source": "Source",
+        "statementSource": "Source de cet énoncé",
+        "unassigned": "Sans disposition rattachée",
+        "article": "Article {{number}}",
+        "statements": "{{count}} énoncé(s)",
+        "inAct": "Voir dans l'acte",
+        "bearer": "Destinataire",
+        "if": "Si",
+        "then": "Alors",
+        "allOf": "toutes les conditions :",
+        "anyOf": "l'une des conditions :",
+        "not": "non",
+        "unreadable": "Non lu ({{name}}) ; sa source :",
+        "partial": "Une partie de cet énoncé n'est pas lue ; sa source suit.",
+        "notReadable": "Ce document n'a pas pu être lu comme du LegalRuleML ; voir sa source.",
+        "empty": "Ce compagnon ne contient aucun énoncé.",
+        "overrides": "{{over}} l'emporte sur {{under}}",
+        "reparation": "La sanction {{penalty}} s'applique à {{target}}",
+        "types": {
+          "prescriptive": "prescriptif",
+          "constitutive": "constitutif",
+          "penalty": "sanction",
+          "reparation": "réparation",
+          "override": "dérogation",
+          "other": "autre"
+        }
+      }
     },
     "ontology": {
       "heading": "Le vocabulaire de concepts",
@@ -468,6 +502,10 @@
         "none": "Ce numéro n'a pas de sommaire.",
         "review": "Le sommaire de ce numéro a été lu sans entrées et doit être vérifié.",
         "error": "La lecture du sommaire de ce numéro a échoué."
+      },
+      "reader": {
+        "xml": "XML",
+        "rendered": "Rendu"
       }
     },
     "entries": {
@@ -520,7 +558,8 @@
       "readings": {
         "layer": "couche texte",
         "vision": "vision"
-      }
+      },
+      "showSource": "afficher la source"
     },
     "flags": {
       "heading": "Signalements",
@@ -693,6 +732,17 @@
       "fidelity": "fidélité",
       "precision": "précision",
       "source": "converti par {{source}}"
+    },
+    "contents": "Sommaire",
+    "copyLink": "Copier le lien vers cette disposition",
+    "linkCopied": "Lien copié",
+    "ref": {
+      "resolving": "Recherche du texte cité…",
+      "open": "Ouvrir le texte de",
+      "work": "Œuvre du corpus :",
+      "none": "Aucune œuvre du corpus ne correspond à la référence",
+      "ambiguous": "{{count}} œuvres correspondent à la référence, aucune n'est retenue :",
+      "unsearchable": "Ce type de texte est trop nombreux pour être recherché d'ici :"
     }
   }
 }

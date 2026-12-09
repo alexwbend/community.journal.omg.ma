@@ -1,5 +1,6 @@
-import { Alert, Button, Descriptions, Space, Spin } from "antd";
+import { Alert, Button, Descriptions, Space, Spin, Tabs } from "antd";
 import { useTranslation } from "react-i18next";
+import { ActReader } from "../../../../components/Act";
 import Center from "../../../../components/Center";
 import { aknUrl, useAkn } from "./akn";
 
@@ -24,10 +25,10 @@ export default function AkomaNtoso(properties: { language: string; number: strin
     const located = report.texts.located;
     return (
         <div className="flex flex-col gap-4">
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
                 <Descriptions
                     size="small"
-                    column={3}
+                    column={{ xs: 1, md: 3 }}
                     items={[
                         { key: "pages", label: t("backoffice.issue.report.pages"), children: report.pages },
                         { key: "index", label: t("backoffice.issue.report.index"), children: t("backoffice.issue.report.indexValue", { entries: report.index.entries, pages: report.index.pages.length }) },
@@ -44,7 +45,7 @@ export default function AkomaNtoso(properties: { language: string; number: strin
                         },
                     ]}
                 />
-                <Space>
+                <Space wrap>
                     <Button onClick={() => query.refetch()} loading={query.isFetching}>
                         {t("backoffice.issue.transformAgain")}
                     </Button>
@@ -67,9 +68,25 @@ export default function AkomaNtoso(properties: { language: string; number: strin
                     }
                 />
             )}
-            <pre dir="auto" className="text-xs bg-neutral-50 p-4 overflow-auto h-[calc(100vh-18rem)]">
-                {xml}
-            </pre>
+            <Tabs
+                items={[
+                    {
+                        key: "xml",
+                        label: t("backoffice.issue.reader.xml"),
+                        // Wrapped, on the page's own scroll: no line, no height crops it.
+                        children: (
+                            <pre dir="ltr" className="m-0 p-4 text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] bg-[var(--sunken)] border border-[var(--line)] rounded">
+                                {xml}
+                            </pre>
+                        ),
+                    },
+                    {
+                        key: "reader",
+                        label: t("backoffice.issue.reader.rendered"),
+                        children: <ActReader html={query.data.html} language={properties.language} />,
+                    },
+                ]}
+            />
         </div>
     );
 }

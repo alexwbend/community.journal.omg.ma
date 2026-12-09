@@ -6,6 +6,7 @@ import { Link, useParams, useSearchParams } from "react-router";
 import Act from "../../../components/Act";
 import Review from "../rules/Review"
 import { useRuleDocument } from "../rules"
+import Split from "../../../components/Split";
 import Center from "../../../components/Center";
 import { useFormat } from "../../../services/i18n/format";
 import type { Text as Listed } from ".";
@@ -63,11 +64,31 @@ export default function Text() {
     const pdf = issue.data ? (issue.data.meta.archived ? issue.data.links.archive : issue.data.links.source) : undefined;
     const pages = attributes.pdfStart === null ? "–" : attributes.pdfEnd !== null && attributes.pdfEnd !== attributes.pdfStart ? `${attributes.pdfStart}–${attributes.pdfEnd}` : String(attributes.pdfStart);
 
+    // The document of the chosen view: it runs on the page's own scroll, whatever its length.
+    const content =
+        view === "rules" && rule.data ? (
+            <Review language={language} number={number} position={position} rule={rule.data} />
+        ) : view === "akn" && act ? (
+            <Act
+                language={language}
+                number={number}
+                position={position}
+                meta={act.meta}
+                textHref={(target) => `/backoffice/texts/${target.language}/${encodeURIComponent(target.issue)}/${encodeURIComponent(target.position)}`}
+            />
+        ) : attributes.lines.length === 0 ? (
+            <Alert type="info" showIcon message={t(`backoffice.texts.empty.${attributes.state === "needs-vision" ? "vision" : "pending"}`)} />
+        ) : (
+            <div dir={language === "ar" ? "rtl" : "ltr"} lang={language} className="law border border-[var(--line)] p-4 whitespace-pre-wrap">
+                {attributes.lines.join("\n")}
+            </div>
+        );
+
     return (
-        <div className="h-full flex flex-col gap-4">
+        <div className="flex flex-col gap-4 min-w-0">
             <header className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex flex-col gap-1 min-w-0">
-                    <div className="text-xs text-neutral-500 flex gap-2">
+                    <div className="text-xs text-[var(--muted)] flex flex-wrap gap-2">
                         <Link to="/backoffice/texts">{t("backoffice.texts.heading")}</Link>
                         <span>/</span>
                         <Link to={`/backoffice/gazette/${language}/${encodeURIComponent(number)}?tab=entries`}>
@@ -81,7 +102,7 @@ export default function Text() {
                     <div className="flex flex-wrap items-center gap-2">
                         {attributes.type && <Tag className="me-0">{attributes.type}</Tag>}
                         {attributes.textNumber && <span dir="ltr">{attributes.textNumber}</span>}
-                        {attributes.date && <span className="text-neutral-500">{format.day(attributes.date)}</span>}
+                        {attributes.date && <span className="text-[var(--muted)]">{format.day(attributes.date)}</span>}
                         <StateTag state={attributes.state} />
                         {attributes.checks.map((flag, index) => (
                             <FlagTag key={`${flag.code}-${index}`} flag={flag} />
@@ -106,57 +127,39 @@ export default function Text() {
                     { key: "images", label: t("backoffice.texts.imagePages"), children: attributes.imagePages === null ? "–" : format.number(attributes.imagePages) },
                 ]}
             />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 grow min-h-[60vh]">
-                {pdf && attributes.pdfStart !== null ? (
-                    <iframe
-                        key={`${pdf}#${attributes.pdfStart}`}
-                        src={`${pdf}#page=${attributes.pdfStart}`}
-                        title={t("backoffice.issue.issueNumber", { number })}
-                        className="w-full h-full min-h-[60vh] border border-neutral-200"
-                    />
-                ) : (
-                    <Alert type="info" showIcon message={t("backoffice.texts.noPages")} />
-                )}
-                {(act || rule.data) && (
+            {(act || rule.data) && (
+                <div className="max-w-full overflow-x-auto">
                     <Segmented
-                        className="mb-2"
                         value={view}
-                        onChange={(value) => setSearchParameters(value === "text" ? {} : { view })}
+                        onChange={(value) => setSearchParameters(value === "text" ? {} : { view: value })}
                         options={[
                             { value: "text", label: t("act.text") },
                             ...(act ? [{ value: "akn", label: t("act.akomaNtoso") }] : []),
                             ...(rule.data ? [{ value: "rules", label: t("backoffice.rules.view") }] : []),
                         ]}
                     />
-                )}
-                {view === "rules" && rule.data ? (
-                    <div
-                        dir="ltr"
-                        lang={language}
-                        className="h-full max-h-[80vh] overflow-auto border border-neutral-200"
-                    >
-                        <Review language={language} number={number} position={position} rule={rule.data} />
-                    </div>
-                ) : view === "akn" && act ? (
-                    <div
-                        dir={language === "ar" ? "rtl" : "ltr"}
-                        lang={language}
-                        className="h-full max-h-[80vh] overflow-auto border border-neutral-200"
-                    >
-                        <Act language={language} number={number} position={position} meta={act.meta} />
-                    </div>
-                ) : attributes.lines.length === 0 ? (
-                    <Alert type="info" showIcon message={t(`backoffice.texts.empty.${attributes.state === "needs-vision" ? "vision" : "pending"}`)} />
-                ) : (
-                    <div
-                        dir={language === "ar" ? "rtl" : "ltr"}
-                        lang={language}
-                        className="h-full max-h-[80vh] overflow-auto border border-neutral-200 p-4 whitespace-pre-wrap leading-8"
-                    >
-                        {attributes.lines.join("\n")}
-                    </div>
-                )}
-            </div>
+                </div>
+            )}
+            {pdf && attributes.pdfStart !== null ? (
+                <Split
+                    title={t("backoffice.issue.issueNumber", { number })}
+                    source={
+                        <iframe
+                            key={`${pdf}#${attributes.pdfStart}`}
+                            src={`${pdf}#page=${attributes.pdfStart}`}
+                            title={t("backoffice.issue.issueNumber", { number })}
+                            className="w-full h-full border border-[var(--line)]"
+                        />
+                    }
+                >
+                    {content}
+                </Split>
+            ) : (
+                <div className="flex flex-col gap-4 min-w-0">
+                    <Alert type="info" showIcon message={t("backoffice.texts.noPages")} />
+                    {content}
+                </div>
+            )}
         </div>
     );
 }

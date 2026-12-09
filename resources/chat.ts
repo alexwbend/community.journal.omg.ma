@@ -5,6 +5,7 @@ import { presentation } from "../services/identity/verify";
 import { CONFINEMENT, cited, numbered, refusal, retrieve } from "../services/chat/retrieval";
 import { compose as modelCall } from "../services/chat/model";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, paging, send, sorting } from "./jsonapi";
+import { capture } from "../services/analytics/server";
 
 // The chat window's history — a professional's conversations and their messages — as JSON:API 1.1
 // (https://jsonapi.org/format/), described by /openapi.yaml. The identity's half has landed: the
@@ -207,8 +208,17 @@ router.post(
             });
             await database.chatConversation.update({ where: { id: conversation.id }, data: { updatedAt: new Date() } });
             say({ done: { messageId: answered.id, citations } });
+            // The question's shape, not its words: what was asked stays in the account's history.
+            capture("chat question answered", account, {
+                conversation: conversation.id,
+                question_length: text.length,
+                passages: found.passages.length,
+                citations: citations.length,
+                refused: found.passages.length === 0,
+            });
         } catch (error) {
             console.error("the engine failed:", error);
+            capture("chat question failed", account, { conversation: conversation.id, error: error instanceof Error ? error.message : String(error) });
             say({ failed: error instanceof Error ? error.message : String(error) });
         } finally {
             response.end();

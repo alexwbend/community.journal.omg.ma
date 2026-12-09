@@ -17,6 +17,12 @@ import pipelineUi from "./resources/pipeline-ui";
 
 api.use(pipelineUi);
 
+// Product analytics (services/analytics/server.ts): one event per answered request, after Dagu's UI
+// so its polling stays out of them.
+import { requests as analytics, shutdown as analyticsShutdown } from "./services/analytics/server";
+
+api.use(analytics);
+
 // JSON:API 1.1 documents come as application/vnd.api+json; plain application/json is taken too.
 api.use(express.json({ type: ["application/json", "application/vnd.api+json"] }));
 
@@ -128,3 +134,10 @@ const server = api.listen(process.env.PORT, () => {
 // The terminal in Dagu's UI upgrades HTTP to websockets outside express's reach; those
 // upgrades go to the pipeline gateway, whose own path filter decides whether they belong to it.
 server.on("upgrade", pipelineUi.upgrade);
+
+// Events still queued for PostHog leave before the process does.
+for (const signal of ["SIGTERM", "SIGINT"] as const) {
+  process.once(signal, () => {
+    void analyticsShutdown().finally(() => process.exit(0));
+  });
+}

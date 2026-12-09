@@ -6,6 +6,7 @@ import "./index.css";
 import "./services/i18n";
 
 import ThemeProvider from "./services/theme";
+import { Identify } from "./services/analytics";
 import Landing from "./features/landing";
 import Research from "./features/research";
 import ResearchProject from "./features/research/Project";
@@ -114,6 +115,7 @@ createRoot(document.getElementById("application")!).render(
     <BrowserRouter>
       <QueryClientProvider client={client}>
         <ThemeProvider>
+          <Identify />
           <Application />
         </ThemeProvider>
       </QueryClientProvider>

@@ -30,6 +30,7 @@
     "crosscheck:development": "CROSSCHECK_ONCE=drain bun --env-file=secrets/pipeline.development.env sources/adala.justice.gov.ma/crosscheck.ts",
     "refs:development": "REFS_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/refs.ts",
     "registry:development": "REGISTRY_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/registry.ts",
+    "hub:development": "HUB_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/hub.ts",
     "rules:development": "RULES_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/rules.ts",
     "adala-listing:development": "bun --env-file=secrets/pipeline.development.env sources/adala.justice.gov.ma/index.ts",
     "adala-archive:development": "bun --env-file=secrets/pipeline.development.env sources/adala.justice.gov.ma/archive.ts",

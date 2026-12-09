@@ -7,6 +7,14 @@ description: |
   new rows created, changed ones rewritten, rows whose source row is gone deleted. The source
   modules are untouched: the registry follows them on its own schedule, and a sweep that finds
   nothing changed writes nothing.
+
+  Then the work hub (enrichers/hub.ts), over the registry it just wrote: the reposts of national
+  acts (adala's consolidated versions, the regulator and procurement portals' copies) attached to
+  the gazette's work when exactly one answers — CrossCheck's pairing, else declared name and
+  number, then date — ambiguities recorded with their candidates and never picked; and the typed
+  edges between works (a dahir and the law it carries, a bill and the act it became, a decision
+  and the acts it judges, an act and the acts it cites). Its own two tables, by hash: re-runs
+  write nothing.
 tags: [enrichment]
 working_dir: /app
 schedule: "40 * * * *"
@@ -20,4 +28,14 @@ steps:
     command: bun run enrichers/registry.ts
     env:
       - REGISTRY_ONCE: drain
+    signal_on_stop: SIGTERM
+
+  # The work hub, after the registry it reads: reposts attached to the gazette's works when exactly
+  # one answers (ambiguities recorded, never picked), and the typed edges between works.
+  - id: hub
+    description: "SourceDocument + CrossCheck, DecisionAct, Ref → WorkResolution (reposts → their work), WorkRelation (hasAttachment, enactedAs, judges, cites)"
+    command: bun run enrichers/hub.ts
+    depends: [registry]
+    env:
+      - HUB_ONCE: drain
     signal_on_stop: SIGTERM

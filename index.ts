@@ -48,6 +48,11 @@ import registry from "./resources/registry";
 
 api.use("/registry", registry);
 
+// The work hub: one legal work, all its expressions across sources, its relations (resources/works.ts).
+import works from "./resources/works";
+
+api.use("/works", works);
+
 // Dagu's own UI under this api's origin at /backoffice/pipeline (resources/pipeline-ui.ts),
 // behind Dagu's basic auth — the wall — and nothing of ours.
 import pipelineUi from "./resources/pipeline-ui";

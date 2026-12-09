@@ -23,7 +23,8 @@ export type Status = "identified" | "identity-pending" | "type-unknown"
 
 // What the identity waits for. `numbering`: the source's numbering of such documents is not
 // established yet (committee reports, debates records). `work`: the document is an expression
-// of a work another source holds, and the work hub resolves which (adala's consolidated texts).
+// of a work another source holds, and the work hub (services/hub) resolves which: adala's
+// consolidated texts, and the national acts the regulator and procurement portals repost.
 export type Missing = "date" | "number" | "numbering" | "work"
 
 export interface Registered {
@@ -258,25 +259,36 @@ export function ofDecisionRow(decision: { sourceId: number; instance: number; sp
 
 // ── regulator portals ────────────────────────────────────────────────────────────────────────
 
+// A national act a portal reposts (a law, a decree, an arrêté: typed act, numbered nationally, no
+// actor) is an expression of the gazette's work, not a work of its own: the portal's date is when
+// it listed the file, not the act's, so a Work IRI minted from it would be a guess. Like adala's,
+// such a row waits for its work — the work hub (services/hub) meets it with the gazette's act —
+// and keeps the portal's date as its version.
+export function isRepost(classification: Classification | null): boolean {
+    return classification?.type === "act" && !classification.actor
+}
+
 // The portals' listing pages are the French ones (/fr/…): the documents are French.
 export function ofRegulatorRow(
     document: { portal: string; id: string; title: string; section: string | null; date: Date | null; url: string; seenAt: Date },
     file: string | null,
 ): Registered {
     const classification = ofRegulator(document.portal, document.section, document.title)
+    const repost = isRepost(classification)
     return identify({
         kind: "regulator",
         key: `${document.portal}${document.id.startsWith("/") ? "" : "/"}${document.id}`,
         source: document.portal,
         classification,
         language: "fr",
-        date: document.date,
+        date: repost ? null : document.date,
         version: document.date,
         number: numberFromTitle(document.title),
         title: document.title,
         url: document.url,
         file,
         seenAt: document.seenAt,
+        missing: repost ? ["work"] : [],
     })
 }
 
@@ -285,11 +297,12 @@ export function ofRegulatorRow(
 // The portal gives no dates: a reposted decree's work waits for its date (or for the work hub to
 // meet it with the gazette's act); a cahier des charges has no number of its own.
 export function ofProcurementRow(document: { name: string; language: string; section: string; title: string; url: string; seenAt: Date }): Registered {
+    const classification = ofProcurement(document.section, document.title)
     return identify({
         kind: "procurement",
         key: `${document.name}/${document.language}`,
         source: "marchespublics.gov.ma",
-        classification: ofProcurement(document.section, document.title),
+        classification,
         language: isLanguage(document.language) ? document.language : null,
         date: null,
         version: null,
@@ -298,6 +311,7 @@ export function ofProcurementRow(document: { name: string; language: string; sec
         url: document.url,
         file: procurementKey(document.name),
         seenAt: document.seenAt,
+        missing: isRepost(classification) ? ["work"] : [],
     })
 }
 

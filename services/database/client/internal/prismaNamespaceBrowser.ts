@@ -81,7 +81,9 @@ export const ModelName = {
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
   ModelPause: 'ModelPause',
-  SourceDocument: 'SourceDocument'
+  SourceDocument: 'SourceDocument',
+  WorkResolution: 'WorkResolution',
+  WorkRelation: 'WorkRelation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -681,6 +683,39 @@ export const SourceDocumentScalarFieldEnum = {
 } as const
 
 export type SourceDocumentScalarFieldEnum = (typeof SourceDocumentScalarFieldEnum)[keyof typeof SourceDocumentScalarFieldEnum]
+
+
+export const WorkResolutionScalarFieldEnum = {
+  kind: 'kind',
+  key: 'key',
+  outcome: 'outcome',
+  work: 'work',
+  expression: 'expression',
+  evidence: 'evidence',
+  candidates: 'candidates',
+  reason: 'reason',
+  hash: 'hash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkResolutionScalarFieldEnum = (typeof WorkResolutionScalarFieldEnum)[keyof typeof WorkResolutionScalarFieldEnum]
+
+
+export const WorkRelationScalarFieldEnum = {
+  subject: 'subject',
+  relation: 'relation',
+  target: 'target',
+  outcome: 'outcome',
+  object: 'object',
+  candidates: 'candidates',
+  evidence: 'evidence',
+  hash: 'hash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkRelationScalarFieldEnum = (typeof WorkRelationScalarFieldEnum)[keyof typeof WorkRelationScalarFieldEnum]
 
 
 export const SortOrder = {

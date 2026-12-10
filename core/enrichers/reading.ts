@@ -70,7 +70,7 @@ async function batch(): Promise<number> {
             inspectionState: "ok",
             OR: [{ readingState: "pending" }, { readingState: "error", readingAttempts: { lt: MAX_ATTEMPTS } }],
         },
-        orderBy: { date: "desc" },
+        orderBy: [{ priority: "desc" }, { date: "desc" }],
         take: BATCH,
         select: { language: true, number: true },
     })

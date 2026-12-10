@@ -94,6 +94,8 @@ export const REPORTS: readonly StageReport[] = [
         label: "issues",
         ledger: {
             headline: `SELECT count(*)::int AS value FROM "Issue"`,
+            // Steering: the issues an operator put ahead of the newest-first order.
+            extras: { prioritized: `SELECT count(*)::int AS value FROM "Issue" WHERE "priority" > 0` },
             flow: { table: `"Issue"`, column: `"createdAt"` },
         },
     },

@@ -188,7 +188,7 @@ async function batch(): Promise<number> {
     const rows = await db.text.findMany({
         where: { state: "ok", chars: { not: null, lte: MAX_CHARS }, ...unconverted },
         include: { Entry: true, Issue: true },
-        orderBy: [{ Issue: { date: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
+        orderBy: [{ Issue: { priority: "desc" } }, { Issue: { date: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
         skip,
         take: BATCH,
     })

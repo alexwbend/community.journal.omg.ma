@@ -146,7 +146,7 @@ const select = async (): Promise<Act[]> =>
                 Issue: { select: { date: true } },
                 Manifestation: { select: { key: true, updatedAt: true } },
             },
-            orderBy: [{ Manifestation: { updatedAt: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
+            orderBy: [{ Issue: { priority: "desc" } }, { Manifestation: { updatedAt: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
             skip,
             take: BATCH,
         }),

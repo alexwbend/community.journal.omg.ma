@@ -95,6 +95,11 @@ model Issue {
   date     DateTime
   url      String // the PDF on sgg.gov.ma, absolute or relative to the site
 
+  // Steering: the operator's priority over the newest-first order (backoffice). Every
+  // Issue-level queue orders by it first, descending, so a prioritized chunk of the corpus
+  // drains before the rest; 0 is the ordinary corpus.
+  priority Int @default(0)
+
   hash   String // of the listing entry the fields above come from
   seenAt DateTime // the last listing pass that included the issue
 
@@ -154,6 +159,7 @@ model Issue {
   @@id([language, number])
   @@index([language, date])
   @@index([language, sourceId])
+  @@index([priority, date])
   @@index([inspectionState])
   @@index([readingState])
   @@index([indexState])

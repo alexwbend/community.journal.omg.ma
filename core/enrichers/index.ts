@@ -319,7 +319,7 @@ async function batch(): Promise<number> {
             inspectionState: "ok",
             OR: [{ indexState: "pending" }, { indexState: "error", indexAttempts: { lt: MAX_ATTEMPTS } }],
         },
-        orderBy: { date: "desc" },
+        orderBy: [{ priority: "desc" }, { date: "desc" }],
         take: BATCH,
         select: { language: true, number: true },
     })

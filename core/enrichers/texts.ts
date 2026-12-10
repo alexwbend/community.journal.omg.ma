@@ -190,8 +190,8 @@ async function batch(): Promise<number> {
         `SELECT t.language, t.number, count(*)::int AS pending FROM "Text" t
          JOIN "Issue" i ON i.language = t.language AND i.number = t.number
          WHERE t.state = 'pending' AND t."pdfStart" IS NOT NULL
-         GROUP BY t.language, t.number, i.date
-         ORDER BY i.date DESC
+         GROUP BY t.language, t.number, i.priority, i.date
+         ORDER BY i.priority DESC, i.date DESC
          LIMIT ${Number(BATCH)}`,
     )
     for (const { language, number } of issues) await run(language as Edition, number)

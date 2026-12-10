@@ -25,11 +25,16 @@ export const PARAMETERS = { temperature: 0 }
 // Anthropic's API refuses `temperature` (version 2026-10-21) and its models refuse disabled
 // thinking: a transcription asks for little of it.
 export const ANTHROPIC_PARAMETERS = { output_config: { effort: "low" } }
+// SubQ's API refuses any temperature but 1: the field is left out for it (the default is 1).
+export const SUBQUADRATIC_PARAMETERS = {}
 
 // The parameters a vision request carries, by the API that serves its model (the vision lane may
 // stand one provider's model in for another's: services/models/lanes.ts).
 export function parametersFor(model: string | undefined): Record<string, unknown> {
-    return model !== undefined && PRICES[model]?.provider === "anthropic" ? ANTHROPIC_PARAMETERS : PARAMETERS
+    const provider = model === undefined ? undefined : PRICES[model]?.provider
+    if (provider === "anthropic") return ANTHROPIC_PARAMETERS
+    if (provider === "subquadratic") return SUBQUADRATIC_PARAMETERS
+    return PARAMETERS
 }
 
 // Confidence of a line as the model gave it, and of a line holding a word marked [?]. On a hand-

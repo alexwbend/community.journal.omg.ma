@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { parseOptions, sha } from "./lib"
+import { breakdown } from "./breakdown"
+import { parseOptions, sha, type Item } from "./lib"
 import { mcq } from "./scorers"
 import fixture from "./tasks/smoke"
 import { permute } from "./transforms"
@@ -38,4 +39,22 @@ test("parseOptions rejects anything that is not a JSON array of strings", () => 
 test("the config hash is stable", () => {
     assert.equal(sha("suite"), sha("suite"))
     assert.notEqual(sha("suite"), sha("suite2"))
+})
+
+test("breakdown counts slices, options and answer shape", () => {
+    const items: Item[] = [
+        { id: "a", question: "q", options: ["x", "y"], answers: ["x", "y"], slices: { category: "one" } },
+        { id: "b", question: "q", options: ["x"], answers: [], slices: { category: "one", extra: "e" } },
+        { id: "c", question: "q" },
+    ]
+    const summary = breakdown({ ...fixture.manifest, slices: ["category"] }, items)
+    assert.equal(summary.items, 3)
+    assert.deepEqual(summary.slices.map((slice) => slice.slice), ["category", "extra"])
+    assert.deepEqual(summary.slices[0]!.values, [{ value: "one", count: 2 }])
+    assert.deepEqual(summary.slices[1]!.values, [{ value: "e", count: 1 }])
+    assert.deepEqual(summary.options, { min: 1, max: 2, mean: 1.5 })
+    assert.equal(summary.multiAnswer, 1)
+    assert.equal(summary.missingAnswers, 2)
+    // Pure: the same inputs give the same summary.
+    assert.deepEqual(breakdown({ ...fixture.manifest, slices: ["category"] }, items), summary)
 })

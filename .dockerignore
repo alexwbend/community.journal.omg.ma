@@ -10,5 +10,9 @@ secrets
 core/secrets
 laboratory
 core/bench
+# Benchmark run artifacts and datasets: runs are a volume shared with the bench
+# service at runtime (docker-compose.yml), never an image layer.
+bench/runs
+bench/data
 .DS_Store
 **/.DS_Store

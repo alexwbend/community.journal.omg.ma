@@ -35,7 +35,7 @@ RUN cmake -S /src -B /src/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFI
     && cmake --install /src/build
 # The s(CASP) pack the driver loads (library(sscasp)). Installed here because pack installation
 # builds with make; the api image only receives the result.
-RUN swipl -q -g "pack_install(scasp, [interactive(false)])" -t halt \
+RUN swipl -q -g "pack_install(scasp, [interactive(false), test(false)])" -t halt \
     && swipl -q -g "use_module(library(sscasp)),halt" -t halt \
     && rm -rf /root/.local/share/swi-prolog/pack/scasp/.git
 

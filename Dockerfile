@@ -45,6 +45,7 @@ COPY core/ontology ./core/ontology
 COPY core/services/akn/vocabulary.ts core/services/akn/classify.ts ./core/services/akn/
 COPY core/services/registry/index.ts ./core/services/registry/index.ts
 COPY core/services/parliament/parse.ts ./core/services/parliament/parse.ts
+COPY core/services/evaluate ./core/services/evaluate
 COPY core/sources/sgg.gov.ma/legislation.ts ./core/sources/sgg.gov.ma/legislation.ts
 COPY core/sources/courconstitutionnelle.ma/site.ts ./core/sources/courconstitutionnelle.ma/site.ts
 COPY core/sources/marchespublics.gov.ma/documents.ts ./core/sources/marchespublics.gov.ma/documents.ts

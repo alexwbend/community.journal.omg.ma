@@ -33,15 +33,16 @@ async function store(identity: ActIdentity, xml: string): Promise<string> {
     return identity.key
 }
 
-function log(label: string, outcome: { acts: number; projected: number; unchanged: number; invalid: number }, ms: number): void {
+function log(label: string, outcome: { acts: number; projected: number; unchanged: number; invalid: number }, storedNow: number, ms: number): void {
     console.log(
         `lake: ${label}: ${outcome.projected} projected, ${outcome.unchanged} unchanged, ${outcome.invalid} invalid` +
-            `${STORE ? `, ${stored} object(s) stored in R2` : " (no R2 store)"}${DRY ? " (dry run: nothing written)" : ""}; ${ms} ms`,
+            `${STORE ? `, ${storedNow} object(s) stored in R2` : " (no R2 store)"}${DRY ? " (dry run: nothing written)" : ""}; ${ms} ms`,
     )
 }
 
 async function sweep(language: string | undefined, number: string | undefined): Promise<number> {
     const started = Date.now()
+    const storedBefore = stored
     const rows = await db.aknDocument.findMany({
         where: language && number ? { language, number } : undefined,
         select: {
@@ -66,7 +67,7 @@ async function sweep(language: string | undefined, number: string | undefined): 
         precision: row.precision?.toString() ?? null,
     }))
     const outcome = await project(acts, { write: !DRY, store: STORE ? store : undefined })
-    log(language && number ? `${language}/${number}` : `sweep (${rows.length} act(s))`, outcome, Date.now() - started)
+    log(language && number ? `${language}/${number}` : `sweep (${rows.length} act(s))`, outcome, stored - storedBefore, Date.now() - started)
     return outcome.projected
 }
 

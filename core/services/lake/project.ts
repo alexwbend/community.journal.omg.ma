@@ -96,30 +96,34 @@ export async function project(acts: Act[], options: Options = {}): Promise<Outco
         outcome.projected++
         if (!write) continue
 
-        await db.$transaction(async (tx) => {
-            await tx.aknWork.upsert({ where: { iri: identity.work }, create: { iri: identity.work }, update: {} })
-            await tx.aknExpression.upsert({
-                where: { iri: identity.expression },
-                create: { iri: identity.expression, work: identity.work },
-                update: { work: identity.work },
-            })
-            const data = {
-                key: key ?? existing?.key ?? null,
-                hash,
-                valid: act.valid,
-                schemaError: act.schemaError,
-                fidelity: act.fidelity,
-                precision: act.precision,
-                source: act.source,
-                seededAt: act.seededAt,
-                registryExpression,
-            }
-            await tx.aknManifestation.upsert({
-                where: { expression_format: { expression: identity.expression, format: "akn" } },
-                create: { expression: identity.expression, format: "akn", ...data },
-                update: data,
-            })
-        })
+        await db.$transaction(
+            async (tx) => {
+                await tx.aknWork.upsert({ where: { iri: identity.work }, create: { iri: identity.work }, update: {} })
+                await tx.aknExpression.upsert({
+                    where: { iri: identity.expression },
+                    create: { iri: identity.expression, work: identity.work },
+                    update: { work: identity.work },
+                })
+                const data = {
+                    key: key ?? existing?.key ?? null,
+                    hash,
+                    valid: act.valid,
+                    schemaError: act.schemaError,
+                    fidelity: act.fidelity,
+                    precision: act.precision,
+                    source: act.source,
+                    seededAt: act.seededAt,
+                    registryExpression,
+                }
+                await tx.aknManifestation.upsert({
+                    where: { expression_format: { expression: identity.expression, format: "akn" } },
+                    create: { expression: identity.expression, format: "akn", ...data },
+                    update: data,
+                })
+            },
+            // Three upserts; the default 5 s is tight when the database is across a link.
+            { timeout: 30_000 },
+        )
     }
 
     return outcome

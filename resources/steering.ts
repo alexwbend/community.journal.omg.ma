@@ -174,7 +174,8 @@ router.post(
         }
         const target = where(f, "text");
         const changed = await database.$executeRawUnsafe(
-            `UPDATE "Text" t SET priority = $${target.values.length + 1} ${TEXT_FROM} WHERE ${target.sql}`,
+            `UPDATE "Text" t SET priority = $${target.values.length + 1} FROM "Issue" i` +
+                ` WHERE i.language = t.language AND i.number = t.number AND ${target.sql}`,
             ...target.values,
             priority,
         );

@@ -12,6 +12,7 @@ import {
     MenuOutlined,
     MenuUnfoldOutlined,
     ReadOutlined,
+    SafetyCertificateOutlined,
     TagsOutlined,
     UnorderedListOutlined,
 } from "@ant-design/icons";
@@ -48,6 +49,7 @@ function useNavigation(collapsed: boolean): Item[] {
             link("/backoffice/ontology", "ontology", <TagsOutlined />),
             link("/backoffice/rules", "rules", <AuditOutlined />),
             link("/backoffice/research", "research", <ExperimentOutlined />),
+            link("/backoffice/regulatory", "regulatory", <SafetyCertificateOutlined />),
         ]),
         group("operations", [
             link("/backoffice/pipeline", "pipeline", <DeploymentUnitOutlined />),
@@ -66,7 +68,7 @@ function useNavigation(collapsed: boolean): Item[] {
     ];
 }
 
-const SURFACES = ["registry", "gazette", "entries", "texts", "akns", "ontology", "rules", "research", "pipeline", "flags", "documents"];
+const SURFACES = ["registry", "gazette", "entries", "texts", "akns", "ontology", "rules", "research", "regulatory", "pipeline", "flags", "documents"];
 
 // The surface a path belongs to, for the menu's highlight: /backoffice/gazette/ar/7559 is the gazette's.
 function selected(pathname: string): string {

@@ -2,7 +2,8 @@ description: |
   Acquisition of the regulator portals: each portal's listing pass reconciles its whole
   listing with the stored RegulatorDocument rows (new ones created, changed ones flagged);
   the archive pass then stores every listed file not yet in R2, under regulators/<portal>/
-  (which cannot collide with the gazette's ar/ and fr/ keyspace).
+  (which cannot collide with the gazette's ar/ and fr/ keyspace); the text pass finally
+  reads each archived PDF's text layer and records its kind (RFC-0002, W-4).
   Shipped: bam.ma (from the bank's own reachable route, www.bkam.ma — the bam.ma zone itself
   resolves only from Morocco) and ammc.ma (the issue's ammc.gov.ma is gone from DNS).
   impots.gov.ma is parked with its blocker stated at sources/impots.gov.ma/index.ts;
@@ -37,3 +38,15 @@ steps:
     command: bun run sources/ammc.ma/archive.ts
     signal_on_stop: SIGTERM
     depends: [ammc-listing]
+
+  - id: bam-texts
+    description: "RegulatorDocument (bam.ma) archived PDFs → text layer and kind"
+    command: bun run sources/bam.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [bam-archive]
+
+  - id: ammc-texts
+    description: "RegulatorDocument (ammc.ma) archived PDFs → text layer and kind"
+    command: bun run sources/ammc.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [ammc-archive]

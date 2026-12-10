@@ -477,7 +477,8 @@
       "orchestrator": "Orchestrator (Dagu)",
       "open": "Open the backoffice menu",
       "collapse": "Collapse the menu",
-      "expand": "Expand the menu"
+      "expand": "Expand the menu",
+      "regulatory": "Regulatory watch"
     },
     "gazette": {
       "title": "Gazette",
@@ -802,6 +803,89 @@
     },
     "home": {
       "lead": "The corpus as the pipeline has acquired and identified it so far."
+    },
+    "regulatory": {
+      "heading": "Regulatory watch",
+      "lead": "The regulator portals' documents, matched to what your organization watches, triaged and dated.",
+      "signIn": "Sign in to use the regulatory watch.",
+      "onboarding": "Create an organization to start watching.",
+      "name": "Name",
+      "slug": "Slug",
+      "slugRule": "2 to 63 characters of a-z, 0-9 and -, starting with a letter or digit.",
+      "create": "Create",
+      "total": "{{total}} documents",
+      "filters": {
+        "q": "Search the title",
+        "portal": "Portal",
+        "state": "State"
+      },
+      "states": {
+        "new": "New",
+        "reading": "Reading",
+        "action": "Action needed",
+        "dismissed": "Dismissed",
+        "archived": "Archived"
+      },
+      "columns": {
+        "document": "Document",
+        "portal": "Portal",
+        "section": "Section",
+        "date": "Date",
+        "matched": "Matched by",
+        "state": "State",
+        "assignee": "Assignee",
+        "notes": "Notes",
+        "kind": "Type"
+      },
+      "changed": "Changed",
+      "source": "Source",
+      "pdf": "Open the document",
+      "assignToMe": "Assign to me",
+      "unassign": "Unassign",
+      "notes": "Notes",
+      "noNotes": "No note yet.",
+      "notePlaceholder": "Leave a note",
+      "addNote": "Add note",
+      "tabs": {
+        "inbox": "Inbox",
+        "digest": "Digest",
+        "watchlists": "Watchlists"
+      },
+      "digest": {
+        "days": "Last {{days}} days",
+        "export": "Export CSV",
+        "watchlists": "{{count}} watchlists",
+        "total": "Documents",
+        "changed": "Changed",
+        "latest": "Latest",
+        "empty": "Nothing in this window"
+      },
+      "watchlists": {
+        "name": "Name",
+        "portal": "Portal",
+        "anyPortal": "Every portal",
+        "sections": "Sections (comma-separated)",
+        "keywords": "Keywords (comma-separated)",
+        "create": "Save",
+        "remove": "Remove",
+        "empty": "No watchlist yet: every document counts."
+      },
+      "text": "Text",
+      "kinds": {
+        "law": "Law",
+        "decree": "Decree",
+        "order": "Order",
+        "circular": "Circular",
+        "instruction": "Instruction",
+        "decision": "Decision",
+        "sanction": "Sanction",
+        "authorization": "Authorization",
+        "communique": "Communiqué",
+        "report": "Report",
+        "consultation": "Consultation",
+        "press": "Press release",
+        "other": "Other"
+      }
     }
   },
   "act": {

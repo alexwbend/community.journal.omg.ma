@@ -83,6 +83,16 @@ import flags from "./resources/flags";
 
 api.use("/flags", flags);
 
+// The regulator portals' documents (resources/regulators.ts) and the organizations watching them
+// (resources/organizations.ts, the product of RFC-0002).
+import regulators from "./resources/regulators";
+
+api.use("/regulators", regulators);
+
+import organizations from "./resources/organizations";
+
+api.use("/organizations", organizations);
+
 import research from "./resources/research";
 
 api.use("/research-projects", research);

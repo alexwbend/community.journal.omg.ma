@@ -182,3 +182,28 @@ export type WorkResolution = Prisma.WorkResolutionModel
  * 
  */
 export type WorkRelation = Prisma.WorkRelationModel
+/**
+ * Model Organization
+ * 
+ */
+export type Organization = Prisma.OrganizationModel
+/**
+ * Model Membership
+ * 
+ */
+export type Membership = Prisma.MembershipModel
+/**
+ * Model Watchlist
+ * 
+ */
+export type Watchlist = Prisma.WatchlistModel
+/**
+ * Model RegulatorTriage
+ * 
+ */
+export type RegulatorTriage = Prisma.RegulatorTriageModel
+/**
+ * Model RegulatorNote
+ * 
+ */
+export type RegulatorNote = Prisma.RegulatorNoteModel

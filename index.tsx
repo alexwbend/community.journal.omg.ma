@@ -35,6 +35,7 @@ import Pipeline from "./features/backoffice/pipeline";
 import Text from "./features/backoffice/texts/Text";
 import Flags from "./features/backoffice/flags";
 import ResearchProjects from "./features/backoffice/research";
+import Regulatory from "./features/backoffice/regulatory";
 import NotFound from "./features/NotFound";
 
 function Application() {
@@ -68,6 +69,7 @@ function Application() {
           <Route path="texts/:language/:number/:position" element={<Text />} />
           <Route path="flags" element={<Flags />} />
           <Route path="research" element={<ResearchProjects />} />
+          <Route path="regulatory" element={<Regulatory />} />
           {/* An issue is identified by its edition and number: some exist in one edition only. */}
           <Route path="gazette/:language/:number" element={<Issue />} />
           <Route path="gazette/:number" element={<ArabicIssue />} />

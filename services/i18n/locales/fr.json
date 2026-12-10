@@ -477,7 +477,8 @@
       "orchestrator": "Orchestrateur (Dagu)",
       "open": "Ouvrir le menu du backoffice",
       "collapse": "Replier le menu",
-      "expand": "Déplier le menu"
+      "expand": "Déplier le menu",
+      "regulatory": "Veille réglementaire"
     },
     "gazette": {
       "title": "Bulletin officiel",
@@ -802,6 +803,89 @@
     },
     "home": {
       "lead": "Le corpus tel que le pipeline l’a acquis et identifié jusqu’ici."
+    },
+    "regulatory": {
+      "heading": "Veille réglementaire",
+      "lead": "Les documents des portails des régulateurs, rapprochés de ce que votre organisation surveille, triés et datés.",
+      "signIn": "Connectez-vous pour utiliser la veille réglementaire.",
+      "onboarding": "Créez une organisation pour commencer la veille.",
+      "name": "Nom",
+      "slug": "Identifiant",
+      "slugRule": "2 à 63 caractères parmi a-z, 0-9 et -, commençant par une lettre ou un chiffre.",
+      "create": "Créer",
+      "total": "{{total}} documents",
+      "filters": {
+        "q": "Rechercher dans le titre",
+        "portal": "Portail",
+        "state": "État"
+      },
+      "states": {
+        "new": "Nouveau",
+        "reading": "En lecture",
+        "action": "Action requise",
+        "dismissed": "Écarté",
+        "archived": "Archivé"
+      },
+      "columns": {
+        "document": "Document",
+        "portal": "Portail",
+        "section": "Section",
+        "date": "Date",
+        "matched": "Correspond à",
+        "state": "État",
+        "assignee": "Assigné à",
+        "notes": "Notes",
+        "kind": "Type"
+      },
+      "changed": "Modifié",
+      "source": "Source",
+      "pdf": "Ouvrir le document",
+      "assignToMe": "M'assigner",
+      "unassign": "Désassigner",
+      "notes": "Notes",
+      "noNotes": "Aucune note pour l'instant.",
+      "notePlaceholder": "Laisser une note",
+      "addNote": "Ajouter la note",
+      "tabs": {
+        "inbox": "Boîte de réception",
+        "digest": "Synthèse",
+        "watchlists": "Surveillances"
+      },
+      "digest": {
+        "days": "{{days}} derniers jours",
+        "export": "Exporter en CSV",
+        "watchlists": "{{count}} surveillances",
+        "total": "Documents",
+        "changed": "Modifiés",
+        "latest": "Le plus récent",
+        "empty": "Rien dans cette fenêtre"
+      },
+      "watchlists": {
+        "name": "Nom",
+        "portal": "Portail",
+        "anyPortal": "Tous les portails",
+        "sections": "Sections (séparées par des virgules)",
+        "keywords": "Mots-clés (séparés par des virgules)",
+        "create": "Enregistrer",
+        "remove": "Supprimer",
+        "empty": "Aucune surveillance : tous les documents comptent."
+      },
+      "text": "Texte",
+      "kinds": {
+        "law": "Loi",
+        "decree": "Décret",
+        "order": "Arrêté",
+        "circular": "Circulaire",
+        "instruction": "Instruction",
+        "decision": "Décision",
+        "sanction": "Sanction",
+        "authorization": "Agrément / autorisation",
+        "communique": "Communiqué",
+        "report": "Rapport",
+        "consultation": "Consultation",
+        "press": "Communiqué de presse",
+        "other": "Autre"
+      }
     }
   },
   "act": {

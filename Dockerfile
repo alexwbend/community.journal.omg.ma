@@ -32,6 +32,8 @@ COPY core/services/index ./core/services/index
 COPY core/services/flags ./core/services/flags
 # The stages' own report table (services/stage/report.ts): the api renders whatever core declares.
 COPY core/services/stage ./core/services/stage
+# The pure regulator text rules (fold, classification) the api's resources import.
+COPY core/services/regulators ./core/services/regulators
 # The DAGs themselves: the report parses them (services/stage/dags.ts) for the pipelines overview.
 COPY core/pipeline/dags ./core/pipeline/dags
 # The coverage roadmap, read beside them (services/stage/roadmap.ts) for /coverage.

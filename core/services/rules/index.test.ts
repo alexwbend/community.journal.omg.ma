@@ -8,6 +8,7 @@ import { expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { checkRules, judge, validate } from "."
+import type { Vocabulary } from "../vocabulary/types"
 
 const DIRECTORY = path.join(import.meta.dirname, "examples")
 const specimen = (name: string): string => readFileSync(path.join(DIRECTORY, `${name}-normal.lrml`), "utf8")
@@ -76,4 +77,73 @@ test("judge: a full document that passes — and the findings when it does not",
     const none = judge(ACT, null)
     expect(none.ok).toBe(false)
     expect(none.findings).toContain("no LegalRuleML document")
+})
+
+// The vocabulary check reads the atoms of a companion: a relation resolves to its term, an atom
+// may contradict the term's signature, and a relation the registry does not hold is a proposal.
+const VOCABULARY: Vocabulary = {
+    namespace: "https://journal.omg.ma/ontology/vocab#",
+    version: "test",
+    closed: false,
+    terms: [
+        { id: "holdsRole", kind: "relation", labels: { en: "holds role" }, definition: "A person holds a role in an organization between two dates.", signature: { args: ["person", "role", "organization", "date", "date"] }, status: "shared" },
+        { id: "DelegateForSignature", kind: "role", labels: { en: "delegate for signature" }, definition: "The role of a person who may sign for an organization.", status: "shared" },
+    ],
+}
+
+const ATOM = (iri: string, ...args: string[]): string =>
+    `<ruleml:formula index="1"><ruleml:Atom key=":a1"><ruleml:op><ruleml:Rel iri="${iri}"/></ruleml:op>${args
+        .map((arg, index) => `<ruleml:arg index="${index + 1}">${arg}</ruleml:arg>`)
+        .join("")}</ruleml:Atom></ruleml:formula>`
+
+const COMPANION = (...atoms: string[]): string => `<?xml version="1.0"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <lrml:hasStatements><lrml:Statements><lrml:hasStatement>
+    <lrml:PrescriptiveStatement key="ps1"><lrml:hasTemplate>
+      <ruleml:Rule key=":r1"><ruleml:if><ruleml:And>${atoms.join("")}</ruleml:And></ruleml:if></ruleml:Rule>
+    </lrml:hasTemplate></lrml:PrescriptiveStatement>
+  </lrml:hasStatement></lrml:Statements></lrml:hasStatements>
+</lrml:LegalRuleML>`
+
+test("speaking: a use resolves through the registry, a named role stands where role is declared", () => {
+    const check = checkRules(
+        ACT,
+        COMPANION(
+            ATOM(
+                `${VOCABULARY.namespace}holdsRole`,
+                `<ruleml:Ind iri="http://journal.omg.ma/ontology/person/x"/>`,
+                `<ruleml:Ind iri="${VOCABULARY.namespace}DelegateForSignature"/>`,
+                `<ruleml:Ind iri="http://journal.omg.ma/ontology/organization/y"/>`,
+                `<ruleml:Var>From</ruleml:Var>`,
+                `<ruleml:Data xsi:type="xsd:date">2023-01-01</ruleml:Data>`,
+            ),
+        ),
+        VOCABULARY,
+    )
+    expect(check.vocabulary?.uses).toBe(1)
+    expect(check.vocabulary?.unresolved).toEqual([])
+    expect(check.vocabulary?.mismatched).toEqual([])
+})
+
+test("speaking: a contradiction fails the term, an unknown relation is proposed, a valued name is linted", () => {
+    const check = checkRules(
+        ACT,
+        COMPANION(
+            ATOM(`${VOCABULARY.namespace}holdsRole`, `<ruleml:Ind iri="http://journal.omg.ma/ontology/person/x"/>`),
+            ATOM(`${VOCABULARY.namespace}annualRevenuesExceed`, `<ruleml:Ind iri="http://journal.omg.ma/ontology/person/x"/>`, `<ruleml:Data xsi:type="xsd:decimal">500000</ruleml:Data>`),
+        ),
+        VOCABULARY,
+    )
+    expect(check.vocabulary?.mismatched[0]).toContain("takes 5 argument(s)")
+    expect(check.vocabulary?.unresolved).toEqual([`${VOCABULARY.namespace}annualRevenuesExceed`])
+    expect(check.vocabulary?.unnamed).toHaveLength(1)
+})
+
+test("judge: an unresolved relation proposes while open, fails when closed; a contradiction always fails", () => {
+    const proposed = COMPANION(ATOM(`${VOCABULARY.namespace}newRelation`, `<ruleml:Ind iri="x"/>`))
+    expect(judge(ACT, proposed, VOCABULARY).findings).toContain("proposed relations")
+    expect(judge(ACT, proposed, { ...VOCABULARY, closed: true }).findings).toContain("relations outside the closed vocabulary")
+
+    const contradiction = COMPANION(ATOM(`${VOCABULARY.namespace}holdsRole`, `<ruleml:Ind iri="x"/>`))
+    expect(judge(ACT, contradiction, VOCABULARY).findings).toContain("atoms that contradict their term")
 })

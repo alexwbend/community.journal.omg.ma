@@ -25,6 +25,7 @@
 //   bun --env-file=secrets/pipeline.development.env enrichers/akn.ts --dry
 import db from "../services/database"
 import { judge, request, xmlOf, type Meta } from "../services/akn/convert"
+import { project } from "../services/lake/project"
 import models from "../services/models"
 import { settle, type Attempts } from "../services/models/attempts"
 import { Stop, runStage } from "../services/stage"
@@ -148,6 +149,25 @@ export async function convertCandidates(rows: Candidate[], write = true): Promis
             })),
             skipDuplicates: true,
         })
+
+        // The act enters the lake's spine as it is stored: the document's own FRBR URIs
+        // identify it (services/lake). The XML's object in R2 is the lake sweep's
+        // (enrichers/lake.ts). A projection that fails here costs nothing: the act row is
+        // already stored, and the sweep retries it.
+        await project(
+            passed.map(({ row, value, model }) => ({
+                language: row.language,
+                number: row.number,
+                position: row.position,
+                xml: value.xml,
+                valid: value.check.valid,
+                schemaError: value.check.schemaError ?? null,
+                fidelity: value.check.fidelity,
+                precision: value.check.precision,
+                source: model,
+                seededAt: null,
+            })),
+        )
     }
     return outcome
 }

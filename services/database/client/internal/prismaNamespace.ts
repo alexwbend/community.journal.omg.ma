@@ -427,6 +427,9 @@ export const ModelName = {
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
   ModelPause: 'ModelPause',
+  AknWork: 'AknWork',
+  AknExpression: 'AknExpression',
+  AknManifestation: 'AknManifestation',
   SourceDocument: 'SourceDocument',
   WorkResolution: 'WorkResolution',
   WorkRelation: 'WorkRelation'
@@ -445,7 +448,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "sourceDocument" | "workResolution" | "workRelation"
+    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "aknWork" | "aknExpression" | "aknManifestation" | "sourceDocument" | "workResolution" | "workRelation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2669,6 +2672,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AknWork: {
+      payload: Prisma.$AknWorkPayload<ExtArgs>
+      fields: Prisma.AknWorkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AknWorkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AknWorkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>
+        }
+        findFirst: {
+          args: Prisma.AknWorkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AknWorkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>
+        }
+        findMany: {
+          args: Prisma.AknWorkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>[]
+        }
+        create: {
+          args: Prisma.AknWorkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>
+        }
+        createMany: {
+          args: Prisma.AknWorkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AknWorkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>[]
+        }
+        delete: {
+          args: Prisma.AknWorkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>
+        }
+        update: {
+          args: Prisma.AknWorkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>
+        }
+        deleteMany: {
+          args: Prisma.AknWorkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AknWorkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AknWorkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>[]
+        }
+        upsert: {
+          args: Prisma.AknWorkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknWorkPayload>
+        }
+        aggregate: {
+          args: Prisma.AknWorkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAknWork>
+        }
+        groupBy: {
+          args: Prisma.AknWorkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AknWorkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AknWorkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AknWorkCountAggregateOutputType> | number
+        }
+      }
+    }
+    AknExpression: {
+      payload: Prisma.$AknExpressionPayload<ExtArgs>
+      fields: Prisma.AknExpressionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AknExpressionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AknExpressionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>
+        }
+        findFirst: {
+          args: Prisma.AknExpressionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AknExpressionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>
+        }
+        findMany: {
+          args: Prisma.AknExpressionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>[]
+        }
+        create: {
+          args: Prisma.AknExpressionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>
+        }
+        createMany: {
+          args: Prisma.AknExpressionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AknExpressionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>[]
+        }
+        delete: {
+          args: Prisma.AknExpressionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>
+        }
+        update: {
+          args: Prisma.AknExpressionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>
+        }
+        deleteMany: {
+          args: Prisma.AknExpressionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AknExpressionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AknExpressionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>[]
+        }
+        upsert: {
+          args: Prisma.AknExpressionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknExpressionPayload>
+        }
+        aggregate: {
+          args: Prisma.AknExpressionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAknExpression>
+        }
+        groupBy: {
+          args: Prisma.AknExpressionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AknExpressionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AknExpressionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AknExpressionCountAggregateOutputType> | number
+        }
+      }
+    }
+    AknManifestation: {
+      payload: Prisma.$AknManifestationPayload<ExtArgs>
+      fields: Prisma.AknManifestationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AknManifestationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AknManifestationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>
+        }
+        findFirst: {
+          args: Prisma.AknManifestationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AknManifestationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>
+        }
+        findMany: {
+          args: Prisma.AknManifestationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>[]
+        }
+        create: {
+          args: Prisma.AknManifestationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>
+        }
+        createMany: {
+          args: Prisma.AknManifestationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AknManifestationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>[]
+        }
+        delete: {
+          args: Prisma.AknManifestationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>
+        }
+        update: {
+          args: Prisma.AknManifestationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>
+        }
+        deleteMany: {
+          args: Prisma.AknManifestationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AknManifestationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AknManifestationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>[]
+        }
+        upsert: {
+          args: Prisma.AknManifestationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknManifestationPayload>
+        }
+        aggregate: {
+          args: Prisma.AknManifestationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAknManifestation>
+        }
+        groupBy: {
+          args: Prisma.AknManifestationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AknManifestationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AknManifestationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AknManifestationCountAggregateOutputType> | number
+        }
+      }
+    }
     SourceDocument: {
       payload: Prisma.$SourceDocumentPayload<ExtArgs>
       fields: Prisma.SourceDocumentFieldRefs
@@ -3486,6 +3711,44 @@ export const ModelPauseScalarFieldEnum = {
 export type ModelPauseScalarFieldEnum = (typeof ModelPauseScalarFieldEnum)[keyof typeof ModelPauseScalarFieldEnum]
 
 
+export const AknWorkScalarFieldEnum = {
+  iri: 'iri',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AknWorkScalarFieldEnum = (typeof AknWorkScalarFieldEnum)[keyof typeof AknWorkScalarFieldEnum]
+
+
+export const AknExpressionScalarFieldEnum = {
+  iri: 'iri',
+  work: 'work',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AknExpressionScalarFieldEnum = (typeof AknExpressionScalarFieldEnum)[keyof typeof AknExpressionScalarFieldEnum]
+
+
+export const AknManifestationScalarFieldEnum = {
+  expression: 'expression',
+  format: 'format',
+  key: 'key',
+  hash: 'hash',
+  valid: 'valid',
+  schemaError: 'schemaError',
+  fidelity: 'fidelity',
+  precision: 'precision',
+  source: 'source',
+  seededAt: 'seededAt',
+  registryExpression: 'registryExpression',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AknManifestationScalarFieldEnum = (typeof AknManifestationScalarFieldEnum)[keyof typeof AknManifestationScalarFieldEnum]
+
+
 export const SourceDocumentScalarFieldEnum = {
   kind: 'kind',
   key: 'key',
@@ -3885,6 +4148,9 @@ export type GlobalOmitConfig = {
   modelBatch?: Prisma.ModelBatchOmit
   modelBatchItem?: Prisma.ModelBatchItemOmit
   modelPause?: Prisma.ModelPauseOmit
+  aknWork?: Prisma.AknWorkOmit
+  aknExpression?: Prisma.AknExpressionOmit
+  aknManifestation?: Prisma.AknManifestationOmit
   sourceDocument?: Prisma.SourceDocumentOmit
   workResolution?: Prisma.WorkResolutionOmit
   workRelation?: Prisma.WorkRelationOmit

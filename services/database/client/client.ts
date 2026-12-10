@@ -192,6 +192,21 @@ export type ModelBatchItem = Prisma.ModelBatchItemModel
  */
 export type ModelPause = Prisma.ModelPauseModel
 /**
+ * Model AknWork
+ * 
+ */
+export type AknWork = Prisma.AknWorkModel
+/**
+ * Model AknExpression
+ * 
+ */
+export type AknExpression = Prisma.AknExpressionModel
+/**
+ * Model AknManifestation
+ * 
+ */
+export type AknManifestation = Prisma.AknManifestationModel
+/**
  * Model SourceDocument
  * 
  */

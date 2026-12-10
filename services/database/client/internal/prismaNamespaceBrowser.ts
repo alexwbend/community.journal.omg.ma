@@ -81,6 +81,9 @@ export const ModelName = {
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
   ModelPause: 'ModelPause',
+  AknWork: 'AknWork',
+  AknExpression: 'AknExpression',
+  AknManifestation: 'AknManifestation',
   SourceDocument: 'SourceDocument',
   WorkResolution: 'WorkResolution',
   WorkRelation: 'WorkRelation'
@@ -656,6 +659,44 @@ export const ModelPauseScalarFieldEnum = {
 } as const
 
 export type ModelPauseScalarFieldEnum = (typeof ModelPauseScalarFieldEnum)[keyof typeof ModelPauseScalarFieldEnum]
+
+
+export const AknWorkScalarFieldEnum = {
+  iri: 'iri',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AknWorkScalarFieldEnum = (typeof AknWorkScalarFieldEnum)[keyof typeof AknWorkScalarFieldEnum]
+
+
+export const AknExpressionScalarFieldEnum = {
+  iri: 'iri',
+  work: 'work',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AknExpressionScalarFieldEnum = (typeof AknExpressionScalarFieldEnum)[keyof typeof AknExpressionScalarFieldEnum]
+
+
+export const AknManifestationScalarFieldEnum = {
+  expression: 'expression',
+  format: 'format',
+  key: 'key',
+  hash: 'hash',
+  valid: 'valid',
+  schemaError: 'schemaError',
+  fidelity: 'fidelity',
+  precision: 'precision',
+  source: 'source',
+  seededAt: 'seededAt',
+  registryExpression: 'registryExpression',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AknManifestationScalarFieldEnum = (typeof AknManifestationScalarFieldEnum)[keyof typeof AknManifestationScalarFieldEnum]
 
 
 export const SourceDocumentScalarFieldEnum = {

@@ -29,6 +29,7 @@
     "akn:development": "AKN_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/akn.ts",
     "crosscheck:development": "CROSSCHECK_ONCE=drain bun --env-file=secrets/pipeline.development.env sources/adala.justice.gov.ma/crosscheck.ts",
     "refs:development": "REFS_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/refs.ts",
+    "lake:development": "LAKE_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/lake.ts",
     "registry:development": "REGISTRY_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/registry.ts",
     "hub:development": "HUB_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/hub.ts",
     "rules:development": "RULES_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/rules.ts",

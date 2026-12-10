@@ -1019,6 +1019,79 @@ model ModelPause {
   probes      Int      @default(0)
 }
 
+// The FRBR spine of the lake (the normalization workload): the corpus' documents as Akoma
+// Ntoso's naming convention identifies them, independent of the source that delivered them.
+//
+//   Work          the legal work: /akn/ma/act/loi/2014-08-22/81-14
+//   Expression    the work in a language at a version: …/ara@2014-09-15
+//   Manifestation one serialization of an expression: …/ara@2014-09-15.akn
+//
+// The IRI is the identity (services/akn/vocabulary mints it), so the spine stores no copy of
+// what the IRI already says. The artifact itself lives in R2 at the manifestation's path
+// (`key`); this database keeps the index, the gate's verdict and the citation graph around it.
+// SourceDocument is the provenance of the same documents (which source delivered which), not a
+// second identity. The `Akn` prefix: `Work` already names the parliament's process model.
+model AknWork {
+  iri String @id
+
+  Expressions AknExpression[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// An expression exists once, however many sources describe it; its IRI carries its language
+// and version (the vocabulary's LANGUAGES and the @ date, AKN-NC 4.6).
+model AknExpression {
+  iri  String @id
+  work String
+
+  Work           AknWork           @relation(fields: [work], references: [iri], onDelete: Cascade)
+  Manifestations AknManifestation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([work])
+}
+
+// One serialization of an expression, by format (AKN-NC 4.7): the corpus' Akoma Ntoso XML
+// (`akn`), an act's LegalRuleML companion (`legalruleml`), the HTML rendering (`html`). A
+// reconversion replaces the row, never adds one: the id is (expression, format).
+//
+// The gate's verdict rides with the artifact that passed it (null while not judged): schema
+// validity against the OASIS schema, and fidelity to the source text both ways. `source` is
+// who produced it ("digits.solutions" or the model that converted it).
+//
+// `registryExpression` is the expression the registry minted for the same source record, when
+// it minted one. It should equal `expression`; a disagreement is kept visible for review, never
+// resolved by silently picking one (the artifact's own FRBR URI is `expression`).
+model AknManifestation {
+  expression String
+  format     String // akn | legalruleml | html
+
+  Expression AknExpression @relation(fields: [expression], references: [iri], onDelete: Cascade)
+
+  key  String? // the R2 object key: the manifestation IRI without its leading slash
+  hash String? // of the stored bytes: the idempotence compare
+
+  valid       Boolean?
+  schemaError String?
+  fidelity    Decimal? @db.Decimal(5, 1) // % of source words kept in order
+  precision   Decimal? @db.Decimal(5, 1) // % of the document that comes from the source
+  source      String?
+  seededAt    DateTime?
+
+  registryExpression String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([expression, format])
+  @@index([key])
+  @@index([registryExpression])
+}
+
 // The registry: one row per document the corpus acquired, whatever its source, typed the way
 // Akoma Ntoso types a document (services/akn/vocabulary.ts) — the common face over the source
 // tables, which it never replaces. Filled by the registry collector (enrichers/registry.ts), a

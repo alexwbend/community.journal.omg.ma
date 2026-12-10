@@ -58,6 +58,13 @@ steps:
       - AKN_ONCE: drain
     signal_on_stop: SIGTERM
 
+  - id: lake
+    description: "Stored acts → the FRBR spine (AknWork/AknExpression/AknManifestation), the XML at its manifestation path in R2; idempotent"
+    command: bun run enrichers/lake.ts
+    env:
+      - LAKE_ONCE: drain
+    signal_on_stop: SIGTERM
+
   - id: refs
     description: "Stored acts -> Ref (the citation edges of the corpus, resolved against its own acts); free"
     command: bun run enrichers/refs.ts

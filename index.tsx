@@ -32,6 +32,7 @@ import Akns from "./features/backoffice/akns";
 import Ontology from "./features/backoffice/ontology";
 import Rules from "./features/backoffice/rules";
 import Pipeline from "./features/backoffice/pipeline";
+import Steering from "./features/backoffice/steering";
 import Bench from "./features/backoffice/bench";
 import Text from "./features/backoffice/texts/Text";
 import Flags from "./features/backoffice/flags";
@@ -66,6 +67,7 @@ function Application() {
           <Route path="akns" element={<Akns />} />
           <Route path="rules" element={<Rules />} />
           <Route path="pipeline" element={<Pipeline />} />
+          <Route path="steering" element={<Steering />} />
           <Route path="bench" element={<Bench />} />
           <Route path="ontology" element={<Ontology />} />
           <Route path="texts/:language/:number/:position" element={<Text />} />

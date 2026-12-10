@@ -36,6 +36,7 @@ export type TextAvgAggregateOutputType = {
   articles: number | null
   imagePages: number | null
   attempts: number | null
+  priority: number | null
 }
 
 export type TextSumAggregateOutputType = {
@@ -48,6 +49,7 @@ export type TextSumAggregateOutputType = {
   articles: number | null
   imagePages: number | null
   attempts: number | null
+  priority: number | null
 }
 
 export type TextMinAggregateOutputType = {
@@ -67,6 +69,7 @@ export type TextMinAggregateOutputType = {
   state: string | null
   attempts: number | null
   error: string | null
+  priority: number | null
   source: string | null
   vision: boolean | null
   seededAt: Date | null
@@ -93,6 +96,7 @@ export type TextMaxAggregateOutputType = {
   state: string | null
   attempts: number | null
   error: string | null
+  priority: number | null
   source: string | null
   vision: boolean | null
   seededAt: Date | null
@@ -120,6 +124,7 @@ export type TextCountAggregateOutputType = {
   state: number
   attempts: number
   error: number
+  priority: number
   source: number
   vision: number
   seededAt: number
@@ -141,6 +146,7 @@ export type TextAvgAggregateInputType = {
   articles?: true
   imagePages?: true
   attempts?: true
+  priority?: true
 }
 
 export type TextSumAggregateInputType = {
@@ -153,6 +159,7 @@ export type TextSumAggregateInputType = {
   articles?: true
   imagePages?: true
   attempts?: true
+  priority?: true
 }
 
 export type TextMinAggregateInputType = {
@@ -172,6 +179,7 @@ export type TextMinAggregateInputType = {
   state?: true
   attempts?: true
   error?: true
+  priority?: true
   source?: true
   vision?: true
   seededAt?: true
@@ -198,6 +206,7 @@ export type TextMaxAggregateInputType = {
   state?: true
   attempts?: true
   error?: true
+  priority?: true
   source?: true
   vision?: true
   seededAt?: true
@@ -225,6 +234,7 @@ export type TextCountAggregateInputType = {
   state?: true
   attempts?: true
   error?: true
+  priority?: true
   source?: true
   vision?: true
   seededAt?: true
@@ -339,6 +349,7 @@ export type TextGroupByOutputType = {
   state: string
   attempts: number
   error: string | null
+  priority: number
   source: string | null
   vision: boolean
   seededAt: Date | null
@@ -389,6 +400,7 @@ export type TextWhereInput = {
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
+  priority?: Prisma.IntFilter<"Text"> | number
   source?: Prisma.StringNullableFilter<"Text"> | string | null
   vision?: Prisma.BoolFilter<"Text"> | boolean
   seededAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
@@ -422,6 +434,7 @@ export type TextOrderByWithRelationInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrderInput | Prisma.SortOrder
+  priority?: Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
   vision?: Prisma.SortOrder
   seededAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -459,6 +472,7 @@ export type TextWhereUniqueInput = Prisma.AtLeast<{
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
+  priority?: Prisma.IntFilter<"Text"> | number
   source?: Prisma.StringNullableFilter<"Text"> | string | null
   vision?: Prisma.BoolFilter<"Text"> | boolean
   seededAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
@@ -492,6 +506,7 @@ export type TextOrderByWithAggregationInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrderInput | Prisma.SortOrder
+  priority?: Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
   vision?: Prisma.SortOrder
   seededAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -527,6 +542,7 @@ export type TextScalarWhereWithAggregatesInput = {
   state?: Prisma.StringWithAggregatesFilter<"Text"> | string
   attempts?: Prisma.IntWithAggregatesFilter<"Text"> | number
   error?: Prisma.StringNullableWithAggregatesFilter<"Text"> | string | null
+  priority?: Prisma.IntWithAggregatesFilter<"Text"> | number
   source?: Prisma.StringNullableWithAggregatesFilter<"Text"> | string | null
   vision?: Prisma.BoolWithAggregatesFilter<"Text"> | boolean
   seededAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Text"> | Date | string | null
@@ -551,6 +567,7 @@ export type TextCreateInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -582,6 +599,7 @@ export type TextUncheckedCreateInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -609,6 +627,7 @@ export type TextUpdateInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -640,6 +659,7 @@ export type TextUncheckedUpdateInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -670,6 +690,7 @@ export type TextCreateManyInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -694,6 +715,7 @@ export type TextUpdateManyMutationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -719,6 +741,7 @@ export type TextUncheckedUpdateManyInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -767,6 +790,7 @@ export type TextCountOrderByAggregateInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   source?: Prisma.SortOrder
   vision?: Prisma.SortOrder
   seededAt?: Prisma.SortOrder
@@ -786,6 +810,7 @@ export type TextAvgOrderByAggregateInput = {
   articles?: Prisma.SortOrder
   imagePages?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
 }
 
 export type TextMaxOrderByAggregateInput = {
@@ -805,6 +830,7 @@ export type TextMaxOrderByAggregateInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   source?: Prisma.SortOrder
   vision?: Prisma.SortOrder
   seededAt?: Prisma.SortOrder
@@ -831,6 +857,7 @@ export type TextMinOrderByAggregateInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   source?: Prisma.SortOrder
   vision?: Prisma.SortOrder
   seededAt?: Prisma.SortOrder
@@ -850,6 +877,7 @@ export type TextSumOrderByAggregateInput = {
   articles?: Prisma.SortOrder
   imagePages?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
 }
 
 export type TextScalarRelationFilter = {
@@ -1030,6 +1058,7 @@ export type TextCreateWithoutIssueInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1058,6 +1087,7 @@ export type TextUncheckedCreateWithoutIssueInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1117,6 +1147,7 @@ export type TextScalarWhereInput = {
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
+  priority?: Prisma.IntFilter<"Text"> | number
   source?: Prisma.StringNullableFilter<"Text"> | string | null
   vision?: Prisma.BoolFilter<"Text"> | boolean
   seededAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
@@ -1141,6 +1172,7 @@ export type TextCreateWithoutEntryInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1168,6 +1200,7 @@ export type TextUncheckedCreateWithoutEntryInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1211,6 +1244,7 @@ export type TextUpdateWithoutEntryInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1238,6 +1272,7 @@ export type TextUncheckedUpdateWithoutEntryInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1265,6 +1300,7 @@ export type TextCreateWithoutRefsInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1295,6 +1331,7 @@ export type TextUncheckedCreateWithoutRefsInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1337,6 +1374,7 @@ export type TextUpdateWithoutRefsInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1367,6 +1405,7 @@ export type TextUncheckedUpdateWithoutRefsInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1393,6 +1432,7 @@ export type TextCreateWithoutRulesInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1423,6 +1463,7 @@ export type TextUncheckedCreateWithoutRulesInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1465,6 +1506,7 @@ export type TextUpdateWithoutRulesInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1495,6 +1537,7 @@ export type TextUncheckedUpdateWithoutRulesInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1521,6 +1564,7 @@ export type TextCreateWithoutCrossCheckInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1551,6 +1595,7 @@ export type TextUncheckedCreateWithoutCrossCheckInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1593,6 +1638,7 @@ export type TextUpdateWithoutCrossCheckInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1623,6 +1669,7 @@ export type TextUncheckedUpdateWithoutCrossCheckInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1649,6 +1696,7 @@ export type TextCreateWithoutManifestationInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1679,6 +1727,7 @@ export type TextUncheckedCreateWithoutManifestationInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1731,6 +1780,7 @@ export type TextCreateManyIssueInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1755,6 +1805,7 @@ export type TextUpdateWithoutIssueInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1783,6 +1834,7 @@ export type TextUncheckedUpdateWithoutIssueInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1811,6 +1863,7 @@ export type TextUncheckedUpdateManyWithoutIssueInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1838,6 +1891,7 @@ export type TextCreateManyManifestationInput = {
   state?: string
   attempts?: number
   error?: string | null
+  priority?: number
   source?: string | null
   vision?: boolean
   seededAt?: Date | string | null
@@ -1860,6 +1914,7 @@ export type TextUpdateWithoutManifestationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1890,6 +1945,7 @@ export type TextUncheckedUpdateWithoutManifestationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1918,6 +1974,7 @@ export type TextUncheckedUpdateManyWithoutManifestationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1974,6 +2031,7 @@ export type TextSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   state?: boolean
   attempts?: boolean
   error?: boolean
+  priority?: boolean
   source?: boolean
   vision?: boolean
   seededAt?: boolean
@@ -2008,6 +2066,7 @@ export type TextSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   state?: boolean
   attempts?: boolean
   error?: boolean
+  priority?: boolean
   source?: boolean
   vision?: boolean
   seededAt?: boolean
@@ -2038,6 +2097,7 @@ export type TextSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   state?: boolean
   attempts?: boolean
   error?: boolean
+  priority?: boolean
   source?: boolean
   vision?: boolean
   seededAt?: boolean
@@ -2068,6 +2128,7 @@ export type TextSelectScalar = {
   state?: boolean
   attempts?: boolean
   error?: boolean
+  priority?: boolean
   source?: boolean
   vision?: boolean
   seededAt?: boolean
@@ -2077,7 +2138,7 @@ export type TextSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "pdfStart" | "pdfEnd" | "located" | "startLine" | "lines" | "chars" | "lineCount" | "articles" | "imagePages" | "opening" | "closing" | "state" | "attempts" | "error" | "source" | "vision" | "seededAt" | "manifestationExpression" | "manifestationFormat" | "createdAt" | "updatedAt", ExtArgs["result"]["text"]>
+export type TextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "pdfStart" | "pdfEnd" | "located" | "startLine" | "lines" | "chars" | "lineCount" | "articles" | "imagePages" | "opening" | "closing" | "state" | "attempts" | "error" | "priority" | "source" | "vision" | "seededAt" | "manifestationExpression" | "manifestationFormat" | "createdAt" | "updatedAt", ExtArgs["result"]["text"]>
 export type TextInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Entry?: boolean | Prisma.EntryDefaultArgs<ExtArgs>
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
@@ -2126,6 +2187,7 @@ export type $TextPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     state: string
     attempts: number
     error: string | null
+    priority: number
     source: string | null
     vision: boolean
     seededAt: Date | null
@@ -2579,6 +2641,7 @@ export interface TextFieldRefs {
   readonly state: Prisma.FieldRef<"Text", 'String'>
   readonly attempts: Prisma.FieldRef<"Text", 'Int'>
   readonly error: Prisma.FieldRef<"Text", 'String'>
+  readonly priority: Prisma.FieldRef<"Text", 'Int'>
   readonly source: Prisma.FieldRef<"Text", 'String'>
   readonly vision: Prisma.FieldRef<"Text", 'Boolean'>
   readonly seededAt: Prisma.FieldRef<"Text", 'DateTime'>

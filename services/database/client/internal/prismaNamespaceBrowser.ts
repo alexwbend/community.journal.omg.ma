@@ -56,6 +56,7 @@ export const ModelName = {
   Issue: 'Issue',
   Page: 'Page',
   Entry: 'Entry',
+  EntryCategory: 'EntryCategory',
   Text: 'Text',
   Work: 'Work',
   Version: 'Version',
@@ -148,6 +149,7 @@ export const IssueScalarFieldEnum = {
   sourceId: 'sourceId',
   date: 'date',
   url: 'url',
+  priority: 'priority',
   hash: 'hash',
   seenAt: 'seenAt',
   change: 'change',
@@ -215,11 +217,24 @@ export const EntryScalarFieldEnum = {
   raw: 'raw',
   source: 'source',
   seededAt: 'seededAt',
+  categoryKey: 'categoryKey',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type EntryScalarFieldEnum = (typeof EntryScalarFieldEnum)[keyof typeof EntryScalarFieldEnum]
+
+
+export const EntryCategoryScalarFieldEnum = {
+  key: 'key',
+  title: 'title',
+  answers: 'answers',
+  model: 'model',
+  version: 'version',
+  createdAt: 'createdAt'
+} as const
+
+export type EntryCategoryScalarFieldEnum = (typeof EntryCategoryScalarFieldEnum)[keyof typeof EntryCategoryScalarFieldEnum]
 
 
 export const TextScalarFieldEnum = {
@@ -240,6 +255,7 @@ export const TextScalarFieldEnum = {
   state: 'state',
   attempts: 'attempts',
   error: 'error',
+  priority: 'priority',
   source: 'source',
   vision: 'vision',
   seededAt: 'seededAt',

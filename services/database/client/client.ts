@@ -67,6 +67,11 @@ export type Page = Prisma.PageModel
  */
 export type Entry = Prisma.EntryModel
 /**
+ * Model EntryCategory
+ * 
+ */
+export type EntryCategory = Prisma.EntryCategoryModel
+/**
  * Model Text
  * 
  */

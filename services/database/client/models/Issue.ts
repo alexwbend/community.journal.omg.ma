@@ -28,6 +28,7 @@ export type AggregateIssue = {
 
 export type IssueAvgAggregateOutputType = {
   sourceId: number | null
+  priority: number | null
   inspectionAttempts: number | null
   pages: number | null
   readingAttempts: number | null
@@ -39,6 +40,7 @@ export type IssueAvgAggregateOutputType = {
 
 export type IssueSumAggregateOutputType = {
   sourceId: number | null
+  priority: number | null
   inspectionAttempts: number | null
   pages: number | null
   readingAttempts: number | null
@@ -54,6 +56,7 @@ export type IssueMinAggregateOutputType = {
   sourceId: number | null
   date: Date | null
   url: string | null
+  priority: number | null
   hash: string | null
   seenAt: Date | null
   changedAt: Date | null
@@ -89,6 +92,7 @@ export type IssueMaxAggregateOutputType = {
   sourceId: number | null
   date: Date | null
   url: string | null
+  priority: number | null
   hash: string | null
   seenAt: Date | null
   changedAt: Date | null
@@ -124,6 +128,7 @@ export type IssueCountAggregateOutputType = {
   sourceId: number
   date: number
   url: number
+  priority: number
   hash: number
   seenAt: number
   change: number
@@ -158,6 +163,7 @@ export type IssueCountAggregateOutputType = {
 
 export type IssueAvgAggregateInputType = {
   sourceId?: true
+  priority?: true
   inspectionAttempts?: true
   pages?: true
   readingAttempts?: true
@@ -169,6 +175,7 @@ export type IssueAvgAggregateInputType = {
 
 export type IssueSumAggregateInputType = {
   sourceId?: true
+  priority?: true
   inspectionAttempts?: true
   pages?: true
   readingAttempts?: true
@@ -184,6 +191,7 @@ export type IssueMinAggregateInputType = {
   sourceId?: true
   date?: true
   url?: true
+  priority?: true
   hash?: true
   seenAt?: true
   changedAt?: true
@@ -219,6 +227,7 @@ export type IssueMaxAggregateInputType = {
   sourceId?: true
   date?: true
   url?: true
+  priority?: true
   hash?: true
   seenAt?: true
   changedAt?: true
@@ -254,6 +263,7 @@ export type IssueCountAggregateInputType = {
   sourceId?: true
   date?: true
   url?: true
+  priority?: true
   hash?: true
   seenAt?: true
   change?: true
@@ -377,6 +387,7 @@ export type IssueGroupByOutputType = {
   sourceId: number
   date: Date
   url: string
+  priority: number
   hash: string
   seenAt: Date
   change: runtime.JsonValue | null
@@ -436,6 +447,7 @@ export type IssueWhereInput = {
   sourceId?: Prisma.IntFilter<"Issue"> | number
   date?: Prisma.DateTimeFilter<"Issue"> | Date | string
   url?: Prisma.StringFilter<"Issue"> | string
+  priority?: Prisma.IntFilter<"Issue"> | number
   hash?: Prisma.StringFilter<"Issue"> | string
   seenAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   change?: Prisma.JsonNullableFilter<"Issue">
@@ -475,6 +487,7 @@ export type IssueOrderByWithRelationInput = {
   sourceId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   seenAt?: Prisma.SortOrder
   change?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -518,6 +531,7 @@ export type IssueWhereUniqueInput = Prisma.AtLeast<{
   sourceId?: Prisma.IntFilter<"Issue"> | number
   date?: Prisma.DateTimeFilter<"Issue"> | Date | string
   url?: Prisma.StringFilter<"Issue"> | string
+  priority?: Prisma.IntFilter<"Issue"> | number
   hash?: Prisma.StringFilter<"Issue"> | string
   seenAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   change?: Prisma.JsonNullableFilter<"Issue">
@@ -557,6 +571,7 @@ export type IssueOrderByWithAggregationInput = {
   sourceId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   seenAt?: Prisma.SortOrder
   change?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -601,6 +616,7 @@ export type IssueScalarWhereWithAggregatesInput = {
   sourceId?: Prisma.IntWithAggregatesFilter<"Issue"> | number
   date?: Prisma.DateTimeWithAggregatesFilter<"Issue"> | Date | string
   url?: Prisma.StringWithAggregatesFilter<"Issue"> | string
+  priority?: Prisma.IntWithAggregatesFilter<"Issue"> | number
   hash?: Prisma.StringWithAggregatesFilter<"Issue"> | string
   seenAt?: Prisma.DateTimeWithAggregatesFilter<"Issue"> | Date | string
   change?: Prisma.JsonNullableWithAggregatesFilter<"Issue">
@@ -637,6 +653,7 @@ export type IssueCreateInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -676,6 +693,7 @@ export type IssueUncheckedCreateInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -715,6 +733,7 @@ export type IssueUpdateInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -754,6 +773,7 @@ export type IssueUncheckedUpdateInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -793,6 +813,7 @@ export type IssueCreateManyInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -829,6 +850,7 @@ export type IssueUpdateManyMutationInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -865,6 +887,7 @@ export type IssueUncheckedUpdateManyInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -906,6 +929,7 @@ export type IssueCountOrderByAggregateInput = {
   sourceId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   seenAt?: Prisma.SortOrder
   change?: Prisma.SortOrder
@@ -938,6 +962,7 @@ export type IssueCountOrderByAggregateInput = {
 
 export type IssueAvgOrderByAggregateInput = {
   sourceId?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   inspectionAttempts?: Prisma.SortOrder
   pages?: Prisma.SortOrder
   readingAttempts?: Prisma.SortOrder
@@ -953,6 +978,7 @@ export type IssueMaxOrderByAggregateInput = {
   sourceId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   seenAt?: Prisma.SortOrder
   changedAt?: Prisma.SortOrder
@@ -988,6 +1014,7 @@ export type IssueMinOrderByAggregateInput = {
   sourceId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   seenAt?: Prisma.SortOrder
   changedAt?: Prisma.SortOrder
@@ -1019,6 +1046,7 @@ export type IssueMinOrderByAggregateInput = {
 
 export type IssueSumOrderByAggregateInput = {
   sourceId?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   inspectionAttempts?: Prisma.SortOrder
   pages?: Prisma.SortOrder
   readingAttempts?: Prisma.SortOrder
@@ -1093,6 +1121,7 @@ export type IssueCreateWithoutPagesInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1131,6 +1160,7 @@ export type IssueUncheckedCreateWithoutPagesInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1185,6 +1215,7 @@ export type IssueUpdateWithoutPagesInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1223,6 +1254,7 @@ export type IssueUncheckedUpdateWithoutPagesInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1261,6 +1293,7 @@ export type IssueCreateWithoutEntriesInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1299,6 +1332,7 @@ export type IssueUncheckedCreateWithoutEntriesInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1353,6 +1387,7 @@ export type IssueUpdateWithoutEntriesInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1391,6 +1426,7 @@ export type IssueUncheckedUpdateWithoutEntriesInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1429,6 +1465,7 @@ export type IssueCreateWithoutTextsInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1467,6 +1504,7 @@ export type IssueUncheckedCreateWithoutTextsInput = {
   sourceId: number
   date: Date | string
   url: string
+  priority?: number
   hash: string
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1521,6 +1559,7 @@ export type IssueUpdateWithoutTextsInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1559,6 +1598,7 @@ export type IssueUncheckedUpdateWithoutTextsInput = {
   sourceId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -1646,6 +1686,7 @@ export type IssueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sourceId?: boolean
   date?: boolean
   url?: boolean
+  priority?: boolean
   hash?: boolean
   seenAt?: boolean
   change?: boolean
@@ -1686,6 +1727,7 @@ export type IssueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   sourceId?: boolean
   date?: boolean
   url?: boolean
+  priority?: boolean
   hash?: boolean
   seenAt?: boolean
   change?: boolean
@@ -1722,6 +1764,7 @@ export type IssueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   sourceId?: boolean
   date?: boolean
   url?: boolean
+  priority?: boolean
   hash?: boolean
   seenAt?: boolean
   change?: boolean
@@ -1758,6 +1801,7 @@ export type IssueSelectScalar = {
   sourceId?: boolean
   date?: boolean
   url?: boolean
+  priority?: boolean
   hash?: boolean
   seenAt?: boolean
   change?: boolean
@@ -1788,7 +1832,7 @@ export type IssueSelectScalar = {
   updatedAt?: boolean
 }
 
-export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "sourceId" | "date" | "url" | "hash" | "seenAt" | "change" | "changedAt" | "inspectionState" | "inspectionAttempts" | "inspectionError" | "pages" | "layer" | "hasIndex" | "inspectedAt" | "readingState" | "readingAttempts" | "readingError" | "readAt" | "indexState" | "indexAttempts" | "indexError" | "indexSource" | "indexedAt" | "printedFirst" | "printedLast" | "locationState" | "locationAttempts" | "locationError" | "locatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["issue"]>
+export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "sourceId" | "date" | "url" | "priority" | "hash" | "seenAt" | "change" | "changedAt" | "inspectionState" | "inspectionAttempts" | "inspectionError" | "pages" | "layer" | "hasIndex" | "inspectedAt" | "readingState" | "readingAttempts" | "readingError" | "readAt" | "indexState" | "indexAttempts" | "indexError" | "indexSource" | "indexedAt" | "printedFirst" | "printedLast" | "locationState" | "locationAttempts" | "locationError" | "locatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["issue"]>
 export type IssueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Pages?: boolean | Prisma.Issue$PagesArgs<ExtArgs>
   Entries?: boolean | Prisma.Issue$EntriesArgs<ExtArgs>
@@ -1811,6 +1855,7 @@ export type $IssuePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     sourceId: number
     date: Date
     url: string
+    priority: number
     hash: string
     seenAt: Date
     change: runtime.JsonValue | null
@@ -2270,6 +2315,7 @@ export interface IssueFieldRefs {
   readonly sourceId: Prisma.FieldRef<"Issue", 'Int'>
   readonly date: Prisma.FieldRef<"Issue", 'DateTime'>
   readonly url: Prisma.FieldRef<"Issue", 'String'>
+  readonly priority: Prisma.FieldRef<"Issue", 'Int'>
   readonly hash: Prisma.FieldRef<"Issue", 'String'>
   readonly seenAt: Prisma.FieldRef<"Issue", 'DateTime'>
   readonly change: Prisma.FieldRef<"Issue", 'Json'>

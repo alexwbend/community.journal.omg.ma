@@ -402,6 +402,7 @@ export const ModelName = {
   Issue: 'Issue',
   Page: 'Page',
   Entry: 'Entry',
+  EntryCategory: 'EntryCategory',
   Text: 'Text',
   Work: 'Work',
   Version: 'Version',
@@ -454,7 +455,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatDossier" | "chatDossierSource" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "aknWork" | "aknExpression" | "aknManifestation" | "sourceDocument" | "workResolution" | "workRelation" | "organization" | "membership" | "watchlist" | "regulatorTriage" | "regulatorNote"
+    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "entryCategory" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatDossier" | "chatDossierSource" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "aknWork" | "aknExpression" | "aknManifestation" | "sourceDocument" | "workResolution" | "workRelation" | "organization" | "membership" | "watchlist" | "regulatorTriage" | "regulatorNote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -825,6 +826,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.EntryCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.EntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    EntryCategory: {
+      payload: Prisma.$EntryCategoryPayload<ExtArgs>
+      fields: Prisma.EntryCategoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EntryCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EntryCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>
+        }
+        findFirst: {
+          args: Prisma.EntryCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EntryCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>
+        }
+        findMany: {
+          args: Prisma.EntryCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>[]
+        }
+        create: {
+          args: Prisma.EntryCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>
+        }
+        createMany: {
+          args: Prisma.EntryCategoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EntryCategoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>[]
+        }
+        delete: {
+          args: Prisma.EntryCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>
+        }
+        update: {
+          args: Prisma.EntryCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.EntryCategoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EntryCategoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EntryCategoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.EntryCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntryCategoryPayload>
+        }
+        aggregate: {
+          args: Prisma.EntryCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEntryCategory>
+        }
+        groupBy: {
+          args: Prisma.EntryCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EntryCategoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EntryCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EntryCategoryCountAggregateOutputType> | number
         }
       }
     }
@@ -3642,6 +3717,7 @@ export const IssueScalarFieldEnum = {
   sourceId: 'sourceId',
   date: 'date',
   url: 'url',
+  priority: 'priority',
   hash: 'hash',
   seenAt: 'seenAt',
   change: 'change',
@@ -3709,11 +3785,24 @@ export const EntryScalarFieldEnum = {
   raw: 'raw',
   source: 'source',
   seededAt: 'seededAt',
+  categoryKey: 'categoryKey',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type EntryScalarFieldEnum = (typeof EntryScalarFieldEnum)[keyof typeof EntryScalarFieldEnum]
+
+
+export const EntryCategoryScalarFieldEnum = {
+  key: 'key',
+  title: 'title',
+  answers: 'answers',
+  model: 'model',
+  version: 'version',
+  createdAt: 'createdAt'
+} as const
+
+export type EntryCategoryScalarFieldEnum = (typeof EntryCategoryScalarFieldEnum)[keyof typeof EntryCategoryScalarFieldEnum]
 
 
 export const TextScalarFieldEnum = {
@@ -3734,6 +3823,7 @@ export const TextScalarFieldEnum = {
   state: 'state',
   attempts: 'attempts',
   error: 'error',
+  priority: 'priority',
   source: 'source',
   vision: 'vision',
   seededAt: 'seededAt',
@@ -4656,6 +4746,7 @@ export type GlobalOmitConfig = {
   issue?: Prisma.IssueOmit
   page?: Prisma.PageOmit
   entry?: Prisma.EntryOmit
+  entryCategory?: Prisma.EntryCategoryOmit
   text?: Prisma.TextOmit
   work?: Prisma.WorkOmit
   version?: Prisma.VersionOmit

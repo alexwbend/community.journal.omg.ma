@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://docs.oasis-open.org/legalruleml/ns/v1.0/ http://docs.oasis-open.org/legalruleml/ns/v1.0/xsd-schema/normal/lrml-normal.xsd" xml:base="http://journal.omg.ma/akn/ma/act/arrete/2026-11-02/2494-26">
+  <lrml:hasLegalSources>
+    <lrml:LegalSources>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-art-1" sameAs="#art_1"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-art-1-intro" sameAs="#art_1__para_1__list_1"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-art-1-point-1" sameAs="#art_1__para_1__list_1__point_1"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-art-1-point-2" sameAs="#art_1__para_1__list_1__point_2"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-art-2" sameAs="#art_2"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-perm-1">
+          <lrml:appliesSource keyref="#ls-art-1"/>
+          <lrml:appliesSource keyref="#ls-art-1-intro"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Permission"/>
+          <lrml:toTarget keyref="#ps-perm-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-prohib-1">
+          <lrml:appliesSource keyref="#ls-art-1-intro"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Prohibition"/>
+          <lrml:toTarget keyref="#ps-prohib-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-prohib-2">
+          <lrml:appliesSource keyref="#ls-art-1-point-1"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Prohibition"/>
+          <lrml:toTarget keyref="#ps-prohib-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-prohib-3">
+          <lrml:appliesSource keyref="#ls-art-1-point-2"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Prohibition"/>
+          <lrml:toTarget keyref="#ps-prohib-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-perm-2">
+          <lrml:appliesSource keyref="#ls-art-1-point-2"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Permission"/>
+          <lrml:toTarget keyref="#ps-perm-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-oblig-1">
+          <lrml:appliesSource keyref="#ls-art-2"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Obligation"/>
+          <lrml:toTarget keyref="#ps-oblig-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasContext>
+    <lrml:Context key="ctx-arrete-2494-26">
+      <lrml:appliesAssociation keyref="#asc-perm-1"/>
+      <lrml:appliesAssociation keyref="#asc-prohib-1"/>
+      <lrml:appliesAssociation keyref="#asc-prohib-2"/>
+      <lrml:appliesAssociation keyref="#asc-prohib-3"/>
+      <lrml:appliesAssociation keyref="#asc-perm-2"/>
+      <lrml:appliesAssociation keyref="#asc-oblig-1"/>
+      <lrml:inScope keyref="#ps-perm-1"/>
+      <lrml:inScope keyref="#ps-prohib-1"/>
+      <lrml:inScope keyref="#ps-prohib-2"/>
+      <lrml:inScope keyref="#ps-prohib-3"/>
+      <lrml:inScope keyref="#ps-perm-2"/>
+      <lrml:inScope keyref="#ps-oblig-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="st-arrete-2494-26">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-perm-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-perm-1" closure="universal">
+              <ruleml:if>
+                <ruleml:And>
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":atom-is-delegataire">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/isDelegateOf"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/organization/ma/ministre-agriculture-peche-maritime-souverainete-alimentaire"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":atom-doc-agriculture-sector">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/pertainsToSector"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://eurovoc.europa.eu/100267"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="perm-1">
+                  <ruleml:slot><lrml:Bearer iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-sign-countersign">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/signsOrCountersignsOnBehalfOf"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:arg>
+                      <ruleml:arg index="3"><ruleml:Ind iri="http://journal.omg.ma/ontology/organization/ma/ministre-agriculture-peche-maritime-souverainete-alimentaire"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-prohib-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-prohib-1" closure="universal">
+              <ruleml:if>
+                <ruleml:And>
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":atom-doc-regulatory">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/isRegulatoryInstrument"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Prohibition key="prohib-1">
+                  <ruleml:slot><lrml:Bearer iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Neg key=":neg-prohib-1">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":atom-sign-decree">
+                          <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/signsOrCountersignsOnBehalfOf"/></ruleml:op>
+                          <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                          <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:arg>
+                          <ruleml:arg index="3"><ruleml:Ind iri="http://journal.omg.ma/ontology/organization/ma/ministre-agriculture-peche-maritime-souverainete-alimentaire"/></ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                </lrml:Prohibition>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-prohib-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-prohib-2" closure="universal">
+              <ruleml:if>
+                <ruleml:And>
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":atom-is-appointment-act">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/appoints"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Var>Y</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":atom-position-regional-provincial">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/holdsPosition"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>Y</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/position/regional-or-provincial-director-of-agriculture-or-head-of-division"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Prohibition key="prohib-2">
+                  <ruleml:slot><lrml:Bearer iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Neg key=":neg-prohib-2">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":atom-sign-appointment">
+                          <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/signsOrCountersignsOnBehalfOf"/></ruleml:op>
+                          <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                          <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:arg>
+                          <ruleml:arg index="3"><ruleml:Ind iri="http://journal.omg.ma/ontology/organization/ma/ministre-agriculture-peche-maritime-souverainete-alimentaire"/></ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                </lrml:Prohibition>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-prohib-3">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-prohib-3" closure="universal">
+              <ruleml:if>
+                <ruleml:And>
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":atom-is-travel-order">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/isMissionOrder"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":atom-destination-abroad">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/destinationOfMissionIsOutside"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://eurovoc.europa.eu/100268"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":atom-beneficiary-central-director">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/beneficiaryOf"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Var>Y</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="4">
+                    <ruleml:Atom key=":atom-beneficiary-holds-post">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/holdsPosition"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>Y</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/position/central-or-regional-director-or-head-of-public-institution-or-enterprise-under-ministry"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Prohibition key="prohib-3">
+                  <ruleml:slot><lrml:Bearer iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Neg key=":neg-prohib-3">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":atom-sign-mission-order-abroad">
+                          <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/signsOrCountersignsOnBehalfOf"/></ruleml:op>
+                          <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                          <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:arg>
+                          <ruleml:arg index="3"><ruleml:Ind iri="http://journal.omg.ma/ontology/organization/ma/ministre-agriculture-peche-maritime-souverainete-alimentaire"/></ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                </lrml:Prohibition>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-perm-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-perm-2" closure="universal">
+              <ruleml:if>
+                <ruleml:And>
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":atom-is-mission-order-domestic">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/isMissionOrder"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":atom-destination-domestic">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/destinationOfMissionIsWithin"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://eurovoc.europa.eu/100268"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="perm-2">
+                  <ruleml:slot><lrml:Bearer iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-sign-mission-order-domestic">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/signsOrCountersignsOnBehalfOf"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>X</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/person/ridwan-arsh"/></ruleml:arg>
+                      <ruleml:arg index="3"><ruleml:Ind iri="http://journal.omg.ma/ontology/organization/ma/ministre-agriculture-peche-maritime-souverainete-alimentaire"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-oblig-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-oblig-1">
+              <ruleml:if>
+                <ruleml:And/>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="oblig-1">
+                  <ruleml:slot><lrml:Bearer iri="http://journal.omg.ma/ontology/organization/journal.omg.ma"/><ruleml:Ind iri="http://journal.omg.ma/ontology/organization/journal.omg.ma"/></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-publish">
+                      <ruleml:op><ruleml:Rel iri="http://journal.omg.ma/ontology/publishesInOfficialGazette"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/arrete/2026-11-02/2494-26"/></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/ontology/organization/journal.omg.ma"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement>
+          <lrml:hasTemplate>
+            <lrml:Override over="#ps-prohib-1" under="#ps-perm-1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement>
+          <lrml:hasTemplate>
+            <lrml:Override over="#ps-prohib-2" under="#ps-perm-1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement>
+          <lrml:hasTemplate>
+            <lrml:Override over="#ps-prohib-3" under="#ps-perm-1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement>
+          <lrml:hasTemplate>
+            <lrml:Override over="#ps-perm-2" under="#ps-prohib-3"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

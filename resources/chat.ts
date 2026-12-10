@@ -4,6 +4,8 @@ import { Prisma } from "../services/database/client/client";
 import { presentation } from "../services/identity/verify";
 import { CONFINEMENT, cited, numbered, refusal, retrieve } from "../services/chat/retrieval";
 import { compose as modelCall } from "../services/chat/model";
+import { evaluate, evaluateScasp, normalize, readScenario, renderEvaluation, scaspAvailable } from "../core/services/evaluate";
+import type { ScenarioReading } from "../core/services/evaluate";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, paging, send, sorting } from "./jsonapi";
 import { capture } from "../services/analytics/server";
 
@@ -151,14 +153,56 @@ router.get(
     }),
 );
 
+// The card an answer cites: the act it stood on, as the window renders it.
+interface Citation {
+    language: string;
+    issue: string;
+    position: number;
+    title: string | null;
+    date: string | null;
+}
+
+// A question that carries a scenario is answered by the rule evaluator, deterministically:
+// the companion of the act it names, the scenario's facts, and the verdicts rendered with their
+// why. The s(CASP) backend runs when the machine has it; the oracle is the reference fallback,
+// and the rendered answer names the backend that spoke. No model restates what a solver decided.
+async function answerRules(reading: Exclude<ScenarioReading, { kind: "none" }>): Promise<{ text: string; citations: Citation[] }> {
+    if (reading.kind === "invalid") {
+        return { text: `The scenario block could not be read: ${reading.reason}`, citations: [] };
+    }
+    const { act, facts, asOf, open } = reading.request;
+    const row = await database.ruleDocument.findUnique({
+        where: { language_number_position: { language: act.language, number: act.number, position: act.position } },
+        select: {
+            xml: true,
+            language: true,
+            number: true,
+            position: true,
+            Act: { select: { Text: { select: { Entry: { select: { title: true, date: true } } } } } },
+        },
+    });
+    if (!row) {
+        return { text: `No rules companion exists for act ${act.language}/${act.number}/${act.position}; /rules lists the acts that have one.`, citations: [] };
+    }
+    const base = normalize(row.xml);
+    const evaluation = scaspAvailable() ? evaluateScasp(base, { facts, asOf, open }) : evaluate(base, { facts, asOf, open });
+    const entry = row.Act.Text.Entry;
+    return {
+        text: renderEvaluation(act, evaluation, base.findings),
+        citations: [{ language: row.language, issue: row.number, position: row.position, title: entry.title, date: entry.date?.toISOString().slice(0, 10) ?? null }],
+    };
+}
+
 // POST /chat/conversations/:id/questions — SSE: the engine. The question arrives, is recorded,
 // and what the corpus holds of it is found (retrieval), shown to a model under confinement, and
 // the composed answer streams to the browser delta by delta — the exchange is kept in history by
-// the server side, and the window reads, it does not write. When retrieval holds nothing the
-// refusal streams too, deliberately, with no model call behind it; the answer ends with an event
-// carrying its citations. Not a JSON:API document: an event stream — data: {"text": …} deltas,
-// ending with data: {"done": { messageId, citations }}. A failure after the stream began arrives
-// as data: {"failed": detail}; before it began, as a JSON:API error document.
+// the server side, and the window reads, it does not write. A question carrying a scenario block
+// is answered by the rule evaluator instead (answerRules): a solver's verdicts, not a model's
+// paraphrase. When retrieval holds nothing the refusal streams too, deliberately, with no model
+// call behind it; the answer ends with an event carrying its citations. Not a JSON:API document:
+// an event stream — data: {"text": …} deltas, ending with data: {"done": { messageId,
+// citations }}. A failure after the stream began arrives as data: {"failed": detail}; before it
+// began, as a JSON:API error document.
 router.post(
     "/conversations/:id/questions",
     handler(async (request, response) => {
@@ -187,24 +231,37 @@ router.post(
         say({ messageId: spoken.id });
 
         try {
-            const found = await retrieve(text);
-            const full = found.passages.length > 0
-                ? await modelCall({
-                      system: CONFINEMENT,
-                      prompt: `${numbered(found.passages)}\n\nQuestion: ${text}`,
-                      subject: `chat/${conversation.id}`,
-                      say: (delta) => say({ text: delta }),
-                  })
-                : { text: refusal(text, found.searched) };
-            const citations = (found.passages.length > 0 ? cited(full.text, found.passages) : found.passages).map((passage) => ({
-                language: passage.language,
-                issue: passage.issue,
-                position: passage.position,
-                title: passage.title,
-                date: passage.date,
-            }));
+            const reading = readScenario(text);
+            let full: { text: string };
+            let citations: Citation[];
+            let retrieval: { passages: number; refused: boolean } | null = null;
+            if (reading.kind !== "none") {
+                // A rule question: the evaluator answers, and its answer streams as one delta.
+                const ruled = await answerRules(reading);
+                full = { text: ruled.text };
+                citations = ruled.citations;
+                say({ text: ruled.text });
+            } else {
+                const found = await retrieve(text);
+                retrieval = { passages: found.passages.length, refused: found.passages.length === 0 };
+                full = found.passages.length > 0
+                    ? await modelCall({
+                          system: CONFINEMENT,
+                          prompt: `${numbered(found.passages)}\n\nQuestion: ${text}`,
+                          subject: `chat/${conversation.id}`,
+                          say: (delta) => say({ text: delta }),
+                      })
+                    : { text: refusal(text, found.searched) };
+                citations = (found.passages.length > 0 ? cited(full.text, found.passages) : found.passages).map((passage) => ({
+                    language: passage.language,
+                    issue: passage.issue,
+                    position: passage.position,
+                    title: passage.title,
+                    date: passage.date,
+                }));
+            }
             const answered = await database.chatMessage.create({
-                data: { conversationId: conversation.id, role: "assistant", text: full.text, citations: citations as Prisma.InputJsonValue },
+                data: { conversationId: conversation.id, role: "assistant", text: full.text, citations: citations as unknown as Prisma.InputJsonValue },
             });
             await database.chatConversation.update({ where: { id: conversation.id }, data: { updatedAt: new Date() } });
             say({ done: { messageId: answered.id, citations } });
@@ -212,9 +269,10 @@ router.post(
             capture("chat question answered", account, {
                 conversation: conversation.id,
                 question_length: text.length,
-                passages: found.passages.length,
+                passages: retrieval?.passages ?? 0,
                 citations: citations.length,
-                refused: found.passages.length === 0,
+                refused: retrieval?.refused ?? false,
+                rules: reading.kind !== "none",
             });
         } catch (error) {
             console.error("the engine failed:", error);

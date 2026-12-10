@@ -12,6 +12,8 @@
 import { readFileSync } from "node:fs"
 import { BASE_KINDS, type Term, type Vocabulary } from "./types"
 
+export type * from "./types"
+
 // The namespace the registry mints under: journal.omg.ma's ontology vocabulary.
 export const NAMESPACE = "https://journal.omg.ma/ontology/vocab#"
 

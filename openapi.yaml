@@ -21,6 +21,7 @@ tags:
   - name: ontology
   - name: flags
   - name: registry
+  - name: coverage
   - name: works
   - name: research
 paths:
@@ -814,6 +815,24 @@ paths:
               schema:
                 $ref: "#/components/schemas/RegistryCounts"
         "400":
+          $ref: "#/components/responses/Error"
+  /coverage:
+    get:
+      tags: [coverage]
+      operationId: getCoverage
+      summary: The coverage roadmap and the pipeline's source workflows
+      description: |
+        What the pipeline runs today (its source DAGs and steps) and what is still missing
+        (the roadmap of targets without a workflow). A target whose module a DAG step runs
+        is `shipped`, whatever state the roadmap declares.
+      responses:
+        "200":
+          description: The roadmap and the workflows.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/Coverage"
+        "500":
           $ref: "#/components/responses/Error"
   /registry/{kind}/{key}:
     get:
@@ -3237,3 +3256,78 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Error"
+    Coverage:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: object
+          required: [type, id, attributes, links]
+          properties:
+            type:
+              const: coverage
+            id:
+              const: coverage
+            attributes:
+              type: object
+              required: [workflows, targets]
+              properties:
+                workflows:
+                  type: array
+                  description: The DAGs that run a source module, with their steps.
+                  items:
+                    type: object
+                    required: [dag, schedule, steps]
+                    properties:
+                      dag:
+                        type: string
+                      schedule:
+                        type: [string, "null"]
+                      steps:
+                        type: array
+                        items:
+                          type: object
+                          required: [id, source]
+                          properties:
+                            id:
+                              type: string
+                            source:
+                              type: [string, "null"]
+                              description: The source module the step runs.
+                targets:
+                  type: array
+                  description: The roadmap's targets; `shipped` when a workflow runs its module.
+                  items:
+                    type: object
+                    required: [id, name, module, portal, issue, state, note, shipped, workflows]
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      module:
+                        type: [string, "null"]
+                      portal:
+                        type: [string, "null"]
+                        description: The portal's domain.
+                      issue:
+                        type: [integer, "null"]
+                        description: The GitHub issue number of journal.omg.ma.
+                      state:
+                        type: string
+                        enum: [not-started, wip, pending, parked]
+                      note:
+                        type: [string, "null"]
+                      shipped:
+                        type: boolean
+                      workflows:
+                        type: array
+                        items:
+                          type: string
+            links:
+              type: object
+              properties:
+                self:
+                  type: string

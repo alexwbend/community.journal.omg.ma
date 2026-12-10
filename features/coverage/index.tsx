@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button, Table, type TableProps } from "antd";
+import { Button, Table, Tag, type TableProps } from "antd";
 import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import PageHeader from "../../components/PageHeader";
@@ -85,6 +85,169 @@ function Section(properties: { title: string; children: ReactNode }) {
             {properties.children}
         </section>
     );
+}
+
+// One row of GET /coverage: a target of the roadmap, and the workflows that run it.
+interface Target {
+    id: string;
+    name: string;
+    module: string | null;
+    portal: string | null;
+    issue: number | null;
+    state: string;
+    note: string | null;
+    shipped: boolean;
+    workflows: string[];
+}
+
+interface Workflow {
+    dag: string;
+    schedule: string | null;
+    steps: { id: string; source: string | null }[];
+}
+
+interface Roadmap {
+    workflows: Workflow[];
+    targets: Target[];
+}
+
+const ISSUES = "https://github.com/openmoroccangovernment/journal.omg.ma/issues";
+
+// The roadmap's state tags (core/pipeline/roadmap.yaml's states).
+const STATE_COLORS: Record<string, string> = { "not-started": "default", wip: "processing", pending: "gold", parked: "red" };
+
+async function roadmap(): Promise<Roadmap> {
+    const response = await fetch(`${API}/coverage`, { headers: { Accept: "application/vnd.api+json" } });
+    if (!response.ok) throw new Error(`Failed to load the roadmap: ${response.status}`);
+    const body = await response.json();
+    const attributes = body?.data?.attributes;
+    if (!Array.isArray(attributes?.workflows) || !Array.isArray(attributes?.targets)) throw new Error("No roadmap");
+    return attributes as Roadmap;
+}
+
+// The work behind the counts: the source workflows the pipeline runs (its DAGs) and the roadmap
+// of targets they do not cover yet (core/pipeline/roadmap.yaml), joined by the api at /coverage.
+// A target the pipeline already runs is shipped and leaves the roadmap table.
+function RoadmapSection() {
+    const { t } = useTranslation();
+    const query = useQuery({ queryKey: ["coverage", "roadmap"], queryFn: roadmap, retry: false });
+
+    let body: ReactNode;
+    if (query.isPending) {
+        body = <p style={{ color: "var(--muted)" }}>{t("coverage.loading")}</p>;
+    } else if (query.isError) {
+        body = (
+            <div className="flex flex-wrap items-center gap-4" role="alert" style={{ color: "var(--fail)" }}>
+                <span>{t("coverage.error")}</span>
+                <Button onClick={() => query.refetch()}>{t("coverage.retry")}</Button>
+            </div>
+        );
+    } else {
+        const missing = query.data.targets.filter((target) => !target.shipped);
+        const workflowColumns: TableProps<Workflow>["columns"] = [
+            { title: t("coverage.pipeline.dag"), dataIndex: "dag", key: "dag", render: (value: string) => <code>{value}</code> },
+            {
+                title: t("coverage.pipeline.schedule"),
+                dataIndex: "schedule",
+                key: "schedule",
+                render: (value: string | null) => (value ? <code>{value}</code> : t("coverage.pipeline.manual")),
+            },
+            {
+                title: t("coverage.pipeline.sources"),
+                key: "sources",
+                render: (_: unknown, row: Workflow) =>
+                    [...new Set(row.steps.map((step) => step.source).filter((source): source is string => source !== null))].map((source) => (
+                        <Tag key={source}>{source}</Tag>
+                    )),
+            },
+            {
+                title: t("coverage.pipeline.steps"),
+                key: "steps",
+                align: "end",
+                render: (_: unknown, row: Workflow) => row.steps.length,
+            },
+        ];
+        const targetColumns: TableProps<Target>["columns"] = [
+            {
+                title: t("coverage.roadmap.target"),
+                key: "name",
+                render: (_: unknown, row: Target) => (
+                    <div className="flex flex-col gap-0.5">
+                        <span>{row.name}</span>
+                        {row.note && (
+                            <span className="text-xs" style={{ color: "var(--muted)" }}>
+                                {row.note}
+                            </span>
+                        )}
+                    </div>
+                ),
+            },
+            {
+                title: t("coverage.roadmap.state"),
+                dataIndex: "state",
+                key: "state",
+                render: (value: string) => (
+                    <Tag color={STATE_COLORS[value] ?? "default"}>{t(`coverage.roadmap.states.${value}`, { defaultValue: value })}</Tag>
+                ),
+            },
+            {
+                title: t("coverage.roadmap.workflow"),
+                key: "workflow",
+                render: (_: unknown, row: Target) =>
+                    row.workflows.length ? (
+                        row.workflows.map((dag) => <Tag key={dag}>{dag}</Tag>)
+                    ) : (
+                        <span style={{ color: "var(--muted)" }}>{t("coverage.roadmap.missing")}</span>
+                    ),
+            },
+            {
+                title: t("coverage.roadmap.links"),
+                key: "links",
+                render: (_: unknown, row: Target) => (
+                    <div className="flex gap-3">
+                        {row.issue !== null && (
+                            <a href={`${ISSUES}/${row.issue}`} target="_blank" rel="noreferrer">
+                                #{row.issue}
+                            </a>
+                        )}
+                        {row.portal && (
+                            <a href={`https://${row.portal}`} target="_blank" rel="noreferrer">
+                                {row.portal}
+                            </a>
+                        )}
+                    </div>
+                ),
+            },
+        ];
+        body = (
+            <>
+                <Section title={t("coverage.pipeline.title")}>
+                    <p style={{ color: "var(--muted)" }}>{t("coverage.pipeline.text")}</p>
+                    <Table<Workflow>
+                        rowKey="dag"
+                        dataSource={query.data.workflows}
+                        columns={workflowColumns}
+                        pagination={false}
+                        size="small"
+                        scroll={{ x: true }}
+                    />
+                </Section>
+                <Section title={t("coverage.roadmap.title")}>
+                    <p style={{ color: "var(--muted)" }}>{t("coverage.roadmap.text", { count: missing.length })}</p>
+                    <Table<Target>
+                        rowKey="id"
+                        dataSource={missing}
+                        columns={targetColumns}
+                        pagination={false}
+                        size="small"
+                        scroll={{ x: true }}
+                    />
+                </Section>
+            </>
+        );
+    }
+
+    return body;
 }
 
 // The corpus's coverage as the registry records it: what each source brought in, how much of it
@@ -178,6 +341,7 @@ export default function Coverage() {
         <Layout>
             <PageHeader size="hero" title={t("coverage.hero.title")} description={t("coverage.hero.text")} />
             {body}
+            <RoadmapSection />
         </Layout>
     );
 }

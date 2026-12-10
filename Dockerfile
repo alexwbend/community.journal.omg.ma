@@ -34,6 +34,8 @@ COPY core/services/flags ./core/services/flags
 COPY core/services/stage ./core/services/stage
 # The DAGs themselves: the report parses them (services/stage/dags.ts) for the pipelines overview.
 COPY core/pipeline/dags ./core/pipeline/dags
+# The coverage roadmap, read beside them (services/stage/roadmap.ts) for /coverage.
+COPY core/pipeline/roadmap.yaml ./core/pipeline/roadmap.yaml
 COPY core/services/models/prices.ts ./core/services/models/prices.ts
 COPY core/ontology ./core/ontology
 # The registry (resources/registry.ts): the Akoma Ntoso vocabulary, the registry's kinds, and the

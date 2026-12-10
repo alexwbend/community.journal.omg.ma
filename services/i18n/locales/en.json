@@ -129,6 +129,30 @@
     "kind": {
       "title": "By registry kind"
     },
+    "pipeline": {
+      "title": "In the pipeline",
+      "text": "The source workflows the pipeline runs today, read from its own DAGs.",
+      "dag": "Workflow",
+      "schedule": "Schedule",
+      "sources": "Sources",
+      "steps": "Steps",
+      "manual": "On demand"
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "text": "Targets the pipeline does not cover yet: {{count}} waiting for a workflow.",
+      "target": "Target",
+      "state": "State",
+      "workflow": "Workflow",
+      "missing": "No workflow yet",
+      "links": "Links",
+      "states": {
+        "not-started": "Not started",
+        "wip": "In progress",
+        "pending": "Pending",
+        "parked": "Parked"
+      }
+    },
     "loading": "Loading the coverage…",
     "error": "The coverage could not be loaded. Try again later.",
     "retry": "Retry"

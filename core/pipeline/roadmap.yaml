@@ -1,0 +1,119 @@
+# The coverage roadmap: every corpus target the coverage workload tracks that the
+# pipeline does not fully run yet, one entry per target, so the site's /coverage page
+# reports the roadmap beside the registry's counts and the workflows that do run.
+#
+# This is a declaration, read at request time (core/services/stage/roadmap.ts): a target
+# whose `module` a DAG step runs is reported shipped whatever `state` says, so shipping a
+# workflow needs no edit here. Move a target's `state` as its work moves, and add a target
+# when a source is newly scoped. `module` is a directory under core/sources/.
+#
+# Seeded from the consolidated coverage workload (Notion, journal.omg.ma project,
+# 2026-12-09): its non-done entries, plus the portals the pipeline scopes by name.
+#
+# States: not-started · wip · pending · parked (the blocker is stated in `note`).
+
+targets:
+  # regulator portals (the coverage: regulator portals workload, issue #5)
+  - id: regulator-portals
+    name: Regulator portals
+    state: wip
+    issue: 5
+    note: bam.ma and ammc.ma ship; acaps.ma and anrt.ma are probed reachable; impots.gov.ma is parked.
+  - id: acaps.ma
+    name: ACAPS
+    state: not-started
+    portal: acaps.ma
+    note: Probed reachable; the shared regulator plumbing (sources/shared/regulators.ts) fits unchanged.
+  - id: anrt.ma
+    name: ANRT
+    state: not-started
+    portal: anrt.ma
+    note: Probed reachable; the shared regulator plumbing (sources/shared/regulators.ts) fits unchanged.
+  - id: dgi-tax-notes
+    name: DGI tax notes circulaires (impots.gov.ma)
+    state: parked
+    module: impots.gov.ma
+    portal: impots.gov.ma
+    note: The notes-circulaires area serves an F5 challenge; sources/impots.gov.ma/index.ts states the blocker.
+
+  # courts and case law
+  - id: cours-appel-tribunaux
+    name: Cours d'appel and tribunaux decisions
+    state: not-started
+  - id: cour-de-cassation
+    name: Cour de cassation decisions
+    state: not-started
+  - id: case-law
+    name: Case law (Cour de cassation and the administrative judiciary)
+    state: pending
+  - id: cour-des-comptes
+    name: Cour des comptes
+    state: not-started
+  - id: conseil-de-la-concurrence
+    name: Conseil de la concurrence
+    state: not-started
+
+  # institutions and authorities
+  - id: cndp
+    name: CNDP
+    state: not-started
+  - id: haca
+    name: HACA
+    state: not-started
+  - id: office-des-changes
+    name: Office des Changes
+    state: not-started
+  - id: douanes
+    name: Administration des douanes
+    state: not-started
+  - id: adii-customs
+    name: ADII customs circulars and doctrine
+    state: pending
+    issue: 21
+  - id: cese-opinions
+    name: CESE opinions and Conseil de gouvernement communiqués
+    state: pending
+    issue: 25
+
+  # gazette editions and bulletins
+  - id: bo-collectivites
+    name: Bulletin officiel des collectivités territoriales
+    state: not-started
+  - id: local-bulletin
+    name: Local bulletin — Bulletin officiel des collectivités territoriales
+    state: pending
+    issue: 24
+  - id: annonces-bulletins
+    name: Annonces bulletins (légales, judiciaires, administratives, immatriculation foncière)
+    state: pending
+  - id: urban-planning
+    name: Urban-planning documents (Plans d'Aménagement)
+    state: pending
+    issue: 26
+  - id: communal-prefectural-acts
+    name: Communal and prefectural acts (off-bulletin)
+    state: pending
+    issue: 27
+  - id: historical-gazettes
+    name: Historical gazettes (evaluate and decide)
+    state: wip
+    issue: 7
+  - id: legislation-sources
+    name: Legislation sources
+    state: wip
+
+  # the corpus's own reading
+  - id: akn-french-edition
+    name: Akoma Ntoso for the French edition (bilingual conversion)
+    state: pending
+  - id: edition-language-mapping
+    name: Edition-to-language mapping (readability for new editions)
+    state: pending
+    issue: 23
+  - id: treaty-status
+    name: Treaty status (ratification, entry into force)
+    state: pending
+    issue: 19
+  - id: landing-coverage
+    name: Document corpus coverage on the landing page
+    state: pending

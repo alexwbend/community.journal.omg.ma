@@ -129,6 +129,30 @@
     "kind": {
       "title": "Par genre de registre"
     },
+    "pipeline": {
+      "title": "Dans le pipeline",
+      "text": "Les workflows de sources que le pipeline exécute aujourd'hui, lus dans ses propres DAG.",
+      "dag": "Workflow",
+      "schedule": "Planification",
+      "sources": "Sources",
+      "steps": "Étapes",
+      "manual": "À la demande"
+    },
+    "roadmap": {
+      "title": "Feuille de route",
+      "text": "Cibles que le pipeline ne couvre pas encore : {{count}} en attente d'un workflow.",
+      "target": "Cible",
+      "state": "État",
+      "workflow": "Workflow",
+      "missing": "Pas encore de workflow",
+      "links": "Liens",
+      "states": {
+        "not-started": "Non commencé",
+        "wip": "En cours",
+        "pending": "En attente",
+        "parked": "En pause"
+      }
+    },
     "loading": "Chargement de la couverture…",
     "error": "La couverture n'a pas pu être chargée. Réessayez plus tard.",
     "retry": "Réessayer"

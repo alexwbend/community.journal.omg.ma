@@ -16,6 +16,7 @@ import { parse } from "yaml";
 export interface DagStep {
     id: string;
     description: string | null; // the step's own one line, as the DAG writes it
+    command: string | null; // what the step runs, as the DAG writes it (a source module shows here)
     depends: string[]; // the steps this one waits on inside the same DAG
 }
 
@@ -39,7 +40,7 @@ function depends(value: unknown): string[] {
 interface RawDag {
     description?: string;
     schedule?: string;
-    steps?: { id?: string; description?: string; depends?: unknown }[];
+    steps?: { id?: string; description?: string; command?: string; depends?: unknown }[];
 }
 
 // Every DAG the directory holds, sorted by name, each with its steps in the order the file lists
@@ -61,6 +62,7 @@ export function dags(): Dag[] {
             .map((step) => ({
                 id: step.id,
                 description: step.description?.trim() || null,
+                command: typeof step.command === "string" ? step.command.trim() : null,
                 depends: depends(step.depends),
             }));
         if (steps.length === 0) continue;

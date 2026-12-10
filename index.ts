@@ -63,6 +63,11 @@ import registry from "./resources/registry";
 
 api.use("/registry", registry);
 
+// The coverage roadmap and the pipeline's source workflows, for the site's coverage page.
+import coverage from "./resources/coverage";
+
+api.use("/coverage", coverage);
+
 // The work hub: one legal work, all its expressions across sources, its relations (resources/works.ts).
 import works from "./resources/works";
 

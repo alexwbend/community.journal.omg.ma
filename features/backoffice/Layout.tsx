@@ -51,6 +51,7 @@ function useNavigation(collapsed: boolean): Item[] {
         ]),
         group("operations", [
             link("/backoffice/pipeline", "pipeline", <DeploymentUnitOutlined />),
+            link("/backoffice/steering", "steering", <ControlOutlined />),
             link("/backoffice/bench", "bench", <ExperimentOutlined />),
             link("/backoffice/flags", "flags", <FlagOutlined />),
             {
@@ -67,7 +68,7 @@ function useNavigation(collapsed: boolean): Item[] {
     ];
 }
 
-const SURFACES = ["registry", "gazette", "entries", "texts", "akns", "ontology", "rules", "research", "regulatory", "pipeline", "bench", "flags", "documents"];
+const SURFACES = ["registry", "gazette", "entries", "texts", "akns", "ontology", "rules", "research", "regulatory", "pipeline", "steering", "bench", "flags", "documents"];
 
 // The surface a path belongs to, for the menu's highlight: /backoffice/gazette/ar/7559 is the gazette's.
 function selected(pathname: string): string {

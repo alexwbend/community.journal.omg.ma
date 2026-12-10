@@ -79,6 +79,11 @@ import pipeline from "./resources/pipeline";
 
 api.use("/pipeline", pipeline);
 
+// Steering: an operator's priority over the queues, filtered and applied (resources/steering.ts).
+import steering from "./resources/steering";
+
+api.use("/steering", steering);
+
 // The benchmark runs (bench/runs), read-only for the backoffice's bench page.
 import bench from "./resources/bench";
 

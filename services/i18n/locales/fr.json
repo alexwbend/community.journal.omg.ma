@@ -637,7 +637,8 @@
       "open": "Ouvrir le menu du backoffice",
       "collapse": "Replier le menu",
       "expand": "Déplier le menu",
-      "regulatory": "Veille réglementaire"
+      "regulatory": "Veille réglementaire",
+      "steering": "Pilotage"
     },
     "gazette": {
       "title": "Bulletin officiel",
@@ -1083,6 +1084,40 @@
         "press": "Communiqué de presse",
         "other": "Autre"
       }
+    },
+    "steering": {
+      "heading": "Pilotage",
+      "description": "Ciblez un pan du corpus comme prioritaire : filtrez-le, prévisualisez ce qu'il contient, puis placez-le en tête des files de la chaîne.",
+      "filters": "Filtres",
+      "dateRange": "Période",
+      "language": "Édition",
+      "source": "Source de l'index",
+      "section": "Section",
+      "type": "Type",
+      "issuer": "Émetteur",
+      "areas": "Domaines",
+      "areaMin": "Probabilité du domaine, au moins",
+      "significance": "Importance, au moins",
+      "clearFilters": "Effacer les filtres",
+      "preview": "Aperçu",
+      "matchedIssues": "Numéros correspondants",
+      "matchedTexts": "Textes correspondants",
+      "prioritizedIssues": "Dont numéros priorisés",
+      "prioritizedTexts": "Dont textes priorisés",
+      "empty": "Aucun numéro ne correspond à ces filtres.",
+      "apply": "Appliquer la priorité",
+      "priority": "Priorité",
+      "scope": "L'écrire sur",
+      "scopeIssue": "Numéros (files par numéro)",
+      "scopeText": "Textes (akn et règles)",
+      "applyNow": "Appliquer à {{issues}} numéro(s) et {{texts}} texte(s) ?",
+      "applied": "Priorité {{priority}} écrite sur {{changed}} ligne(s).",
+      "prioritized": "Priorisé actuellement",
+      "clearAll": "Effacer toutes les priorités",
+      "none": "Rien n'est priorisé.",
+      "date": "Date",
+      "number": "Numéro",
+      "texts": "Textes"
     }
   },
   "act": {

@@ -637,7 +637,8 @@
       "open": "Open the backoffice menu",
       "collapse": "Collapse the menu",
       "expand": "Expand the menu",
-      "regulatory": "Regulatory watch"
+      "regulatory": "Regulatory watch",
+      "steering": "Steering"
     },
     "gazette": {
       "title": "Gazette",
@@ -1083,6 +1084,40 @@
         "press": "Press release",
         "other": "Other"
       }
+    },
+    "steering": {
+      "heading": "Steering",
+      "description": "Target a chunk of the corpus as priority: filter it, preview what it holds, then put it ahead of the pipeline's queues.",
+      "filters": "Filters",
+      "dateRange": "Date range",
+      "language": "Edition",
+      "source": "Index source",
+      "section": "Section",
+      "type": "Type",
+      "issuer": "Issuer",
+      "areas": "Subject areas",
+      "areaMin": "Area probability, at least",
+      "significance": "Significance, at least",
+      "clearFilters": "Clear filters",
+      "preview": "Preview",
+      "matchedIssues": "Issues matched",
+      "matchedTexts": "Texts matched",
+      "prioritizedIssues": "Of them, prioritized issues",
+      "prioritizedTexts": "Of them, prioritized texts",
+      "empty": "No issue matches these filters.",
+      "apply": "Apply priority",
+      "priority": "Priority",
+      "scope": "Write it on",
+      "scopeIssue": "Issues (the issue-level queues)",
+      "scopeText": "Texts (akn and rules)",
+      "applyNow": "Apply to {{issues}} issue(s) and {{texts}} text(s)?",
+      "applied": "Priority {{priority}} written on {{changed}} row(s).",
+      "prioritized": "Prioritized now",
+      "clearAll": "Clear every priority",
+      "none": "Nothing is prioritized.",
+      "date": "Date",
+      "number": "Number",
+      "texts": "Texts"
     }
   },
   "act": {

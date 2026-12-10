@@ -49,4 +49,6 @@ COPY core/sources/sgg.gov.ma/legislation.ts ./core/sources/sgg.gov.ma/legislatio
 COPY core/sources/courconstitutionnelle.ma/site.ts ./core/sources/courconstitutionnelle.ma/site.ts
 COPY core/sources/marchespublics.gov.ma/documents.ts ./core/sources/marchespublics.gov.ma/documents.ts
 COPY core/sources/adala.justice.gov.ma/site.ts ./core/sources/adala.justice.gov.ma/site.ts
+# The benchmark harness and its run artifacts, served read-only by resources/bench.ts.
+COPY bench ./bench
 CMD ["node", "--import", "tsx", "--import", "./instrumentation.ts", "index.ts"]

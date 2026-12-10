@@ -39,3 +39,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # local SQLite database
 *.db
+
+# benchmark run artifacts (regenerate with npm run bench)
+bench/runs/
+bench/data/

@@ -79,6 +79,11 @@ import pipeline from "./resources/pipeline";
 
 api.use("/pipeline", pipeline);
 
+// The benchmark runs (bench/runs), read-only for the backoffice's bench page.
+import bench from "./resources/bench";
+
+api.use("/bench", bench);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);

@@ -3,6 +3,7 @@
     "language": "Langue",
     "home": "Accueil",
     "explorer": "Explorateur",
+    "coverage": "Couverture",
     "research": "Recherche",
     "chat": "Conversation",
     "apiDocumentation": "Documentation de l'API",
@@ -92,6 +93,45 @@
       "api": "Documentation de l'API",
       "source": "Code source"
     }
+  },
+  "coverage": {
+    "hero": {
+      "title": "Ce que couvre le corpus",
+      "text": "Les documents acquis par le registre, source par source : combien portent une identité, combien en attendent encore une, et les types de documents et langues qu'ils couvrent."
+    },
+    "summary": {
+      "documents": "Documents au registre",
+      "identified": "Identifiés",
+      "sources": "Sources",
+      "identifiedShare": "{{share}} des documents portent un identifiant forgé ({{identified}} sur {{total}})."
+    },
+    "status": {
+      "title": "Par statut d'identité",
+      "identified": "Identifiés",
+      "identity-pending": "Identité en attente",
+      "type-unknown": "Type inconnu"
+    },
+    "source": {
+      "title": "Par source",
+      "source": "Source",
+      "total": "Documents"
+    },
+    "type": {
+      "title": "Par type de document"
+    },
+    "language": {
+      "title": "Par langue",
+      "ar": "Arabe",
+      "fr": "Français",
+      "en": "Anglais",
+      "unknown": "Non précisée"
+    },
+    "kind": {
+      "title": "Par genre de registre"
+    },
+    "loading": "Chargement de la couverture…",
+    "error": "La couverture n'a pas pu être chargée. Réessayez plus tard.",
+    "retry": "Réessayer"
   },
   "research": {
     "heading": "Recherche",

@@ -163,6 +163,7 @@ export default function Landing() {
             <Section title={t("landing.links.title")}>
                 <div className="flex flex-wrap gap-3">
                     <Link to="/explorer"><Button type="primary">{t("landing.links.explorer")}</Button></Link>
+                    <Link to="/coverage"><Button>{t("common.coverage")}</Button></Link>
                     {/* The api's own page, not a file: Swagger UI over the OpenAPI description
                         (index.ts "/docs"), interactivity instead of a download. */}
                     <Button href={`${API}/docs`} target="_blank">{t("landing.links.api")}</Button>

@@ -3,6 +3,7 @@
     "language": "Language",
     "home": "Home",
     "explorer": "Explorer",
+    "coverage": "Coverage",
     "research": "Research",
     "chat": "Chat",
     "apiDocumentation": "API documentation",
@@ -92,6 +93,45 @@
       "api": "API documentation",
       "source": "Source code"
     }
+  },
+  "coverage": {
+    "hero": {
+      "title": "What the corpus covers",
+      "text": "The documents the registry has acquired, source by source: how many carry an identity, how many still wait for one, and the document types and languages they span."
+    },
+    "summary": {
+      "documents": "Documents in the registry",
+      "identified": "Identified",
+      "sources": "Sources",
+      "identifiedShare": "{{share}} of documents carry a minted identifier ({{identified}} of {{total}})."
+    },
+    "status": {
+      "title": "By identity status",
+      "identified": "Identified",
+      "identity-pending": "Identity pending",
+      "type-unknown": "Type unknown"
+    },
+    "source": {
+      "title": "By source",
+      "source": "Source",
+      "total": "Documents"
+    },
+    "type": {
+      "title": "By document type"
+    },
+    "language": {
+      "title": "By language",
+      "ar": "Arabic",
+      "fr": "French",
+      "en": "English",
+      "unknown": "Not stated"
+    },
+    "kind": {
+      "title": "By registry kind"
+    },
+    "loading": "Loading the coverage…",
+    "error": "The coverage could not be loaded. Try again later.",
+    "retry": "Retry"
   },
   "research": {
     "heading": "Research",

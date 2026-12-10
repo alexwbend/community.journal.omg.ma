@@ -18,7 +18,7 @@ The cost falls on everyone who must answer a legal question: the administration 
 
 ## What we build: four primitives
 
-**The corpus and its identifiers.** The Bulletin officiel from its earliest editions (1912 in French, 1913 in Arabic), its international conventions edition, and the documents of the institutions that publish law: SGG bill tracking, parliament, procurement, regulators, courts as they join. Each document is an Akoma Ntoso act with article-level structure, joined across sources by a work hub: one work, its expressions, its manifestations.
+**The corpus and its identifiers.** The Bulletin officiel from its earliest editions (1912 in French, 1913 in Arabic), its international conventions edition, and the documents of the institutions that publish law: SGG bill tracking, parliament, procurement, the constitutional court, regulators, customs, courts, local bulletins, treaty status. Each document is an Akoma Ntoso act with article-level structure, joined across sources by a work hub: one work, its expressions, its manifestations.
 
 **The graph.** Which text cites, amends, implements or delegates to which. An edge is a fact with an anchor in both texts, not a guess.
 
@@ -26,13 +26,83 @@ The cost falls on everyone who must answer a legal question: the administration 
 
 **Time.** The law in force at any date, and the bills that would change it. A point-in-time corpus is what turns a library into a system of record.
 
+**One work, many documents.** A law is not a file. The Arabic and French editions are two expressions of one work, and every repost (a regulator's copy, a consolidated version) is attached to that work only when exactly one candidate answers; an ambiguity is recorded with its candidates and never guessed.
+
+```
+                       Work  (one law, one IRI)
+                      /                        \
+           Expression (ar)                Expression (fr)
+                │                               │
+        Manifestation                   Manifestation
+        Bulletin officiel ar            Bulletin officiel fr
+                ▲                               ▲
+         adala's consolidated copy      regulator / procurement copies
+```
+
 ## How it works
 
 The pipeline acquires each source on its schedule, keeps the official document in object storage, and moves it through stages that never call each other: inspection, reading, index, location, extraction, conversion, companions, citations, review. Each stage reads from the database and writes back to it, and keeps its own progress there, so a stage can crash, restart or be rewritten without losing work. The queues are the ordering.
 
+```
+  sgg.gov.ma · parliament · regulators · courts · ...
+                  │
+                  ▼
+         acquire ──────────► R2 (the official files)
+                  │
+                  ▼
+    inspect ─► read ─► index ─► locate ─► extract
+                  │
+                  ▼
+    convert (Akoma Ntoso 3.0) ─► companions ─► citations
+                  │
+                  ▼
+    review (schema + fidelity) ─► api (JSON:API) ─► explorer · chat · partners
+```
+
+Beside the enrichment, two collectors run on their own clock over every source table: the registry, which types each row the way Akoma Ntoso types a document and mints its Work and Expression IRIs once, and the work hub, which joins the reposts and the typed edges between works.
+
 Conversion is gated twice: against the Akoma Ntoso schema, and against the source, by measuring fidelity to the original text. What the gate cannot settle goes to human review. The API is JSON:API 1.1 described by OpenAPI; the database client is generated from the pipeline's schema, so the stages and the readers agree on one contract.
 
 Everything is one image, observable, and reproducible.
+
+## The corpus today
+
+The sources acquired or scoped, and where each stands. A workflow that exists but has not yet run against the database is *drafted*; a portal that blocks a pass is *deferred*, never bypassed. The coverage page is the live version of this table.
+
+| Source | What it brings | Status |
+|---|---|---|
+| Bulletin officiel (sgg.gov.ma) | Arabic, French and international-conventions editions, issues and their indexes | running, daily |
+| Bill tracking (sgg.gov.ma) | bills, impact studies, Conseil de gouvernement agendas | running (text layer) |
+| Parliament | the two chambers' bills and texts, and parlement.ma | running |
+| Constitutional court | decisions | running |
+| Procurement (marchespublics.gov.ma) | notices and their documents | running |
+| Adala (Ministry of Justice) | published texts and consolidated versions | running |
+| Regulators | BAM and AMMC circulars and decisions | running |
+| Courts | mahakim.ma, courdecassation.ma, cspj.ma | drafted; F5 gates and unreachable hosts defer the pass |
+| Other regulators and authorities | ACAPS, ANRT, CNDP, HACA, Office des Changes, DGI, AUTT, CESE, Conseil de la concurrence, Cour des comptes, Douane | drafted, portal by portal |
+| Local bulletins | Bulletin officiel des collectivités territoriales, annonces légales, urban-planning documents, communal acts | drafted |
+| Treaties | the reviewed status of ratified conventions | status store, checked nightly |
+| Historical gazettes | archive.org for pre-1912 and colonial gazettes | drafted, deferred until listed |
+| Legislation portal (service-public.ma) | legislation sources | drafted, deferred (403) |
+
+## The product layer
+
+The corpus is one thing; what reads it is another. One API serves the public explorer (issues, entries, texts, search), the JSON:API and OpenAPI surface for machines, the chat over the corpus for signed-in accounts, the research page, and the backoffice where operators review the corpus, the registry and the pipeline.
+
+The regulatory watch is the first product that is not the corpus itself: an organization watches portals, its people read and triage what arrives, and a digest reports the window. Identity is the account's; the organization's role is the API's, so a caller who is not a member learns nothing.
+
+```
+  portal document ──► RegulatorDocument (public api)
+                           │
+                           ▼
+                  watchlists (portal · sections · keywords)
+                           │
+                           ▼
+                  triage (new · reading · action · dismissed · archived)
+                           │
+                           ▼
+                  notes · assignee ──► digest (window, CSV)
+```
 
 ## What is new
 
@@ -49,6 +119,8 @@ Everything is one image, observable, and reproducible.
 **A pipeline you can inspect.** The stages, their queues, their failures and their cost are visible to the operators; the model lanes, the pauses and the spend are part of the system, not a secret.
 
 **Trilingual by design.** Arabic (right to left), French and English, one URL per page, logical layout throughout.
+
+**One corpus, public and private readings.** The same API serves the open corpus and an organization's own reading of it (triage, notes, watchlists), separated by membership, not by a fork of the data.
 
 ## Who it serves
 
@@ -68,6 +140,8 @@ Everything is one image, observable, and reproducible.
 ## Where it goes
 
 The corpus is already served: the explorer reads every issue, the API serves issues, entries and texts as JSON:API, the chat answers over the corpus, and the coverage page reports both the registry and the roadmap.
+
+Acquisition has widened from the gazette to the institutions around it: regulators, courts, customs, local bulletins, treaties. Most of those workflows are drafted and run portal by portal as each one opens; an F5 front or an unreachable host is recorded and deferred, not worked around.
 
 The next layer is the one that makes law computable: rule companions across the corpus, the evaluator, consolidation, and the legislative simulator that runs a bill against the legal order before it is voted. Each is a stage on the same corpus, and each is useful on its own.
 

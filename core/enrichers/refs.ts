@@ -14,6 +14,7 @@
 import db from "../services/database"
 import type { TransactionClient } from "../services/database/client/client"
 import { parseReferences, parseSelf, type Reference } from "../services/akn/refs"
+import { expressionOrNull } from "../services/lake"
 import { runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
@@ -39,6 +40,7 @@ const empty = (): Outcome => ({ acts: 0, edges: 0, resolved: 0, written: 0, unch
 // naming-convention parse (Reference: doctype, number, date) lands in this table's own columns
 // (targetDoctype, targetNumber, targetDate): the edge row never borrows the parse's names.
 interface Edge {
+    expression: string | null // the citing act's Expression IRI, when its document declares one
     href: string
     eId: string | null
     term: string | null
@@ -51,7 +53,7 @@ interface Edge {
 }
 
 const canonical = (edge: Edge): string =>
-    JSON.stringify([edge.href, edge.eId, edge.term, edge.targetDoctype, edge.targetNumber, edge.targetDate, edge.resolvedLanguage, edge.resolvedNumber, edge.resolvedPosition])
+    JSON.stringify([edge.expression, edge.href, edge.eId, edge.term, edge.targetDoctype, edge.targetNumber, edge.targetDate, edge.resolvedLanguage, edge.resolvedNumber, edge.resolvedPosition])
 
 // The corpus' own work index: FRBR identity to act, as each act's document names itself. A work
 // that two acts claim is still addressable — an edge resolves only when exactly one answers.
@@ -66,9 +68,10 @@ function index(acts: Act[]): Map<string, Act[]> {
     return works
 }
 
-function resolve(reference: Reference, works: Map<string, Act[]>): Edge {
+function resolve(reference: Reference, works: Map<string, Act[]>, expression: string | null): Edge {
     const claim = works.get(`${reference.doctype}/${reference.number}`)
     const edge: Edge = {
+        expression,
         href: reference.href,
         eId: reference.eId,
         term: reference.term,
@@ -103,7 +106,8 @@ async function sweep(rows: Act[], write: boolean): Promise<Outcome> {
     for (const act of rows) {
         outcome.acts++
         const key = `${act.language}\u0000${act.number}\u0000${act.position}`
-        const edges = parseReferences(act.xml).map((reference) => resolve(reference, works))
+        const expression = expressionOrNull(act.xml)
+        const edges = parseReferences(act.xml).map((reference) => resolve(reference, works, expression))
         outcome.edges += edges.length
         outcome.resolved += edges.filter((edge) => edge.resolvedLanguage !== null).length
         const before = (byAct.get(key) ?? []).map(canonicalOf).sort()
@@ -119,6 +123,7 @@ async function sweep(rows: Act[], write: boolean): Promise<Outcome> {
             // `date` too (the naming convention's parse), and they are not the row's to set.
             await tx.ref.createMany({
                 data: edges.map((edge) => ({
+                    expression: edge.expression,
                     language: act.language,
                     number: act.number,
                     position: act.position,
@@ -141,8 +146,8 @@ async function sweep(rows: Act[], write: boolean): Promise<Outcome> {
 }
 
 // A stored row as the comparison shape — the same fields the re-read reads out of the document.
-function canonicalOf(row: { href: string; eId: string | null; term: string | null; targetDoctype: string | null; targetNumber: string | null; targetDate: string | null; resolvedLanguage: string | null; resolvedNumber: string | null; resolvedPosition: number | null }): string {
-    return JSON.stringify([row.href, row.eId, row.term, row.targetDoctype, row.targetNumber, row.targetDate, row.resolvedLanguage, row.resolvedNumber, row.resolvedPosition])
+function canonicalOf(row: { expression: string | null; href: string; eId: string | null; term: string | null; targetDoctype: string | null; targetNumber: string | null; targetDate: string | null; resolvedLanguage: string | null; resolvedNumber: string | null; resolvedPosition: number | null }): string {
+    return JSON.stringify([row.expression, row.href, row.eId, row.term, row.targetDoctype, row.targetNumber, row.targetDate, row.resolvedLanguage, row.resolvedNumber, row.resolvedPosition])
 }
 
 function log(label: string, outcome: Outcome, ms: number): void {

@@ -17,6 +17,7 @@ import db from "../services/database"
 import { request, xmlOf, type ActMeta } from "../services/rules/convert"
 import { judge } from "../services/rules"
 import models from "../services/models"
+import { expressionOrNull } from "../services/lake"
 import { settle, type Attempts } from "../services/models/attempts"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
@@ -104,6 +105,7 @@ export async function convertCandidates(acts: Act[], write = true): Promise<Outc
                     language: act.language,
                     number: act.number,
                     position: act.position,
+                    expression: expressionOrNull(act.xml),
                     xml: value.xml,
                     valid: check.valid,
                     schemaError: check.schemaError,
@@ -170,6 +172,29 @@ async function batch(): Promise<number> {
 if (import.meta.main) {
     const named = targets(process.argv.slice(2).filter((argument) => argument !== "--dry"))
     if (named.length) for (const { language, number } of named) await convertIssue(language, number)
-    else await runStage("RULES", batch)
+    else {
+        if (!DRY) await backfill()
+        await runStage("RULES", batch)
+    }
     await db.$disconnect()
+}
+
+// The expand bridge: companions stored before the expression column existed get it from their
+// act's own XML. Free and idempotent; the queue never revisits a stored companion.
+async function backfill(): Promise<void> {
+    const rows = await db.ruleDocument.findMany({
+        where: { expression: null },
+        select: { language: true, number: true, position: true, Act: { select: { xml: true } } },
+    })
+    let filled = 0
+    for (const row of rows) {
+        const expression = expressionOrNull(row.Act.xml)
+        if (!expression) continue
+        await db.ruleDocument.update({
+            where: { language_number_position: { language: row.language, number: row.number, position: row.position } },
+            data: { expression },
+        })
+        filled++
+    }
+    if (rows.length) console.log(`rules: expressions backfilled ${filled}/${rows.length}`)
 }

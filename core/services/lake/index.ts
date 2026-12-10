@@ -58,6 +58,16 @@ function languageOf(xml: string): string | null {
 //   - the expression is under that work, of a declared language, at a well-formed version;
 //   - when the document declares <FRBRlanguage>, it is the expression's language;
 //   - when it declares <FRBRManifestation>, it is the expression's Akoma Ntoso manifestation.
+// The act's expression, or null when its document does not declare an identity the vocabulary
+// accepts: a caller that only fills a legacy column leaves it null; the lake sweep reports why.
+export function expressionOrNull(xml: string): string | null {
+    try {
+        return identityOf(xml).expression
+    } catch {
+        return null
+    }
+}
+
 export function identityOf(xml: string): ActIdentity {
     const work = uriIn(xml, "FRBRWork")
     if (!work) throw new Error("lake: the act declares no <FRBRWork><FRBRuri>")

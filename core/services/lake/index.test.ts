@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { hashOf, identityOf, keyOf } from "."
+import { expressionOrNull, hashOf, identityOf, keyOf } from "."
 
 // The act the akn examples carry: a dahir published in the Arabic edition of 6291.
 const example = readFileSync(join(import.meta.dir, "../akn/examples/6291-1.xml"), "utf8")
@@ -25,6 +25,11 @@ test("the lake key is the manifestation IRI without its leading slash", () => {
 test("the hash is the bytes', stable", () => {
     expect(hashOf(example)).toBe(hashOf(example))
     expect(hashOf(example)).toMatch(/^[0-9a-f]{64}$/)
+})
+
+test("an act with no identity yields no expression", () => {
+    expect(expressionOrNull(example)).toBe("/akn/ma/act/dahir/2014-08-22/1-14-146/ara@2014-09-15")
+    expect(expressionOrNull("<akomaNtoso/>")).toBeNull()
 })
 
 function act(work: string, expression: string, extra = ""): string {

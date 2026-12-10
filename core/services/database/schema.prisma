@@ -637,6 +637,12 @@ model Ref {
   number   String
   position Int
 
+  // The citing act's Expression IRI: the lake identity beside the Bulletin officiel's text
+  // triple. The expand half of the move (the triple stays until every reader resolves through
+  // it); the refs pass fills it from the act's own FRBR URI.
+  expression String?
+  Expression AknExpression? @relation(fields: [expression], references: [iri], onDelete: Cascade)
+
   Act AknDocument @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
 
   href String // the reference's href exactly as stored (e.g. /akn/ma/act/loi/9-88)
@@ -659,6 +665,7 @@ model Ref {
   @@index([language, number, position])
   @@index([targetDoctype, targetNumber])
   @@index([resolvedLanguage, resolvedNumber, resolvedPosition])
+  @@index([expression])
 }
 
 // A LegalRuleML companion document: the interpretation half of a converted act (the workload's
@@ -671,6 +678,10 @@ model RuleDocument {
   language String
   number   String
   position Int
+
+  // The act's Expression IRI: the lake identity beside its text triple, as on Ref.
+  expression String?
+  Expression AknExpression? @relation(fields: [expression], references: [iri], onDelete: Cascade)
 
   Act AknDocument @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
 
@@ -691,6 +702,7 @@ model RuleDocument {
   updatedAt DateTime @updatedAt
 
   @@id([language, number, position])
+  @@index([expression])
 }
 
 // A quasi-normative procurement document listed by marchespublics.gov.ma (the Portail Marocain
@@ -1048,6 +1060,8 @@ model AknExpression {
 
   Work           AknWork           @relation(fields: [work], references: [iri], onDelete: Cascade)
   Manifestations AknManifestation[]
+  Refs           Ref[]
+  Rules          RuleDocument[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

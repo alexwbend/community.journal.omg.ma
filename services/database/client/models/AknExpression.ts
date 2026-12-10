@@ -176,6 +176,8 @@ export type AknExpressionWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AknExpression"> | Date | string
   Work?: Prisma.XOR<Prisma.AknWorkScalarRelationFilter, Prisma.AknWorkWhereInput>
   Manifestations?: Prisma.AknManifestationListRelationFilter
+  Refs?: Prisma.RefListRelationFilter
+  Rules?: Prisma.RuleDocumentListRelationFilter
 }
 
 export type AknExpressionOrderByWithRelationInput = {
@@ -185,6 +187,8 @@ export type AknExpressionOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   Work?: Prisma.AknWorkOrderByWithRelationInput
   Manifestations?: Prisma.AknManifestationOrderByRelationAggregateInput
+  Refs?: Prisma.RefOrderByRelationAggregateInput
+  Rules?: Prisma.RuleDocumentOrderByRelationAggregateInput
 }
 
 export type AknExpressionWhereUniqueInput = Prisma.AtLeast<{
@@ -197,6 +201,8 @@ export type AknExpressionWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"AknExpression"> | Date | string
   Work?: Prisma.XOR<Prisma.AknWorkScalarRelationFilter, Prisma.AknWorkWhereInput>
   Manifestations?: Prisma.AknManifestationListRelationFilter
+  Refs?: Prisma.RefListRelationFilter
+  Rules?: Prisma.RuleDocumentListRelationFilter
 }, "iri">
 
 export type AknExpressionOrderByWithAggregationInput = {
@@ -225,6 +231,8 @@ export type AknExpressionCreateInput = {
   updatedAt?: Date | string
   Work: Prisma.AknWorkCreateNestedOneWithoutExpressionsInput
   Manifestations?: Prisma.AknManifestationCreateNestedManyWithoutExpressionInput
+  Refs?: Prisma.RefCreateNestedManyWithoutExpressionInput
+  Rules?: Prisma.RuleDocumentCreateNestedManyWithoutExpressionInput
 }
 
 export type AknExpressionUncheckedCreateInput = {
@@ -233,6 +241,8 @@ export type AknExpressionUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Manifestations?: Prisma.AknManifestationUncheckedCreateNestedManyWithoutExpressionInput
+  Refs?: Prisma.RefUncheckedCreateNestedManyWithoutExpressionInput
+  Rules?: Prisma.RuleDocumentUncheckedCreateNestedManyWithoutExpressionInput
 }
 
 export type AknExpressionUpdateInput = {
@@ -241,6 +251,8 @@ export type AknExpressionUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Work?: Prisma.AknWorkUpdateOneRequiredWithoutExpressionsNestedInput
   Manifestations?: Prisma.AknManifestationUpdateManyWithoutExpressionNestedInput
+  Refs?: Prisma.RefUpdateManyWithoutExpressionNestedInput
+  Rules?: Prisma.RuleDocumentUpdateManyWithoutExpressionNestedInput
 }
 
 export type AknExpressionUncheckedUpdateInput = {
@@ -249,6 +261,8 @@ export type AknExpressionUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Manifestations?: Prisma.AknManifestationUncheckedUpdateManyWithoutExpressionNestedInput
+  Refs?: Prisma.RefUncheckedUpdateManyWithoutExpressionNestedInput
+  Rules?: Prisma.RuleDocumentUncheckedUpdateManyWithoutExpressionNestedInput
 }
 
 export type AknExpressionCreateManyInput = {
@@ -269,6 +283,11 @@ export type AknExpressionUncheckedUpdateManyInput = {
   work?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AknExpressionNullableScalarRelationFilter = {
+  is?: Prisma.AknExpressionWhereInput | null
+  isNot?: Prisma.AknExpressionWhereInput | null
 }
 
 export type AknExpressionListRelationFilter = {
@@ -305,6 +324,38 @@ export type AknExpressionMinOrderByAggregateInput = {
 export type AknExpressionScalarRelationFilter = {
   is?: Prisma.AknExpressionWhereInput
   isNot?: Prisma.AknExpressionWhereInput
+}
+
+export type AknExpressionCreateNestedOneWithoutRefsInput = {
+  create?: Prisma.XOR<Prisma.AknExpressionCreateWithoutRefsInput, Prisma.AknExpressionUncheckedCreateWithoutRefsInput>
+  connectOrCreate?: Prisma.AknExpressionCreateOrConnectWithoutRefsInput
+  connect?: Prisma.AknExpressionWhereUniqueInput
+}
+
+export type AknExpressionUpdateOneWithoutRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.AknExpressionCreateWithoutRefsInput, Prisma.AknExpressionUncheckedCreateWithoutRefsInput>
+  connectOrCreate?: Prisma.AknExpressionCreateOrConnectWithoutRefsInput
+  upsert?: Prisma.AknExpressionUpsertWithoutRefsInput
+  disconnect?: Prisma.AknExpressionWhereInput | boolean
+  delete?: Prisma.AknExpressionWhereInput | boolean
+  connect?: Prisma.AknExpressionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AknExpressionUpdateToOneWithWhereWithoutRefsInput, Prisma.AknExpressionUpdateWithoutRefsInput>, Prisma.AknExpressionUncheckedUpdateWithoutRefsInput>
+}
+
+export type AknExpressionCreateNestedOneWithoutRulesInput = {
+  create?: Prisma.XOR<Prisma.AknExpressionCreateWithoutRulesInput, Prisma.AknExpressionUncheckedCreateWithoutRulesInput>
+  connectOrCreate?: Prisma.AknExpressionCreateOrConnectWithoutRulesInput
+  connect?: Prisma.AknExpressionWhereUniqueInput
+}
+
+export type AknExpressionUpdateOneWithoutRulesNestedInput = {
+  create?: Prisma.XOR<Prisma.AknExpressionCreateWithoutRulesInput, Prisma.AknExpressionUncheckedCreateWithoutRulesInput>
+  connectOrCreate?: Prisma.AknExpressionCreateOrConnectWithoutRulesInput
+  upsert?: Prisma.AknExpressionUpsertWithoutRulesInput
+  disconnect?: Prisma.AknExpressionWhereInput | boolean
+  delete?: Prisma.AknExpressionWhereInput | boolean
+  connect?: Prisma.AknExpressionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AknExpressionUpdateToOneWithWhereWithoutRulesInput, Prisma.AknExpressionUpdateWithoutRulesInput>, Prisma.AknExpressionUncheckedUpdateWithoutRulesInput>
 }
 
 export type AknExpressionCreateNestedManyWithoutWorkInput = {
@@ -363,11 +414,117 @@ export type AknExpressionUpdateOneRequiredWithoutManifestationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AknExpressionUpdateToOneWithWhereWithoutManifestationsInput, Prisma.AknExpressionUpdateWithoutManifestationsInput>, Prisma.AknExpressionUncheckedUpdateWithoutManifestationsInput>
 }
 
+export type AknExpressionCreateWithoutRefsInput = {
+  iri: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Work: Prisma.AknWorkCreateNestedOneWithoutExpressionsInput
+  Manifestations?: Prisma.AknManifestationCreateNestedManyWithoutExpressionInput
+  Rules?: Prisma.RuleDocumentCreateNestedManyWithoutExpressionInput
+}
+
+export type AknExpressionUncheckedCreateWithoutRefsInput = {
+  iri: string
+  work: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Manifestations?: Prisma.AknManifestationUncheckedCreateNestedManyWithoutExpressionInput
+  Rules?: Prisma.RuleDocumentUncheckedCreateNestedManyWithoutExpressionInput
+}
+
+export type AknExpressionCreateOrConnectWithoutRefsInput = {
+  where: Prisma.AknExpressionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AknExpressionCreateWithoutRefsInput, Prisma.AknExpressionUncheckedCreateWithoutRefsInput>
+}
+
+export type AknExpressionUpsertWithoutRefsInput = {
+  update: Prisma.XOR<Prisma.AknExpressionUpdateWithoutRefsInput, Prisma.AknExpressionUncheckedUpdateWithoutRefsInput>
+  create: Prisma.XOR<Prisma.AknExpressionCreateWithoutRefsInput, Prisma.AknExpressionUncheckedCreateWithoutRefsInput>
+  where?: Prisma.AknExpressionWhereInput
+}
+
+export type AknExpressionUpdateToOneWithWhereWithoutRefsInput = {
+  where?: Prisma.AknExpressionWhereInput
+  data: Prisma.XOR<Prisma.AknExpressionUpdateWithoutRefsInput, Prisma.AknExpressionUncheckedUpdateWithoutRefsInput>
+}
+
+export type AknExpressionUpdateWithoutRefsInput = {
+  iri?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Work?: Prisma.AknWorkUpdateOneRequiredWithoutExpressionsNestedInput
+  Manifestations?: Prisma.AknManifestationUpdateManyWithoutExpressionNestedInput
+  Rules?: Prisma.RuleDocumentUpdateManyWithoutExpressionNestedInput
+}
+
+export type AknExpressionUncheckedUpdateWithoutRefsInput = {
+  iri?: Prisma.StringFieldUpdateOperationsInput | string
+  work?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Manifestations?: Prisma.AknManifestationUncheckedUpdateManyWithoutExpressionNestedInput
+  Rules?: Prisma.RuleDocumentUncheckedUpdateManyWithoutExpressionNestedInput
+}
+
+export type AknExpressionCreateWithoutRulesInput = {
+  iri: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Work: Prisma.AknWorkCreateNestedOneWithoutExpressionsInput
+  Manifestations?: Prisma.AknManifestationCreateNestedManyWithoutExpressionInput
+  Refs?: Prisma.RefCreateNestedManyWithoutExpressionInput
+}
+
+export type AknExpressionUncheckedCreateWithoutRulesInput = {
+  iri: string
+  work: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Manifestations?: Prisma.AknManifestationUncheckedCreateNestedManyWithoutExpressionInput
+  Refs?: Prisma.RefUncheckedCreateNestedManyWithoutExpressionInput
+}
+
+export type AknExpressionCreateOrConnectWithoutRulesInput = {
+  where: Prisma.AknExpressionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AknExpressionCreateWithoutRulesInput, Prisma.AknExpressionUncheckedCreateWithoutRulesInput>
+}
+
+export type AknExpressionUpsertWithoutRulesInput = {
+  update: Prisma.XOR<Prisma.AknExpressionUpdateWithoutRulesInput, Prisma.AknExpressionUncheckedUpdateWithoutRulesInput>
+  create: Prisma.XOR<Prisma.AknExpressionCreateWithoutRulesInput, Prisma.AknExpressionUncheckedCreateWithoutRulesInput>
+  where?: Prisma.AknExpressionWhereInput
+}
+
+export type AknExpressionUpdateToOneWithWhereWithoutRulesInput = {
+  where?: Prisma.AknExpressionWhereInput
+  data: Prisma.XOR<Prisma.AknExpressionUpdateWithoutRulesInput, Prisma.AknExpressionUncheckedUpdateWithoutRulesInput>
+}
+
+export type AknExpressionUpdateWithoutRulesInput = {
+  iri?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Work?: Prisma.AknWorkUpdateOneRequiredWithoutExpressionsNestedInput
+  Manifestations?: Prisma.AknManifestationUpdateManyWithoutExpressionNestedInput
+  Refs?: Prisma.RefUpdateManyWithoutExpressionNestedInput
+}
+
+export type AknExpressionUncheckedUpdateWithoutRulesInput = {
+  iri?: Prisma.StringFieldUpdateOperationsInput | string
+  work?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Manifestations?: Prisma.AknManifestationUncheckedUpdateManyWithoutExpressionNestedInput
+  Refs?: Prisma.RefUncheckedUpdateManyWithoutExpressionNestedInput
+}
+
 export type AknExpressionCreateWithoutWorkInput = {
   iri: string
   createdAt?: Date | string
   updatedAt?: Date | string
   Manifestations?: Prisma.AknManifestationCreateNestedManyWithoutExpressionInput
+  Refs?: Prisma.RefCreateNestedManyWithoutExpressionInput
+  Rules?: Prisma.RuleDocumentCreateNestedManyWithoutExpressionInput
 }
 
 export type AknExpressionUncheckedCreateWithoutWorkInput = {
@@ -375,6 +532,8 @@ export type AknExpressionUncheckedCreateWithoutWorkInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Manifestations?: Prisma.AknManifestationUncheckedCreateNestedManyWithoutExpressionInput
+  Refs?: Prisma.RefUncheckedCreateNestedManyWithoutExpressionInput
+  Rules?: Prisma.RuleDocumentUncheckedCreateNestedManyWithoutExpressionInput
 }
 
 export type AknExpressionCreateOrConnectWithoutWorkInput = {
@@ -418,6 +577,8 @@ export type AknExpressionCreateWithoutManifestationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Work: Prisma.AknWorkCreateNestedOneWithoutExpressionsInput
+  Refs?: Prisma.RefCreateNestedManyWithoutExpressionInput
+  Rules?: Prisma.RuleDocumentCreateNestedManyWithoutExpressionInput
 }
 
 export type AknExpressionUncheckedCreateWithoutManifestationsInput = {
@@ -425,6 +586,8 @@ export type AknExpressionUncheckedCreateWithoutManifestationsInput = {
   work: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  Refs?: Prisma.RefUncheckedCreateNestedManyWithoutExpressionInput
+  Rules?: Prisma.RuleDocumentUncheckedCreateNestedManyWithoutExpressionInput
 }
 
 export type AknExpressionCreateOrConnectWithoutManifestationsInput = {
@@ -448,6 +611,8 @@ export type AknExpressionUpdateWithoutManifestationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Work?: Prisma.AknWorkUpdateOneRequiredWithoutExpressionsNestedInput
+  Refs?: Prisma.RefUpdateManyWithoutExpressionNestedInput
+  Rules?: Prisma.RuleDocumentUpdateManyWithoutExpressionNestedInput
 }
 
 export type AknExpressionUncheckedUpdateWithoutManifestationsInput = {
@@ -455,6 +620,8 @@ export type AknExpressionUncheckedUpdateWithoutManifestationsInput = {
   work?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Refs?: Prisma.RefUncheckedUpdateManyWithoutExpressionNestedInput
+  Rules?: Prisma.RuleDocumentUncheckedUpdateManyWithoutExpressionNestedInput
 }
 
 export type AknExpressionCreateManyWorkInput = {
@@ -468,6 +635,8 @@ export type AknExpressionUpdateWithoutWorkInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Manifestations?: Prisma.AknManifestationUpdateManyWithoutExpressionNestedInput
+  Refs?: Prisma.RefUpdateManyWithoutExpressionNestedInput
+  Rules?: Prisma.RuleDocumentUpdateManyWithoutExpressionNestedInput
 }
 
 export type AknExpressionUncheckedUpdateWithoutWorkInput = {
@@ -475,6 +644,8 @@ export type AknExpressionUncheckedUpdateWithoutWorkInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Manifestations?: Prisma.AknManifestationUncheckedUpdateManyWithoutExpressionNestedInput
+  Refs?: Prisma.RefUncheckedUpdateManyWithoutExpressionNestedInput
+  Rules?: Prisma.RuleDocumentUncheckedUpdateManyWithoutExpressionNestedInput
 }
 
 export type AknExpressionUncheckedUpdateManyWithoutWorkInput = {
@@ -490,10 +661,14 @@ export type AknExpressionUncheckedUpdateManyWithoutWorkInput = {
 
 export type AknExpressionCountOutputType = {
   Manifestations: number
+  Refs: number
+  Rules: number
 }
 
 export type AknExpressionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Manifestations?: boolean | AknExpressionCountOutputTypeCountManifestationsArgs
+  Refs?: boolean | AknExpressionCountOutputTypeCountRefsArgs
+  Rules?: boolean | AknExpressionCountOutputTypeCountRulesArgs
 }
 
 /**
@@ -513,6 +688,20 @@ export type AknExpressionCountOutputTypeCountManifestationsArgs<ExtArgs extends 
   where?: Prisma.AknManifestationWhereInput
 }
 
+/**
+ * AknExpressionCountOutputType without action
+ */
+export type AknExpressionCountOutputTypeCountRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RefWhereInput
+}
+
+/**
+ * AknExpressionCountOutputType without action
+ */
+export type AknExpressionCountOutputTypeCountRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RuleDocumentWhereInput
+}
+
 
 export type AknExpressionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   iri?: boolean
@@ -521,6 +710,8 @@ export type AknExpressionSelect<ExtArgs extends runtime.Types.Extensions.Interna
   updatedAt?: boolean
   Work?: boolean | Prisma.AknWorkDefaultArgs<ExtArgs>
   Manifestations?: boolean | Prisma.AknExpression$ManifestationsArgs<ExtArgs>
+  Refs?: boolean | Prisma.AknExpression$RefsArgs<ExtArgs>
+  Rules?: boolean | Prisma.AknExpression$RulesArgs<ExtArgs>
   _count?: boolean | Prisma.AknExpressionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aknExpression"]>
 
@@ -551,6 +742,8 @@ export type AknExpressionOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type AknExpressionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Work?: boolean | Prisma.AknWorkDefaultArgs<ExtArgs>
   Manifestations?: boolean | Prisma.AknExpression$ManifestationsArgs<ExtArgs>
+  Refs?: boolean | Prisma.AknExpression$RefsArgs<ExtArgs>
+  Rules?: boolean | Prisma.AknExpression$RulesArgs<ExtArgs>
   _count?: boolean | Prisma.AknExpressionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AknExpressionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -565,6 +758,8 @@ export type $AknExpressionPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     Work: Prisma.$AknWorkPayload<ExtArgs>
     Manifestations: Prisma.$AknManifestationPayload<ExtArgs>[]
+    Refs: Prisma.$RefPayload<ExtArgs>[]
+    Rules: Prisma.$RuleDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     iri: string
@@ -967,6 +1162,8 @@ export interface Prisma__AknExpressionClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Work<T extends Prisma.AknWorkDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AknWorkDefaultArgs<ExtArgs>>): Prisma.Prisma__AknWorkClient<runtime.Types.Result.GetResult<Prisma.$AknWorkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   Manifestations<T extends Prisma.AknExpression$ManifestationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AknExpression$ManifestationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AknManifestationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Refs<T extends Prisma.AknExpression$RefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AknExpression$RefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Rules<T extends Prisma.AknExpression$RulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AknExpression$RulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RuleDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1422,6 +1619,54 @@ export type AknExpression$ManifestationsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.AknManifestationScalarFieldEnum | Prisma.AknManifestationScalarFieldEnum[]
+}
+
+/**
+ * AknExpression.Refs
+ */
+export type AknExpression$RefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Ref
+   */
+  select?: Prisma.RefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Ref
+   */
+  omit?: Prisma.RefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefInclude<ExtArgs> | null
+  where?: Prisma.RefWhereInput
+  orderBy?: Prisma.RefOrderByWithRelationInput | Prisma.RefOrderByWithRelationInput[]
+  cursor?: Prisma.RefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RefScalarFieldEnum | Prisma.RefScalarFieldEnum[]
+}
+
+/**
+ * AknExpression.Rules
+ */
+export type AknExpression$RulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RuleDocument
+   */
+  select?: Prisma.RuleDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RuleDocument
+   */
+  omit?: Prisma.RuleDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RuleDocumentInclude<ExtArgs> | null
+  where?: Prisma.RuleDocumentWhereInput
+  orderBy?: Prisma.RuleDocumentOrderByWithRelationInput | Prisma.RuleDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.RuleDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RuleDocumentScalarFieldEnum | Prisma.RuleDocumentScalarFieldEnum[]
 }
 
 /**

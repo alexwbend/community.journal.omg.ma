@@ -1,38 +1,82 @@
 // The legal AI as a bench "model": an item's question goes through the product's own
 // path - retrieval over the corpus, the case reader confined to acts with a rules
-// companion, the s(CASP) evaluator deciding a case, and the confined answer with the
-// product's model - and what it did (which tools it reached, how many passages, whether
-// the evaluator ruled) is recorded in the reply's meta. A run therefore says whether the
-// rules engine was reached for an item, instead of leaving it to assumption.
+// companion, the s(CASP) evaluator deciding a case, and then an answer - and what it
+// did (which tools it reached, how many passages, whether the evaluator ruled) is
+// recorded in the reply's meta. A run therefore says whether the rules engine was
+// reached for an item, instead of leaving it to assumption.
+//
+// It adapts to the subbenchmark it answers for (the Task): an MCQ is asked for option
+// texts (and never for a refusal it could instead decide), an open question for prose.
+// Three forks answer:
+//   pipeline        the product's own model call (services/chat/model.ts)
+//   pipeline+savant SubQ's Savant, the same confined prompt
+//   pipeline+snap   SubQ's Snap decision model, which scores the options - MCQ only
 //
 // It needs the deployment's environment: DATABASE_URL and HETZNER_KEY (secrets/api.env
-// on the bench service), because it is the api's code, not a model endpoint.
-import type { ActRef, Evaluation, ScenarioRequest } from "../core/services/evaluate"
+// on the bench service) for the product fork; SUBQ_API_KEY for the SubQ forks.
+import type { Task } from "./lib"
 import type { ModelAdapter } from "./lib"
+import { send, subq } from "./models"
 
-// The engine that decides, as the chat decides: s(CASP) when the machine has it,
-// the reference oracle when it is absent or its run fails.
-async function decide(base: ReturnType<typeof import("../core/services/evaluate").normalize>, request: ScenarioRequest): Promise<Evaluation> {
-    const evaluator = await import("../core/services/evaluate")
-    if (evaluator.scaspAvailable()) {
-        try {
-            return await evaluator.evaluateScaspAsync(base, { facts: request.facts, asOf: request.asOf, open: request.open })
-        } catch {
-            // the oracle answers; the meta records which engine spoke via its own findings
-        }
+// What the model wrote as the option texts it chose, so the task's own parse reads it.
+const asOptions = (selected: string[]) => JSON.stringify(selected)
+
+// The decision model's answer for an MCQ: the options it scores at or above a half,
+// or its top choice when none is. Probabilities are kept for calibration.
+async function decideOptions(item: { question: string; options?: string[] }, passages: { text: string }[]): Promise<{
+    selected: string[]
+    probabilities: Record<string, number>
+    confidence?: number
+    usage?: Record<string, number>
+}> {
+    const apiKey = process.env.SUBQ_API_KEY
+    if (!apiKey) throw new Error("the snap fork needs SUBQ_API_KEY")
+    const base = (process.env.SUBQ_BASE_URL ?? "https://api.subq.ai/v1").replace(/\/+$/, "")
+    const model = process.env.SUBQ_DECISION_MODEL ?? "subq-snap-1.3"
+    const options = item.options ?? []
+    // Snap's contract, as the categorizer uses it (core/enrichers/categorize.ts):
+    // state is what is judged, and a choice question's criteria are an object of
+    // option → description (null when none), answered as probabilities over them.
+    const state = { question: item.question, passages: passages.map((passage) => passage.text) }
+    const questions = {
+        pick: {
+            type: "choice",
+            instructions: "Which options are correct answers to the question, according to the passages? Choose every option they support.",
+            criteria: Object.fromEntries(options.map((option) => [option, null])),
+        },
     }
-    return evaluator.evaluate(base, { facts: request.facts, asOf: request.asOf, open: request.open })
+    const response = await send(`${base}/systemone`, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({ model, state, questions }),
+        // Bounded: a provider that never answers must not hold a run open (it did).
+        signal: AbortSignal.timeout(120_000),
+    })
+    if (!response.ok) throw new Error(`snap ${model}: HTTP ${response.status} ${await response.text()}`)
+    const body = (await response.json()) as {
+        answers?: Record<string, { choice?: string; probabilities?: Record<string, number>; confidence?: number }>
+        usage?: { input_tokens?: number; output_tokens?: number }
+    }
+    const answer = body.answers?.pick
+    const probabilities = answer?.probabilities ?? {}
+    const selected = options.filter((option) => (probabilities[option] ?? 0) >= 0.5)
+    if (!selected.length && answer?.choice) selected.push(answer.choice)
+    const usage = { inputTokens: body.usage?.input_tokens ?? 0, outputTokens: body.usage?.output_tokens ?? 0 }
+    return { selected, probabilities, confidence: answer?.confidence, usage }
 }
 
-export function pipeline(options: { rules?: boolean } = {}): ModelAdapter {
+export function pipeline(options: { rules?: boolean; task?: Task; answer?: "product" | "savant" | "snap" } = {}): ModelAdapter {
     const rules = options.rules ?? true
+    const answer = options.answer ?? "product"
+    const kind = options.task?.manifest.kind
+    const savant = answer === "savant" ? subq() : null
     return {
-        id: `pipeline:legal-ai${rules ? "+rules" : ""}`,
+        id: `pipeline:legal-ai${answer === "product" ? "" : `+${answer}`}${rules ? "+rules" : ""}`,
         async call(prompt, item) {
             const [{ retrieve, numbered, confinedTo, CONFINEMENT }, database] = await Promise.all([import("../services/chat/retrieval"), import("../services/database")])
             const found = await retrieve(item.question)
             const tools = ["search"]
-            const meta: Record<string, unknown> = { passages: found.passages.length, searched: found.searched, mode: found.mode, rules: false }
+            const meta: Record<string, unknown> = { answer, passages: found.passages.length, searched: found.searched, mode: found.mode, rules: false }
             if (found.passages.length === 0) {
                 return { text: `The corpus holds nothing for: ${item.question}`, tools, meta }
             }
@@ -58,29 +102,52 @@ export function pipeline(options: { rules?: boolean } = {}): ModelAdapter {
                     if (row) {
                         tools.push("evaluate_case")
                         const base = evaluator.normalize(row.xml)
-                        const evaluation = await decide(base, request)
-                        const context = {
-                            title: row.Text.Entry.title,
-                            date: row.Text.Entry.date?.toISOString().slice(0, 10) ?? null,
-                        }
-                        const view = evaluator.evaluationView(request.act as ActRef, evaluation, base.findings, context)
-                        verdict = evaluator.evaluationText(view)
+                        const scenario = { facts: request.facts, asOf: request.asOf, open: request.open }
+                        const evaluation = evaluator.scaspAvailable()
+                            ? await evaluator.evaluateScaspAsync(base, scenario).catch(() => evaluator.evaluate(base, scenario))
+                            : evaluator.evaluate(base, scenario)
+                        const context = { title: row.Text.Entry.title, date: row.Text.Entry.date?.toISOString().slice(0, 10) ?? null }
+                        verdict = evaluator.evaluationText(evaluator.evaluationView(request.act, evaluation, base.findings, context))
                         meta.rules = true
                     }
                 }
             }
 
+            // The per-benchmark adaptation: an MCQ is answered as one - option texts,
+            // decided rather than refused when the passages are thin.
+            const adaptation =
+                kind === "mcq"
+                    ? "\nThis question is multiple-choice: answer with a JSON array of the exact texts of the correct options, nothing else. If the passages do not settle every option, choose the options they best support rather than refusing."
+                    : ""
+
+            // The decision fork: Snap scores the options against the passages instead of
+            // writing prose. Only an item with options can be decided.
+            if (answer === "snap" && item.options?.length) {
+                const decided = await decideOptions(item, found.passages)
+                tools.push("decide")
+                meta.probabilities = decided.probabilities
+                meta.confidence = decided.confidence
+                return { text: asOptions(decided.selected), usage: decided.usage, tools, meta }
+            }
+
+            const context = `${numbered(found.passages)}${verdict ? `\n\nVerdict of the rules engine (decided, not to be restated):\n${verdict}` : ""}`
+            const system = CONFINEMENT + confinedTo(found.mode) + adaptation
+            if (savant) {
+                const reply = await savant.call(`${system}\n\n${context}\n\n${prompt}`, item)
+                return { text: reply.text, usage: reply.usage, tools, meta }
+            }
+
             const { compose } = await import("../services/chat/model")
-            const answer = await compose({
-                system: CONFINEMENT + confinedTo(found.mode),
-                prompt: `${numbered(found.passages)}${verdict ? `\n\nVerdict of the rules engine (decided, not to be restated):\n${verdict}` : ""}\n\n${prompt}`,
+            const composed = await compose({
+                system,
+                prompt: `${context}\n\n${prompt}`,
                 subject: "bench",
                 say: () => {},
                 timeoutMs: 120_000,
             })
             return {
-                text: answer.text,
-                usage: { inputTokens: answer.inputTokens, outputTokens: answer.outputTokens },
+                text: composed.text,
+                usage: { inputTokens: composed.inputTokens, outputTokens: composed.outputTokens },
                 tools,
                 meta,
             }

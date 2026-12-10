@@ -32,7 +32,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 // A concurrent run meets rate limits and transient 5xx: retry those a few times,
 // honoring Retry-After, instead of burning the item as a permanent failure.
-async function send(url: string, init: RequestInit): Promise<Response> {
+export async function send(url: string, init: RequestInit): Promise<Response> {
     for (let attempt = 0; ; attempt++) {
         const response = await fetch(url, init)
         const transient = response.status === 429 || response.status >= 500

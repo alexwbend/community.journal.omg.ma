@@ -1,0 +1,19 @@
+description: |
+  Vérifie la table revue des statuts de traités (services/treaties/status.yaml) : chaque
+  enregistrement doit citer ses faits datés et leur source (ou un « inconnu » explicite), et
+  chaque texte des éditions des conventions détenu par le corpus doit être relié à un statut
+  de traité, ou être signalé. Aucun statut n'est déduit de la loi d'approbation : un traité
+  sans fait daté reste inconnu et ne peut pas être lu comme en vigueur.
+tags: [ingestion]
+working_dir: /app
+# 03:10, before the 04:00-05:35 night window of the acquisition DAGs.
+schedule: "10 3 * * *"
+overlap_policy: latest
+timeout_sec: 3600
+hist_retention_days: 30
+
+steps:
+  - id: treaties-status
+    description: "La table des traités contre le corpus : statuts manquants et enregistrements incohérents"
+    command: bun run sources/treaties/index.ts
+    signal_on_stop: SIGTERM

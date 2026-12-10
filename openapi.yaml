@@ -916,12 +916,15 @@ paths:
     get:
       tags: [works]
       operationId: getWork
-      summary: Get one work, its expressions across sources in time order, and its relations
+      summary: Get one work, its expressions across sources in time order, their stored manifestations, and its relations
       description: |
         The work hub's page for one legal work, its Work IRI as the path:
         `/works/akn/ma/act/dahir/2014-08-22/1-14-146`. `included` holds its expressions — every registry row
         that is this work in some language at some version, whatever the source, ordered by version date
-        (undated last) — and its relations out and in. An expression's `role` says how it belongs:
+        (undated last) — its relations out and in, and the lake's manifestations under those expressions:
+        each expression with a minted IRI lists them in its `manifestations` relationship, and a manifestation
+        is one stored serialization (the AKN XML at its R2 key, the gate's verdict, the registry expression
+        minted beside it). An expression's `role` says how it belongs:
         `original` (the registry minted this work for it), `repost` (the hub attached it: adala's
         consolidated versions, the regulator and procurement portals' copies; `evidence` says how) or
         `attachment` (the publication of the act that carries this work as its attachment: a dahir and the
@@ -3100,6 +3103,9 @@ components:
                 expressions:
                   type: integer
                   description: Its expressions across sources.
+                manifestations:
+                  type: integer
+                  description: The stored artifacts under its expressions (the lake's FRBR manifestations); on the work page.
                 sources:
                   type: array
                   items:
@@ -3185,11 +3191,62 @@ components:
             seenAt:
               type: [string, "null"]
               format: date-time
+        relationships:
+          type: object
+          properties:
+            manifestations:
+              type: object
+              description: The lake's stored serializations of this expression, when its IRI was minted.
         links:
           type: object
           properties:
             self:
               type: string
+    WorkManifestation:
+      type: object
+      description: One serialization of an expression, from the lake's FRBR spine — the artifact in R2 and the gate's verdict on it.
+      properties:
+        type:
+          const: manifestations
+        id:
+          type: string
+          description: "<expression IRI>/<format>"
+        attributes:
+          type: object
+          properties:
+            expression:
+              type: string
+            format:
+              type: string
+              enum: [akn, legalruleml, html]
+            key:
+              type: [string, "null"]
+              description: The R2 object key (the manifestation IRI without its leading slash).
+            hash:
+              type: [string, "null"]
+              description: Of the stored bytes.
+            valid:
+              type: [boolean, "null"]
+              description: The schema gate's verdict; null while unjudged.
+            schemaError:
+              type: [string, "null"]
+            fidelity:
+              type: [number, "null"]
+              description: Percent of the source's words kept in order.
+            precision:
+              type: [number, "null"]
+              description: Percent of the document that comes from the source.
+            source:
+              type: [string, "null"]
+            seededAt:
+              type: [string, "null"]
+              format: date-time
+            registryExpression:
+              type: [string, "null"]
+              description: The expression the registry minted for the same source record; it should equal expression.
+            updatedAt:
+              type: string
+              format: date-time
     WorkRelation:
       type: object
       description: |
@@ -3283,6 +3340,7 @@ components:
           items:
             oneOf:
               - $ref: "#/components/schemas/WorkExpression"
+              - $ref: "#/components/schemas/WorkManifestation"
               - $ref: "#/components/schemas/WorkRelation"
         meta:
           type: object
@@ -3316,6 +3374,16 @@ components:
             total:
               type: integer
               description: Documents counted, over every combination.
+            spine:
+              type: object
+              description: The FRBR spine the registry's rows point into.
+              properties:
+                works:
+                  type: integer
+                expressions:
+                  type: integer
+                manifestations:
+                  type: integer
         data:
           type: array
           items:

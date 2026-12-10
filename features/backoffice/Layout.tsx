@@ -1,5 +1,4 @@
 import {
-    ApartmentOutlined,
     AuditOutlined,
     ControlOutlined,
     DashboardOutlined,
@@ -14,7 +13,6 @@ import {
     ReadOutlined,
     SafetyCertificateOutlined,
     TagsOutlined,
-    UnorderedListOutlined,
 } from "@ant-design/icons";
 import { Button, Drawer, Menu, type MenuProps } from "antd";
 import { useEffect, useState } from "react";
@@ -38,12 +36,12 @@ function useNavigation(collapsed: boolean): Item[] {
         collapsed ? { type: "group", key, children } : { type: "group", key, label: t(`backoffice.groups.${key}`), children };
     return [
         link("/backoffice", "overview", <DashboardOutlined />),
+        // The registry is the corpus' front door: the document lists behind it (entries, akns) are
+        // reached from a row's drawer, not as parallel surfaces. Their routes stay.
         group("corpus", [
             link("/backoffice/registry", "registry", <DatabaseOutlined />),
             link("/backoffice/gazette", "gazette", <ReadOutlined />),
-            link("/backoffice/entries", "entries", <UnorderedListOutlined />),
             link("/backoffice/texts", "texts", <FileTextOutlined />),
-            link("/backoffice/akns", "akns", <ApartmentOutlined />),
         ]),
         group("knowledge", [
             link("/backoffice/ontology", "ontology", <TagsOutlined />),

@@ -28,6 +28,19 @@ export interface Count {
     count: number;
 }
 
+// The FRBR spine beside the registry: the identities its rows point into, and the artifacts
+// stored under them (/registry/counts meta).
+export interface Spine {
+    works: number;
+    expressions: number;
+    manifestations: number;
+}
+
+export interface Counts {
+    rows: Count[];
+    spine: Spine | null;
+}
+
 export interface Entry {
     id: string;
     attributes: {
@@ -68,7 +81,10 @@ export async function get<T>(path: string, parameters?: URLSearchParams): Promis
 export function useCounts() {
     return useQuery({
         queryKey: ["registry", "counts"],
-        queryFn: async () => (await get<{ data: { attributes: Count }[] }>("/registry/counts")).data.map((row) => row.attributes),
+        queryFn: async (): Promise<Counts> => {
+            const body = await get<{ data: { attributes: Count }[]; meta?: { spine?: Spine } }>("/registry/counts");
+            return { rows: body.data.map((row) => row.attributes), spine: body.meta?.spine ?? null };
+        },
         staleTime: 60_000,
     });
 }

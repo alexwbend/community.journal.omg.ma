@@ -20,6 +20,7 @@ const day = (date: Date | null) => (date ? date.toISOString().slice(0, 10) : nul
 
 type Source = Prisma.SourceDocumentGetPayload<object>;
 type Relation = Prisma.WorkRelationGetPayload<object>;
+type Stored = Prisma.AknManifestationGetPayload<object>;
 type Role = "original" | "repost" | "attachment";
 
 const encode = (iri: string) => iri.split("/").map(encodeURIComponent).join("/");
@@ -87,6 +88,30 @@ function relation(row: Relation) {
             updatedAt: row.updatedAt,
         },
         links: { subject: workLink(row.subject), ...(row.object ? { object: workLink(row.object) } : {}) },
+    };
+}
+
+// One serialization of an expression, from the lake's spine: the artifact in R2 and the gate's
+// verdict on it. The id is the manifestation IRI (expression + format).
+function manifestation(row: Stored) {
+    const iri = `${row.expression}/${row.format}`;
+    return {
+        type: "manifestations",
+        id: iri,
+        attributes: {
+            expression: row.expression,
+            format: row.format,
+            key: row.key,
+            hash: row.hash,
+            valid: row.valid,
+            schemaError: row.schemaError,
+            fidelity: row.fidelity === null ? null : Number(row.fidelity),
+            precision: row.precision === null ? null : Number(row.precision),
+            source: row.source,
+            seededAt: row.seededAt,
+            registryExpression: row.registryExpression,
+            updatedAt: row.updatedAt,
+        },
     };
 }
 
@@ -198,6 +223,28 @@ router.get(
         const relationsIn = into.map(relation);
         const identifier = (resource: { type: string; id: string }) => ({ type: resource.type, id: resource.id });
 
+        // The lake's artifacts under those expressions: one manifestation per (expression, format).
+        // A row without a minted expression IRI has no artifact yet.
+        const expressionIris = [...new Set(expressions.map((row) => row.attributes.expression).filter((value): value is string => value !== null))];
+        const stored = expressionIris.length
+            ? await database.aknManifestation.findMany({ where: { expression: { in: expressionIris } }, orderBy: [{ expression: "asc" }, { format: "asc" }] })
+            : [];
+        const manifestations = stored.map(manifestation);
+        const under = new Map<string, ReturnType<typeof manifestation>[]>();
+        for (const row of manifestations) {
+            const list = under.get(row.attributes.expression) ?? [];
+            list.push(row);
+            under.set(row.attributes.expression, list);
+        }
+        const withArtifacts = expressions.map((row) => ({
+            ...row,
+            relationships: {
+                manifestations: {
+                    data: (row.attributes.expression ? (under.get(row.attributes.expression) ?? []) : []).map(identifier),
+                },
+            },
+        }));
+
         send(response, {
             data: {
                 type: "works",
@@ -205,6 +252,7 @@ router.get(
                 attributes: {
                     ...work,
                     expressions: expressions.length,
+                    manifestations: manifestations.length,
                     sources: [...new Set(expressions.map((row) => row.attributes.source))].sort(),
                     languages: [...new Set(expressions.map((row) => row.attributes.language).filter(Boolean))].sort(),
                 },
@@ -215,7 +263,7 @@ router.get(
                 },
                 links: { self: workLink(iri) },
             },
-            included: [...expressions, ...new Map([...relationsOut, ...relationsIn].map((row) => [row.id, row])).values()],
+            included: [...withArtifacts, ...manifestations, ...new Map([...relationsOut, ...relationsIn].map((row) => [row.id, row])).values()],
             meta: {
                 // Reposts the hub could not attach because this work and others answered: for review.
                 ambiguous: pending.map((row) => ({ kind: row.kind, key: row.key, reason: row.reason, candidates: row.candidates, registry: registryLink(row) })),

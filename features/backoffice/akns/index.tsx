@@ -47,16 +47,21 @@ export default function Akns() {
     const valid = ["true", "false"].includes(parameters.get("valid") ?? "") ? (parameters.get("valid") as string) : undefined;
     const sort = (SORTS as readonly string[]).includes(parameters.get("sort") ?? "") ? parameters.get("sort")! : SORTS[0];
     const title = parameters.get("title") ?? "";
+    // A row of the registry deep-links one act: its issue and position.
+    const issue = parameters.get("issue") ?? "";
+    const position = parameters.get("position") ?? "";
     const [draft, setDraft] = useState(title);
 
     const query = useQuery({
-        queryKey: ["akns", language, page, size, valid, sort, title],
+        queryKey: ["akns", language, page, size, valid, sort, title, issue, position],
         queryFn: async (): Promise<Page> => {
             const url = new URL("/akns", API);
             url.search = new URLSearchParams({
                 "filter[language]": language,
                 ...(valid ? { "filter[valid]": valid } : {}),
                 ...(title ? { "filter[title]": title } : {}),
+                ...(issue ? { "filter[issue]": issue } : {}),
+                ...(position ? { "filter[position]": position } : {}),
                 sort,
                 "page[number]": String(page),
                 "page[size]": String(size),
@@ -69,10 +74,10 @@ export default function Akns() {
         placeholderData: keepPreviousData,
     });
 
-    type Filters = { language: string; page: number; size: number; valid?: string; sort: string; title: string };
+    type Filters = { language: string; page: number; size: number; valid?: string; sort: string; title: string; issue: string; position: string };
 
     function update(next: Partial<Filters>) {
-        const merged: Filters = { language, page, size, valid, sort, title, ...next };
+        const merged: Filters = { language, page, size, valid, sort, title, issue, position, ...next };
         const result = new URLSearchParams();
         if (merged.language !== "ar") result.set("language", merged.language);
         if (merged.page > 1) result.set("page", String(merged.page));
@@ -80,6 +85,8 @@ export default function Akns() {
         if (merged.valid) result.set("valid", merged.valid);
         if (merged.sort !== SORTS[0]) result.set("sort", merged.sort);
         if (merged.title) result.set("title", merged.title);
+        if (merged.issue) result.set("issue", merged.issue);
+        if (merged.position) result.set("position", merged.position);
         setParameters(result);
     }
 
@@ -97,6 +104,11 @@ export default function Akns() {
                             ]}
                             onChange={(value) => update({ language: value, page: 1 })}
                         />
+                        {(issue || position) && (
+                            <Tag closable onClose={() => update({ issue: "", position: "", page: 1 })}>
+                                {[language, issue, position].filter(Boolean).join("/")}
+                            </Tag>
+                        )}
                     </>
                 }
                 actions={

@@ -114,12 +114,19 @@ router.get(
         if (filter.status) where.status = { in: list("filter[status]", filter.status, STATUSES) };
         if (filter.source) where.source = { in: filter.source.split(",").map((source) => source.trim()) };
 
-        const groups = await database.sourceDocument.groupBy({
-            by: ["type", "name", "source", "kind", "language", "status"],
-            where,
-            _count: { _all: true },
-            orderBy: [{ type: "asc" }, { name: "asc" }, { source: "asc" }, { kind: "asc" }, { language: "asc" }, { status: "asc" }],
-        });
+        // The registry's own groups, and the FRBR spine it points into: the identities and the
+        // stored artifacts beside the provenance, for the backoffice's overview.
+        const [groups, works, expressions, manifestations] = await Promise.all([
+            database.sourceDocument.groupBy({
+                by: ["type", "name", "source", "kind", "language", "status"],
+                where,
+                _count: { _all: true },
+                orderBy: [{ type: "asc" }, { name: "asc" }, { source: "asc" }, { kind: "asc" }, { language: "asc" }, { status: "asc" }],
+            }),
+            database.aknWork.count(),
+            database.aknExpression.count(),
+            database.aknManifestation.count(),
+        ]);
         const data = groups.map((row) => ({
             type: "registryCounts",
             id: [row.type ?? "-", row.name ?? "-", row.source, row.kind, row.language ?? "-", row.status].join("/"),
@@ -134,7 +141,7 @@ router.get(
             },
         }));
         const total = data.reduce((sum, row) => sum + row.attributes.count, 0);
-        send(response, { meta: { total }, links: { self: "/registry/counts" }, data });
+        send(response, { meta: { total, spine: { works, expressions, manifestations } }, links: { self: "/registry/counts" }, data });
     }),
 );
 

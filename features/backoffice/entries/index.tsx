@@ -1,4 +1,4 @@
-import { Input, Segmented, Select } from "antd";
+import { Input, Segmented, Select, Tag } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
@@ -31,13 +31,15 @@ export default function Index() {
     const type = parameters.get("type") ?? undefined;
     const title = parameters.get("title") ?? "";
     const number = parameters.get("number") ?? "";
+    // A row of the registry deep-links its issue's entries.
+    const issue = parameters.get("issue") ?? "";
     const [titleDraft, setTitleDraft] = useState(title);
     const [numberDraft, setNumberDraft] = useState(number);
 
-    type State = { language: string; page: number; size: number; type?: string; flag?: string; title: string; number: string };
+    type State = { language: string; page: number; size: number; type?: string; flag?: string; title: string; number: string; issue: string };
 
     function update(next: Partial<State>) {
-        const merged: State = { language, page, size, type, flag, title, number, ...next };
+        const merged: State = { language, page, size, type, flag, title, number, issue, ...next };
         const result = new URLSearchParams();
         if (merged.language !== "ar") result.set("language", merged.language);
         if (merged.page > 1) result.set("page", String(merged.page));
@@ -46,6 +48,7 @@ export default function Index() {
         if (merged.flag) result.set("flag", merged.flag);
         if (merged.title) result.set("title", merged.title);
         if (merged.number) result.set("number", merged.number);
+        if (merged.issue) result.set("issue", merged.issue);
         setParameters(result);
     }
 
@@ -63,6 +66,11 @@ export default function Index() {
                             ]}
                             onChange={(value) => update({ language: value, page: 1 })}
                         />
+                        {issue && (
+                            <Tag closable onClose={() => update({ issue: "", page: 1 })}>
+                                {[language, issue].join("/")}
+                            </Tag>
+                        )}
                     </>
                 }
                 actions={
@@ -114,6 +122,7 @@ export default function Index() {
                 onPage={(nextPage, nextSize) => update({ page: nextPage, size: nextSize })}
                 parameters={{
                     "filter[language]": language,
+                    ...(issue ? { "filter[issue]": issue } : {}),
                     ...(type ? { "filter[type]": type } : {}),
                     ...(flag === ANY ? { "filter[flagged]": "true" } : flag ? { "filter[flag]": flag } : {}),
                     ...(number ? { "filter[textNumber]": number } : {}),

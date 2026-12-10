@@ -882,6 +882,44 @@
       "openSource": "Open the source",
       "openText": "Open the text",
       "openIssue": "Open the issue",
+      "openAct": "Review the act",
+      "openEntries": "Open the entries",
+      "views": {
+        "documents": "Documents",
+        "works": "Works"
+      },
+      "spine": {
+        "works": "works",
+        "expressions": "expressions",
+        "manifestations": "manifestations"
+      },
+      "works": {
+        "heading": "Works",
+        "total": "{{total}} works",
+        "columns": {
+          "work": "Work",
+          "expressions": "Expressions",
+          "sources": "Sources"
+        },
+        "roles": {
+          "original": "registry",
+          "repost": "repost",
+          "attachment": "attachment"
+        },
+        "drawer": {
+          "unminted": "No Expression IRI",
+          "expressions": "Expressions",
+          "manifestations": "Manifestations",
+          "relations": "Relations",
+          "ambiguous": "Reposts to review",
+          "noManifestations": "No artifact stored yet.",
+          "valid": "Valid",
+          "invalid": "Invalid",
+          "unjudged": "Not judged",
+          "fidelity": "Fidelity",
+          "precision": "Precision"
+        }
+      },
       "facets": {
         "type": "Akoma Ntoso type",
         "source": "Source",

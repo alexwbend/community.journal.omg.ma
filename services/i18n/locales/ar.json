@@ -882,6 +882,44 @@
       "openSource": "فتح المصدر",
       "openText": "فتح النص",
       "openIssue": "فتح العدد",
+      "openAct": "مراجعة النص",
+      "openEntries": "فتح المداخل",
+      "views": {
+        "documents": "الوثائق",
+        "works": "الأعمال"
+      },
+      "spine": {
+        "works": "أعمال",
+        "expressions": "تعبيرات",
+        "manifestations": "تجليات"
+      },
+      "works": {
+        "heading": "الأعمال",
+        "total": "{{total}} عملًا",
+        "columns": {
+          "work": "العمل",
+          "expressions": "التعبيرات",
+          "sources": "المصادر"
+        },
+        "roles": {
+          "original": "السجل",
+          "repost": "إعادة نشر",
+          "attachment": "مرفق"
+        },
+        "drawer": {
+          "unminted": "لا يوجد معرّف للتعبير",
+          "expressions": "التعبيرات",
+          "manifestations": "التجليات",
+          "relations": "العلاقات",
+          "ambiguous": "إعادات نشر للمراجعة",
+          "noManifestations": "لا توجد نسخة مخزّنة بعد.",
+          "valid": "صالح",
+          "invalid": "غير صالح",
+          "unjudged": "لم يُحكم عليه",
+          "fidelity": "الأمانة",
+          "precision": "الدقة"
+        }
+      },
       "facets": {
         "type": "نوع أكوما نتوسو",
         "source": "المصدر",

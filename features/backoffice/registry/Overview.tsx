@@ -16,10 +16,11 @@ export default function Overview() {
     if (!counts.data) return <Skeleton active paragraph={{ rows: 4 }} />;
 
     const cells = new Map<string, number>();
-    for (const row of counts.data) {
+    for (const row of counts.data.rows) {
         const key = `${row.documentType ?? UNKNOWN}/${row.status}`;
         cells.set(key, (cells.get(key) ?? 0) + row.count);
     }
+    const spine = counts.data.spine;
     const types = [...TYPES, UNKNOWN].filter((type) => STATUSES.some((status) => cells.has(`${type}/${status}`)));
     const total = (type: string) => STATUSES.reduce((sum, status) => sum + (cells.get(`${type}/${status}`) ?? 0), 0);
 
@@ -65,6 +66,22 @@ export default function Overview() {
                 </tbody>
             </table>
             </div>
+            {spine && (
+                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-[var(--line)] pt-3 text-sm text-[var(--muted)]">
+                    <Link to="/backoffice/registry?view=works" className="font-medium">
+                        {t("backoffice.registry.works.heading")}
+                    </Link>
+                    <span>
+                        {t("backoffice.registry.spine.works")} <strong className="tabular-nums text-[var(--ink)]">{format.number(spine.works)}</strong>
+                    </span>
+                    <span>
+                        {t("backoffice.registry.spine.expressions")} <strong className="tabular-nums text-[var(--ink)]">{format.number(spine.expressions)}</strong>
+                    </span>
+                    <span>
+                        {t("backoffice.registry.spine.manifestations")} <strong className="tabular-nums text-[var(--ink)]">{format.number(spine.manifestations)}</strong>
+                    </span>
+                </div>
+            )}
         </section>
     );
 }

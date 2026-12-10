@@ -3,13 +3,14 @@
 // (/registry), a drawer for one row's every attribute. The filters live in the URL, so the home's
 // overview and any link can open the section pre-filtered.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Alert, Checkbox, Descriptions, Drawer, Input, Table, Tag } from "antd";
+import { Alert, Checkbox, Descriptions, Drawer, Input, Segmented, Table, Tag } from "antd";
 import type { SorterResult } from "antd/es/table/interface";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import { useFormat } from "../../../services/i18n/format";
 import { PENDING, STATUSES, STATUS_COLORS, TYPES, UNKNOWN, get, iri, useCounts, type Count, type Entry } from "./data";
+import Works from "./Works";
 import PageHeader from "../../../components/PageHeader";
 
 const SORTS = ["kind", "key", "date", "version", "updated"] as const;
@@ -54,14 +55,19 @@ function useNameLabel() {
     };
 }
 
-// The pages of an `entry` row (key language/number/position): its text and its issue.
+// The pages of an `entry` row (key language/number/position): its text, its issue, and the two
+// acquisition surfaces the registry demoted from the menu — the act's review list and the
+// issue's entries, both addressed to this row.
 function entryLinks(entry: Entry) {
     if (entry.attributes.kind !== "entry") return null;
     const [language, number, position] = entry.attributes.key.split("/");
     if (!language || !number || !position) return null;
+    const query = (parameters: Record<string, string>) => new URLSearchParams(parameters).toString();
     return {
         text: `/backoffice/texts/${language}/${encodeURIComponent(number)}/${encodeURIComponent(position)}`,
         issue: `/backoffice/gazette/${language}/${encodeURIComponent(number)}`,
+        act: `/backoffice/akns?${query({ language, issue: number, position })}`,
+        entries: `/backoffice/entries?${query({ language, issue: number })}`,
     };
 }
 
@@ -110,6 +116,8 @@ export default function Registry() {
     const format = useFormat();
     const nameLabel = useNameLabel();
     const [parameters, setParameters] = useSearchParams();
+    // Two views of one corpus: the documents the registry acquired, and the works they identify.
+    const view = parameters.get("view") === "works" ? "works" : "documents";
     const page = Number(parameters.get("page")) || 1;
     const size = Number(parameters.get("size")) || 50;
     const sort = parameters.get("sort") ?? DEFAULT_SORT;
@@ -167,7 +175,7 @@ export default function Registry() {
     // A facet counts the documents matching every other facet: a value shows what picking it would leave.
     function options(dimension: Dimension) {
         const totals = new Map<string, number>();
-        for (const row of counts.data ?? []) {
+        for (const row of counts.data?.rows ?? []) {
             if (!DIMENSIONS.every((other) => other === dimension || !selection[other].length || selection[other].includes(dimensionOf(row, other)))) continue;
             const value = dimensionOf(row, dimension);
             totals.set(value, (totals.get(value) ?? 0) + row.count);
@@ -219,8 +227,18 @@ export default function Registry() {
         <div className="flex flex-col gap-4">
             <PageHeader
                 title={t("backoffice.registry.heading")}
+                meta={
+                    <Segmented
+                        value={view}
+                        options={[
+                            { label: t("backoffice.registry.views.documents"), value: "documents" },
+                            { label: t("backoffice.registry.views.works"), value: "works" },
+                        ]}
+                        onChange={(value) => update({ view: value === "works" ? "works" : undefined, page: 1 })}
+                    />
+                }
                 actions={
-                    <>
+                    view === "documents" ? (
                         <Input.Search
                             className="w-60"
                             placeholder={t("backoffice.registry.searchTitle")}
@@ -229,9 +247,12 @@ export default function Registry() {
                             onChange={(event) => setDraft(event.target.value)}
                             onSearch={(value) => update({ title: value.trim(), page: 1 })}
                         />
-                    </>
+                    ) : undefined
                 }
             />
+            {view === "works" ? (
+                <Works />
+            ) : (
             <div className="flex gap-4 items-start">
                 <aside className="w-56 shrink-0 flex flex-col gap-4">
                     {DIMENSIONS.map((dimension) => (
@@ -289,6 +310,7 @@ export default function Registry() {
                     />
                 </div>
             </div>
+            )}
             <Drawer open={!!open} onClose={() => setOpen(null)} size={560} title={open ? <Iri entry={open} /> : null}>
                 {open && (
                     <div className="flex flex-col gap-4">
@@ -300,6 +322,8 @@ export default function Registry() {
                             )}
                             {drawerLinks && <Link to={drawerLinks.text}>{t("backoffice.registry.openText")}</Link>}
                             {drawerLinks && <Link to={drawerLinks.issue}>{t("backoffice.registry.openIssue")}</Link>}
+                            {drawerLinks && <Link to={drawerLinks.act}>{t("backoffice.registry.openAct")}</Link>}
+                            {drawerLinks && <Link to={drawerLinks.entries}>{t("backoffice.registry.openEntries")}</Link>}
                         </div>
                         <Descriptions
                             size="small"

@@ -616,6 +616,7 @@
       "ontology": "Concept vocabulary",
       "rules": "Rule companions",
       "pipeline": "Pipeline",
+      "bench": "Benchmarks",
       "overview": "Overview",
       "orchestrator": "Orchestrator (Dagu)",
       "open": "Open the backoffice menu",

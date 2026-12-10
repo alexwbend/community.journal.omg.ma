@@ -1,0 +1,10 @@
+# The first bench suite: the built-in fixture (always runnable) plus MizanQA, which
+# needs MIZANQA_PATH (a JSONL export of adlbh/MizanQA-v0) and is skipped with a message
+# when it is absent. Permutation variants make option-order sensitivity measurable.
+suite: moroccan-legal
+models: [mock]
+tasks:
+  - id: fixture
+    transforms: [permute(1), permute(2)]
+  - id: mizanqa
+    transforms: [permute(1)]

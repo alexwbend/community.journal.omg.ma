@@ -543,8 +543,14 @@ function readAnswers(base: RuleBase, scenario: Scenario, program: ScaspProgram, 
         const norm = base.norms.find((candidate) => candidate.id === normId)!
         const names = [...variablesOf(norm)].sort()
         const terms = answer.vars.map((value) => decodeTerm(value, program.individuals))
-        const unbound: Term = { kind: "var", name: "_" }
-        const binding = new Map<string, Term>(names.map((name, index) => [name, terms[index] ?? unbound]))
+        // A variable the solver left free keeps its own name: it reads as the quantified
+        // subject it is, never as an anonymous "_".
+        const binding = new Map<string, Term>(
+            names.map((name, index) => {
+                const value = terms[index]
+                return [name, value && !(value.kind === "var" && value.name === "_") ? value : { kind: "var", name }]
+            }),
+        )
         const key = terms.map(termKey).join("|")
 
         if (answer.p === "missing") {
@@ -589,8 +595,10 @@ function readAnswers(base: RuleBase, scenario: Scenario, program: ScaspProgram, 
                 : "unknown"
 
         // Only a decided verdict has a proof to show: the winning instance of a proved norm,
-        // the defeated instance of a refuted one. An unknown answer has no proof of its own.
-        const display = winning ?? (outcome === "refuted" ? instances.find((entry) => entry.refuted) : undefined)
+        // the defeated instance of a refuted one - which never applies, so it is looked up
+        // among all of the norm's groundings, not just the applicable ones. An unknown answer
+        // has no proof of its own.
+        const display = winning ?? (outcome === "refuted" ? own.find((entry) => entry.refuted) : undefined)
         const binding = winning?.binding
         const deontic = norm.deontic
         // The justification is read from the proof itself: the norms it names, the edges it

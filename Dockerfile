@@ -42,6 +42,8 @@ RUN swipl -q -g "pack_install(scasp, [interactive(false), test(false)])" -t halt
 # API: Express server run with Node through tsx. It reads the corpus database (Postgres) whose
 # migrations core applies; services/database/client is generated from core's schema.
 FROM node:24-bookworm-slim AS api
+# The corpus is Arabic: a UTF-8 locale so SWI-Prolog reads and writes it as text, not bytes.
+ENV LANG=C.UTF-8
 # qpdf: PDF extraction, xsltproc: HTML rendering, for services/akomantoso; the rest are the shared
 # libraries SWI-Prolog links against.
 RUN apt-get update && apt-get install -y --no-install-recommends \

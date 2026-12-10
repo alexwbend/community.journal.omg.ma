@@ -4,6 +4,6 @@
 export { normalize } from "./normalize"
 export { evaluate, CAPABILITIES } from "./oracle"
 export { evaluate as evaluateScasp, available as scaspAvailable, compile as compileScasp, CAPABILITIES as SCASP_CAPABILITIES } from "./scasp"
-export { readScenario, renderEvaluation } from "./chat"
-export type { ActRef, ScenarioReading, ScenarioRequest } from "./chat"
+export { readRequest, readScenario, renderCase, renderEvaluation, relationVocabulary } from "./chat"
+export type { ActRef, RelationUse, ScenarioReading, ScenarioRequest } from "./chat"
 export type * from "./types"

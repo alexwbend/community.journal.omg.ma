@@ -4,8 +4,10 @@ import { Prisma } from "../services/database/client/client";
 import { presentation } from "../services/identity/verify";
 import { CONFINEMENT, cited, numbered, refusal, retrieve } from "../services/chat/retrieval";
 import { compose as modelCall } from "../services/chat/model";
-import { evaluate, evaluateScasp, normalize, readScenario, renderEvaluation, scaspAvailable } from "../core/services/evaluate";
-import type { ScenarioReading } from "../core/services/evaluate";
+import { evaluate, evaluateScasp, normalize, readScenario, relationVocabulary, renderCase, renderEvaluation, scaspAvailable } from "../core/services/evaluate";
+import type { ScenarioRequest } from "../core/services/evaluate";
+import { readCase } from "../services/chat/rules";
+import type { Companion } from "../services/chat/rules";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, paging, send, sorting } from "./jsonapi";
 import { capture } from "../services/analytics/server";
 
@@ -162,15 +164,12 @@ interface Citation {
     date: string | null;
 }
 
-// A question that carries a scenario is answered by the rule evaluator, deterministically:
-// the companion of the act it names, the scenario's facts, and the verdicts rendered with their
-// why. The s(CASP) backend runs when the machine has it; the oracle is the reference fallback,
-// and the rendered answer names the backend that spoke. No model restates what a solver decided.
-async function answerRules(reading: Exclude<ScenarioReading, { kind: "none" }>): Promise<{ text: string; citations: Citation[] }> {
-    if (reading.kind === "invalid") {
-        return { text: `The scenario block could not be read: ${reading.reason}`, citations: [] };
-    }
-    const { act, facts, asOf, open } = reading.request;
+// A rules question, answered deterministically: the companion of the act it names, the case's
+// facts, and the verdicts rendered with their why. s(CASP) runs when the machine has it; the
+// oracle is the reference fallback, and the answer names the engine that spoke. No model
+// restates what a solver decided.
+async function answerRules(request: ScenarioRequest): Promise<{ text: string; citations: Citation[] }> {
+    const { act, facts, asOf, open } = request;
     const row = await database.ruleDocument.findUnique({
         where: { language_number_position: { language: act.language, number: act.number, position: act.position } },
         select: {
@@ -182,27 +181,52 @@ async function answerRules(reading: Exclude<ScenarioReading, { kind: "none" }>):
         },
     });
     if (!row) {
-        return { text: `No rules companion exists for act ${act.language}/${act.number}/${act.position}; /rules lists the acts that have one.`, citations: [] };
+        const known = await database.ruleDocument.findMany({ select: { language: true, number: true, position: true } });
+        const list = known.map((entry) => `${entry.language}/${entry.number}/${entry.position}`).join(", ");
+        return { text: `No rules companion exists for act ${act.language}/${act.number}/${act.position}. Acts with one: ${list}.`, citations: [] };
     }
     const base = normalize(row.xml);
     const evaluation = scaspAvailable() ? evaluateScasp(base, { facts, asOf, open }) : evaluate(base, { facts, asOf, open });
     const entry = row.Act.Text.Entry;
+    const date = entry.date?.toISOString().slice(0, 10) ?? null;
     return {
-        text: renderEvaluation(act, evaluation, base.findings),
-        citations: [{ language: row.language, issue: row.number, position: row.position, title: entry.title, date: entry.date?.toISOString().slice(0, 10) ?? null }],
+        text: [renderCase(request), renderEvaluation(act, evaluation, base.findings, { title: entry.title, date })].filter(Boolean).join("\n\n"),
+        citations: [{ language: row.language, issue: row.number, position: row.position, title: entry.title, date }],
     };
+}
+
+// Every act with a rules companion, its title and the relations its norms speak of - the
+// vocabulary a professional's question is read against.
+async function companions(): Promise<Companion[]> {
+    const rows = await database.ruleDocument.findMany({
+        select: {
+            xml: true,
+            language: true,
+            number: true,
+            position: true,
+            Act: { select: { Text: { select: { Entry: { select: { title: true, date: true } } } } } },
+        },
+        orderBy: [{ language: "asc" }, { number: "asc" }, { position: "asc" }],
+    });
+    return rows.map((row) => ({
+        act: { language: row.language, number: row.number, position: row.position },
+        title: row.Act.Text.Entry.title,
+        date: row.Act.Text.Entry.date?.toISOString().slice(0, 10) ?? null,
+        relations: relationVocabulary(normalize(row.xml)),
+    }));
 }
 
 // POST /chat/conversations/:id/questions — SSE: the engine. The question arrives, is recorded,
 // and what the corpus holds of it is found (retrieval), shown to a model under confinement, and
 // the composed answer streams to the browser delta by delta — the exchange is kept in history by
-// the server side, and the window reads, it does not write. A question carrying a scenario block
-// is answered by the rule evaluator instead (answerRules): a solver's verdicts, not a model's
-// paraphrase. When retrieval holds nothing the refusal streams too, deliberately, with no model
-// call behind it; the answer ends with an event carrying its citations. Not a JSON:API document:
-// an event stream — data: {"text": …} deltas, ending with data: {"done": { messageId,
-// citations }}. A failure after the stream began arrives as data: {"failed": detail}; before it
-// began, as a JSON:API error document.
+// the server side, and the window reads, it does not write. A question carrying a scenario block,
+// or describing a case against an act with a rules companion (read out of the words by
+// services/chat/rules.ts), is answered by the rule evaluator instead (answerRules): a solver's
+// verdicts, not a model's paraphrase. When retrieval holds nothing the refusal streams too,
+// deliberately, with no model call behind it; the answer ends with an event carrying its
+// citations. Not a JSON:API document: an event stream — data: {"text": …} deltas, ending with
+// data: {"done": { messageId, citations }}. A failure after the stream began arrives as
+// data: {"failed": detail}; before it began, as a JSON:API error document.
 router.post(
     "/conversations/:id/questions",
     handler(async (request, response) => {
@@ -232,33 +256,55 @@ router.post(
 
         try {
             const reading = readScenario(text);
+            // The turns before this one: a follow-up ("revenue was 600k") builds on them.
+            const history = (await messages(conversation.id)).slice(-7, -1).map((message) => ({ role: message.role, text: message.text }));
             let full: { text: string };
             let citations: Citation[];
             let retrieval: { passages: number; refused: boolean } | null = null;
-            if (reading.kind !== "none") {
-                // A rule question: the evaluator answers, and its answer streams as one delta.
-                const ruled = await answerRules(reading);
+            let rules = reading.kind !== "none";
+            if (reading.kind === "invalid") {
+                const text = `The scenario block could not be read: ${reading.reason}`;
+                full = { text };
+                citations = [];
+                say({ text });
+            } else if (reading.kind === "scenario") {
+                // A scenario block: the evaluator answers, and its answer streams as one delta.
+                const ruled = await answerRules(reading.request);
                 full = { text: ruled.text };
                 citations = ruled.citations;
                 say({ text: ruled.text });
             } else {
-                const found = await retrieve(text);
-                retrieval = { passages: found.passages.length, refused: found.passages.length === 0 };
-                full = found.passages.length > 0
-                    ? await modelCall({
-                          system: CONFINEMENT,
-                          prompt: `${numbered(found.passages)}\n\nQuestion: ${text}`,
-                          subject: `chat/${conversation.id}`,
-                          say: (delta) => say({ text: delta }),
-                      })
-                    : { text: refusal(text, found.searched) };
-                citations = (found.passages.length > 0 ? cited(full.text, found.passages) : found.passages).map((passage) => ({
-                    language: passage.language,
-                    issue: passage.issue,
-                    position: passage.position,
-                    title: passage.title,
-                    date: passage.date,
-                }));
+                // Retrieval and the case reading run together: the reading only decides whether
+                // the question describes a case against a companion act, and when it does not,
+                // the ordinary confined answer takes the question.
+                const [found, request] = await Promise.all([
+                    retrieve(text),
+                    companions().then((list) => readCase(text, history, list, `chat/${conversation.id}`)),
+                ]);
+                if (request && request.facts.length > 0) {
+                    rules = true;
+                    const ruled = await answerRules(request);
+                    full = { text: ruled.text };
+                    citations = ruled.citations;
+                    say({ text: ruled.text });
+                } else {
+                    retrieval = { passages: found.passages.length, refused: found.passages.length === 0 };
+                    full = found.passages.length > 0
+                        ? await modelCall({
+                              system: CONFINEMENT,
+                              prompt: `${numbered(found.passages)}\n\nQuestion: ${text}`,
+                              subject: `chat/${conversation.id}`,
+                              say: (delta) => say({ text: delta }),
+                          })
+                        : { text: refusal(text, found.searched) };
+                    citations = (found.passages.length > 0 ? cited(full.text, found.passages) : found.passages).map((passage) => ({
+                        language: passage.language,
+                        issue: passage.issue,
+                        position: passage.position,
+                        title: passage.title,
+                        date: passage.date,
+                    }));
+                }
             }
             const answered = await database.chatMessage.create({
                 data: { conversationId: conversation.id, role: "assistant", text: full.text, citations: citations as unknown as Prisma.InputJsonValue },
@@ -272,7 +318,7 @@ router.post(
                 passages: retrieval?.passages ?? 0,
                 citations: citations.length,
                 refused: retrieval?.refused ?? false,
-                rules: reading.kind !== "none",
+                rules,
             });
         } catch (error) {
             console.error("the engine failed:", error);

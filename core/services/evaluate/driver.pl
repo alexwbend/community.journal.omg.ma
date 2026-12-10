@@ -31,7 +31,7 @@ answer(_{n: N, p: P, vars: VarsJson, model: Model, proof: Proof}) :-
               term_json(Term, TermJson)
             ),
             Model),
-    proof_lines(T, Proof).
+    proof_lines(T, N, Proof).
 
 model_term(Term) :-
     (   Term = not(Inner), compound(Inner)
@@ -66,18 +66,45 @@ term_json(V, J) :-
 % indent by depth. A `not` subtree is the failure search for the negated goal - it is what the
 % absence of a defeat *costs*, not support for the answer - so it is dropped whole: the proof
 % shows what the verdict stands on, and the why-not stays the -holds answer itself.
-proof_lines(Trees, Lines) :-
+proof_lines(Trees, N, Lines) :-
     findall(TreeLines,
             ( member(Tree, Trees),
-              Tree = Goal-_,
-              \+ nmr_goal(Goal),
-              proof_line(Tree, 0, TreeLines)
+              tree_lines(Tree, N, TreeLines)
             ),
             Nested),
     append(Nested, Lines).
 
+tree_lines(Tree, _, TreeLines) :-
+    Tree = Goal-_,
+    \+ nmr_goal(Goal),
+    proof_line(Tree, 0, TreeLines).
 % The stable-model check's tree ($nmr) is not support for the answer: it holds the dual
-% program's atoms, both signs, only to show the model is stable.
+% program's atoms, both signs, only to show the model is stable. The one thing worth keeping
+% from it is this norm's own refutation, -holds_n_<N> - that is where a refuted norm's why-not
+% lives, and nothing else in the tree is the answer's.
+tree_lines(Goal-Children, N, Lines) :-
+    nmr_goal(Goal),
+    findall(ChildLines,
+            ( member(Child, Children),
+              refuted_goal(Child, N),
+              proof_line(Child, 0, ChildLines)
+            ),
+            Nested),
+    append(Nested, Lines).
+
+refuted_goal(Goal-_, N) :-
+    compound(Goal),
+    compound_name_arguments(Goal, Functor, Args),
+    (   Functor == (-), Args = [Inner], compound(Inner)
+    ->  compound_name_arguments(Inner, Name, _)
+    ;   Name = Functor
+    ),
+    (   atom_concat('-', Bare, Name)
+    ->  true
+    ;   Bare = Name
+    ),
+    atom_concat(holds_, N, Bare).
+
 nmr_goal(Goal) :-
     (   Goal == '$nmr'
     ;   compound(Goal),

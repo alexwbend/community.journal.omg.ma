@@ -1,8 +1,9 @@
-// The chat-facing shape: reading a scenario out of a question, and rendering an evaluation as
-// the answer. Pure, so it runs everywhere; the solver's own tests live in scasp.test.ts.
+// The chat-facing shape: reading a scenario out of a question (or a model's JSON), and
+// rendering an evaluation as the answer. Pure, so it runs everywhere; the solver's own tests
+// live in scasp.test.ts.
 import { describe, expect, test } from "bun:test"
-import { readScenario, renderEvaluation, termText } from "./chat"
-import type { Evaluation } from "./types"
+import { readScenario, relationVocabulary, renderCase, renderEvaluation, termText } from "./chat"
+import type { Evaluation, RuleBase } from "./types"
 
 const block = (value: unknown): string => "Which norms apply?\n\n```json\n" + JSON.stringify(value, null, 2) + "\n```\n"
 
@@ -63,9 +64,23 @@ describe("renderEvaluation", () => {
             {
                 norm: "ps-1",
                 modality: "Obligation",
-                content: { kind: "true" },
+                content: {
+                    kind: "atom",
+                    atom: {
+                        relation: "http://eurovoc.europa.eu/5314#prepareFinancialStatements",
+                        args: [
+                            { kind: "ind", iri: "https://example.org/acme" },
+                            { kind: "ind", iri: "https://example.org/act#att_3__annex_3" },
+                        ],
+                    },
+                },
                 outcome: "proved",
-                justification: { rules: ["ps-1"], overrides: [], sources: ["#art_1"], proof: ["holds_n_ps_1", "  applies_n_ps_1"] },
+                justification: {
+                    rules: ["ps-1"],
+                    overrides: [],
+                    sources: ["#art_1"],
+                    proof: ["holds_n_ps_1", "  applies_n_ps_1", "    r_prepareFinancialStatements_2('https://example.org/acme','https://example.org/act#att_3__annex_3')"],
+                },
             },
             {
                 norm: "ps-2",
@@ -79,29 +94,92 @@ describe("renderEvaluation", () => {
                 modality: "Prohibition",
                 content: { kind: "true" },
                 outcome: "unknown",
-                justification: { rules: ["ps-3"], overrides: [], sources: ["#art_3"] },
+                justification: { rules: ["ps-3"], overrides: [], sources: [] },
             },
         ],
         missing: [{ atom: { relation: "https://example.org/revenue", args: [{ kind: "ind", iri: "https://example.org/acme" }] }, changes: "ps-3" }],
     }
 
-    test("every verdict carries its outcome, sources, overrides, proof and deciding fact", () => {
-        const text = renderEvaluation({ language: "ar", number: "7391", position: 2 }, evaluation, ["ps-3: an alternative is recorded, not carried"])
-        expect(text).toContain("ar/7391/2")
-        expect(text).toContain("oracle backend as of 2025-01-23")
-        expect(text).toContain("ps-1 (obligation): proved")
-        expect(text).toContain("sources: #art_1")
-        expect(text).toContain("holds_n_ps_1")
-        expect(text).toContain("ps-2 (permission): refuted")
-        expect(text).toContain("overrides applied: ps-prohib-1->ps-2")
-        expect(text).toContain("ps-3 (prohibition): unknown")
-        expect(text).toContain("would be decided by:")
-        expect(text).toContain("revenue(https://example.org/acme)")
+    test("every verdict is grouped, named and given its why", () => {
+        const text = renderEvaluation({ language: "ar", number: "7391", position: 2 }, evaluation, ["ps-3: an alternative is recorded, not carried"], {
+            title: "Décret n° 2-23-700",
+            date: "2025-01-23",
+        })
+        expect(text).toContain("Act ar/7391/2 - Décret n° 2-23-700")
+        expect(text).toContain("Published 2025-01-23.")
+        expect(text).toContain("Decided by the oracle engine, as of 2025-01-23.")
+        expect(text).toContain("What applies (1):")
+        expect(text).toContain("ps-1  [obligation] prepareFinancialStatements(acme, annex 3) - art 1")
+        expect(text).toContain("because: prepareFinancialStatements(acme, annex 3)")
+        expect(text).toContain("What does not apply (1):")
+        expect(text).toContain("ps-2  [permission] the statement - art 2")
+        expect(text).toContain("overridden by: ps-prohib-1")
+        expect(text).toContain("Undecided (1):")
+        expect(text).toContain("ps-3  [prohibition] the statement")
+        expect(text).toContain("would be decided by: revenue(acme)")
         expect(text).toContain("ps-3: an alternative is recorded, not carried")
+        // The solver's internals never reach the reader.
+        expect(text).not.toContain("holds_n_ps_1")
     })
 
+    test("a proved-apply case has no 'does not apply' noise, and an empty one says so", () => {
+        const actsEverywhere = renderEvaluation({ language: "ar", number: "1", position: 0 }, { backend: "scasp", norms: [], missing: [] })
+        expect(actsEverywhere).toContain("Decided by the s(CASP) engine.")
+        expect(actsEverywhere).toContain("no statements the evaluator can decide")
+    })
+})
+
+describe("renderCase", () => {
+    test("the case is echoed in the answer's own words", () => {
+        const text = renderCase({
+            act: { language: "ar", number: "7391", position: 2 },
+            facts: [{ relation: "https://example.org/revenue", args: [{ kind: "ind", iri: "https://example.org/acme" }, { kind: "ind", text: "500000 MAD" }] }],
+            open: ["https://example.org/sector"],
+        })
+        expect(text).toBe("Your case:\n  revenue(acme, 500000 MAD)\n  open: sector")
+        expect(renderCase({ act: { language: "ar", number: "1", position: 0 }, facts: [] })).toBe("")
+    })
+})
+
+describe("relationVocabulary", () => {
+    test("each relation once, with its widest arity and examples", () => {
+        const base: RuleBase = {
+            norms: [
+                {
+                    id: "n1",
+                    template: "t",
+                    deontic: { modality: "Obligation", content: { kind: "atom", atom: { relation: "https://example.org/keep", args: [{ kind: "var", name: "U" }] } } },
+                    condition: {
+                        kind: "and",
+                        formulas: [
+                            { kind: "atom", atom: { relation: "https://example.org/revenue", args: [{ kind: "var", name: "U" }, { kind: "ind", text: "500000 MAD" }] } },
+                            {
+                                kind: "neg",
+                                strong: false,
+                                formula: { kind: "atom", atom: { relation: "https://example.org/revenue", args: [{ kind: "var", name: "U" }, { kind: "ind", text: "100000 MAD" }] } },
+                            },
+                        ],
+                    },
+                    strength: "defeasible",
+                    sources: [],
+                },
+            ],
+            overrides: [],
+            findings: [],
+        }
+        const vocabulary = relationVocabulary(base)
+        const revenue = vocabulary.find((use) => use.relation === "https://example.org/revenue")!
+        expect(revenue.arity).toBe(2)
+        expect(revenue.examples).toHaveLength(2)
+        expect(revenue.examples[0]).toBe("https://example.org/revenue(?U, 500000 MAD)")
+        expect(vocabulary.map((use) => use.relation).sort()).toEqual(["https://example.org/keep", "https://example.org/revenue"])
+    })
+})
+
+describe("termText", () => {
     test("terms read as their name or value", () => {
-        expect(termText({ kind: "ind", iri: "https://example.org/acme" })).toBe("https://example.org/acme")
+        expect(termText({ kind: "ind", iri: "https://example.org/acme" })).toBe("acme")
+        expect(termText({ kind: "ind", iri: "https://example.org/act#att_3__annex_3" })).toBe("annex 3")
         expect(termText({ kind: "ind", text: "acme" })).toBe("acme")
         expect(termText({ kind: "data", type: "string", value: "500000 MAD" })).toBe("500000 MAD")
         expect(termText({ kind: "var", name: "U" })).toBe("U")

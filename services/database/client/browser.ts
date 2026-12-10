@@ -143,6 +143,16 @@ export type ResearchProject = Prisma.ResearchProjectModel
  */
 export type ChatConversation = Prisma.ChatConversationModel
 /**
+ * Model ChatDossier
+ * 
+ */
+export type ChatDossier = Prisma.ChatDossierModel
+/**
+ * Model ChatDossierSource
+ * 
+ */
+export type ChatDossierSource = Prisma.ChatDossierSourceModel
+/**
  * Model ChatMessage
  * 
  */

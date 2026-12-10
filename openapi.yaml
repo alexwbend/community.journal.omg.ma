@@ -1220,7 +1220,14 @@ paths:
         (Authorization: Bearer …, verified against the identity's realm, services/identity/verify.ts):
         the account is the token's `sub`, the professional role decides the door, and anything else
         answers 404, quietly — whoever asks without proof cannot tell which conversations exist.
+        `filter[dossier]` narrows the list to one dossier's conversations, or - `none` - to the
+        ones outside any.
       parameters:
+        - name: filter[dossier]
+          in: query
+          description: A dossier's id, or `none` for the conversations outside any. Omitted means all.
+          schema:
+            type: string
         - $ref: "#/components/parameters/pageNumber"
         - $ref: "#/components/parameters/pageSize"
       responses:
@@ -1240,7 +1247,7 @@ paths:
         - bearerAuth: []
       operationId: createChatConversation
       summary: Open a conversation
-      description: The window opens a conversation when its first question is asked; the client sends the question's first words as the title.
+      description: The window opens a conversation when its first question is asked; the client sends the question's first words as the title, and the dossier it is opened in, when it is opened in one.
       parameters: []
       requestBody:
         required: true
@@ -1284,6 +1291,48 @@ paths:
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
+    patch:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: updateChatConversation
+      summary: Rename or file a conversation
+      description: The conversation renamed, or filed - moved into a dossier, or (`dossier` null) out of any. Its messages stay as they were answered - an answer keeps the scope it was given.
+      parameters:
+        - $ref: "#/components/parameters/chatConversationId"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  type: object
+                  required: [type, attributes]
+                  properties:
+                    type:
+                      const: chat-conversations
+                    attributes:
+                      type: object
+                      properties:
+                        title:
+                          type: string
+                        dossier:
+                          type: ["string", "null"]
+                          format: uuid
+      responses:
+        "200":
+          description: The conversation, as it now is.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatConversationDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
     delete:
       tags: [chat]
       security:
@@ -1316,9 +1365,25 @@ paths:
         writes both halves into history; the window reads. Not a JSON:API document — an event stream
         starting with `data: {"messageId": …}` for the question's record, carrying the answer as
         `data: {"text": …}` deltas and `data: {"block": …}` blocks (services/chat/blocks.ts), and
-        ending with `data: {"done": { "messageId", "citations", "blocks" }}`; a failure after the
-        stream began arrives as `data: {"failed": detail}`. Each answered question writes a row in
-        the model-call ledgers (the meter the tier bills on).
+        then `data: {"done": { "messageId", "citations", "blocks" }}` once the answer is kept;
+        follow-up suggestions, when there are any, arrive after it as one more `data: {"block": …}`
+        before the stream closes. A failure after the stream began arrives as
+        `data: {"failed": words}` - words for the professional - and is kept in history as an
+        `error` block. A question longer than 8000 characters is refused (400), and so is one asked
+        while the conversation is still answering its last (409). Each answered question writes a
+        row in the model-call ledgers (the meter the tier bills on).
+
+        A question may carry `references` - texts of the corpus, or one element of an act by its
+        eId - and `hints` (services/chat/scope.ts). With references the answer is drawn from them
+        alone - an act read by its articles, each citation landing on the article - unless
+        `hints.widen` also searches the corpus after them; a case is then read only against the
+        referenced acts' rules companions. The other hints narrow what is searched (edition, kind
+        of text, period, the date the question stands at) and carry the professional's note on
+        how to read the question. In a dossier's conversation, a question that names no
+        `references` inherits the dossier's pinned sources, and one that names no `hints` its
+        standing hints. A reference that is not a text of the corpus, or names an element its act
+        does not have, is refused by name (400). The scope is said back - a `scope` block on the
+        question's message and, first, on the answer's.
       parameters:
         - $ref: "#/components/parameters/chatConversationId"
       requestBody:
@@ -1342,6 +1407,14 @@ paths:
                         text:
                           type: string
                           description: The question, as asked.
+                        references:
+                          type: array
+                          maxItems: 12
+                          description: The sources the answer is drawn from. Omitted in a dossier's conversation, the dossier's pinned sources apply; an empty list means none.
+                          items:
+                            $ref: "#/components/schemas/ChatReference"
+                        hints:
+                          $ref: "#/components/schemas/ChatHints"
       responses:
         "200":
           description: The stream of the composed answer, ending with its citations.
@@ -1357,7 +1430,198 @@ paths:
           $ref: "#/components/responses/Error"
         "404":
           $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
         "500":
+          $ref: "#/components/responses/Error"
+  /chat/dossiers:
+    get:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: listChatDossiers
+      summary: List the asking account's dossiers
+      description: |
+        A dossier is one matter of the professional's and the workbench's unit of isolation: its
+        conversations, the sources pinned to it, and the standing hints its questions are asked
+        under. Nothing of one dossier is read while answering in another. Recently worked in first.
+      parameters:
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+      responses:
+        "200":
+          description: A page of dossiers.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: createChatDossier
+      summary: Open a dossier
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  $ref: "#/components/schemas/ChatDossierWrite"
+      responses:
+        "201":
+          description: The dossier, opened.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+  /chat/dossiers/{id}:
+    get:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: getChatDossier
+      summary: Get one dossier, with its pinned sources and standing hints
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+      responses:
+        "200":
+          description: The dossier.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+    patch:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: updateChatDossier
+      summary: Rename a dossier, or replace its standing hints
+      description: The hints given are the hints kept, whole.
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  $ref: "#/components/schemas/ChatDossierWrite"
+      responses:
+        "200":
+          description: The dossier, as it now is.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+    delete:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: deleteChatDossier
+      summary: Delete a dossier
+      description: The matter closed - its conversations, their messages and its pinned sources go with it.
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+      responses:
+        "204":
+          description: Gone, with everything in it.
+        "404":
+          $ref: "#/components/responses/Error"
+  /chat/dossiers/{id}/sources:
+    post:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: pinChatDossierSource
+      summary: Pin a source to a dossier
+      description: |
+        A text of the corpus - or one element of its act, by its eId - pinned to the dossier; its
+        title, date and the element's number as printed are the corpus's own, looked up here.
+        Pinning what is already pinned answers 200 with the dossier as it is; a dossier pins at
+        most 12 sources (409).
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  type: object
+                  required: [type, attributes]
+                  properties:
+                    type:
+                      const: chat-dossier-sources
+                    attributes:
+                      $ref: "#/components/schemas/ChatReference"
+      responses:
+        "200":
+          description: Already pinned; the dossier.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "201":
+          description: Pinned; the dossier.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /chat/dossiers/{id}/sources/{source}:
+    delete:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: unpinChatDossierSource
+      summary: Unpin a source
+      description: The answers that cited it keep their citations.
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+        - name: source
+          in: path
+          required: true
+          description: The pin's id, as the dossier lists it.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Unpinned; the dossier.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "404":
           $ref: "#/components/responses/Error"
   /regulators:
     get:
@@ -1879,6 +2143,14 @@ components:
       in: path
       required: true
       description: The conversation's id, as /chat/conversations lists it.
+      schema:
+        type: string
+        format: uuid
+    chatDossierId:
+      name: id
+      in: path
+      required: true
+      description: The dossier's id, as /chat/dossiers lists it.
       schema:
         type: string
         format: uuid
@@ -3636,6 +3908,10 @@ components:
             title:
               type: string
               description: The first question's first words.
+            dossier:
+              type: ["string", "null"]
+              format: uuid
+              description: The dossier the conversation belongs to; null when it is outside any.
             createdAt:
               type: string
               format: date-time
@@ -3696,6 +3972,159 @@ components:
           properties:
             title:
               type: string
+            dossier:
+              type: ["string", "null"]
+              format: uuid
+              description: The dossier the conversation is opened in, when it is opened in one.
+    ChatReference:
+      type: object
+      description: A source by its address - a text of the corpus, and optionally one element of its act. Only the address is read; what the source is called is the corpus's to say.
+      required: [language, issue, position]
+      properties:
+        language:
+          type: string
+          enum: [ar, fr]
+        issue:
+          type: string
+          description: The issue's number.
+        position:
+          type: integer
+          description: The text's place in the issue.
+        eId:
+          type: string
+          description: One element of the text's act, e.g. art_3.
+    ChatSource:
+      description: A reference as the corpus names it.
+      allOf:
+        - $ref: "#/components/schemas/ChatReference"
+        - type: object
+          properties:
+            label:
+              type: ["string", "null"]
+              description: The element's number as printed ("Article 3"), when an eId names one.
+            title:
+              type: ["string", "null"]
+            date:
+              type: ["string", "null"]
+              format: date
+    ChatHints:
+      type: object
+      description: The hints a question is asked under - all optional, all the professional's. An unknown or malformed hint is refused, never ignored.
+      additionalProperties: false
+      properties:
+        widen:
+          type: boolean
+          description: With references, also search the corpus after them. The default is the references only.
+        language:
+          type: string
+          enum: [ar, fr]
+          description: The edition to search.
+        type:
+          type: string
+          description: The kind of text, as the corpus names it (dahir, décret, …).
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        asOf:
+          type: string
+          format: date
+          description: The date the question stands at - nothing published after it is read, and a case without a date of its own is decided at it.
+        note:
+          type: string
+          maxLength: 500
+          description: How to read the question, in the professional's words - guidance to the model, never a source.
+    ChatDossier:
+      type: object
+      required: [type, id, attributes, links]
+      properties:
+        type:
+          const: chat-dossiers
+        id:
+          type: string
+          format: uuid
+        attributes:
+          type: object
+          required: [title, hints, sources, conversations, createdAt, updatedAt]
+          properties:
+            title:
+              type: string
+            hints:
+              $ref: "#/components/schemas/ChatHints"
+            sources:
+              type: array
+              description: The sources pinned to the dossier, in the order they were pinned.
+              items:
+                allOf:
+                  - $ref: "#/components/schemas/ChatSource"
+                  - type: object
+                    required: [id]
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+            conversations:
+              type: integer
+              description: How many conversations the dossier holds.
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+        links:
+          type: object
+          required: [self]
+          properties:
+            self:
+              type: string
+    ChatDossierDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/ChatDossier"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    ChatDossierCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatDossier"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    ChatDossierWrite:
+      type: object
+      required: [type, attributes]
+      properties:
+        type:
+          const: chat-dossiers
+        attributes:
+          type: object
+          properties:
+            title:
+              type: string
+              description: The matter's name; required when the dossier is opened.
+            hints:
+              $ref: "#/components/schemas/ChatHints"
     ChatMessage:
       type: object
       required: [id, role, text, citations, createdAt]

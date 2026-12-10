@@ -177,7 +177,7 @@
     "heading": "Ask the corpus",
     "locked": null,
     "placeholder": "Ask the corpus…",
-    "welcome": "An empty thread. Ask about what the Bulletin officiel holds — the answers cite.",
+    "welcome": "An empty thread. Ask about what the Bulletin officiel holds — the answers cite, and every citation opens beside the conversation.",
     "untitled": "Untitled",
     "newChat": "New conversation",
     "delete": "Delete",
@@ -186,7 +186,11 @@
     "notProfessional": "The chat opens to professionals; this account does not carry the membership yet. When the subscriptions work lands, the role is what a membership grants.",
     "engine": "engine",
     "lead": "Every answer is confined to what the corpus holds, and cites the passage it stands on — the source opens in the explorer, a click under the words. When the corpus does not hold the answer, the answer says so.",
-    "outcome": { "proved": "What applies", "refuted": "What does not apply", "unknown": "Undecided" },
+    "outcome": {
+      "proved": "What applies",
+      "refuted": "What does not apply",
+      "unknown": "Undecided"
+    },
     "modality": {
       "obligation": "obligation",
       "permission": "permission",
@@ -197,8 +201,19 @@
       "constitutive": "constitutive"
     },
     "why": "Why",
-    "reason": { "because": "because", "not-met": "not met", "overridden": "overridden by", "needs": "would be decided by" },
+    "reason": {
+      "because": "because",
+      "not-met": "not met",
+      "overridden": "overridden by",
+      "needs": "would be decided by"
+    },
     "statement": "the statement",
+    "interrupted": "The answer was interrupted before it ended. Ask again.",
+    "case": {
+      "title": "Your case, as it was read",
+      "open": "left open",
+      "hint": "Correct a fact by stating it again."
+    },
     "steer": {
       "act": "Which act do you mean?",
       "facts": "To decide the rest, tell me:"
@@ -206,7 +221,105 @@
     "published": "Published {{date}}.",
     "decidedBy": "Decided by the {{engine}} engine.",
     "asOf": "as of {{date}}",
-    "notes": "Notes"
+    "notes": "Notes",
+    "welcomeTips": "Type @ to reference a text — the answer is then drawn from your references alone, unless you widen it. Hints narrow the search. ⌘K / Ctrl K reaches everything.",
+    "pane": {
+      "views": {
+        "act": "Act",
+        "text": "Text",
+        "citations": "Citations",
+        "rules": "Rules",
+        "pdf": "Printed page"
+      },
+      "cites": "It cites",
+      "citesNone": "This act cites no other.",
+      "citedBy": "Cited by",
+      "citedByNone": "No act of the corpus cites this one.",
+      "citedFrom": "at",
+      "notInCorpus": "not in the corpus yet",
+      "reference": "Reference",
+      "referenceHelp": "Ask your next question against this text",
+      "referenceArticle": "Reference this provision in your question",
+      "pin": "Pin",
+      "pinHelp": "Pin this text to the dossier: its questions are asked against it",
+      "explorer": "Explorer",
+      "empty": "Nothing is open. A citation, a reference or a search opens a text here.",
+      "close": "Hide the reader",
+      "hide": "Hide the reader",
+      "show": "Show the reader"
+    },
+    "scope": {
+      "mode": {
+        "references": "From your references only",
+        "first": "From your references first, then the corpus",
+        "corpus": "From the corpus"
+      },
+      "only": "These only",
+      "widen": "Also the corpus"
+    },
+    "hints": {
+      "title": "Hints",
+      "edition": {
+        "label": "Edition",
+        "all": "Both"
+      },
+      "type": "Kind of text",
+      "any": "Any",
+      "period": "Published between",
+      "from": "From",
+      "to": "To",
+      "asOf": "The question stands at",
+      "asOfHelp": "Nothing published after this date is read; a case without a date of its own is decided at it.",
+      "note": "How to read the question",
+      "notePlaceholder": "In your words — guidance, never a source.",
+      "noteSaid": "Your note",
+      "clear": "Clear",
+      "standing": "Keep for the dossier",
+      "standingHelp": "Every new conversation of this dossier starts under these hints",
+      "standingSaved": "The dossier's hints are kept."
+    },
+    "picker": {
+      "title": "Reference a text",
+      "open": "Reference a text (@)",
+      "placeholder": "A title, or the text's number (2.23.700, 50-25)…",
+      "allEditions": "Both editions",
+      "help": "Find a text by its title or its own number. Referencing it confines the answer to it; open it first to reference a single article.",
+      "none": "No text of the corpus matches.",
+      "read": "Read"
+    },
+    "palette": {
+      "placeholder": "A command, a dossier, a conversation, a text…",
+      "none": "Nothing matches.",
+      "text": "text",
+      "action": "do",
+      "conversation": "conversation",
+      "tab": "open",
+      "help": "Commands, dossiers, conversations, texts"
+    },
+    "reference": {
+      "added": "Referenced in your next question.",
+      "already": "Already referenced.",
+      "full": "A question carries at most {{count}} references."
+    },
+    "dossier": {
+      "label": "Dossier",
+      "unfiled": "No dossier",
+      "new": "New dossier",
+      "create": "Create",
+      "rename": "Rename",
+      "delete": "Delete the dossier",
+      "manage": "Manage dossiers",
+      "loadFailed": "The dossiers could not be loaded.",
+      "empty": "No conversation here yet.",
+      "move": "Move to",
+      "sources": "Pinned sources",
+      "noSources": "Nothing pinned. Pin a text from the reader: this dossier's questions are then asked against it.",
+      "unpin": "Unpin",
+      "pinned": "Pinned to the dossier.",
+      "deleteConfirm": "Delete the dossier “{{title}}”?",
+      "deleteDetail": "Its conversations ({{count}}), their messages and its pinned sources go with it.",
+      "namePlaceholder": "The matter's name"
+    }
   },
   "explorer": {
     "heading": "Bulletin officiel",

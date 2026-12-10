@@ -76,6 +76,8 @@ export const ModelName = {
   CrossCheck: 'CrossCheck',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
+  ChatDossier: 'ChatDossier',
+  ChatDossierSource: 'ChatDossierSource',
   ChatMessage: 'ChatMessage',
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
@@ -583,11 +585,40 @@ export const ChatConversationScalarFieldEnum = {
   id: 'id',
   subject: 'subject',
   title: 'title',
+  dossierId: 'dossierId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ChatConversationScalarFieldEnum = (typeof ChatConversationScalarFieldEnum)[keyof typeof ChatConversationScalarFieldEnum]
+
+
+export const ChatDossierScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  title: 'title',
+  hints: 'hints',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChatDossierScalarFieldEnum = (typeof ChatDossierScalarFieldEnum)[keyof typeof ChatDossierScalarFieldEnum]
+
+
+export const ChatDossierSourceScalarFieldEnum = {
+  id: 'id',
+  dossierId: 'dossierId',
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  eId: 'eId',
+  label: 'label',
+  title: 'title',
+  date: 'date',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatDossierSourceScalarFieldEnum = (typeof ChatDossierSourceScalarFieldEnum)[keyof typeof ChatDossierSourceScalarFieldEnum]
 
 
 export const ChatMessageScalarFieldEnum = {

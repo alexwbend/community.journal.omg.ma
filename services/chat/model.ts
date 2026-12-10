@@ -24,12 +24,18 @@ const PROVIDER = PRICES[MODEL]?.provider ?? "hetzner";
 
 export const model = MODEL;
 
-// What one streamed answer became.
+// What one streamed answer became. `cut` says the provider stopped at the token allowance, so
+// the text may end mid-thought: the caller says so instead of passing it off as whole.
 export interface Answer {
     text: string;
     inputTokens: number;
     outputTokens: number;
+    cut: boolean;
 }
+
+// A failure the professional may read as it is: words about what happened, never the provider's
+// body, a query or a stack. Anything else that is thrown is ours to log and to say plainly.
+export class Spoken extends Error {}
 
 // The request the provider sees, kept for the ledger.
 interface Asked {
@@ -68,65 +74,82 @@ export async function compose(request: { system: string; prompt: string; subject
             signal,
         });
     } catch (error) {
-        if (signal.aborted) throw new Error("the model took too long to answer");
+        if (signal.aborted) throw new Spoken("The model took too long to answer.");
         throw error;
     }
     if (!response.ok || !response.body) {
+        // The provider's own words stay in the log: they are not the professional's to read.
         const detail = await response.text().catch(() => "");
-        throw new Error(`the model refused (${response.status}): ${detail.slice(0, 300)}`);
+        console.error(`the model refused (${response.status}): ${detail.slice(0, 1000)}`);
+        throw new Spoken("The model could not be reached.");
     }
 
     // The stream of the stream parser: SSE events, `data: …` lines, deltas of text; the usage
     // rides the last one when the provider sends it. What the provider does not say is counted
     // plainly — four characters to a token — and priced from the table.
     let text = "";
-    let reasoning = "";
     let inputTokens = 0;
     let outputTokens = 0;
-    let stopped: string | null = null;
+    let stopped = null as string | null;
 
     const reader = response.body.getReader();
+    // One decoder for the whole stream: a character split across two chunks (every Arabic letter
+    // is two bytes) is held until its other half arrives.
+    const decoder = new TextDecoder();
     let buffer = "";
+    const read = (lines: string[]) => {
+        for (const line of lines) {
+            if (!line.startsWith("data:")) continue;
+            const data = line.slice(5).trim();
+            if (!data || data === "[DONE]") continue;
+            let chunk: {
+                choices?: { delta?: { content?: string }; finish_reason?: string | null }[];
+                usage?: { prompt_tokens?: number; completion_tokens?: number };
+            };
+            try {
+                chunk = JSON.parse(data);
+            } catch {
+                continue; // not an event of ours to read
+            }
+            const delta = chunk.choices?.[0]?.delta?.content;
+            if (delta) {
+                text += delta;
+                request.say(delta);
+            }
+            const stop = chunk.choices?.[0]?.finish_reason;
+            if (stop) stopped = stop;
+            if (chunk.usage) {
+                inputTokens = chunk.usage.prompt_tokens ?? inputTokens;
+                outputTokens = chunk.usage.completion_tokens ?? outputTokens;
+            }
+        }
+    };
     for (;;) {
         let chunkRead: Awaited<ReturnType<typeof reader.read>>;
         try {
             chunkRead = await reader.read();
         } catch (error) {
-            if (signal.aborted) throw new Error("the model took too long to answer");
+            if (signal.aborted) throw new Spoken("The model took too long to answer.");
             throw error;
         }
         const { done, value } = chunkRead;
         if (done) break;
-        buffer += new TextDecoder().decode(value, { stream: true });
+        // Events end at a blank line, whichever line ending the provider writes.
+        buffer = (buffer + decoder.decode(value, { stream: true })).replace(/\r\n/g, "\n");
         let boundary: number;
         while ((boundary = buffer.indexOf("\n\n")) !== -1) {
             const lines = buffer.slice(0, boundary).split("\n");
             buffer = buffer.slice(boundary + 2);
-            for (const line of lines) {
-                if (!line.startsWith("data:")) continue;
-                const data = line.slice(5).trim();
-                if (data === "[DONE]") continue;
-                const chunk = JSON.parse(data) as {
-                    choices?: { delta?: { content?: string }; finish_reason?: string | null }[];
-                    usage?: { prompt_tokens?: number; completion_tokens?: number };
-                };
-                const delta = chunk.choices?.[0]?.delta?.content;
-                if (delta) {
-                    text += delta;
-                    request.say(delta);
-                }
-                const stop = chunk.choices?.[0]?.finish_reason;
-                if (stop) stopped = stop;
-                if (chunk.usage) {
-                    inputTokens = chunk.usage.prompt_tokens ?? inputTokens;
-                    outputTokens = chunk.usage.completion_tokens ?? outputTokens;
-                }
-            }
+            read(lines);
         }
     }
+    // A last event the provider did not close with a blank line is still an event.
+    buffer += decoder.decode();
+    if (buffer.trim()) read(buffer.split("\n"));
 
     if (!text) {
-        throw new Error(`the model answered nothing${stopped ? ` (${stopped})` : ""}`);
+        console.error(`the model answered nothing${stopped ? ` (${stopped})` : ""}`);
+        throw new Spoken("The model answered nothing.");
     }
     // A provider that stays silent about usage is counted plainly, so the ledger still has a
     // figure to stand behind.
@@ -136,7 +159,7 @@ export async function compose(request: { system: string; prompt: string; subject
     };
 
     void ledger(request.subject, asked, text, counted);
-    return { text, ...counted };
+    return { text, ...counted, cut: stopped === "length" };
 }
 
 // The call's row in core's ledgers: what was asked, what came back, what it cost — the meter

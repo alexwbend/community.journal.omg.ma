@@ -25,7 +25,7 @@
 // `query(N, Polarity, Vars)` and maps the answers back to the IR. What the backend does not
 // carry is said in the generated program's comments, never silently dropped.
 
-import { spawnSync } from "node:child_process"
+import { execFile, spawnSync } from "node:child_process"
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -637,9 +637,15 @@ function readAnswers(base: RuleBase, scenario: Scenario, program: ScaspProgram, 
 
 // Whether s(CASP) can run here at all: SWI-Prolog and the s(CASP) pack it loads. The tests
 // skip, rather than fail, on a machine without it, and the chat falls back to the oracle.
+// The probe runs once per process: a machine does not gain or lose SWI-Prolog while it serves.
+let probed: boolean | undefined
+
 export function available(): boolean {
-    const probe = spawnSync("swipl", ["-q", "-g", "use_module(library(sscasp)),halt"], { encoding: "utf8" })
-    return probe.status === 0
+    if (probed === undefined) {
+        const probe = spawnSync("swipl", ["-q", "-g", "use_module(library(sscasp)),halt"], { encoding: "utf8" })
+        probed = probe.status === 0
+    }
+    return probed
 }
 
 export function evaluate(base: RuleBase, scenario: Scenario, options: EvaluatorOptions = {}): Evaluation {
@@ -655,6 +661,32 @@ export function evaluate(base: RuleBase, scenario: Scenario, options: EvaluatorO
         if (run.error) throw run.error
         if (run.status !== 0) throw new Error(`s(CASP) failed (${run.status}): ${run.stderr || run.stdout}`)
         const output = JSON.parse(run.stdout) as { answers: AnswerJson[] }
+        return readAnswers(base, scenario, program, output.answers)
+    } finally {
+        rmSync(directory, { recursive: true, force: true })
+    }
+}
+
+// The same evaluation without holding the process: a server answering other requests (the
+// chat's streams among them) must not stand still for the up to two minutes a solve may take.
+export async function evaluateAsync(base: RuleBase, scenario: Scenario, options: EvaluatorOptions = {}): Promise<Evaluation> {
+    const program = compile(base, scenario, options)
+    const directory = mkdtempSync(join(tmpdir(), "scasp-"))
+    const file = join(directory, "program.pl")
+    writeFileSync(file, program.source)
+    try {
+        const stdout = await new Promise<string>((resolve, reject) => {
+            execFile(
+                "swipl",
+                ["-q", join(import.meta.dirname, "driver.pl"), "--", file],
+                { encoding: "utf8", timeout: 120_000, maxBuffer: 64 * 1024 * 1024 },
+                (error, out, err) => {
+                    if (error) reject(new Error(`s(CASP) failed (${error.code ?? error.signal ?? "error"}): ${err || out || error.message}`))
+                    else resolve(out)
+                },
+            )
+        })
+        const output = JSON.parse(stdout) as { answers: AnswerJson[] }
         return readAnswers(base, scenario, program, output.answers)
     } finally {
         rmSync(directory, { recursive: true, force: true })

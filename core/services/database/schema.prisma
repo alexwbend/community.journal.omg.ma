@@ -919,12 +919,57 @@ model ChatConversation {
   subject String
   title   String
 
+  // The dossier the conversation belongs to, when it was opened in one: a dossier is the unit of
+  // isolation, and a conversation outside any is unfiled. A dossier's conversations go with it.
+  dossierId String?
+  Dossier   ChatDossier? @relation(fields: [dossierId], references: [id], onDelete: Cascade)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   Messages ChatMessage[]
 
   @@index([subject, updatedAt])
+  @@index([dossierId, updatedAt])
+}
+
+// A dossier: one matter of a professional's, and the workbench's unit of isolation - several
+// conversations, the sources pinned to it, and the standing hints its questions are asked under
+// (services/chat/scope.ts). Nothing of one dossier is read while answering in another.
+model ChatDossier {
+  id      String @id @default(uuid())
+  subject String
+  title   String
+  hints   Json? // the standing hints: { widen, language, type, from, to, asOf, note }
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Sources       ChatDossierSource[]
+  Conversations ChatConversation[]
+
+  @@index([subject, updatedAt])
+}
+
+// A source pinned to a dossier: a text of the corpus by its address, and optionally one element
+// of its act (an article's eId). The title and date are the entry's, copied when it was pinned so
+// the list reads without a join; the address is what answers are confined to.
+model ChatDossierSource {
+  id        String      @id @default(uuid())
+  dossierId String
+  Dossier   ChatDossier @relation(fields: [dossierId], references: [id], onDelete: Cascade)
+
+  language String
+  number   String
+  position Int
+  eId      String?
+  label    String? // the element as printed ("Article 3"), when an eId names one
+  title    String?
+  date     String? // the entry's date, yyyy-mm-dd
+
+  createdAt DateTime @default(now())
+
+  @@index([dossierId, createdAt])
 }
 
 model ChatMessage {

@@ -28,6 +28,7 @@ export type ChatConversationMinAggregateOutputType = {
   id: string | null
   subject: string | null
   title: string | null
+  dossierId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +37,7 @@ export type ChatConversationMaxAggregateOutputType = {
   id: string | null
   subject: string | null
   title: string | null
+  dossierId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +46,7 @@ export type ChatConversationCountAggregateOutputType = {
   id: number
   subject: number
   title: number
+  dossierId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -54,6 +57,7 @@ export type ChatConversationMinAggregateInputType = {
   id?: true
   subject?: true
   title?: true
+  dossierId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +66,7 @@ export type ChatConversationMaxAggregateInputType = {
   id?: true
   subject?: true
   title?: true
+  dossierId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +75,7 @@ export type ChatConversationCountAggregateInputType = {
   id?: true
   subject?: true
   title?: true
+  dossierId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -151,6 +157,7 @@ export type ChatConversationGroupByOutputType = {
   id: string
   subject: string
   title: string
+  dossierId: string | null
   createdAt: Date
   updatedAt: Date
   _count: ChatConversationCountAggregateOutputType | null
@@ -180,8 +187,10 @@ export type ChatConversationWhereInput = {
   id?: Prisma.StringFilter<"ChatConversation"> | string
   subject?: Prisma.StringFilter<"ChatConversation"> | string
   title?: Prisma.StringFilter<"ChatConversation"> | string
+  dossierId?: Prisma.StringNullableFilter<"ChatConversation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
+  Dossier?: Prisma.XOR<Prisma.ChatDossierNullableScalarRelationFilter, Prisma.ChatDossierWhereInput> | null
   Messages?: Prisma.ChatMessageListRelationFilter
 }
 
@@ -189,8 +198,10 @@ export type ChatConversationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  dossierId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  Dossier?: Prisma.ChatDossierOrderByWithRelationInput
   Messages?: Prisma.ChatMessageOrderByRelationAggregateInput
 }
 
@@ -201,8 +212,10 @@ export type ChatConversationWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ChatConversationWhereInput | Prisma.ChatConversationWhereInput[]
   subject?: Prisma.StringFilter<"ChatConversation"> | string
   title?: Prisma.StringFilter<"ChatConversation"> | string
+  dossierId?: Prisma.StringNullableFilter<"ChatConversation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
+  Dossier?: Prisma.XOR<Prisma.ChatDossierNullableScalarRelationFilter, Prisma.ChatDossierWhereInput> | null
   Messages?: Prisma.ChatMessageListRelationFilter
 }, "id">
 
@@ -210,6 +223,7 @@ export type ChatConversationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  dossierId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ChatConversationCountOrderByAggregateInput
@@ -224,6 +238,7 @@ export type ChatConversationScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ChatConversation"> | string
   subject?: Prisma.StringWithAggregatesFilter<"ChatConversation"> | string
   title?: Prisma.StringWithAggregatesFilter<"ChatConversation"> | string
+  dossierId?: Prisma.StringNullableWithAggregatesFilter<"ChatConversation"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ChatConversation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ChatConversation"> | Date | string
 }
@@ -234,6 +249,7 @@ export type ChatConversationCreateInput = {
   title: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  Dossier?: Prisma.ChatDossierCreateNestedOneWithoutConversationsInput
   Messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
 }
 
@@ -241,6 +257,7 @@ export type ChatConversationUncheckedCreateInput = {
   id?: string
   subject: string
   title: string
+  dossierId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   Messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
@@ -252,6 +269,7 @@ export type ChatConversationUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Dossier?: Prisma.ChatDossierUpdateOneWithoutConversationsNestedInput
   Messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
 }
 
@@ -259,6 +277,7 @@ export type ChatConversationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  dossierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
@@ -268,6 +287,7 @@ export type ChatConversationCreateManyInput = {
   id?: string
   subject: string
   title: string
+  dossierId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -284,6 +304,7 @@ export type ChatConversationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  dossierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -292,6 +313,7 @@ export type ChatConversationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  dossierId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -300,6 +322,7 @@ export type ChatConversationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  dossierId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -308,13 +331,66 @@ export type ChatConversationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  dossierId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ChatConversationListRelationFilter = {
+  every?: Prisma.ChatConversationWhereInput
+  some?: Prisma.ChatConversationWhereInput
+  none?: Prisma.ChatConversationWhereInput
+}
+
+export type ChatConversationOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type ChatConversationScalarRelationFilter = {
   is?: Prisma.ChatConversationWhereInput
   isNot?: Prisma.ChatConversationWhereInput
+}
+
+export type ChatConversationCreateNestedManyWithoutDossierInput = {
+  create?: Prisma.XOR<Prisma.ChatConversationCreateWithoutDossierInput, Prisma.ChatConversationUncheckedCreateWithoutDossierInput> | Prisma.ChatConversationCreateWithoutDossierInput[] | Prisma.ChatConversationUncheckedCreateWithoutDossierInput[]
+  connectOrCreate?: Prisma.ChatConversationCreateOrConnectWithoutDossierInput | Prisma.ChatConversationCreateOrConnectWithoutDossierInput[]
+  createMany?: Prisma.ChatConversationCreateManyDossierInputEnvelope
+  connect?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+}
+
+export type ChatConversationUncheckedCreateNestedManyWithoutDossierInput = {
+  create?: Prisma.XOR<Prisma.ChatConversationCreateWithoutDossierInput, Prisma.ChatConversationUncheckedCreateWithoutDossierInput> | Prisma.ChatConversationCreateWithoutDossierInput[] | Prisma.ChatConversationUncheckedCreateWithoutDossierInput[]
+  connectOrCreate?: Prisma.ChatConversationCreateOrConnectWithoutDossierInput | Prisma.ChatConversationCreateOrConnectWithoutDossierInput[]
+  createMany?: Prisma.ChatConversationCreateManyDossierInputEnvelope
+  connect?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+}
+
+export type ChatConversationUpdateManyWithoutDossierNestedInput = {
+  create?: Prisma.XOR<Prisma.ChatConversationCreateWithoutDossierInput, Prisma.ChatConversationUncheckedCreateWithoutDossierInput> | Prisma.ChatConversationCreateWithoutDossierInput[] | Prisma.ChatConversationUncheckedCreateWithoutDossierInput[]
+  connectOrCreate?: Prisma.ChatConversationCreateOrConnectWithoutDossierInput | Prisma.ChatConversationCreateOrConnectWithoutDossierInput[]
+  upsert?: Prisma.ChatConversationUpsertWithWhereUniqueWithoutDossierInput | Prisma.ChatConversationUpsertWithWhereUniqueWithoutDossierInput[]
+  createMany?: Prisma.ChatConversationCreateManyDossierInputEnvelope
+  set?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+  disconnect?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+  delete?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+  connect?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+  update?: Prisma.ChatConversationUpdateWithWhereUniqueWithoutDossierInput | Prisma.ChatConversationUpdateWithWhereUniqueWithoutDossierInput[]
+  updateMany?: Prisma.ChatConversationUpdateManyWithWhereWithoutDossierInput | Prisma.ChatConversationUpdateManyWithWhereWithoutDossierInput[]
+  deleteMany?: Prisma.ChatConversationScalarWhereInput | Prisma.ChatConversationScalarWhereInput[]
+}
+
+export type ChatConversationUncheckedUpdateManyWithoutDossierNestedInput = {
+  create?: Prisma.XOR<Prisma.ChatConversationCreateWithoutDossierInput, Prisma.ChatConversationUncheckedCreateWithoutDossierInput> | Prisma.ChatConversationCreateWithoutDossierInput[] | Prisma.ChatConversationUncheckedCreateWithoutDossierInput[]
+  connectOrCreate?: Prisma.ChatConversationCreateOrConnectWithoutDossierInput | Prisma.ChatConversationCreateOrConnectWithoutDossierInput[]
+  upsert?: Prisma.ChatConversationUpsertWithWhereUniqueWithoutDossierInput | Prisma.ChatConversationUpsertWithWhereUniqueWithoutDossierInput[]
+  createMany?: Prisma.ChatConversationCreateManyDossierInputEnvelope
+  set?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+  disconnect?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+  delete?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+  connect?: Prisma.ChatConversationWhereUniqueInput | Prisma.ChatConversationWhereUniqueInput[]
+  update?: Prisma.ChatConversationUpdateWithWhereUniqueWithoutDossierInput | Prisma.ChatConversationUpdateWithWhereUniqueWithoutDossierInput[]
+  updateMany?: Prisma.ChatConversationUpdateManyWithWhereWithoutDossierInput | Prisma.ChatConversationUpdateManyWithWhereWithoutDossierInput[]
+  deleteMany?: Prisma.ChatConversationScalarWhereInput | Prisma.ChatConversationScalarWhereInput[]
 }
 
 export type ChatConversationCreateNestedOneWithoutMessagesInput = {
@@ -331,18 +407,76 @@ export type ChatConversationUpdateOneRequiredWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChatConversationUpdateToOneWithWhereWithoutMessagesInput, Prisma.ChatConversationUpdateWithoutMessagesInput>, Prisma.ChatConversationUncheckedUpdateWithoutMessagesInput>
 }
 
+export type ChatConversationCreateWithoutDossierInput = {
+  id?: string
+  subject: string
+  title: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
+}
+
+export type ChatConversationUncheckedCreateWithoutDossierInput = {
+  id?: string
+  subject: string
+  title: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
+}
+
+export type ChatConversationCreateOrConnectWithoutDossierInput = {
+  where: Prisma.ChatConversationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChatConversationCreateWithoutDossierInput, Prisma.ChatConversationUncheckedCreateWithoutDossierInput>
+}
+
+export type ChatConversationCreateManyDossierInputEnvelope = {
+  data: Prisma.ChatConversationCreateManyDossierInput | Prisma.ChatConversationCreateManyDossierInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChatConversationUpsertWithWhereUniqueWithoutDossierInput = {
+  where: Prisma.ChatConversationWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChatConversationUpdateWithoutDossierInput, Prisma.ChatConversationUncheckedUpdateWithoutDossierInput>
+  create: Prisma.XOR<Prisma.ChatConversationCreateWithoutDossierInput, Prisma.ChatConversationUncheckedCreateWithoutDossierInput>
+}
+
+export type ChatConversationUpdateWithWhereUniqueWithoutDossierInput = {
+  where: Prisma.ChatConversationWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChatConversationUpdateWithoutDossierInput, Prisma.ChatConversationUncheckedUpdateWithoutDossierInput>
+}
+
+export type ChatConversationUpdateManyWithWhereWithoutDossierInput = {
+  where: Prisma.ChatConversationScalarWhereInput
+  data: Prisma.XOR<Prisma.ChatConversationUpdateManyMutationInput, Prisma.ChatConversationUncheckedUpdateManyWithoutDossierInput>
+}
+
+export type ChatConversationScalarWhereInput = {
+  AND?: Prisma.ChatConversationScalarWhereInput | Prisma.ChatConversationScalarWhereInput[]
+  OR?: Prisma.ChatConversationScalarWhereInput[]
+  NOT?: Prisma.ChatConversationScalarWhereInput | Prisma.ChatConversationScalarWhereInput[]
+  id?: Prisma.StringFilter<"ChatConversation"> | string
+  subject?: Prisma.StringFilter<"ChatConversation"> | string
+  title?: Prisma.StringFilter<"ChatConversation"> | string
+  dossierId?: Prisma.StringNullableFilter<"ChatConversation"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
+}
+
 export type ChatConversationCreateWithoutMessagesInput = {
   id?: string
   subject: string
   title: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  Dossier?: Prisma.ChatDossierCreateNestedOneWithoutConversationsInput
 }
 
 export type ChatConversationUncheckedCreateWithoutMessagesInput = {
   id?: string
   subject: string
   title: string
+  dossierId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -369,9 +503,45 @@ export type ChatConversationUpdateWithoutMessagesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Dossier?: Prisma.ChatDossierUpdateOneWithoutConversationsNestedInput
 }
 
 export type ChatConversationUncheckedUpdateWithoutMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  dossierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ChatConversationCreateManyDossierInput = {
+  id?: string
+  subject: string
+  title: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ChatConversationUpdateWithoutDossierInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
+}
+
+export type ChatConversationUncheckedUpdateWithoutDossierInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
+}
+
+export type ChatConversationUncheckedUpdateManyWithoutDossierInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -414,8 +584,10 @@ export type ChatConversationSelect<ExtArgs extends runtime.Types.Extensions.Inte
   id?: boolean
   subject?: boolean
   title?: boolean
+  dossierId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  Dossier?: boolean | Prisma.ChatConversation$DossierArgs<ExtArgs>
   Messages?: boolean | Prisma.ChatConversation$MessagesArgs<ExtArgs>
   _count?: boolean | Prisma.ChatConversationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["chatConversation"]>
@@ -424,43 +596,55 @@ export type ChatConversationSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   id?: boolean
   subject?: boolean
   title?: boolean
+  dossierId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  Dossier?: boolean | Prisma.ChatConversation$DossierArgs<ExtArgs>
 }, ExtArgs["result"]["chatConversation"]>
 
 export type ChatConversationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   subject?: boolean
   title?: boolean
+  dossierId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  Dossier?: boolean | Prisma.ChatConversation$DossierArgs<ExtArgs>
 }, ExtArgs["result"]["chatConversation"]>
 
 export type ChatConversationSelectScalar = {
   id?: boolean
   subject?: boolean
   title?: boolean
+  dossierId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ChatConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subject" | "title" | "createdAt" | "updatedAt", ExtArgs["result"]["chatConversation"]>
+export type ChatConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subject" | "title" | "dossierId" | "createdAt" | "updatedAt", ExtArgs["result"]["chatConversation"]>
 export type ChatConversationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Dossier?: boolean | Prisma.ChatConversation$DossierArgs<ExtArgs>
   Messages?: boolean | Prisma.ChatConversation$MessagesArgs<ExtArgs>
   _count?: boolean | Prisma.ChatConversationCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ChatConversationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ChatConversationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ChatConversationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Dossier?: boolean | Prisma.ChatConversation$DossierArgs<ExtArgs>
+}
+export type ChatConversationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Dossier?: boolean | Prisma.ChatConversation$DossierArgs<ExtArgs>
+}
 
 export type $ChatConversationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ChatConversation"
   objects: {
+    Dossier: Prisma.$ChatDossierPayload<ExtArgs> | null
     Messages: Prisma.$ChatMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     subject: string
     title: string
+    dossierId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["chatConversation"]>
@@ -857,6 +1041,7 @@ readonly fields: ChatConversationFieldRefs;
  */
 export interface Prisma__ChatConversationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  Dossier<T extends Prisma.ChatConversation$DossierArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChatConversation$DossierArgs<ExtArgs>>): Prisma.Prisma__ChatDossierClient<runtime.Types.Result.GetResult<Prisma.$ChatDossierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   Messages<T extends Prisma.ChatConversation$MessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChatConversation$MessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -890,6 +1075,7 @@ export interface ChatConversationFieldRefs {
   readonly id: Prisma.FieldRef<"ChatConversation", 'String'>
   readonly subject: Prisma.FieldRef<"ChatConversation", 'String'>
   readonly title: Prisma.FieldRef<"ChatConversation", 'String'>
+  readonly dossierId: Prisma.FieldRef<"ChatConversation", 'String'>
   readonly createdAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
 }
@@ -1146,6 +1332,10 @@ export type ChatConversationCreateManyAndReturnArgs<ExtArgs extends runtime.Type
    */
   data: Prisma.ChatConversationCreateManyInput | Prisma.ChatConversationCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatConversationIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1216,6 +1406,10 @@ export type ChatConversationUpdateManyAndReturnArgs<ExtArgs extends runtime.Type
    * Limit how many ChatConversations to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatConversationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1282,6 +1476,25 @@ export type ChatConversationDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many ChatConversations to delete.
    */
   limit?: number
+}
+
+/**
+ * ChatConversation.Dossier
+ */
+export type ChatConversation$DossierArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatDossier
+   */
+  select?: Prisma.ChatDossierSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatDossier
+   */
+  omit?: Prisma.ChatDossierOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatDossierInclude<ExtArgs> | null
+  where?: Prisma.ChatDossierWhereInput
 }
 
 /**

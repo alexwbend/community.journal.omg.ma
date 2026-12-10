@@ -4,7 +4,7 @@ import { test } from "node:test"
 
 // The module reaches the model client, which refuses to exist without rails; the parser needs none.
 process.env.SUBQ_API_KEY ??= "test"
-const { readCaseAnswer } = await import("./rules.ts")
+const { caseSource, confine, readCaseAnswer } = await import("./rules.ts")
 
 test("a case is the scenario reader's request", () => {
     const reading = readCaseAnswer(
@@ -48,3 +48,26 @@ test("no act and no candidate is no case; a malformed case is no case", () => {
     assert.deepEqual(readCaseAnswer("not json"), { kind: "none" })
     assert.deepEqual(readCaseAnswer('```json\n{"act": null}\n```'), { kind: "none" })
 })
+
+test("a reading is held to the acts that have a companion", () => {
+    const companions = [{ act: { language: "ar", number: "7391", position: 2 }, title: null, date: null, relations: [] }];
+    const known = { language: "ar", number: "7391", position: 2 };
+    const unknown = { language: "fr", number: "1", position: 0 };
+    assert.deepEqual(confine({ kind: "case", request: { act: known, facts: [] } }, companions).kind, "case");
+    assert.deepEqual(confine({ kind: "case", request: { act: unknown, facts: [] } }, companions), { kind: "none" });
+    assert.deepEqual(confine({ kind: "ambiguous", candidates: [unknown, known] }, companions), { kind: "ambiguous", candidates: [known] });
+    assert.deepEqual(confine({ kind: "ambiguous", candidates: [unknown] }, companions), { kind: "none" });
+});
+
+test("a case written back for the model reads as the same case", () => {
+    const raw = JSON.stringify({
+        act: { language: "ar", number: "7391", position: 2 },
+        facts: [{ relation: "https://example.org/v#annualRevenues", args: ["acme", 600000, "https://example.org/v#sme", { type: "date", value: "2026-01-01" }] }],
+        asOf: "2026-01-01",
+        open: ["https://example.org/v#employees"],
+    });
+    const reading = readCaseAnswer(raw);
+    assert.equal(reading.kind, "case");
+    if (reading.kind !== "case") return;
+    assert.deepEqual(readCaseAnswer(JSON.stringify(caseSource(reading.request))), reading);
+});

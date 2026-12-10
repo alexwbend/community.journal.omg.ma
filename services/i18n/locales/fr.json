@@ -177,7 +177,7 @@
     "heading": "Interrogez le corpus",
     "locked": null,
     "placeholder": "Posez votre question au corpus…",
-    "welcome": "Un fil vide. Demandez ce que contient le Bulletin officiel — les réponses citent.",
+    "welcome": "Un fil vide. Interrogez ce que contient le Bulletin officiel — les réponses citent, et chaque citation s'ouvre à côté de la conversation.",
     "untitled": "Sans titre",
     "newChat": "Nouvelle conversation",
     "delete": "Supprimer",
@@ -186,7 +186,11 @@
     "notProfessional": "Le chat s'ouvre aux professionnels ; ce compte ne porte pas encore l'adhésion. Quand le travail des abonnements sera là, le rôle est ce qu'une adhésion accorde.",
     "engine": "moteur",
     "lead": "Chaque réponse est confinée à ce que le corpus contient, et cite le passage sur lequel elle repose — la source s'ouvre dans l'explorateur, à un clic des mots. Quand le corpus ne contient pas la réponse, la réponse le dit.",
-    "outcome": { "proved": "Ce qui s'applique", "refuted": "Ce qui ne s'applique pas", "unknown": "Indécis" },
+    "outcome": {
+      "proved": "Ce qui s'applique",
+      "refuted": "Ce qui ne s'applique pas",
+      "unknown": "Indécis"
+    },
     "modality": {
       "obligation": "obligation",
       "permission": "permission",
@@ -197,8 +201,19 @@
       "constitutive": "constitutif"
     },
     "why": "Pourquoi",
-    "reason": { "because": "parce que", "not-met": "non rempli", "overridden": "écarté par", "needs": "serait décidé par" },
+    "reason": {
+      "because": "parce que",
+      "not-met": "non rempli",
+      "overridden": "écarté par",
+      "needs": "serait décidé par"
+    },
     "statement": "l'énoncé",
+    "interrupted": "La réponse a été interrompue avant sa fin. Reposez la question.",
+    "case": {
+      "title": "Votre cas, tel qu'il a été lu",
+      "open": "laissé ouvert",
+      "hint": "Corrigez un fait en le redisant."
+    },
     "steer": {
       "act": "De quel texte parlez-vous ?",
       "facts": "Pour décider le reste, dites-moi :"
@@ -206,7 +221,105 @@
     "published": "Publié le {{date}}.",
     "decidedBy": "Décidé par le moteur {{engine}}.",
     "asOf": "à la date du {{date}}",
-    "notes": "Notes"
+    "notes": "Notes",
+    "welcomeTips": "Tapez @ pour référencer un texte — la réponse est alors tirée de vos seules références, sauf si vous l'élargissez. Les indications resserrent la recherche. ⌘K / Ctrl K donne accès à tout.",
+    "pane": {
+      "views": {
+        "act": "Acte",
+        "text": "Texte",
+        "citations": "Citations",
+        "rules": "Règles",
+        "pdf": "Page imprimée"
+      },
+      "cites": "Il cite",
+      "citesNone": "Cet acte n'en cite aucun autre.",
+      "citedBy": "Cité par",
+      "citedByNone": "Aucun acte du corpus ne cite celui-ci.",
+      "citedFrom": "à",
+      "notInCorpus": "pas encore dans le corpus",
+      "reference": "Référencer",
+      "referenceHelp": "Poser la prochaine question sur ce texte",
+      "referenceArticle": "Référencer cette disposition dans votre question",
+      "pin": "Épingler",
+      "pinHelp": "Épingler ce texte au dossier : ses questions sont posées sur lui",
+      "explorer": "Explorateur",
+      "empty": "Rien n'est ouvert. Une citation, une référence ou une recherche ouvre un texte ici.",
+      "close": "Masquer le lecteur",
+      "hide": "Masquer le lecteur",
+      "show": "Afficher le lecteur"
+    },
+    "scope": {
+      "mode": {
+        "references": "D'après vos seules références",
+        "first": "D'après vos références d'abord, puis le corpus",
+        "corpus": "D'après le corpus"
+      },
+      "only": "Elles seules",
+      "widen": "Aussi le corpus"
+    },
+    "hints": {
+      "title": "Indications",
+      "edition": {
+        "label": "Édition",
+        "all": "Les deux"
+      },
+      "type": "Nature du texte",
+      "any": "Toutes",
+      "period": "Publié entre",
+      "from": "Du",
+      "to": "Au",
+      "asOf": "La question se place au",
+      "asOfHelp": "Rien de ce qui est publié après cette date n'est lu ; un cas sans date propre est tranché à cette date.",
+      "note": "Comment lire la question",
+      "notePlaceholder": "Dans vos mots — une indication, jamais une source.",
+      "noteSaid": "Votre note",
+      "clear": "Effacer",
+      "standing": "Garder pour le dossier",
+      "standingHelp": "Chaque nouvelle conversation de ce dossier commence sous ces indications",
+      "standingSaved": "Les indications du dossier sont gardées."
+    },
+    "picker": {
+      "title": "Référencer un texte",
+      "open": "Référencer un texte (@)",
+      "placeholder": "Un titre, ou le numéro du texte (2.23.700, 50-25)…",
+      "allEditions": "Les deux éditions",
+      "help": "Trouvez un texte par son titre ou son propre numéro. Le référencer y confine la réponse ; ouvrez-le d'abord pour ne référencer qu'un article.",
+      "none": "Aucun texte du corpus ne correspond.",
+      "read": "Lire"
+    },
+    "palette": {
+      "placeholder": "Une commande, un dossier, une conversation, un texte…",
+      "none": "Rien ne correspond.",
+      "text": "texte",
+      "action": "faire",
+      "conversation": "conversation",
+      "tab": "ouvert",
+      "help": "Commandes, dossiers, conversations, textes"
+    },
+    "reference": {
+      "added": "Référencé dans votre prochaine question.",
+      "already": "Déjà référencé.",
+      "full": "Une question porte au plus {{count}} références."
+    },
+    "dossier": {
+      "label": "Dossier",
+      "unfiled": "Sans dossier",
+      "new": "Nouveau dossier",
+      "create": "Créer",
+      "rename": "Renommer",
+      "delete": "Supprimer le dossier",
+      "manage": "Gérer les dossiers",
+      "loadFailed": "Les dossiers n'ont pas pu être chargés.",
+      "empty": "Aucune conversation ici pour l'instant.",
+      "move": "Déplacer vers",
+      "sources": "Sources épinglées",
+      "noSources": "Rien d'épinglé. Épinglez un texte depuis le lecteur : les questions de ce dossier sont alors posées sur lui.",
+      "unpin": "Désépingler",
+      "pinned": "Épinglé au dossier.",
+      "deleteConfirm": "Supprimer le dossier « {{title}} » ?",
+      "deleteDetail": "Ses conversations ({{count}}), leurs messages et ses sources épinglées partent avec lui.",
+      "namePlaceholder": "Le nom de l'affaire"
+    }
   },
   "explorer": {
     "heading": "Bulletin officiel",

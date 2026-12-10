@@ -2,7 +2,7 @@
 // contract calls canonical.
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { blocksText, readBlocks } from "./blocks.ts"
+import { blocksText, lastCase, readBlocks } from "./blocks.ts"
 import type { Block } from "./blocks.ts"
 
 const evaluation: Block = {
@@ -61,3 +61,21 @@ test("nothing to say is an empty string, not a blank message", () => {
     assert.equal(blocksText([]), "")
     assert.equal(blocksText([{ kind: "references", entries: [] }]), "")
 })
+
+test("a case flattens to its lines, and the newest one is the conversation's case", () => {
+    const request = { act: { language: "ar", number: "7391", position: 2 }, facts: [{ relation: "ex:annualRevenues", args: [{ kind: "data" as const, type: "number", value: "600000" }] }], open: ["ex:employees"] };
+    const block: Block = { kind: "case", act: request.act, facts: ["annual revenues (600000)"], open: ["employees"], request };
+    assert.equal(blocksText([block]), "Your case, as it was read:\n  annual revenues (600000)\n  left open: employees");
+    // A case with nothing in it says nothing.
+    assert.equal(blocksText([{ kind: "case", act: request.act, facts: [], open: [], request: { act: request.act, facts: [] } }]), "");
+
+    const older = { act: request.act, facts: [] };
+    const messages = [
+        { blocks: [{ kind: "case", act: request.act, facts: [], open: [], request: older }] },
+        { blocks: null },
+        { blocks: [block, { kind: "suggestions", items: [] }] },
+        { blocks: [{ kind: "text", text: "prose" }] },
+    ];
+    assert.deepEqual(lastCase(messages), request);
+    assert.equal(lastCase([{ blocks: null }, { blocks: [{ kind: "text", text: "prose" }] }]), null);
+});

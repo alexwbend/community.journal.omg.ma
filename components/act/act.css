@@ -138,6 +138,12 @@
 .act-anchor:focus-visible {
   opacity: 1;
 }
+/* The provision a host asked the reader to stand at (the chat's pane, from a citation). */
+.act-doc .act-target {
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 0.4rem var(--accent-soft);
+  border-radius: var(--radius-sm);
+}
 .act-anchor:hover {
   background: var(--accent-soft);
 }

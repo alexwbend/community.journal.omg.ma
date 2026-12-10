@@ -422,6 +422,8 @@ export const ModelName = {
   CrossCheck: 'CrossCheck',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
+  ChatDossier: 'ChatDossier',
+  ChatDossierSource: 'ChatDossierSource',
   ChatMessage: 'ChatMessage',
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
@@ -450,7 +452,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "sourceDocument" | "workResolution" | "workRelation" | "organization" | "membership" | "watchlist" | "regulatorTriage" | "regulatorNote"
+    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatDossier" | "chatDossierSource" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "sourceDocument" | "workResolution" | "workRelation" | "organization" | "membership" | "watchlist" | "regulatorTriage" | "regulatorNote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2304,6 +2306,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ChatDossier: {
+      payload: Prisma.$ChatDossierPayload<ExtArgs>
+      fields: Prisma.ChatDossierFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChatDossierFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChatDossierFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>
+        }
+        findFirst: {
+          args: Prisma.ChatDossierFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChatDossierFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>
+        }
+        findMany: {
+          args: Prisma.ChatDossierFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>[]
+        }
+        create: {
+          args: Prisma.ChatDossierCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>
+        }
+        createMany: {
+          args: Prisma.ChatDossierCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChatDossierCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>[]
+        }
+        delete: {
+          args: Prisma.ChatDossierDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>
+        }
+        update: {
+          args: Prisma.ChatDossierUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChatDossierDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChatDossierUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChatDossierUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChatDossierUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierPayload>
+        }
+        aggregate: {
+          args: Prisma.ChatDossierAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChatDossier>
+        }
+        groupBy: {
+          args: Prisma.ChatDossierGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatDossierGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChatDossierCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatDossierCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChatDossierSource: {
+      payload: Prisma.$ChatDossierSourcePayload<ExtArgs>
+      fields: Prisma.ChatDossierSourceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChatDossierSourceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChatDossierSourceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>
+        }
+        findFirst: {
+          args: Prisma.ChatDossierSourceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChatDossierSourceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>
+        }
+        findMany: {
+          args: Prisma.ChatDossierSourceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>[]
+        }
+        create: {
+          args: Prisma.ChatDossierSourceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>
+        }
+        createMany: {
+          args: Prisma.ChatDossierSourceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChatDossierSourceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>[]
+        }
+        delete: {
+          args: Prisma.ChatDossierSourceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>
+        }
+        update: {
+          args: Prisma.ChatDossierSourceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>
+        }
+        deleteMany: {
+          args: Prisma.ChatDossierSourceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChatDossierSourceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChatDossierSourceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>[]
+        }
+        upsert: {
+          args: Prisma.ChatDossierSourceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDossierSourcePayload>
+        }
+        aggregate: {
+          args: Prisma.ChatDossierSourceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChatDossierSource>
+        }
+        groupBy: {
+          args: Prisma.ChatDossierSourceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatDossierSourceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChatDossierSourceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatDossierSourceCountAggregateOutputType> | number
+        }
+      }
+    }
     ChatMessage: {
       payload: Prisma.$ChatMessagePayload<ExtArgs>
       fields: Prisma.ChatMessageFieldRefs
@@ -3781,11 +3931,40 @@ export const ChatConversationScalarFieldEnum = {
   id: 'id',
   subject: 'subject',
   title: 'title',
+  dossierId: 'dossierId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ChatConversationScalarFieldEnum = (typeof ChatConversationScalarFieldEnum)[keyof typeof ChatConversationScalarFieldEnum]
+
+
+export const ChatDossierScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  title: 'title',
+  hints: 'hints',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChatDossierScalarFieldEnum = (typeof ChatDossierScalarFieldEnum)[keyof typeof ChatDossierScalarFieldEnum]
+
+
+export const ChatDossierSourceScalarFieldEnum = {
+  id: 'id',
+  dossierId: 'dossierId',
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  eId: 'eId',
+  label: 'label',
+  title: 'title',
+  date: 'date',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatDossierSourceScalarFieldEnum = (typeof ChatDossierSourceScalarFieldEnum)[keyof typeof ChatDossierSourceScalarFieldEnum]
 
 
 export const ChatMessageScalarFieldEnum = {
@@ -4323,6 +4502,8 @@ export type GlobalOmitConfig = {
   crossCheck?: Prisma.CrossCheckOmit
   researchProject?: Prisma.ResearchProjectOmit
   chatConversation?: Prisma.ChatConversationOmit
+  chatDossier?: Prisma.ChatDossierOmit
+  chatDossierSource?: Prisma.ChatDossierSourceOmit
   chatMessage?: Prisma.ChatMessageOmit
   modelCall?: Prisma.ModelCallOmit
   modelBatch?: Prisma.ModelBatchOmit

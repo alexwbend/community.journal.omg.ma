@@ -1,5 +1,6 @@
 import database from "../database";
 import { Prisma } from "../database/client/client";
+import { xmlOf } from "../lake/address";
 import { articles, elementOf, pick, words } from "./articles";
 import { latest, scopeMode, sourceKey } from "./scope";
 import type { Hints, ScopeMode, Source } from "./scope";
@@ -163,15 +164,12 @@ export function around(text: string, term: string, size: number): string {
 // has articles and one does - cited as that article; else its words read out of the tags,
 // around the match.
 async function act(passage: Passage, term: string): Promise<Passage | null> {
-    const row = await database.aknDocument.findUnique({
-        where: { language_number_position: { language: passage.language, number: passage.issue, position: passage.position } },
-        select: { xml: true },
-    });
-    if (!row) return null;
+    const xml = await xmlOf(passage.language, passage.issue, passage.position);
+    if (!xml) return null;
     const lower = term.toLowerCase();
-    const holding = articles(row.xml).find((entry) => entry.text.toLowerCase().includes(lower));
+    const holding = articles(xml).find((entry) => entry.text.toLowerCase().includes(lower));
     if (holding) return { ...passage, kind: "act", text: around(holding.text, term, ACT_CHARS), eId: holding.eId, label: holding.label };
-    const text = around(words(row.xml), term, ACT_CHARS);
+    const text = around(words(xml), term, ACT_CHARS);
     if (!text) return null;
     return { ...passage, kind: "act", text };
 }
@@ -198,8 +196,8 @@ export async function resolveSources(sources: readonly Source[]): Promise<{ foun
             date: entry.date?.toISOString().slice(0, 10) ?? null,
         };
         if (source.eId) {
-            const document = await database.aknDocument.findUnique({ where, select: { xml: true } });
-            const element = document ? elementOf(document.xml, source.eId) : null;
+            const xml = await xmlOf(source.language, source.issue, source.position);
+            const element = xml ? elementOf(xml, source.eId) : null;
             if (!element) {
                 missing.push(source);
                 continue;
@@ -236,21 +234,21 @@ async function referenced(sources: readonly Source[], question: string): Promise
     for (const source of sources) {
         const where = { language_number_position: { language: source.language as "ar" | "fr", number: source.issue, position: source.position } };
         const base = { language: source.language, issue: source.issue, position: source.position, title: source.title ?? null, date: source.date ?? null };
-        const document = await database.aknDocument.findUnique({ where, select: { xml: true } });
-        if (document) {
+        const xml = await xmlOf(source.language, source.issue, source.position);
+        if (xml) {
             if (source.eId) {
-                const element = elementOf(document.xml, source.eId);
+                const element = elementOf(xml, source.eId);
                 if (element?.text) {
                     passages.push({ ...base, kind: "act", text: around(element.text, term, budget), eId: source.eId, label: element.label });
                     continue;
                 }
             }
-            const cut = pick(articles(document.xml), question, budget, cap);
+            const cut = pick(articles(xml), question, budget, cap);
             if (cut.length) {
                 for (const entry of cut) passages.push({ ...base, kind: "act", text: around(entry.text, term, Math.min(budget, ACT_CHARS * 2)), eId: entry.eId, label: entry.label });
                 continue;
             }
-            const whole = around(words(document.xml), term, budget);
+            const whole = around(words(xml), term, budget);
             if (whole) {
                 passages.push({ ...base, kind: "act", text: whole });
                 continue;

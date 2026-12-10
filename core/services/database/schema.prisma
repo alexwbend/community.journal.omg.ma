@@ -275,7 +275,15 @@ model Text {
   vision   Boolean   @default(false)
   seededAt DateTime? // when the seed imported it
 
-  AknDocument AknDocument?
+  Refs        Ref[]
+  Rules       RuleDocument?
+
+  // The lake artifact this text was serialized to, when it has one: the expression and format
+  // of its AknManifestation. Provenance only (the document's own FRBR URI is the identity),
+  // beside the registry's minted expression on SourceDocument. Filled by the lake projection.
+  manifestationExpression String?
+  manifestationFormat     String?
+  Manifestation           AknManifestation? @relation(fields: [manifestationExpression, manifestationFormat], references: [expression, format], onDelete: SetNull)
 
   CrossCheck CrossCheck?
 
@@ -283,6 +291,7 @@ model Text {
   updatedAt DateTime @updatedAt
 
   @@id([language, number, position])
+  @@index([manifestationExpression])
   @@index([language, number])
   @@index([state])
   @@index([source])
@@ -605,38 +614,6 @@ model Historical {
   document String @unique
 }
 
-// A text converted to its Akoma Ntoso 3.0 act, keyed like the text itself: the whole XML (the
-// conventions of services/akn — FRBR URIs, ara, the issuing page in <proprietary> — as
-// digits.solutions applied them), who converted it, and the mechanical gate that judged it:
-// `valid` against the OASIS schema (tooling.omg.ma's akomantoso30.xsd), and fidelity to the source
-// text both ways (% kept in order, % of the document that comes from the source). The seed
-// imported digits.solutions' conversions; a conversion of ours writes its own rows and never
-// touches another source's.
-model AknDocument {
-  language String
-  number   String
-  position Int
-
-  Text Text @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
-
-  xml         String
-  valid       Boolean
-  schemaError String?
-  fidelity    Decimal @db.Decimal(5, 1) // % of source words kept in order
-  precision   Decimal @db.Decimal(5, 1) // % of the document that comes from the source
-  source      String // "digits.solutions", or the model that converted it
-
-  seededAt DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  Refs Ref[]
-  Rules RuleDocument?
-
-  @@id([language, number, position])
-}
-
 // A citation edge, read from a stored act's own <ref> elements (services/akn/refs): the citing
 // act, the anchor the reference sits on, the FRBR work it cites, and — when the cited work
 // resolved against the corpus' own acts — the act it walks to. The table is core's own, filled
@@ -655,7 +632,7 @@ model Ref {
   expression String?
   Expression AknExpression? @relation(fields: [expression], references: [iri], onDelete: Cascade)
 
-  Act AknDocument @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
+  Text Text @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
 
   href String // the reference's href exactly as stored (e.g. /akn/ma/act/loi/9-88)
   eId String? // its own anchor in the act
@@ -695,7 +672,7 @@ model RuleDocument {
   expression String?
   Expression AknExpression? @relation(fields: [expression], references: [iri], onDelete: Cascade)
 
-  Act AknDocument @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
+  Text Text @relation(fields: [language, number, position], references: [language, number, position], onDelete: Cascade)
 
   xml         String
   valid       Boolean
@@ -1155,6 +1132,10 @@ model AknManifestation {
   seededAt    DateTime?
 
   registryExpression String?
+
+  // The Bulletin officiel texts this artifact was serialized from (normally one): the reverse
+  // of Text.Manifestation, provenance only, never identity.
+  Texts Text[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

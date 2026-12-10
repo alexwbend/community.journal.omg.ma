@@ -32,7 +32,7 @@ const summary = {
     source: true,
     createdAt: true,
     updatedAt: true,
-    Act: { select: { Text: { select: { Entry: { select: { type: true, textNumber: true, date: true, title: true } }, Issue: { select: { date: true } } } } } },
+    Text: { select: { Entry: { select: { type: true, textNumber: true, date: true, title: true } }, Issue: { select: { date: true } } } },
 } as const
 
 type Row = Prisma.RuleDocumentGetPayload<{ select: typeof summary }>
@@ -43,7 +43,7 @@ function suffix(row: { language: string; number: string; position: number }): st
 
 function resource(row: Row) {
     const id = `${row.language}/${row.number}/${row.position}`
-    const entry = row.Act.Text.Entry
+    const entry = row.Text.Entry
     return {
         type: "rules",
         id,
@@ -109,12 +109,12 @@ router.get(
         if (filter.title) entry.title = { contains: filter.title, mode: "insensitive" }
         if (filter.textNumber) entry.textNumber = { contains: filter.textNumber }
         if (Object.keys(entry).length > 0) about.Entry = entry
-        if (Object.keys(about).length > 0) where.Act = { Text: about }
+        if (Object.keys(about).length > 0) where.Text = about
 
         const orderBy = sorting(request.query, SORTS, "-issue,position").flatMap(
             ([field, direction]): Prisma.RuleDocumentOrderByWithRelationInput[] =>
                 field === "issue"
-                    ? [{ Act: { Text: { Issue: { date: direction } } } }, { number: direction }]
+                    ? [{ Text: { Issue: { date: direction } } }, { number: direction }]
                     : [{ position: direction }],
         )
 

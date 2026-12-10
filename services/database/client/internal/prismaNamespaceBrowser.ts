@@ -67,7 +67,6 @@ export const ModelName = {
   BillPage: 'BillPage',
   Document: 'Document',
   Historical: 'Historical',
-  AknDocument: 'AknDocument',
   Ref: 'Ref',
   RuleDocument: 'RuleDocument',
   ProcurementDocument: 'ProcurementDocument',
@@ -244,6 +243,8 @@ export const TextScalarFieldEnum = {
   source: 'source',
   vision: 'vision',
   seededAt: 'seededAt',
+  manifestationExpression: 'manifestationExpression',
+  manifestationFormat: 'manifestationFormat',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -418,24 +419,6 @@ export const HistoricalScalarFieldEnum = {
 } as const
 
 export type HistoricalScalarFieldEnum = (typeof HistoricalScalarFieldEnum)[keyof typeof HistoricalScalarFieldEnum]
-
-
-export const AknDocumentScalarFieldEnum = {
-  language: 'language',
-  number: 'number',
-  position: 'position',
-  xml: 'xml',
-  valid: 'valid',
-  schemaError: 'schemaError',
-  fidelity: 'fidelity',
-  precision: 'precision',
-  source: 'source',
-  seededAt: 'seededAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AknDocumentScalarFieldEnum = (typeof AknDocumentScalarFieldEnum)[keyof typeof AknDocumentScalarFieldEnum]
 
 
 export const RefScalarFieldEnum = {

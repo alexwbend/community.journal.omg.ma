@@ -301,7 +301,7 @@ export type RefWhereInput = {
   resolvedPosition?: Prisma.IntNullableFilter<"Ref"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Ref"> | Date | string
   Expression?: Prisma.XOR<Prisma.AknExpressionNullableScalarRelationFilter, Prisma.AknExpressionWhereInput> | null
-  Act?: Prisma.XOR<Prisma.AknDocumentScalarRelationFilter, Prisma.AknDocumentWhereInput>
+  Text?: Prisma.XOR<Prisma.TextScalarRelationFilter, Prisma.TextWhereInput>
 }
 
 export type RefOrderByWithRelationInput = {
@@ -321,7 +321,7 @@ export type RefOrderByWithRelationInput = {
   resolvedPosition?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   Expression?: Prisma.AknExpressionOrderByWithRelationInput
-  Act?: Prisma.AknDocumentOrderByWithRelationInput
+  Text?: Prisma.TextOrderByWithRelationInput
 }
 
 export type RefWhereUniqueInput = Prisma.AtLeast<{
@@ -344,7 +344,7 @@ export type RefWhereUniqueInput = Prisma.AtLeast<{
   resolvedPosition?: Prisma.IntNullableFilter<"Ref"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Ref"> | Date | string
   Expression?: Prisma.XOR<Prisma.AknExpressionNullableScalarRelationFilter, Prisma.AknExpressionWhereInput> | null
-  Act?: Prisma.XOR<Prisma.AknDocumentScalarRelationFilter, Prisma.AknDocumentWhereInput>
+  Text?: Prisma.XOR<Prisma.TextScalarRelationFilter, Prisma.TextWhereInput>
 }, "id">
 
 export type RefOrderByWithAggregationInput = {
@@ -404,7 +404,7 @@ export type RefCreateInput = {
   resolvedPosition?: number | null
   createdAt?: Date | string
   Expression?: Prisma.AknExpressionCreateNestedOneWithoutRefsInput
-  Act: Prisma.AknDocumentCreateNestedOneWithoutRefsInput
+  Text: Prisma.TextCreateNestedOneWithoutRefsInput
 }
 
 export type RefUncheckedCreateInput = {
@@ -438,7 +438,7 @@ export type RefUpdateInput = {
   resolvedPosition?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Expression?: Prisma.AknExpressionUpdateOneWithoutRefsNestedInput
-  Act?: Prisma.AknDocumentUpdateOneRequiredWithoutRefsNestedInput
+  Text?: Prisma.TextUpdateOneRequiredWithoutRefsNestedInput
 }
 
 export type RefUncheckedUpdateInput = {
@@ -583,45 +583,45 @@ export type RefSumOrderByAggregateInput = {
   resolvedPosition?: Prisma.SortOrder
 }
 
-export type RefCreateNestedManyWithoutActInput = {
-  create?: Prisma.XOR<Prisma.RefCreateWithoutActInput, Prisma.RefUncheckedCreateWithoutActInput> | Prisma.RefCreateWithoutActInput[] | Prisma.RefUncheckedCreateWithoutActInput[]
-  connectOrCreate?: Prisma.RefCreateOrConnectWithoutActInput | Prisma.RefCreateOrConnectWithoutActInput[]
-  createMany?: Prisma.RefCreateManyActInputEnvelope
+export type RefCreateNestedManyWithoutTextInput = {
+  create?: Prisma.XOR<Prisma.RefCreateWithoutTextInput, Prisma.RefUncheckedCreateWithoutTextInput> | Prisma.RefCreateWithoutTextInput[] | Prisma.RefUncheckedCreateWithoutTextInput[]
+  connectOrCreate?: Prisma.RefCreateOrConnectWithoutTextInput | Prisma.RefCreateOrConnectWithoutTextInput[]
+  createMany?: Prisma.RefCreateManyTextInputEnvelope
   connect?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
 }
 
-export type RefUncheckedCreateNestedManyWithoutActInput = {
-  create?: Prisma.XOR<Prisma.RefCreateWithoutActInput, Prisma.RefUncheckedCreateWithoutActInput> | Prisma.RefCreateWithoutActInput[] | Prisma.RefUncheckedCreateWithoutActInput[]
-  connectOrCreate?: Prisma.RefCreateOrConnectWithoutActInput | Prisma.RefCreateOrConnectWithoutActInput[]
-  createMany?: Prisma.RefCreateManyActInputEnvelope
+export type RefUncheckedCreateNestedManyWithoutTextInput = {
+  create?: Prisma.XOR<Prisma.RefCreateWithoutTextInput, Prisma.RefUncheckedCreateWithoutTextInput> | Prisma.RefCreateWithoutTextInput[] | Prisma.RefUncheckedCreateWithoutTextInput[]
+  connectOrCreate?: Prisma.RefCreateOrConnectWithoutTextInput | Prisma.RefCreateOrConnectWithoutTextInput[]
+  createMany?: Prisma.RefCreateManyTextInputEnvelope
   connect?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
 }
 
-export type RefUpdateManyWithoutActNestedInput = {
-  create?: Prisma.XOR<Prisma.RefCreateWithoutActInput, Prisma.RefUncheckedCreateWithoutActInput> | Prisma.RefCreateWithoutActInput[] | Prisma.RefUncheckedCreateWithoutActInput[]
-  connectOrCreate?: Prisma.RefCreateOrConnectWithoutActInput | Prisma.RefCreateOrConnectWithoutActInput[]
-  upsert?: Prisma.RefUpsertWithWhereUniqueWithoutActInput | Prisma.RefUpsertWithWhereUniqueWithoutActInput[]
-  createMany?: Prisma.RefCreateManyActInputEnvelope
+export type RefUpdateManyWithoutTextNestedInput = {
+  create?: Prisma.XOR<Prisma.RefCreateWithoutTextInput, Prisma.RefUncheckedCreateWithoutTextInput> | Prisma.RefCreateWithoutTextInput[] | Prisma.RefUncheckedCreateWithoutTextInput[]
+  connectOrCreate?: Prisma.RefCreateOrConnectWithoutTextInput | Prisma.RefCreateOrConnectWithoutTextInput[]
+  upsert?: Prisma.RefUpsertWithWhereUniqueWithoutTextInput | Prisma.RefUpsertWithWhereUniqueWithoutTextInput[]
+  createMany?: Prisma.RefCreateManyTextInputEnvelope
   set?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
   disconnect?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
   delete?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
   connect?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
-  update?: Prisma.RefUpdateWithWhereUniqueWithoutActInput | Prisma.RefUpdateWithWhereUniqueWithoutActInput[]
-  updateMany?: Prisma.RefUpdateManyWithWhereWithoutActInput | Prisma.RefUpdateManyWithWhereWithoutActInput[]
+  update?: Prisma.RefUpdateWithWhereUniqueWithoutTextInput | Prisma.RefUpdateWithWhereUniqueWithoutTextInput[]
+  updateMany?: Prisma.RefUpdateManyWithWhereWithoutTextInput | Prisma.RefUpdateManyWithWhereWithoutTextInput[]
   deleteMany?: Prisma.RefScalarWhereInput | Prisma.RefScalarWhereInput[]
 }
 
-export type RefUncheckedUpdateManyWithoutActNestedInput = {
-  create?: Prisma.XOR<Prisma.RefCreateWithoutActInput, Prisma.RefUncheckedCreateWithoutActInput> | Prisma.RefCreateWithoutActInput[] | Prisma.RefUncheckedCreateWithoutActInput[]
-  connectOrCreate?: Prisma.RefCreateOrConnectWithoutActInput | Prisma.RefCreateOrConnectWithoutActInput[]
-  upsert?: Prisma.RefUpsertWithWhereUniqueWithoutActInput | Prisma.RefUpsertWithWhereUniqueWithoutActInput[]
-  createMany?: Prisma.RefCreateManyActInputEnvelope
+export type RefUncheckedUpdateManyWithoutTextNestedInput = {
+  create?: Prisma.XOR<Prisma.RefCreateWithoutTextInput, Prisma.RefUncheckedCreateWithoutTextInput> | Prisma.RefCreateWithoutTextInput[] | Prisma.RefUncheckedCreateWithoutTextInput[]
+  connectOrCreate?: Prisma.RefCreateOrConnectWithoutTextInput | Prisma.RefCreateOrConnectWithoutTextInput[]
+  upsert?: Prisma.RefUpsertWithWhereUniqueWithoutTextInput | Prisma.RefUpsertWithWhereUniqueWithoutTextInput[]
+  createMany?: Prisma.RefCreateManyTextInputEnvelope
   set?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
   disconnect?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
   delete?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
   connect?: Prisma.RefWhereUniqueInput | Prisma.RefWhereUniqueInput[]
-  update?: Prisma.RefUpdateWithWhereUniqueWithoutActInput | Prisma.RefUpdateWithWhereUniqueWithoutActInput[]
-  updateMany?: Prisma.RefUpdateManyWithWhereWithoutActInput | Prisma.RefUpdateManyWithWhereWithoutActInput[]
+  update?: Prisma.RefUpdateWithWhereUniqueWithoutTextInput | Prisma.RefUpdateWithWhereUniqueWithoutTextInput[]
+  updateMany?: Prisma.RefUpdateManyWithWhereWithoutTextInput | Prisma.RefUpdateManyWithWhereWithoutTextInput[]
   deleteMany?: Prisma.RefScalarWhereInput | Prisma.RefScalarWhereInput[]
 }
 
@@ -667,7 +667,7 @@ export type RefUncheckedUpdateManyWithoutExpressionNestedInput = {
   deleteMany?: Prisma.RefScalarWhereInput | Prisma.RefScalarWhereInput[]
 }
 
-export type RefCreateWithoutActInput = {
+export type RefCreateWithoutTextInput = {
   id?: string
   href: string
   eId?: string | null
@@ -682,7 +682,7 @@ export type RefCreateWithoutActInput = {
   Expression?: Prisma.AknExpressionCreateNestedOneWithoutRefsInput
 }
 
-export type RefUncheckedCreateWithoutActInput = {
+export type RefUncheckedCreateWithoutTextInput = {
   id?: string
   expression?: string | null
   href: string
@@ -697,30 +697,30 @@ export type RefUncheckedCreateWithoutActInput = {
   createdAt?: Date | string
 }
 
-export type RefCreateOrConnectWithoutActInput = {
+export type RefCreateOrConnectWithoutTextInput = {
   where: Prisma.RefWhereUniqueInput
-  create: Prisma.XOR<Prisma.RefCreateWithoutActInput, Prisma.RefUncheckedCreateWithoutActInput>
+  create: Prisma.XOR<Prisma.RefCreateWithoutTextInput, Prisma.RefUncheckedCreateWithoutTextInput>
 }
 
-export type RefCreateManyActInputEnvelope = {
-  data: Prisma.RefCreateManyActInput | Prisma.RefCreateManyActInput[]
+export type RefCreateManyTextInputEnvelope = {
+  data: Prisma.RefCreateManyTextInput | Prisma.RefCreateManyTextInput[]
   skipDuplicates?: boolean
 }
 
-export type RefUpsertWithWhereUniqueWithoutActInput = {
+export type RefUpsertWithWhereUniqueWithoutTextInput = {
   where: Prisma.RefWhereUniqueInput
-  update: Prisma.XOR<Prisma.RefUpdateWithoutActInput, Prisma.RefUncheckedUpdateWithoutActInput>
-  create: Prisma.XOR<Prisma.RefCreateWithoutActInput, Prisma.RefUncheckedCreateWithoutActInput>
+  update: Prisma.XOR<Prisma.RefUpdateWithoutTextInput, Prisma.RefUncheckedUpdateWithoutTextInput>
+  create: Prisma.XOR<Prisma.RefCreateWithoutTextInput, Prisma.RefUncheckedCreateWithoutTextInput>
 }
 
-export type RefUpdateWithWhereUniqueWithoutActInput = {
+export type RefUpdateWithWhereUniqueWithoutTextInput = {
   where: Prisma.RefWhereUniqueInput
-  data: Prisma.XOR<Prisma.RefUpdateWithoutActInput, Prisma.RefUncheckedUpdateWithoutActInput>
+  data: Prisma.XOR<Prisma.RefUpdateWithoutTextInput, Prisma.RefUncheckedUpdateWithoutTextInput>
 }
 
-export type RefUpdateManyWithWhereWithoutActInput = {
+export type RefUpdateManyWithWhereWithoutTextInput = {
   where: Prisma.RefScalarWhereInput
-  data: Prisma.XOR<Prisma.RefUpdateManyMutationInput, Prisma.RefUncheckedUpdateManyWithoutActInput>
+  data: Prisma.XOR<Prisma.RefUpdateManyMutationInput, Prisma.RefUncheckedUpdateManyWithoutTextInput>
 }
 
 export type RefScalarWhereInput = {
@@ -756,7 +756,7 @@ export type RefCreateWithoutExpressionInput = {
   resolvedNumber?: string | null
   resolvedPosition?: number | null
   createdAt?: Date | string
-  Act: Prisma.AknDocumentCreateNestedOneWithoutRefsInput
+  Text: Prisma.TextCreateNestedOneWithoutRefsInput
 }
 
 export type RefUncheckedCreateWithoutExpressionInput = {
@@ -802,7 +802,7 @@ export type RefUpdateManyWithWhereWithoutExpressionInput = {
   data: Prisma.XOR<Prisma.RefUpdateManyMutationInput, Prisma.RefUncheckedUpdateManyWithoutExpressionInput>
 }
 
-export type RefCreateManyActInput = {
+export type RefCreateManyTextInput = {
   id?: string
   expression?: string | null
   href: string
@@ -817,7 +817,7 @@ export type RefCreateManyActInput = {
   createdAt?: Date | string
 }
 
-export type RefUpdateWithoutActInput = {
+export type RefUpdateWithoutTextInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   href?: Prisma.StringFieldUpdateOperationsInput | string
   eId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -832,7 +832,7 @@ export type RefUpdateWithoutActInput = {
   Expression?: Prisma.AknExpressionUpdateOneWithoutRefsNestedInput
 }
 
-export type RefUncheckedUpdateWithoutActInput = {
+export type RefUncheckedUpdateWithoutTextInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   expression?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   href?: Prisma.StringFieldUpdateOperationsInput | string
@@ -847,7 +847,7 @@ export type RefUncheckedUpdateWithoutActInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type RefUncheckedUpdateManyWithoutActInput = {
+export type RefUncheckedUpdateManyWithoutTextInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   expression?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   href?: Prisma.StringFieldUpdateOperationsInput | string
@@ -891,7 +891,7 @@ export type RefUpdateWithoutExpressionInput = {
   resolvedNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedPosition?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Act?: Prisma.AknDocumentUpdateOneRequiredWithoutRefsNestedInput
+  Text?: Prisma.TextUpdateOneRequiredWithoutRefsNestedInput
 }
 
 export type RefUncheckedUpdateWithoutExpressionInput = {
@@ -947,7 +947,7 @@ export type RefSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   resolvedPosition?: boolean
   createdAt?: boolean
   Expression?: boolean | Prisma.Ref$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ref"]>
 
 export type RefSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -967,7 +967,7 @@ export type RefSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   resolvedPosition?: boolean
   createdAt?: boolean
   Expression?: boolean | Prisma.Ref$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ref"]>
 
 export type RefSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -987,7 +987,7 @@ export type RefSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   resolvedPosition?: boolean
   createdAt?: boolean
   Expression?: boolean | Prisma.Ref$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ref"]>
 
 export type RefSelectScalar = {
@@ -1011,22 +1011,22 @@ export type RefSelectScalar = {
 export type RefOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "language" | "number" | "position" | "expression" | "href" | "eId" | "term" | "targetDoctype" | "targetNumber" | "targetDate" | "resolvedLanguage" | "resolvedNumber" | "resolvedPosition" | "createdAt", ExtArgs["result"]["ref"]>
 export type RefInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Expression?: boolean | Prisma.Ref$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }
 export type RefIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Expression?: boolean | Prisma.Ref$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }
 export type RefIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Expression?: boolean | Prisma.Ref$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }
 
 export type $RefPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Ref"
   objects: {
     Expression: Prisma.$AknExpressionPayload<ExtArgs> | null
-    Act: Prisma.$AknDocumentPayload<ExtArgs>
+    Text: Prisma.$TextPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1439,7 +1439,7 @@ readonly fields: RefFieldRefs;
 export interface Prisma__RefClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Expression<T extends Prisma.Ref$ExpressionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ref$ExpressionArgs<ExtArgs>>): Prisma.Prisma__AknExpressionClient<runtime.Types.Result.GetResult<Prisma.$AknExpressionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  Act<T extends Prisma.AknDocumentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AknDocumentDefaultArgs<ExtArgs>>): Prisma.Prisma__AknDocumentClient<runtime.Types.Result.GetResult<Prisma.$AknDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  Text<T extends Prisma.TextDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TextDefaultArgs<ExtArgs>>): Prisma.Prisma__TextClient<runtime.Types.Result.GetResult<Prisma.$TextPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

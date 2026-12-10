@@ -329,7 +329,7 @@ export type RuleDocumentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"RuleDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RuleDocument"> | Date | string
   Expression?: Prisma.XOR<Prisma.AknExpressionNullableScalarRelationFilter, Prisma.AknExpressionWhereInput> | null
-  Act?: Prisma.XOR<Prisma.AknDocumentScalarRelationFilter, Prisma.AknDocumentWhereInput>
+  Text?: Prisma.XOR<Prisma.TextScalarRelationFilter, Prisma.TextWhereInput>
 }
 
 export type RuleDocumentOrderByWithRelationInput = {
@@ -351,7 +351,7 @@ export type RuleDocumentOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   Expression?: Prisma.AknExpressionOrderByWithRelationInput
-  Act?: Prisma.AknDocumentOrderByWithRelationInput
+  Text?: Prisma.TextOrderByWithRelationInput
 }
 
 export type RuleDocumentWhereUniqueInput = Prisma.AtLeast<{
@@ -377,7 +377,7 @@ export type RuleDocumentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"RuleDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RuleDocument"> | Date | string
   Expression?: Prisma.XOR<Prisma.AknExpressionNullableScalarRelationFilter, Prisma.AknExpressionWhereInput> | null
-  Act?: Prisma.XOR<Prisma.AknDocumentScalarRelationFilter, Prisma.AknDocumentWhereInput>
+  Text?: Prisma.XOR<Prisma.TextScalarRelationFilter, Prisma.TextWhereInput>
 }, "language_number_position">
 
 export type RuleDocumentOrderByWithAggregationInput = {
@@ -443,7 +443,7 @@ export type RuleDocumentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   Expression?: Prisma.AknExpressionCreateNestedOneWithoutRulesInput
-  Act: Prisma.AknDocumentCreateNestedOneWithoutRulesInput
+  Text: Prisma.TextCreateNestedOneWithoutRulesInput
 }
 
 export type RuleDocumentUncheckedCreateInput = {
@@ -481,7 +481,7 @@ export type RuleDocumentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Expression?: Prisma.AknExpressionUpdateOneWithoutRulesNestedInput
-  Act?: Prisma.AknDocumentUpdateOneRequiredWithoutRulesNestedInput
+  Text?: Prisma.TextUpdateOneRequiredWithoutRulesNestedInput
 }
 
 export type RuleDocumentUncheckedUpdateInput = {
@@ -657,36 +657,36 @@ export type RuleDocumentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type RuleDocumentCreateNestedOneWithoutActInput = {
-  create?: Prisma.XOR<Prisma.RuleDocumentCreateWithoutActInput, Prisma.RuleDocumentUncheckedCreateWithoutActInput>
-  connectOrCreate?: Prisma.RuleDocumentCreateOrConnectWithoutActInput
+export type RuleDocumentCreateNestedOneWithoutTextInput = {
+  create?: Prisma.XOR<Prisma.RuleDocumentCreateWithoutTextInput, Prisma.RuleDocumentUncheckedCreateWithoutTextInput>
+  connectOrCreate?: Prisma.RuleDocumentCreateOrConnectWithoutTextInput
   connect?: Prisma.RuleDocumentWhereUniqueInput
 }
 
-export type RuleDocumentUncheckedCreateNestedOneWithoutActInput = {
-  create?: Prisma.XOR<Prisma.RuleDocumentCreateWithoutActInput, Prisma.RuleDocumentUncheckedCreateWithoutActInput>
-  connectOrCreate?: Prisma.RuleDocumentCreateOrConnectWithoutActInput
+export type RuleDocumentUncheckedCreateNestedOneWithoutTextInput = {
+  create?: Prisma.XOR<Prisma.RuleDocumentCreateWithoutTextInput, Prisma.RuleDocumentUncheckedCreateWithoutTextInput>
+  connectOrCreate?: Prisma.RuleDocumentCreateOrConnectWithoutTextInput
   connect?: Prisma.RuleDocumentWhereUniqueInput
 }
 
-export type RuleDocumentUpdateOneWithoutActNestedInput = {
-  create?: Prisma.XOR<Prisma.RuleDocumentCreateWithoutActInput, Prisma.RuleDocumentUncheckedCreateWithoutActInput>
-  connectOrCreate?: Prisma.RuleDocumentCreateOrConnectWithoutActInput
-  upsert?: Prisma.RuleDocumentUpsertWithoutActInput
+export type RuleDocumentUpdateOneWithoutTextNestedInput = {
+  create?: Prisma.XOR<Prisma.RuleDocumentCreateWithoutTextInput, Prisma.RuleDocumentUncheckedCreateWithoutTextInput>
+  connectOrCreate?: Prisma.RuleDocumentCreateOrConnectWithoutTextInput
+  upsert?: Prisma.RuleDocumentUpsertWithoutTextInput
   disconnect?: Prisma.RuleDocumentWhereInput | boolean
   delete?: Prisma.RuleDocumentWhereInput | boolean
   connect?: Prisma.RuleDocumentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.RuleDocumentUpdateToOneWithWhereWithoutActInput, Prisma.RuleDocumentUpdateWithoutActInput>, Prisma.RuleDocumentUncheckedUpdateWithoutActInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RuleDocumentUpdateToOneWithWhereWithoutTextInput, Prisma.RuleDocumentUpdateWithoutTextInput>, Prisma.RuleDocumentUncheckedUpdateWithoutTextInput>
 }
 
-export type RuleDocumentUncheckedUpdateOneWithoutActNestedInput = {
-  create?: Prisma.XOR<Prisma.RuleDocumentCreateWithoutActInput, Prisma.RuleDocumentUncheckedCreateWithoutActInput>
-  connectOrCreate?: Prisma.RuleDocumentCreateOrConnectWithoutActInput
-  upsert?: Prisma.RuleDocumentUpsertWithoutActInput
+export type RuleDocumentUncheckedUpdateOneWithoutTextNestedInput = {
+  create?: Prisma.XOR<Prisma.RuleDocumentCreateWithoutTextInput, Prisma.RuleDocumentUncheckedCreateWithoutTextInput>
+  connectOrCreate?: Prisma.RuleDocumentCreateOrConnectWithoutTextInput
+  upsert?: Prisma.RuleDocumentUpsertWithoutTextInput
   disconnect?: Prisma.RuleDocumentWhereInput | boolean
   delete?: Prisma.RuleDocumentWhereInput | boolean
   connect?: Prisma.RuleDocumentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.RuleDocumentUpdateToOneWithWhereWithoutActInput, Prisma.RuleDocumentUpdateWithoutActInput>, Prisma.RuleDocumentUncheckedUpdateWithoutActInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RuleDocumentUpdateToOneWithWhereWithoutTextInput, Prisma.RuleDocumentUpdateWithoutTextInput>, Prisma.RuleDocumentUncheckedUpdateWithoutTextInput>
 }
 
 export type RuleDocumentCreateNestedManyWithoutExpressionInput = {
@@ -731,7 +731,7 @@ export type RuleDocumentUncheckedUpdateManyWithoutExpressionNestedInput = {
   deleteMany?: Prisma.RuleDocumentScalarWhereInput | Prisma.RuleDocumentScalarWhereInput[]
 }
 
-export type RuleDocumentCreateWithoutActInput = {
+export type RuleDocumentCreateWithoutTextInput = {
   xml: string
   valid: boolean
   schemaError?: string | null
@@ -748,7 +748,7 @@ export type RuleDocumentCreateWithoutActInput = {
   Expression?: Prisma.AknExpressionCreateNestedOneWithoutRulesInput
 }
 
-export type RuleDocumentUncheckedCreateWithoutActInput = {
+export type RuleDocumentUncheckedCreateWithoutTextInput = {
   expression?: string | null
   xml: string
   valid: boolean
@@ -765,23 +765,23 @@ export type RuleDocumentUncheckedCreateWithoutActInput = {
   updatedAt?: Date | string
 }
 
-export type RuleDocumentCreateOrConnectWithoutActInput = {
+export type RuleDocumentCreateOrConnectWithoutTextInput = {
   where: Prisma.RuleDocumentWhereUniqueInput
-  create: Prisma.XOR<Prisma.RuleDocumentCreateWithoutActInput, Prisma.RuleDocumentUncheckedCreateWithoutActInput>
+  create: Prisma.XOR<Prisma.RuleDocumentCreateWithoutTextInput, Prisma.RuleDocumentUncheckedCreateWithoutTextInput>
 }
 
-export type RuleDocumentUpsertWithoutActInput = {
-  update: Prisma.XOR<Prisma.RuleDocumentUpdateWithoutActInput, Prisma.RuleDocumentUncheckedUpdateWithoutActInput>
-  create: Prisma.XOR<Prisma.RuleDocumentCreateWithoutActInput, Prisma.RuleDocumentUncheckedCreateWithoutActInput>
+export type RuleDocumentUpsertWithoutTextInput = {
+  update: Prisma.XOR<Prisma.RuleDocumentUpdateWithoutTextInput, Prisma.RuleDocumentUncheckedUpdateWithoutTextInput>
+  create: Prisma.XOR<Prisma.RuleDocumentCreateWithoutTextInput, Prisma.RuleDocumentUncheckedCreateWithoutTextInput>
   where?: Prisma.RuleDocumentWhereInput
 }
 
-export type RuleDocumentUpdateToOneWithWhereWithoutActInput = {
+export type RuleDocumentUpdateToOneWithWhereWithoutTextInput = {
   where?: Prisma.RuleDocumentWhereInput
-  data: Prisma.XOR<Prisma.RuleDocumentUpdateWithoutActInput, Prisma.RuleDocumentUncheckedUpdateWithoutActInput>
+  data: Prisma.XOR<Prisma.RuleDocumentUpdateWithoutTextInput, Prisma.RuleDocumentUncheckedUpdateWithoutTextInput>
 }
 
-export type RuleDocumentUpdateWithoutActInput = {
+export type RuleDocumentUpdateWithoutTextInput = {
   xml?: Prisma.StringFieldUpdateOperationsInput | string
   valid?: Prisma.BoolFieldUpdateOperationsInput | boolean
   schemaError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -798,7 +798,7 @@ export type RuleDocumentUpdateWithoutActInput = {
   Expression?: Prisma.AknExpressionUpdateOneWithoutRulesNestedInput
 }
 
-export type RuleDocumentUncheckedUpdateWithoutActInput = {
+export type RuleDocumentUncheckedUpdateWithoutTextInput = {
   expression?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xml?: Prisma.StringFieldUpdateOperationsInput | string
   valid?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -829,7 +829,7 @@ export type RuleDocumentCreateWithoutExpressionInput = {
   seededAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  Act: Prisma.AknDocumentCreateNestedOneWithoutRulesInput
+  Text: Prisma.TextCreateNestedOneWithoutRulesInput
 }
 
 export type RuleDocumentUncheckedCreateWithoutExpressionInput = {
@@ -933,7 +933,7 @@ export type RuleDocumentUpdateWithoutExpressionInput = {
   seededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Act?: Prisma.AknDocumentUpdateOneRequiredWithoutRulesNestedInput
+  Text?: Prisma.TextUpdateOneRequiredWithoutRulesNestedInput
 }
 
 export type RuleDocumentUncheckedUpdateWithoutExpressionInput = {
@@ -995,7 +995,7 @@ export type RuleDocumentSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdAt?: boolean
   updatedAt?: boolean
   Expression?: boolean | Prisma.RuleDocument$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ruleDocument"]>
 
 export type RuleDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1017,7 +1017,7 @@ export type RuleDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   createdAt?: boolean
   updatedAt?: boolean
   Expression?: boolean | Prisma.RuleDocument$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ruleDocument"]>
 
 export type RuleDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1039,7 +1039,7 @@ export type RuleDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   createdAt?: boolean
   updatedAt?: boolean
   Expression?: boolean | Prisma.RuleDocument$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ruleDocument"]>
 
 export type RuleDocumentSelectScalar = {
@@ -1065,22 +1065,22 @@ export type RuleDocumentSelectScalar = {
 export type RuleDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "expression" | "xml" | "valid" | "schemaError" | "grounded" | "confined" | "obligations" | "permissions" | "prohibitions" | "rules" | "source" | "seededAt" | "createdAt" | "updatedAt", ExtArgs["result"]["ruleDocument"]>
 export type RuleDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Expression?: boolean | Prisma.RuleDocument$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }
 export type RuleDocumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Expression?: boolean | Prisma.RuleDocument$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }
 export type RuleDocumentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Expression?: boolean | Prisma.RuleDocument$ExpressionArgs<ExtArgs>
-  Act?: boolean | Prisma.AknDocumentDefaultArgs<ExtArgs>
+  Text?: boolean | Prisma.TextDefaultArgs<ExtArgs>
 }
 
 export type $RuleDocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "RuleDocument"
   objects: {
     Expression: Prisma.$AknExpressionPayload<ExtArgs> | null
-    Act: Prisma.$AknDocumentPayload<ExtArgs>
+    Text: Prisma.$TextPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     language: string
@@ -1495,7 +1495,7 @@ readonly fields: RuleDocumentFieldRefs;
 export interface Prisma__RuleDocumentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Expression<T extends Prisma.RuleDocument$ExpressionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RuleDocument$ExpressionArgs<ExtArgs>>): Prisma.Prisma__AknExpressionClient<runtime.Types.Result.GetResult<Prisma.$AknExpressionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  Act<T extends Prisma.AknDocumentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AknDocumentDefaultArgs<ExtArgs>>): Prisma.Prisma__AknDocumentClient<runtime.Types.Result.GetResult<Prisma.$AknDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  Text<T extends Prisma.TextDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TextDefaultArgs<ExtArgs>>): Prisma.Prisma__TextClient<runtime.Types.Result.GetResult<Prisma.$TextPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

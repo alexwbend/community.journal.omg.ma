@@ -262,25 +262,28 @@ export const REPORTS: readonly StageReport[] = [
         label: "remaining",
         batchPurpose: "akn",
         ledger: {
-            states: { table: `"AknDocument"`, column: `CASE WHEN valid THEN 'valid' ELSE 'invalid' END` },
+            states: { table: `(SELECT * FROM "AknManifestation" WHERE format = 'akn') AS m`, column: `CASE WHEN valid THEN 'valid' ELSE 'invalid' END` },
             queue: `SELECT count(*)::int AS value FROM "Text" t
                     WHERE t.state = 'ok' AND t."chars" IS NOT NULL AND t."chars" <= 40000
-                      AND NOT EXISTS (SELECT 1 FROM "AknDocument" a
-                                      WHERE a.language = t.language AND a.number = t.number AND a.position = t.position)`,
+                      AND NOT EXISTS (SELECT 1 FROM "AknManifestation" m
+                                      WHERE m.expression = t."manifestationExpression" AND m.format = 'akn' AND m.key IS NOT NULL)`,
             held: `SELECT count(*)::int AS value FROM "Text" t
                    WHERE t.state = 'ok' AND t."chars" IS NOT NULL AND t."chars" > 40000
-                     AND NOT EXISTS (SELECT 1 FROM "AknDocument" a
-                                     WHERE a.language = t.language AND a.number = t.number AND a.position = t.position)`,
-            failed: `SELECT count(*)::int AS value FROM "AknDocument" WHERE NOT valid`,
-            done: `SELECT count(*)::int AS value FROM "AknDocument" WHERE valid`,
+                     AND NOT EXISTS (SELECT 1 FROM "AknManifestation" m
+                                     WHERE m.expression = t."manifestationExpression" AND m.format = 'akn' AND m.key IS NOT NULL)`,
+            failed: `SELECT count(*)::int AS value FROM "AknManifestation" WHERE format = 'akn' AND NOT valid`,
+            done: `SELECT count(*)::int AS value FROM "AknManifestation" WHERE format = 'akn' AND valid`,
             awaiting: `SELECT count(*)::int AS value FROM "ModelBatchItem" WHERE purpose = 'akn' AND state = 'submitted'`,
-            last: `SELECT max("updatedAt") AS value FROM "AknDocument"`,
-            flow: { table: `"AknDocument"`, column: `"createdAt"`, tail: `AND "seededAt" IS NULL` },
+            last: `SELECT max("updatedAt") AS value FROM "AknManifestation" WHERE format = 'akn'`,
+            flow: { table: `"AknManifestation"`, column: `"createdAt"`, tail: `AND format = 'akn' AND "seededAt" IS NULL` },
             failures: {
-                groups: `SELECT "schemaError" AS message, count(*)::int AS count FROM "AknDocument"
-                         WHERE NOT valid GROUP BY 1`,
-                samples: `SELECT "schemaError" AS message, language || '/' || number || '#' || position AS subject FROM "AknDocument"
-                          WHERE NOT valid ORDER BY "updatedAt" DESC LIMIT 96`,
+                groups: `SELECT "schemaError" AS message, count(*)::int AS count FROM "AknManifestation"
+                         WHERE format = 'akn' AND NOT valid GROUP BY 1`,
+                samples: `SELECT "schemaError" AS message,
+                                 (SELECT t.language || '/' || t.number || '#' || t.position FROM "Text" t
+                                  WHERE t."manifestationExpression" = m.expression AND t."manifestationFormat" = m.format LIMIT 1) AS subject
+                          FROM "AknManifestation" m
+                          WHERE m.format = 'akn' AND NOT m.valid ORDER BY m."updatedAt" DESC LIMIT 96`,
             },
         },
     },
@@ -293,9 +296,10 @@ export const REPORTS: readonly StageReport[] = [
         label: "remaining",
         batchPurpose: "rules",
         ledger: {
-            queue: `SELECT count(*)::int AS value FROM "AknDocument" a
-                    WHERE NOT EXISTS (SELECT 1 FROM "RuleDocument" r
-                                      WHERE r.language = a.language AND r.number = a.number AND r.position = a.position)`,
+            queue: `SELECT count(*)::int AS value FROM "Text" t
+                    WHERE t."manifestationExpression" IS NOT NULL
+                      AND NOT EXISTS (SELECT 1 FROM "RuleDocument" r
+                                      WHERE r.language = t.language AND r.number = t.number AND r.position = t.position)`,
             done: `SELECT count(*)::int AS value FROM "RuleDocument"`,
             awaiting: `SELECT count(*)::int AS value FROM "ModelBatchItem" WHERE purpose = 'rules' AND state = 'submitted'`,
             last: `SELECT max("updatedAt") AS value FROM "RuleDocument"`,
@@ -522,20 +526,20 @@ export const ARTIFACTS: readonly Artifact[] = [
     {
         id: "akn",
         name: "Akoma Ntoso acts",
-        where: "AknDocument rows (xml, valid, fidelity, precision)",
+        where: "AknManifestation rows, format akn (xml in R2, valid, fidelity, precision)",
         madeBy: ["akn"],
         figures: {
-            acts: count(`"AknDocument"`),
-            valid: count(`"AknDocument" WHERE valid`),
-            invalid: count(`"AknDocument" WHERE NOT valid`),
-            fidelity: total(`round(avg(fidelity))`, `"AknDocument" WHERE valid`),
+            acts: count(`"AknManifestation" WHERE format = 'akn'`),
+            valid: count(`"AknManifestation" WHERE format = 'akn' AND valid`),
+            invalid: count(`"AknManifestation" WHERE format = 'akn' AND NOT valid`),
+            fidelity: total(`round(avg(fidelity))`, `"AknManifestation" WHERE format = 'akn' AND valid`),
             waiting: count(
                 `"Text" t WHERE t.state = 'ok' AND t."chars" IS NOT NULL AND t."chars" <= 40000 AND NOT EXISTS ` +
-                    `(SELECT 1 FROM "AknDocument" a WHERE a.language = t.language AND a.number = t.number AND a.position = t.position)`,
+                    `(SELECT 1 FROM "AknManifestation" m WHERE m.expression = t."manifestationExpression" AND m.format = 'akn' AND m.key IS NOT NULL)`,
             ),
             overlong: count(
                 `"Text" t WHERE t.state = 'ok' AND t."chars" > 40000 AND NOT EXISTS ` +
-                    `(SELECT 1 FROM "AknDocument" a WHERE a.language = t.language AND a.number = t.number AND a.position = t.position)`,
+                    `(SELECT 1 FROM "AknManifestation" m WHERE m.expression = t."manifestationExpression" AND m.format = 'akn' AND m.key IS NOT NULL)`,
             ),
             inflight: count(`"ModelBatchItem" WHERE purpose = 'akn' AND state = 'submitted'`),
         },
@@ -556,8 +560,8 @@ export const ARTIFACTS: readonly Artifact[] = [
             permissions: total(`sum(permissions)`, `"RuleDocument"`),
             prohibitions: total(`sum(prohibitions)`, `"RuleDocument"`),
             waiting: count(
-                `"AknDocument" a WHERE NOT EXISTS ` +
-                    `(SELECT 1 FROM "RuleDocument" r WHERE r.language = a.language AND r.number = a.number AND r.position = a.position)`,
+                `"Text" t WHERE t."manifestationExpression" IS NOT NULL AND NOT EXISTS ` +
+                    `(SELECT 1 FROM "RuleDocument" r WHERE r.language = t.language AND r.number = t.number AND r.position = t.position)`,
             ),
             inflight: count(`"ModelBatchItem" WHERE purpose = 'rules' AND state = 'submitted'`),
         },

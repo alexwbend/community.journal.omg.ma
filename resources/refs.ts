@@ -126,7 +126,7 @@ router.get(
         const orderBy = sorting(request.query, SORTS, "-act,position").flatMap(
             ([field, direction]): Prisma.RefOrderByWithRelationInput[] => {
                 // `act` orders by the citing issue; `target` by the cited work's name.
-                if (field === "act") return [{ Act: { Text: { Issue: { date: direction } } } }, { number: direction }, { position: direction }]
+                if (field === "act") return [{ Text: { Issue: { date: direction } } }, { number: direction }, { position: direction }]
                 if (field === "target") return [{ targetDoctype: { sort: direction, nulls: "last" } }, { targetNumber: { sort: direction, nulls: "last" } }]
                 return [{ position: direction }, { createdAt: direction }]
             },
@@ -148,16 +148,22 @@ router.get(
     handler(async (request, response) => {
         const { language, number, position } = request.params as Record<string, string>
         if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`)
-        // Insertion order preserved as document order: the pass writes an act's edges in the
-        // order its document carries them, one createMany per sweep.
+        // The act is the text's triple; Text is the source row (the registry and the lake address
+        // the same one). Its edges are read directly, in insertion order preserved as document
+        // order: the pass writes an act's edges in the order its document carries them.
         const act = /^\d+$/.test(position!)
-            ? await database.aknDocument.findUnique({
+            ? await database.text.findUnique({
                   where: { language_number_position: { language: language as Language, number: number!, position: Number(position) } },
-                  select: { Refs: { select: summary, orderBy: [{ createdAt: "asc" }] } },
+                  select: { language: true },
               })
             : null
         if (!act) throw new ApiError(404, "Not found", `No act ${position} in issue ${number} of the ${language} edition.`)
-        send(response, { data: act.Refs.map((row) => resource(row)) })
+        const rows = await database.ref.findMany({
+            where: { language: language as Language, number: number!, position: Number(position) },
+            orderBy: [{ createdAt: "asc" }],
+            select: summary,
+        })
+        send(response, { data: rows.map((row) => resource(row)) })
     }),
 )
 

@@ -15,6 +15,7 @@ import db from "../services/database"
 import type { TransactionClient } from "../services/database/client/client"
 import { parseReferences, parseSelf, type Reference } from "../services/akn/refs"
 import { expressionOrNull } from "../services/lake"
+import { withXml } from "../services/lake/source"
 import { runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import type { Language } from "../sources/sgg.gov.ma/editions"
@@ -161,21 +162,23 @@ const DRY = process.argv.includes("--dry")
 
 async function sweepIssue(language: Language, number: string): Promise<void> {
     const started = Date.now()
-    const rows = await db.aknDocument.findMany({
-        where: { language, number },
-        select: { language: true, number: true, position: true, xml: true },
+    const rows = await db.text.findMany({
+        where: { language, number, Manifestation: { isNot: null } },
+        select: { language: true, number: true, position: true, Manifestation: { select: { key: true } } },
     })
-    log(`${language}/${number}`, await sweep(rows as Act[], !DRY), Date.now() - started)
+    log(`${language}/${number}`, await sweep(await withXml(rows) as Act[], !DRY), Date.now() - started)
 }
 
 async function batch(): Promise<number> {
     const started = Date.now()
-    const rows = await db.aknDocument.findMany({
-        select: { language: true, number: true, position: true, xml: true },
-        orderBy: [{ updatedAt: "desc" }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
+    const rows = await db.text.findMany({
+        where: { Manifestation: { isNot: null } },
+        select: { language: true, number: true, position: true, Manifestation: { select: { key: true } } },
+        orderBy: [{ Manifestation: { updatedAt: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
     })
-    const outcome = await sweep(rows as Act[], !DRY)
-    log(`sweep (${rows.length} act(s))`, outcome, Date.now() - started)
+    const acts = await withXml(rows) as Act[]
+    const outcome = await sweep(acts, !DRY)
+    log(`sweep (${acts.length} act(s))`, outcome, Date.now() - started)
     return outcome.written
 }
 

@@ -18,6 +18,7 @@ import { request, xmlOf, type ActMeta } from "../services/rules/convert"
 import { judge } from "../services/rules"
 import models from "../services/models"
 import { expressionOrNull } from "../services/lake"
+import { withXml, xmlOfText } from "../services/lake/source"
 import { settle, type Attempts } from "../services/models/attempts"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
@@ -43,10 +44,8 @@ interface Act {
     number: string
     position: number
     xml: string
-    Text: {
-        Entry: { type: string; textNumber: string | null; date: Date | null; title: string | null }
-        Issue: { date: Date | null }
-    }
+    Entry: { type: string; textNumber: string | null; date: Date | null; title: string | null }
+    Issue: { date: Date | null }
 }
 
 const subject = (act: Act): string => `${act.language}/${act.number}#${act.position}`
@@ -57,11 +56,11 @@ function metaOf(act: Act): ActMeta {
         language: act.language,
         issue: act.number,
         position: act.position,
-        type: act.Text.Entry.type,
-        textNumber: act.Text.Entry.textNumber,
-        title: act.Text.Entry.title,
-        date: iso(act.Text.Entry.date),
-        issueDate: iso(act.Text.Issue.date),
+        type: act.Entry.type,
+        textNumber: act.Entry.textNumber,
+        title: act.Entry.title,
+        date: iso(act.Entry.date),
+        issueDate: iso(act.Issue.date),
     }
 }
 
@@ -135,20 +134,38 @@ function log(label: string, outcome: Outcome, ms: number): void {
 // converted act leaves the queue, so it does not count); the order is fully determined.
 let skip = 0
 
-const select = () =>
-    db.aknDocument.findMany({
-        where: { Rules: null },
-        include: { Text: { select: { Entry: { select: { type: true, textNumber: true, date: true, title: true } }, Issue: { select: { date: true } } } } },
-        orderBy: [{ updatedAt: "desc" }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
-        skip,
-        take: BATCH,
-    }) as Promise<Act[]>
+const select = async (): Promise<Act[]> =>
+    withXml(
+        await db.text.findMany({
+            where: { Manifestation: { isNot: null }, Rules: null },
+            select: {
+                language: true,
+                number: true,
+                position: true,
+                Entry: { select: { type: true, textNumber: true, date: true, title: true } },
+                Issue: { select: { date: true } },
+                Manifestation: { select: { key: true, updatedAt: true } },
+            },
+            orderBy: [{ Manifestation: { updatedAt: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
+            skip,
+            take: BATCH,
+        }),
+    ) as Promise<Act[]>
 
 export async function convertIssue(language: Language, number: string): Promise<void> {
-    const acts = (await db.aknDocument.findMany({
-        where: { language, number, Rules: null },
-        include: { Text: { select: { Entry: { select: { type: true, textNumber: true, date: true, title: true } }, Issue: { select: { date: true } } } } },
-    })) as unknown as Act[]
+    const acts = (await withXml(
+        await db.text.findMany({
+            where: { language, number, Manifestation: { isNot: null }, Rules: null },
+            select: {
+                language: true,
+                number: true,
+                position: true,
+                Entry: { select: { type: true, textNumber: true, date: true, title: true } },
+                Issue: { select: { date: true } },
+                Manifestation: { select: { key: true, updatedAt: true } },
+            },
+        }),
+    )) as Act[]
     const started = Date.now()
     log(`${language}/${number}`, await convertCandidates(acts, !DRY), Date.now() - started)
 }
@@ -184,11 +201,12 @@ if (import.meta.main) {
 async function backfill(): Promise<void> {
     const rows = await db.ruleDocument.findMany({
         where: { expression: null },
-        select: { language: true, number: true, position: true, Act: { select: { xml: true } } },
+        select: { language: true, number: true, position: true },
     })
     let filled = 0
     for (const row of rows) {
-        const expression = expressionOrNull(row.Act.xml)
+        const xml = await xmlOfText(row.language, row.number, row.position)
+        const expression = xml ? expressionOrNull(xml) : null
         if (!expression) continue
         await db.ruleDocument.update({
             where: { language_number_position: { language: row.language, number: row.number, position: row.position } },

@@ -4,7 +4,7 @@ import { Prisma } from "../services/database/client/client";
 // The editions are defined by core, which acquires the issues and extracts their texts.
 import { isLanguage, LANGUAGES, type Language } from "../core/sources/sgg.gov.ma/editions";
 // The lake's address for an act: registry expression, manifestation, R2 object.
-import { actXmlOf } from "../services/lake/address";
+import { xmlOf } from "../services/lake/address";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
 // The act's HTML rendering, for <la-akoma-ntoso> — the same stylesheet the issue transform serves.
 import render from "../services/akomantoso/render";
@@ -20,29 +20,19 @@ const router = express.Router();
 const SORTS = ["issue", "fidelity", "position"] as const;
 
 // What the text's entry says of the act (its line of the issue's index), repeated on the act so
-// that a list of acts reads on its own.
-const text = {
-    select: {
-        Entry: { select: { type: true, textNumber: true, date: true, title: true } },
-        Issue: { select: { date: true } },
-    },
-} as const;
-
+// that a list of acts reads on its own; the act's own verdict comes from its lake manifestation.
 const summary = {
     language: true,
     number: true,
     position: true,
-    valid: true,
-    schemaError: true,
-    fidelity: true,
-    precision: true,
-    source: true,
-    createdAt: true,
-    updatedAt: true,
-    Text: text,
-} as const;
+    Entry: { select: { type: true, textNumber: true, date: true, title: true } },
+    Issue: { select: { date: true } },
+    Manifestation: {
+        select: { valid: true, schemaError: true, fidelity: true, precision: true, source: true, createdAt: true, updatedAt: true },
+    },
+} as const
 
-type Row = Prisma.AknDocumentGetPayload<{ select: typeof summary }>;
+type Row = Prisma.TextGetPayload<{ select: typeof summary }>
 
 function suffix(row: { language: string; number: string; position: number }) {
     return `${encodeURIComponent(row.language)}/${encodeURIComponent(row.number)}/${row.position}`;
@@ -50,6 +40,7 @@ function suffix(row: { language: string; number: string; position: number }) {
 
 function resource(row: Row) {
     const id = `${row.language}/${row.number}/${row.position}`;
+    const act = row.Manifestation!;
     return {
         type: "akns",
         id,
@@ -57,17 +48,17 @@ function resource(row: Row) {
             language: row.language,
             issue: row.number,
             position: row.position,
-            valid: row.valid,
-            schemaError: row.schemaError,
-            fidelity: Number(row.fidelity),
-            precision: Number(row.precision),
-            source: row.source,
-            type: row.Text.Entry.type,
-            textNumber: row.Text.Entry.textNumber,
-            date: row.Text.Entry.date ? row.Text.Entry.date.toISOString().slice(0, 10) : null,
-            title: row.Text.Entry.title,
-            createdAt: row.createdAt,
-            updatedAt: row.updatedAt,
+            valid: act.valid,
+            schemaError: act.schemaError,
+            fidelity: act.fidelity === null ? null : Number(act.fidelity),
+            precision: act.precision === null ? null : Number(act.precision),
+            source: act.source,
+            type: row.Entry.type,
+            textNumber: row.Entry.textNumber,
+            date: row.Entry.date ? row.Entry.date.toISOString().slice(0, 10) : null,
+            title: row.Entry.title,
+            createdAt: act.createdAt,
+            updatedAt: act.updatedAt,
         },
         relationships: {
             // The act's other faces: the text it was converted from (the source the gate scored it
@@ -106,30 +97,32 @@ router.get(
         const number = integer("page[number]", page.number, 1);
         const size = integer("page[size]", page.size, DEFAULT_SIZE, MAX_SIZE);
 
-        const where: Prisma.AknDocumentWhereInput = { language: { in: languages } };
+        const where: Prisma.TextWhereInput = { language: { in: languages } };
+        // An act is a text with a lake manifestation: the artifact is the act, the text is its
+        // source record. Filters split by what they describe.
+        const manifestation: Prisma.AknManifestationWhereInput = { format: "akn" };
         if (filter.issue) where.number = filter.issue;
         if (filter.position) where.position = integer("filter[position]", filter.position, 1);
-        if (filter.source) where.source = filter.source;
-        if (valid !== undefined) where.valid = valid;
-        const about: Prisma.TextWhereInput = {};
+        if (filter.source) manifestation.source = filter.source;
+        if (valid !== undefined) manifestation.valid = valid;
         const entry: Prisma.EntryWhereInput = {};
         if (filter.type !== undefined) entry.type = { in: filter.type.split(",").map((type) => type.trim()) };
         if (filter.title) entry.title = { contains: filter.title, mode: "insensitive" };
         if (filter.textNumber) entry.textNumber = { contains: filter.textNumber };
-        if (Object.keys(entry).length > 0) about.Entry = entry;
-        if (Object.keys(about).length > 0) where.Text = about;
+        if (Object.keys(entry).length > 0) where.Entry = entry;
+        where.Manifestation = { is: manifestation };
 
         const orderBy = sorting(request.query, SORTS, "-issue,position").flatMap(
-            ([field, direction]): Prisma.AknDocumentOrderByWithRelationInput[] => {
-                if (field === "issue") return [{ Text: { Issue: { date: direction } } }, { number: direction }];
-                if (field === "fidelity") return [{ fidelity: direction }];
+            ([field, direction]): Prisma.TextOrderByWithRelationInput[] => {
+                if (field === "issue") return [{ Issue: { date: direction } }, { number: direction }];
+                if (field === "fidelity") return [{ Manifestation: { fidelity: direction } }];
                 return [{ position: direction }];
             },
         );
 
         const [rows, total] = await Promise.all([
-            database.aknDocument.findMany({ where, orderBy, skip: (number - 1) * size, take: size, select: summary }),
-            database.aknDocument.count({ where }),
+            database.text.findMany({ where, orderBy, skip: (number - 1) * size, take: size, select: summary }),
+            database.text.count({ where }),
         ]);
 
         send(response, { ...paging("/akns", request.query, number, size, total), data: rows.map((row) => resource(row)) });
@@ -141,12 +134,12 @@ async function find(request: express.Request) {
     const { language, number, position } = request.params as Record<string, string>;
     if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`);
     const row = /^\d+$/.test(position!)
-        ? await database.aknDocument.findUnique({
+        ? await database.text.findUnique({
               where: { language_number_position: { language: language as Language, number: number!, position: Number(position) } },
               select: summary,
           })
         : null;
-    if (!row) throw new ApiError(404, "Not found", `No act ${position} in issue ${number} of the ${language} edition.`);
+    if (!row || !row.Manifestation) throw new ApiError(404, "Not found", `No act ${position} in issue ${number} of the ${language} edition.`);
     return row;
 }
 
@@ -167,7 +160,7 @@ router.get(
     handler(async (request, response) => {
         const { language, number, position } = request.params as Record<string, string>;
         if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`);
-        const xml = /^\d+$/.test(position!) ? await actXmlOf(language, number!, Number(position)) : null;
+        const xml = /^\d+$/.test(position!) ? await xmlOf(language, number!, Number(position)) : null;
         if (xml === null) throw new ApiError(404, "Not found", `No act ${position} in issue ${number} of the ${language} edition.`);
         response.type("text/html; charset=utf-8").send(await render(xml, { lang: language, dir: language === "ar" ? "rtl" : "ltr" }));
     }),
@@ -199,7 +192,7 @@ router.get(
     handler(async (request, response) => {
         const { language, number, position } = request.params as Record<string, string>;
         if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`);
-        const xml = /^\d+$/.test(position!) ? await actXmlOf(language, number!, Number(position)) : null;
+        const xml = /^\d+$/.test(position!) ? await xmlOf(language, number!, Number(position)) : null;
         if (xml === null) throw new ApiError(404, "Not found", `No act ${position} in issue ${number} of the ${language} edition.`);
         response.type("application/akn+xml; charset=utf-8").send(xml);
     }),

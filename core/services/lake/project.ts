@@ -63,6 +63,18 @@ export async function project(acts: Act[], options: Options = {}): Promise<Outco
     })
     for (const row of rows) if (row.expression) registry.set(row.key, row.expression)
 
+    // The source texts' current lake link: the provenance Text.Manifestation carries, so a text
+    // resolves to its artifact without the legacy row.
+    const triples = acts.map((act) => ({ language: act.language, number: act.number, position: act.position }))
+    const linked = new Map(
+        (
+            await db.text.findMany({
+                where: { OR: triples },
+                select: { language: true, number: true, position: true, manifestationExpression: true, manifestationFormat: true },
+            })
+        ).map((row) => [`${row.language}/${row.number}/${row.position}`, `${row.manifestationExpression ?? ""}\u0000${row.manifestationFormat ?? ""}`]),
+    )
+
     for (const act of acts) {
         const source = `${act.language}/${act.number}#${act.position}`
         let identity: ActIdentity
@@ -76,6 +88,19 @@ export async function project(acts: Act[], options: Options = {}): Promise<Outco
 
         const hash = hashOf(act.xml)
         const registryExpression = registry.get(`${act.language}/${act.number}/${act.position}`) ?? null
+        // The text's provenance link to its artifact, written once: it is what lets a reader
+        // resolve the Bulletin officiel triple to its artifact. Written only
+        // after the manifestation exists (the FK), and only when it changed.
+        const triple = `${act.language}/${act.number}/${act.position}`
+        const link = `${identity.expression}\u0000akn`
+        const linkText = async () => {
+            if (!write || linked.get(triple) === link) return
+            await db.text.updateMany({
+                where: { language: act.language, number: act.number, position: act.position },
+                data: { manifestationExpression: identity.expression, manifestationFormat: "akn" },
+            })
+            linked.set(triple, link)
+        }
         const existing = await db.aknManifestation.findUnique({
             where: { expression_format: { expression: identity.expression, format: "akn" } },
         })
@@ -83,12 +108,14 @@ export async function project(acts: Act[], options: Options = {}): Promise<Outco
         // An unchanged row with its object already stored is done; one without a key still
         // needs the store (the first backfill), so it falls through.
         if (unchanged && existing && (existing.key !== null || !options.store)) {
+            await linkText()
             outcome.unchanged++
             continue
         }
 
         const key = options.store ? await options.store(identity, act.xml) : null
         if (unchanged && key === null) {
+            await linkText()
             outcome.unchanged++
             continue
         }
@@ -132,6 +159,7 @@ export async function project(acts: Act[], options: Options = {}): Promise<Outco
                 registryExpression,
             },
         })
+        await linkText()
     }
 
     return outcome

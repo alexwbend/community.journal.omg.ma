@@ -153,7 +153,7 @@ export function xmlOf(answer: string): string | null {
 export interface Verdict {
     ok: boolean
     findings: string // what a retry needs to know, pass or fail
-    check: Check // the gate's numbers, stored with the act (AknDocument)
+    check: Check // the gate's numbers, stored with the act (AknManifestation)
 }
 
 const MIN_FIDELITY = 98

@@ -464,7 +464,7 @@ async function answerRules(request: ScenarioRequest): Promise<{ blocks: Block[];
             language: true,
             number: true,
             position: true,
-            Act: { select: { Text: { select: { Entry: { select: { title: true, date: true } } } } } },
+            Text: { select: { Entry: { select: { title: true, date: true } } } },
         },
     });
     if (!row) {
@@ -478,7 +478,7 @@ async function answerRules(request: ScenarioRequest): Promise<{ blocks: Block[];
     }
     const base = normalize(row.xml);
     const evaluation = await decide(base, { facts, asOf, open });
-    const entry = row.Act.Text.Entry;
+    const entry = row.Text.Entry;
     const date = entry.date?.toISOString().slice(0, 10) ?? null;
     const view = evaluationView(act, evaluation, base.findings, { title: entry.title, date });
     const blocks: Block[] = [caseBlock(request), { kind: "evaluation", ...view, text: evaluationText(view) }];
@@ -500,14 +500,14 @@ async function companions(): Promise<Companion[]> {
             language: true,
             number: true,
             position: true,
-            Act: { select: { Text: { select: { Entry: { select: { title: true, date: true } } } } } },
+            Text: { select: { Entry: { select: { title: true, date: true } } } },
         },
         orderBy: [{ language: "asc" }, { number: "asc" }, { position: "asc" }],
     });
     return rows.map((row) => ({
         act: { language: row.language, number: row.number, position: row.position },
-        title: row.Act.Text.Entry.title,
-        date: row.Act.Text.Entry.date?.toISOString().slice(0, 10) ?? null,
+        title: row.Text.Entry.title,
+        date: row.Text.Entry.date?.toISOString().slice(0, 10) ?? null,
         relations: relationVocabulary(normalize(row.xml)),
     }));
 }

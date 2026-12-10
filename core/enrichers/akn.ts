@@ -24,7 +24,9 @@
 //   bun --env-file=secrets/pipeline.development.env enrichers/akn.ts ar/7185 [ar/2315 …]
 //   bun --env-file=secrets/pipeline.development.env enrichers/akn.ts --dry
 import db from "../services/database"
+import type { Prisma } from "../services/database/client/client"
 import { judge, request, xmlOf, type Meta } from "../services/akn/convert"
+import { store } from "../services/lake/artifact"
 import { project } from "../services/lake/project"
 import models from "../services/models"
 import { settle, type Attempts } from "../services/models/attempts"
@@ -133,27 +135,9 @@ export async function convertCandidates(rows: Candidate[], write = true): Promis
     }
 
     if (write && passed.length) {
-        // The queue holds only texts with no act (AknDocument: none), so these are all creates —
-        // never overwriting a row of another source. skipDuplicates rides out any race.
-        await db.aknDocument.createMany({
-            data: passed.map(({ row, value, model }) => ({
-                language: row.language,
-                number: row.number,
-                position: row.position,
-                xml: value.xml,
-                valid: value.check.valid,
-                schemaError: value.check.schemaError,
-                fidelity: value.check.fidelity,
-                precision: value.check.precision,
-                source: model,
-            })),
-            skipDuplicates: true,
-        })
-
-        // The act enters the lake's spine as it is stored: the document's own FRBR URIs
-        // identify it (services/lake). The XML's object in R2 is the lake sweep's
-        // (enrichers/lake.ts). A projection that fails here costs nothing: the act row is
-        // already stored, and the sweep retries it.
+        // The act enters the lake directly: its XML at the manifestation's key in R2, then the
+        // spine row (the document's own FRBR URIs identify it — services/lake). The queue holds
+        // only texts without an artifact, so a raced duplicate is an idempotent upsert.
         await project(
             passed.map(({ row, value, model }) => ({
                 language: row.language,
@@ -167,6 +151,7 @@ export async function convertCandidates(rows: Candidate[], write = true): Promis
                 source: model,
                 seededAt: null,
             })),
+            { store },
         )
     }
     return outcome
@@ -183,12 +168,16 @@ function log(label: string, outcome: Outcome, ms: number): void {
 
 export async function convertIssue(language: Language, number: string, write = true): Promise<void> {
     const rows = await db.text.findMany({
-        where: { language, number, state: "ok", chars: { not: null }, AknDocument: null },
+        where: { language, number, state: "ok", chars: { not: null }, ...unconverted },
         include: { Entry: true, Issue: true },
     })
     const started = Date.now()
     log(`${language}/${number}`, await convertCandidates(rows as unknown as Candidate[], write), Date.now() - started)
 }
+
+// A text is converted once its act exists in the lake, whatever its verdict: an invalid act stays
+// for review, never re-sent. A linked manifestation without its stored object still waits.
+const unconverted: Prisma.TextWhereInput = { OR: [{ Manifestation: null }, { Manifestation: { key: null } }] }
 
 // The queue: parsed texts with a body that fits one answer and no act, newest issues first (the
 // order fully determined, so a window's offset is stable). `skip` counts the texts at the head of
@@ -197,7 +186,7 @@ let skip = 0
 
 async function batch(): Promise<number> {
     const rows = await db.text.findMany({
-        where: { state: "ok", chars: { not: null, lte: MAX_CHARS }, AknDocument: null },
+        where: { state: "ok", chars: { not: null, lte: MAX_CHARS }, ...unconverted },
         include: { Entry: true, Issue: true },
         orderBy: [{ Issue: { date: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
         skip,

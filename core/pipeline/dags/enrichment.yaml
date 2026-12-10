@@ -52,17 +52,10 @@ steps:
     signal_on_stop: SIGTERM
 
   - id: akn
-    description: "Parsed bodies → AknDocument (each text an Akoma Ntoso act, gated on the schema and fidelity; the akn lane, then akn-retry with the check's findings — services/models/lanes.ts, whichever model has a key)"
+    description: "Parsed bodies → the AKN lake (each text an Akoma Ntoso act, gated on the schema and fidelity, stored at its manifestation key in R2; the akn lane, then akn-retry with the check's findings — services/models/lanes.ts, whichever model has a key)"
     command: bun run enrichers/akn.ts
     env:
       - AKN_ONCE: drain
-    signal_on_stop: SIGTERM
-
-  - id: lake
-    description: "Stored acts → the FRBR spine (AknWork/AknExpression/AknManifestation), the XML at its manifestation path in R2; idempotent"
-    command: bun run enrichers/lake.ts
-    env:
-      - LAKE_ONCE: drain
     signal_on_stop: SIGTERM
 
   - id: refs

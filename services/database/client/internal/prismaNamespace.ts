@@ -413,7 +413,6 @@ export const ModelName = {
   BillPage: 'BillPage',
   Document: 'Document',
   Historical: 'Historical',
-  AknDocument: 'AknDocument',
   Ref: 'Ref',
   RuleDocument: 'RuleDocument',
   ProcurementDocument: 'ProcurementDocument',
@@ -455,7 +454,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "aknDocument" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatDossier" | "chatDossierSource" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "aknWork" | "aknExpression" | "aknManifestation" | "sourceDocument" | "workResolution" | "workRelation" | "organization" | "membership" | "watchlist" | "regulatorTriage" | "regulatorNote"
+    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatDossier" | "chatDossierSource" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "aknWork" | "aknExpression" | "aknManifestation" | "sourceDocument" | "workResolution" | "workRelation" | "organization" | "membership" | "watchlist" | "regulatorTriage" | "regulatorNote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1640,80 +1639,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.HistoricalCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.HistoricalCountAggregateOutputType> | number
-        }
-      }
-    }
-    AknDocument: {
-      payload: Prisma.$AknDocumentPayload<ExtArgs>
-      fields: Prisma.AknDocumentFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.AknDocumentFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.AknDocumentFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
-        }
-        findFirst: {
-          args: Prisma.AknDocumentFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.AknDocumentFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
-        }
-        findMany: {
-          args: Prisma.AknDocumentFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>[]
-        }
-        create: {
-          args: Prisma.AknDocumentCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
-        }
-        createMany: {
-          args: Prisma.AknDocumentCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.AknDocumentCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>[]
-        }
-        delete: {
-          args: Prisma.AknDocumentDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
-        }
-        update: {
-          args: Prisma.AknDocumentUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
-        }
-        deleteMany: {
-          args: Prisma.AknDocumentDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.AknDocumentUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.AknDocumentUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>[]
-        }
-        upsert: {
-          args: Prisma.AknDocumentUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AknDocumentPayload>
-        }
-        aggregate: {
-          args: Prisma.AknDocumentAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateAknDocument>
-        }
-        groupBy: {
-          args: Prisma.AknDocumentGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AknDocumentGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.AknDocumentCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AknDocumentCountAggregateOutputType> | number
         }
       }
     }
@@ -3812,6 +3737,8 @@ export const TextScalarFieldEnum = {
   source: 'source',
   vision: 'vision',
   seededAt: 'seededAt',
+  manifestationExpression: 'manifestationExpression',
+  manifestationFormat: 'manifestationFormat',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -3986,24 +3913,6 @@ export const HistoricalScalarFieldEnum = {
 } as const
 
 export type HistoricalScalarFieldEnum = (typeof HistoricalScalarFieldEnum)[keyof typeof HistoricalScalarFieldEnum]
-
-
-export const AknDocumentScalarFieldEnum = {
-  language: 'language',
-  number: 'number',
-  position: 'position',
-  xml: 'xml',
-  valid: 'valid',
-  schemaError: 'schemaError',
-  fidelity: 'fidelity',
-  precision: 'precision',
-  source: 'source',
-  seededAt: 'seededAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AknDocumentScalarFieldEnum = (typeof AknDocumentScalarFieldEnum)[keyof typeof AknDocumentScalarFieldEnum]
 
 
 export const RefScalarFieldEnum = {
@@ -4565,20 +4474,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'Decimal'
- */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal[]'
- */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
-    
-
-
-/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -4589,6 +4484,20 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 /**
@@ -4758,7 +4667,6 @@ export type GlobalOmitConfig = {
   billPage?: Prisma.BillPageOmit
   document?: Prisma.DocumentOmit
   historical?: Prisma.HistoricalOmit
-  aknDocument?: Prisma.AknDocumentOmit
   ref?: Prisma.RefOmit
   ruleDocument?: Prisma.RuleDocumentOmit
   procurementDocument?: Prisma.ProcurementDocumentOmit

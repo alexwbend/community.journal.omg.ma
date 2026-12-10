@@ -1,9 +1,10 @@
 // The Akoma Ntoso pass of the digits.solutions seed (called by seed.ts, after the vision pages):
 // imports its converted acts (its laboratory/corpus/akn/<issue>-<position>.xml — 28 documents,
 // all schema-valid, fidelity 99–100% under its own gate, incl. loi 9-88 and the finance laws of
-// 2007 and 2014) into AknDocument, one per text. The gate runs again here (core/services/akn),
-// against our own stored body, so the rows carry what a fresh check finds — and anything that
-// would fail it still lands (invalid, its error kept), for the review queue rather than the bin.
+// 2007 and 2014) into the lake, one per text: the XML at its manifestation key in R2, the FRBR
+// spine row beside it. The gate runs again here (core/services/akn), against our own stored body,
+// so the rows carry what a fresh check finds — and anything that would fail it still lands
+// (invalid, its error kept), for the review queue rather than the bin.
 //
 //   - A row of another source is never overwritten; one of digits.solutions' is written where a
 //     field differs, so a re-run changes nothing.
@@ -14,6 +15,9 @@ import { join } from "node:path"
 import db from "../../services/database"
 import type { Line } from "../../services/pages"
 import { checkAct } from "../../services/akn"
+import { hashOf } from "../../services/lake"
+import { store } from "../../services/lake/artifact"
+import { project } from "../../services/lake/project"
 import { issueNumbers, SOURCE } from "./map"
 
 const LANGUAGE = "ar" // digits.solutions converted texts of the Arabic edition only
@@ -27,15 +31,18 @@ export async function seedAknDocuments(folder: string, dry: boolean): Promise<vo
         return [name, { number: parts.slice(0, -1).join("-"), position: Number(parts.at(-1)) }]
     }))
 
-    // The texts these documents convert, and the rows already stored.
+    // The texts these documents convert, and the lake artifacts already stored for them.
     const keys = [...digits.values()]
     const texts = new Map((await db.text.findMany({
         where: { language: LANGUAGE, OR: keys.map((key) => ({ number: key.number, position: key.position })) },
-        select: { number: true, position: true, lines: true, source: true },
+        select: {
+            number: true,
+            position: true,
+            lines: true,
+            source: true,
+            Manifestation: { select: { hash: true, valid: true, schemaError: true, fidelity: true, precision: true, source: true } },
+        },
     })).map((text) => [`${text.number}#${text.position}`, text]))
-    const stored = new Map((await db.aknDocument.findMany({
-        where: { language: LANGUAGE, OR: keys.map((key) => ({ number: key.number, position: key.position })) },
-    })).map((row) => [`${row.number}#${row.position}`, row]))
     console.log(`\nakn documents: ${digits.size} files, ${texts.size} texts found of them (${seconds()})`)
 
     // Cross-check against the issue aliases: a document whose issue number we know under another
@@ -61,24 +68,14 @@ export async function seedAknDocuments(folder: string, dry: boolean): Promise<vo
         judged.push({ label, check })
         if (!check.valid) invalid.push(`${label}: ${check.schemaError}`)
 
-        const where = { language_number_position: { language: LANGUAGE, number: key.number, position: key.position } }
-        const fields = {
-            xml,
-            valid: check.valid,
-            schemaError: check.schemaError,
-            fidelity: check.fidelity,
-            precision: check.precision,
-            source: SOURCE,
-            seededAt: new Date(),
-        }
-        const existing = stored.get(`${key.number}#${key.position}`)
+        const existing = text.Manifestation
         if (existing && existing.source !== SOURCE) {
             kept.push(label)
             continue
         }
         const differs =
             !existing ||
-            existing.xml !== xml ||
+            existing.hash !== hashOf(xml) ||
             existing.valid !== check.valid ||
             existing.schemaError !== check.schemaError ||
             Number(existing.fidelity) !== check.fidelity ||
@@ -88,13 +85,24 @@ export async function seedAknDocuments(folder: string, dry: boolean): Promise<vo
             continue
         }
         if (dry) continue
-        if (!existing) {
-            await db.aknDocument.create({ data: { language: LANGUAGE, number: key.number, position: key.position, ...fields } })
-            inserted++
-        } else {
-            await db.aknDocument.update({ where, data: fields })
-            updated++
-        }
+        // The lake is the store: the artifact at its manifestation key in R2, then the spine row.
+        await project(
+            [{
+                language: LANGUAGE,
+                number: key.number,
+                position: key.position,
+                xml,
+                valid: check.valid,
+                schemaError: check.schemaError,
+                fidelity: check.fidelity,
+                precision: check.precision,
+                source: SOURCE,
+                seededAt: new Date(),
+            }],
+            { store },
+        )
+        if (existing) updated++
+        else inserted++
     }
 
     console.log(`akn documents imported: ${inserted + updated + unchanged + kept.length} of ${digits.size}${dry ? " (dry run: nothing written)" : ""}`)

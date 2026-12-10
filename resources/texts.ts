@@ -8,7 +8,7 @@ import { codes } from "../core/services/flags/rules";
 // Open flags as the entries and texts rows carry them, worst first.
 import { openFlags } from "./flags";
 // The lake's address for an act: registry expression, manifestation, R2 object.
-import { actXmlOf } from "../services/lake/address";
+import { xmlOf } from "../services/lake/address";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
 
 // The texts the issues publish, as JSON:API 1.1, described by /openapi.yaml. A text is the body of what an
@@ -53,7 +53,7 @@ const summary = {
     createdAt: true,
     updatedAt: true,
     Entry: entry,
-    AknDocument: { select: { valid: true, fidelity: true, precision: true, source: true } }, // its act: the gate's meta; the XML stays off the lists
+    Manifestation: { select: { valid: true, fidelity: true, precision: true, source: true } }, // its act: the gate's meta; the XML stays off the lists
 } as const;
 
 type Row = Prisma.TextGetPayload<{ select: typeof summary }>;
@@ -110,7 +110,7 @@ function resource(row: Row, lines?: string[]) {
             // The text's converted act", collected as XML at `…/akn` (the way `…/body.txt` is plain text):
             // its relationship meta carries the mechanical gate that judged it — validity against the OASIS
             // schema, fidelity to the source text both ways — and who converted it.
-            ...(row.AknDocument && {
+            ...(row.Manifestation && {
                 // A first-class resource (/akns): the act for this text, with the gate's meta (its
                 // validity against the OASIS schema, fidelity both ways, who converted it) and, as
                 // the relationship's related link, its own resource — the document itself at
@@ -118,10 +118,10 @@ function resource(row: Row, lines?: string[]) {
                 akn: {
                     data: { type: "akns", id },
                     meta: {
-                        valid: row.AknDocument.valid,
-                        fidelity: Number(row.AknDocument.fidelity),
-                        precision: Number(row.AknDocument.precision),
-                        source: row.AknDocument.source,
+                        valid: row.Manifestation.valid,
+                        fidelity: row.Manifestation.fidelity === null ? null : Number(row.Manifestation.fidelity),
+                        precision: row.Manifestation.precision === null ? null : Number(row.Manifestation.precision),
+                        source: row.Manifestation.source,
                     },
                     links: { related: `/akns/${suffix(row)}` },
                 },
@@ -224,7 +224,7 @@ router.get(
     handler(async (request, response) => {
         const { language, number, position } = request.params as Record<string, string>;
         if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`);
-        const xml = /^\d+$/.test(position!) ? await actXmlOf(language, number!, Number(position)) : null;
+        const xml = /^\d+$/.test(position!) ? await xmlOf(language, number!, Number(position)) : null;
         if (xml === null) throw new ApiError(404, "Not found", `No act for text ${position} in issue ${number} of the ${language} edition.`);
         response.type("application/akn+xml; charset=utf-8").send(xml);
     }),

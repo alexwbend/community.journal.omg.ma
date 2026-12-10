@@ -20,6 +20,8 @@ export interface TaskManifest {
     scorer: string
     source: { kind: "fixture" | "hf" | "zenodo" | "local"; id: string }
     contamination: "checked" | "unknown" | "exposed"
+    // The paper behind the benchmark, when there is one: the backoffice links it.
+    paper?: string
 }
 
 // Gold answers are option/entry texts, never letters, so permuting options stays valid.
@@ -44,9 +46,19 @@ export interface Task {
     parse(answer: string, item: Item): Prediction
 }
 
+// What a model call returns: the reply text, plus what the provider reported about
+// it (token usage when the endpoint sends it), and - for a system under test that is
+// more than one model call - the tools it reached and what it did, for diagnosis.
+export interface Reply {
+    text: string
+    usage?: Record<string, number>
+    tools?: string[]
+    meta?: Record<string, unknown>
+}
+
 export interface ModelAdapter {
     id: string
-    call(prompt: string, item: Item): Promise<string>
+    call(prompt: string, item: Item): Promise<Reply>
 }
 
 export const sha = (value: string) => createHash("sha256").update(value).digest("hex")
@@ -65,11 +77,17 @@ export async function tasks(): Promise<Task[]> {
 }
 
 // A model's answer for an MCQ: a JSON array of option texts (the adapter's format).
+// Models wrap it in prose or a ```json fence often enough that a bare parse is not
+// enough: the first array in the text is read when the whole answer is not one.
 export function parseOptions(answer: string): string[] {
-    try {
-        const value = JSON.parse(answer)
-        return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : []
-    } catch {
-        return []
+    const read = (text: string): unknown => {
+        try {
+            return JSON.parse(text)
+        } catch {
+            return undefined
+        }
     }
+    const whole = read(answer)
+    const value = Array.isArray(whole) ? whole : read(/\[[\s\S]*\]/.exec(answer)?.[0] ?? "")
+    return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : []
 }

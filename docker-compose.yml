@@ -49,6 +49,12 @@ services:
     restart: unless-stopped
     # DATABASE_URL points at core's `postgres` service.
     env_file: secrets/api.env
+    # The benchmark runs the bench service writes: resources/bench.ts serves them
+    # read-only to the backoffice, and a redeploy does not lose the history. The
+    # datasets (bench-data) are mounted read-only too, for task breakdowns.
+    volumes:
+      - bench-runs:/app/bench/runs
+      - bench-data:/app/bench/data:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -97,6 +103,35 @@ services:
       traefik.http.middlewares.journal-omg-ma-api-dagu-limit.ratelimit.burst: "200"
       # Must match PORT in secrets/api.env.
       traefik.http.services.journal-omg-ma-api.loadbalancer.server.port: "3001"
+
+  # The benchmark harness, on demand (a profile, so `up` leaves it alone):
+  #   docker --context omayma compose run --rm bench
+  #   docker --context omayma compose run --rm bench --model subq
+  # SubQ's key (SUBQ_API_KEY, read by bench/models.ts) lives in secrets/bench.env when
+  # deployed, or is passed with -e; the suite's mock model needs neither. api.env gives
+  # the `pipeline` model what the api itself runs with (DATABASE_URL, HETZNER_KEY,
+  # CHAT_MODEL): it is the api's own code, over the corpus and the rules evaluator.
+  # It reuses the api image (the harness is copied into it) and writes to bench-runs,
+  # the volume the api serves from.
+  bench:
+    image: journal-omg-ma-api
+    profiles: ["bench"]
+    entrypoint: ["npx", "tsx", "bench/run.ts"]
+    env_file:
+      - path: secrets/bench.env
+        required: false
+      - path: secrets/api.env
+        required: false
+    volumes:
+      - bench-runs:/app/bench/runs
+      # The datasets the tasks read (bench/fetch.ts): fetched once, kept between runs.
+      - bench-data:/app/bench/data
+    networks:
+      - default
+
+volumes:
+  bench-runs:
+  bench-data:
 
 networks:
   proxy.mathematikoi.co:

@@ -1,7 +1,9 @@
 // MizanQA (Bahaj & Ghogho, UM6P; EACL 2026) as a bench task. The dataset is not
-// committed here: point MIZANQA_PATH at a JSONL export of adlbh/MizanQA-v0, one
-// {question, options, answers, category} per line. Its licence is CC BY-NC-SA 4.0.
+// committed here (CC BY-NC-SA 4.0): `npm run bench:fetch` pages adlbh/MizanQA-v0
+// into bench/data/mizanqa.jsonl, one {question, options, answers, category} per
+// line; MIZANQA_PATH overrides the file.
 import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { parseOptions, type Item, type Task } from "../lib"
 
 interface Row {
@@ -23,11 +25,14 @@ const task: Task = {
         scorer: "mcq-set",
         source: { kind: "hf", id: "adlbh/MizanQA-v0" },
         contamination: "unknown",
+        paper: "https://arxiv.org/abs/2508.16357",
     },
     async load() {
-        const path = process.env.MIZANQA_PATH
-        if (!path) throw new Error("MIZANQA_PATH is not set (JSONL export of adlbh/MizanQA-v0)")
-        const rows = (await readFile(path, "utf8"))
+        const path = process.env.MIZANQA_PATH ?? join(import.meta.dirname, "..", "data", "mizanqa.jsonl")
+        const text = await readFile(path, "utf8").catch(() => {
+            throw new Error(`no MizanQA data at ${path} (npm run bench:fetch, or set MIZANQA_PATH)`)
+        })
+        const rows = text
             .split("\n")
             .filter((line) => line.trim())
             .map((line) => JSON.parse(line) as Row)
@@ -50,7 +55,7 @@ const task: Task = {
     },
     render(item) {
         const options = (item.options ?? []).map((option, index) => `${String.fromCharCode(65 + index)}. ${option}`).join("\n")
-        return `أجب عن السؤال حول القانون المغربي باختيار كل الخيارات الصحيحة (نص الخيار كما هو).\nالسؤال: ${item.question}\nالخيارات:\n${options}`
+        return `أجب عن السؤال حول القانون المغربي باختيار كل الخيارات الصحيحة.\nالسؤال: ${item.question}\nالخيارات:\n${options}\nأجب فقط بمصفوفة JSON تحتوي على نصوص الخيارات الصحيحة بالضبط، دون أي نص آخر.`
     },
     parse(answer, item) {
         return { selected: parseOptions(answer).filter((option) => (item.options ?? []).includes(option)) }

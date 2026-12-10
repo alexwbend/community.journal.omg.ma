@@ -88,7 +88,9 @@ const task: Task = {
     },
     render(item) {
         const options = (item.options ?? []).map((option, index) => `${index}. ${option}`).join("\n")
-        return `Reponds a la question en choisissant les options correctes (texte exact des options).\nQuestion: ${item.question}\nOptions:\n${options}`
+        // The context is the rule the question is about: without it a real model can only refuse.
+        const context = item.context ? `Contexte: ${item.context}\n` : ""
+        return `Reponds a la question en choisissant les options correctes.\n${context}Question: ${item.question}\nOptions:\n${options}\nReponds uniquement par un tableau JSON des textes exacts des options correctes, sans autre texte.`
     },
     parse(answer, item) {
         const selected = parseOptions(answer).filter((option) => (item.options ?? []).includes(option))

@@ -7,6 +7,10 @@
 //
 // The chat engine (services/chat/model.ts) speaks to the same endpoint with the same envs
 // (SUBQ_API_KEY, SUBQ_API_URL), and files what it spends in the same ModelCall tables.
+//
+// SubQ's concurrency limit is per API key, so this provider can hold a pool of them
+// (SUBQ_API_KEYS, comma- or whitespace-separated): requests go out round-robin over the pool, and
+// a key that answers "out of credit" is set aside for the next one.
 import type { Usage } from "./prices"
 import {
     CreditExhausted,
@@ -23,8 +27,22 @@ import {
 } from "./provider"
 
 export interface SubquadraticOptions extends HttpOptions {
-    apiKey?: string // default SUBQ_API_KEY
+    apiKey?: string // default SUBQ_API_KEY: a pool of one
+    apiKeys?: string[] // several keys, each with its own concurrency limit; default SUBQ_API_KEYS
     baseUrl?: string // default SUBQ_API_URL, else https://api.subq.ai/v1
+}
+
+// The pool a provider draws its keys from. An explicit apiKeys wins, then an explicit apiKey (a
+// pool of one, as before), then the envs: SUBQ_API_KEYS is the pool, SUBQ_API_KEY the old single
+// key. Keys are trimmed, empty parts dropped and duplicates removed (a repeated key would only
+// round-robin onto itself and would be marked spent twice).
+function keyPool(options: SubquadraticOptions): string[] {
+    const split = (value: string | undefined): string[] => (value ?? "").split(/[\s,]+/).map((key) => key.trim()).filter(Boolean)
+    let keys = split(process.env.SUBQ_API_KEYS)
+    if (!keys.length) keys = split(process.env.SUBQ_API_KEY)
+    if (options.apiKey) keys = [options.apiKey]
+    if (options.apiKeys) keys = options.apiKeys
+    return [...new Set(keys.map((key) => key.trim()).filter(Boolean))]
 }
 
 // The chat completions body of a request.
@@ -101,30 +119,67 @@ function classify(status: number, headers: Headers, reply: any): Error | undefin
 
 export function subquadratic(options: SubquadraticOptions = {}): Provider {
     const baseUrl = options.baseUrl ?? process.env.SUBQ_API_URL ?? "https://api.subq.ai/v1"
+    const keys = keyPool(options)
+    // Keys SubQ answered "out of credit" for, for the life of this provider (a process): never
+    // spend a request on them again. Only CreditExhausted marks one, never a rate limit or 5xx.
+    const spent = new Set<string>()
+    // Round-robin: every request starts at the next key, so concurrent calls spread over the pool.
+    let next = 0
 
-    function headers(): Record<string, string> {
-        const key = options.apiKey ?? process.env.SUBQ_API_KEY
-        if (!key) throw new ModelError("SUBQ_API_KEY is not set")
+    // The next key to try, round-robin, skipping spent ones; undefined when every key is spent.
+    function take(): string | undefined {
+        for (let seen = 0; seen < keys.length; seen++) {
+            const key = keys[next++ % keys.length]!
+            if (!spent.has(key)) return key
+        }
+        return undefined
+    }
+
+    function headers(key: string): Record<string, string> {
         return { authorization: `Bearer ${key}`, "content-type": "application/json" }
     }
 
+    // One request, with the next key. Credit is per key, so a key that answers out of credit is
+    // set aside and the same request goes out again with the next unspent key; only when none is
+    // left does CreditExhausted reach the models service (which pauses the provider). Any other
+    // failure is send()'s to retry or throw, and never spends the key.
+    async function post(path: string, params: Record<string, unknown>): Promise<Reply> {
+        for (;;) {
+            if (!keys.length) throw new ModelError("SUBQ_API_KEY is not set")
+            const key = take()
+            if (!key) throw new CreditExhausted("subquadratic", "every SubQ key is out of credit")
+            try {
+                const response = await send(`${baseUrl}${path}`, { method: "POST", headers: headers(key), body: JSON.stringify(params) }, classify, options)
+                return { response, usage: usage(response) }
+            } catch (error) {
+                if (!(error instanceof CreditExhausted)) throw error
+                spent.add(key)
+            }
+        }
+    }
+
     async function complete(params: Record<string, unknown>): Promise<Reply> {
-        const response = await send(`${baseUrl}/chat/completions`, { method: "POST", headers: headers(), body: JSON.stringify(params) }, classify, options)
-        return { response, usage: usage(response) }
+        return post("/chat/completions", params)
     }
 
     async function decide(params: Record<string, unknown>): Promise<Reply> {
-        const response = await send(`${baseUrl}/systemone`, { method: "POST", headers: headers(), body: JSON.stringify(params) }, classify, options)
-        return { response, usage: usage(response) }
+        return post("/systemone", params)
     }
 
     return {
         name: "subquadratic",
-        available: () => (options.apiKey ?? process.env.SUBQ_API_KEY ? null : "no SUBQ_API_KEY"),
+        available: () => {
+            if (!keys.length) return "no SUBQ_API_KEY"
+            if (keys.every((key) => spent.has(key))) return "every SubQ key is out of credit"
+            return null
+        },
         call: (request) => (decides(request.model) ? decide(decisionBody(request)) : complete(body(request))),
         text,
         stopReason: (response: any) => (response?.answers ? "stop" : (response?.choices?.[0]?.finish_reason ?? null)),
         async probe() {
+            // A probe is the credit question itself: every key is worth another try, even one
+            // this process set aside earlier (the models service pauses the provider as a whole).
+            spent.clear()
             // Savant reasons before it answers and the reasoning shares max_tokens, which the
             // provider wants above 16k or absent (as the chat engine asks it).
             await complete({

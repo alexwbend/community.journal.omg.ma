@@ -234,10 +234,41 @@ test("subquadratic: Savant's chat body and usage, a 402 is credit, a 429 is retr
 
     answers.push({ status: 402, body: { error: { code: "insufficient_quota", message: "out of credit" } } })
     await expect(provider.call(page)).rejects.toBeInstanceOf(CreditExhausted)
+    expect(provider.available!()).toBe("every SubQ key is out of credit")
 
+    // That key is spent for this provider: a new provider (a fresh pool) tests the 429 retry.
+    const retrying = subquadratic({ apiKey: "test", baseUrl: base, baseMs: 10 })
     answers.push({ status: 429, body: { error: { message: "slow down" } } })
     answers.push({ status: 200, body: { choices: [{ message: { content: "ok" }, finish_reason: "stop" }], usage: {} } })
-    expect(provider.text((await provider.call(page)).response)).toBe("ok")
+    expect(provider.text((await retrying.call(page)).response)).toBe("ok")
+})
+
+test("subquadratic: several keys rotate, one per request", async () => {
+    const provider = subquadratic({ apiKeys: ["one", "two"], baseUrl: base })
+    answers.push({ status: 200, body: { choices: [{ message: { content: "a" }, finish_reason: "stop" }], usage: {} } })
+    answers.push({ status: 200, body: { choices: [{ message: { content: "b" }, finish_reason: "stop" }], usage: {} } })
+    await provider.call(page)
+    await provider.call(page)
+    expect(received.map((request) => request.headers.get("authorization"))).toEqual(["Bearer one", "Bearer two"])
+})
+
+test("subquadratic: a key out of credit is skipped, the request retried with the next", async () => {
+    const provider = subquadratic({ apiKeys: ["one", "two"], baseUrl: base })
+    answers.push({ status: 402, body: { error: { code: "insufficient_quota", message: "out of credit" } } })
+    answers.push({ status: 200, body: { choices: [{ message: { content: "ok" }, finish_reason: "stop" }], usage: {} } })
+    const reply = await provider.call(page)
+    expect(provider.text(reply.response)).toBe("ok")
+    expect(received.map((request) => request.headers.get("authorization"))).toEqual(["Bearer one", "Bearer two"])
+    expect(provider.available!()).toBeNull()
+})
+
+test("subquadratic: every key out of credit rejects the call as CreditExhausted", async () => {
+    const provider = subquadratic({ apiKeys: ["one", "two"], baseUrl: base })
+    answers.push({ status: 402, body: { error: { code: "insufficient_quota", message: "out of credit" } } })
+    answers.push({ status: 402, body: { error: { code: "insufficient_quota", message: "out of credit" } } })
+    await expect(provider.call(page)).rejects.toBeInstanceOf(CreditExhausted)
+    expect(received.map((request) => request.headers.get("authorization"))).toEqual(["Bearer one", "Bearer two"])
+    expect(provider.available!()).toBe("every SubQ key is out of credit")
 })
 
 test("subquadratic: a decision model answers on /v1/systemone, its answers are the text", async () => {

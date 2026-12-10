@@ -58,18 +58,25 @@ function transform(spec: string): Transform {
     return permute(Number(match[1]))
 }
 
-function adapter(id: string): ModelAdapter {
+// `task` is the subbenchmark the adapter answers for: the pipeline adapts to it (an
+// MCQ is asked for option texts, an open question for prose).
+function adapter(id: string, task: Task): ModelAdapter {
     if (id === "mock") return mock
     if (id === "subq") return subq()
     // The product's own legal AI (corpus, rules reader, evaluator): --no-rules skips the
-    // case reading and the solver, leaving retrieval and the confined answer.
-    if (id === "pipeline") return pipeline({ rules: !has("no-rules") })
+    // case reading and the solver, leaving retrieval and the confined answer. The
+    // forks swap who answers: savant (SubQ's chat model) or snap (SubQ's decision
+    // model, which scores the options instead of writing an answer).
+    const piped = { rules: !has("no-rules"), task }
+    if (id === "pipeline") return pipeline(piped)
+    if (id === "pipeline+savant") return pipeline({ ...piped, answer: "savant" })
+    if (id === "pipeline+snap") return pipeline({ ...piped, answer: "snap" })
     if (id === "http") {
         const [baseUrl, apiKey, model] = [process.env.BENCH_BASE_URL, process.env.BENCH_API_KEY, process.env.BENCH_MODEL]
         if (!baseUrl || !apiKey || !model) throw new Error("--model http needs BENCH_BASE_URL, BENCH_API_KEY and BENCH_MODEL")
         return http({ baseUrl, apiKey, model })
     }
-    throw new Error(`unknown model "${id}" (mock | subq | http | pipeline)`)
+    throw new Error(`unknown model "${id}" (mock | subq | http | pipeline | pipeline+savant | pipeline+snap)`)
 }
 
 const suitePath = resolve(flag("suite") ?? join(import.meta.dirname, "suites", "moroccan-legal.yaml"))
@@ -85,7 +92,7 @@ for (const entry of suite.tasks) {
     const base = discovered.find((task) => task.manifest.id === entry.id)
     if (!base) throw new Error(`suite names "${entry.id}", which no task provides (have: ${discovered.map((task) => task.manifest.id).join(", ")})`)
     const task = (entry.transforms ?? []).reduce((current, spec) => transform(spec)(current), base)
-    for (const modelId of modelIds) expanded.push({ task, model: adapter(modelId) })
+    for (const modelId of modelIds) expanded.push({ task, model: adapter(modelId, base) })
 }
 
 // The config is the run identity: same config, same directory, resumed not repeated.

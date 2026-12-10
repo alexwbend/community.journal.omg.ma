@@ -4,6 +4,7 @@
     "home": "Accueil",
     "explorer": "Explorateur",
     "coverage": "Couverture",
+    "whitepaper": "Livre blanc",
     "research": "Recherche",
     "chat": "Conversation",
     "apiDocumentation": "Documentation de l'API",
@@ -90,9 +91,15 @@
     "links": {
       "title": "Pour commencer",
       "explorer": "L'explorateur",
+      "whitepaper": "Le livre blanc",
       "api": "Documentation de l'API",
       "source": "Code source"
     }
+  },
+  "whitepaper": {
+    "heading": "Le livre blanc de journal.omg.ma",
+    "lead": "L'ordre juridique marocain comme corpus ouvert et calculable : ce que nous construisons, pourquoi c'est important, et où cela va.",
+    "more": "Le corpus grandit en public : lisez la couverture, interrogez l'API, ou ouvrez le code."
   },
   "coverage": {
     "hero": {

@@ -11,6 +11,7 @@ import Landing from "./features/landing";
 import Research from "./features/research";
 import ResearchProject from "./features/research/Project";
 import Coverage from "./features/coverage";
+import Whitepaper from "./features/whitepaper";
 import Chat from "./features/chat";
 import ExplorerLayout from "./features/explorer/Layout";
 import Explorer from "./features/explorer";
@@ -43,6 +44,7 @@ function Application() {
       <Route path="/research" element={<Research />} />
       <Route path="/research/:id" element={<ResearchProject />} />
       <Route path="/coverage" element={<Coverage />} />
+      <Route path="/whitepaper" element={<Whitepaper />} />
       <Route path="/chat" element={<Chat />} />
       <Route path="/explorer" element={<ExplorerLayout />}>
         <Route index element={<Explorer />} />

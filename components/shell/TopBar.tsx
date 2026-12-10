@@ -23,6 +23,7 @@ function useExperiences(): Experience[] {
     return [
         { to: "/explorer", label: t("common.explorer") },
         { to: "/coverage", label: t("common.coverage") },
+        { to: "/whitepaper", label: t("common.whitepaper") },
         { to: "/research", label: t("common.research") },
         ...(signedIn ? [{ to: "/chat", label: t("common.chat") }] : []),
         ...(backoffice ? [{ to: "/backoffice", label: t("common.backoffice") }] : []),

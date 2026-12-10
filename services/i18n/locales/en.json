@@ -4,6 +4,7 @@
     "home": "Home",
     "explorer": "Explorer",
     "coverage": "Coverage",
+    "whitepaper": "Whitepaper",
     "research": "Research",
     "chat": "Chat",
     "apiDocumentation": "API documentation",
@@ -90,9 +91,15 @@
     "links": {
       "title": "Start here",
       "explorer": "The explorer",
+      "whitepaper": "The whitepaper",
       "api": "API documentation",
       "source": "Source code"
     }
+  },
+  "whitepaper": {
+    "heading": "The journal.omg.ma whitepaper",
+    "lead": "Morocco's legal order as an open, computable corpus: what we build, why it matters, and where it goes.",
+    "more": "The corpus grows in public: read the coverage, query the API, or open the source."
   },
   "coverage": {
     "hero": {

@@ -1,4 +1,6 @@
 import { API } from "../../services/api";
+import { readBlocks } from "../../services/chat/blocks";
+import type { Block } from "../../services/chat/blocks";
 
 // The window's history, kept by the api (resources/chat.ts) — and proven, not claimed, since
 // the identity's half landed: every call carries the signed-in user's access token
@@ -25,6 +27,7 @@ export interface Exchange {
     id: string;
     role: "user" | "assistant";
     text: string;
+    blocks: Block[];
     citations: Citation[];
     createdAt: string;
 }
@@ -63,7 +66,10 @@ export async function readConversation(token: string, id: string): Promise<{ tit
     const response = await fetch(new URL(`/chat/conversations/${id}`, API), { headers: saying(token) });
     if (!response.ok) throw await trouble(response);
     const document = await response.json();
-    return { title: document.data.attributes.title, messages: document.data.attributes.messages };
+    return {
+        title: document.data.attributes.title,
+        messages: document.data.attributes.messages.map((message: Exchange) => ({ ...message, blocks: readBlocks(message.blocks) })),
+    };
 }
 
 // The window opens a conversation: its title is the first question's first words.
@@ -74,12 +80,15 @@ export async function createConversation(token: string, title: string): Promise<
 }
 
 // One exchange, streamed as it is composed: the record of the question first, then the deltas
-// of the answer, then the end — its message id in history and the citations it stands on. A
-// failure names itself. The window reads; the server writes every part of the exchange.
+// of the prose, then the structured blocks of the answer (a rule evaluation, its steering, the
+// references it cited, suggestions), then the end - its message id in history, the citations
+// it stands on, and the blocks whole. A failure names itself. The window reads; the server
+// writes every part of the exchange.
 export type Events =
     | { messageId: string }
     | { text: string }
-    | { done: { messageId: string; citations: Citation[] } }
+    | { block: Block }
+    | { done: { messageId: string; citations: Citation[]; blocks?: Block[] } }
     | { failed: string };
 
 // Ask the engine: one question into the conversation, and the answer arrives as events while it

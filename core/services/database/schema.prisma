@@ -933,7 +933,8 @@ model ChatMessage {
   Conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   role      String // "user" | "assistant": who spoke
-  text      String
+  text      String // the message's English flattening - always written, blocksText(blocks)
+  blocks    Json? // the rich message: the blocks the window renders (services/chat/blocks.ts)
   citations Json? // the entries the answer cited: [{ id, language, issue, position, title, date }]
 
   createdAt DateTime @default(now())

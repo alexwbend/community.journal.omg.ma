@@ -3793,6 +3793,7 @@ export const ChatMessageScalarFieldEnum = {
   conversationId: 'conversationId',
   role: 'role',
   text: 'text',
+  blocks: 'blocks',
   citations: 'citations',
   createdAt: 'createdAt'
 } as const

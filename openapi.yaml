@@ -1310,12 +1310,15 @@ paths:
         extracted bodies, acts), a model is shown the passages under confinement — no claim without
         a cited source — and the composed answer streams to the browser as server-sent events,
         followed by the citations it stands on. When the corpus holds nothing, the refusal streams
-        instead, with no model call behind it. The server writes both halves into history; the
-        window reads. Not a JSON:API document — an event stream of `data: {"text": …}` deltas,
-        starting with `data: {"messageId": …}` for the question's record and ending with
-        `data: {"done": { "messageId", "citations" }}`; a failure after the stream began arrives as
-        `data: {"failed": detail}`. Each answered question writes a row in the model-call ledgers
-        (the meter the tier bills on).
+        instead, with no model call behind it. A question carrying a scenario block, or describing a
+        case against an act with a rules companion, is answered by the rule evaluator instead: its
+        verdicts, the articles they rest on, and the facts that would decide the rest. The server
+        writes both halves into history; the window reads. Not a JSON:API document — an event stream
+        starting with `data: {"messageId": …}` for the question's record, carrying the answer as
+        `data: {"text": …}` deltas and `data: {"block": …}` blocks (services/chat/blocks.ts), and
+        ending with `data: {"done": { "messageId", "citations", "blocks" }}`; a failure after the
+        stream began arrives as `data: {"failed": detail}`. Each answered question writes a row in
+        the model-call ledgers (the meter the tier bills on).
       parameters:
         - $ref: "#/components/parameters/chatConversationId"
       requestBody:
@@ -3705,6 +3708,12 @@ components:
           enum: [user, assistant]
         text:
           type: string
+          description: The message's English flattening, always written.
+        blocks:
+          type: array
+          description: The rich message, as services/chat/blocks.ts describes it; empty or absent on messages stored before blocks.
+          items:
+            type: object
         citations:
           type: array
           items:

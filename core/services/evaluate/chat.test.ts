@@ -2,7 +2,7 @@
 // rendering an evaluation as the answer. Pure, so it runs everywhere; the solver's own tests
 // live in scasp.test.ts.
 import { describe, expect, test } from "bun:test"
-import { readScenario, relationVocabulary, renderCase, renderEvaluation, termText } from "./chat"
+import { readScenario, relationVocabulary, renderCase, renderEvaluation, evaluationView, termText } from "./chat"
 import type { Evaluation, RuleBase } from "./types"
 
 const block = (value: unknown): string => "Which norms apply?\n\n```json\n" + JSON.stringify(value, null, 2) + "\n```\n"
@@ -109,17 +109,33 @@ describe("renderEvaluation", () => {
         expect(text).toContain("Published 2025-01-23.")
         expect(text).toContain("Decided by the oracle engine, as of 2025-01-23.")
         expect(text).toContain("What applies (1):")
-        expect(text).toContain("ps-1  [obligation] prepareFinancialStatements(acme, annex 3) - art 1")
-        expect(text).toContain("because: prepareFinancialStatements(acme, annex 3)")
+        expect(text).toContain("ps-1  [obligation] prepare financial statements (acme, annex 3) - art 1")
+        expect(text).toContain("because: prepare financial statements (acme, annex 3)")
         expect(text).toContain("What does not apply (1):")
         expect(text).toContain("ps-2  [permission] the statement - art 2")
         expect(text).toContain("overridden by: ps-prohib-1")
         expect(text).toContain("Undecided (1):")
         expect(text).toContain("ps-3  [prohibition] the statement")
-        expect(text).toContain("would be decided by: revenue(acme)")
+        expect(text).toContain("would be decided by: revenue (acme)")
         expect(text).toContain("ps-3: an alternative is recorded, not carried")
         // The solver's internals never reach the reader.
         expect(text).not.toContain("holds_n_ps_1")
+    })
+
+    test("the same answer as data: groups by outcome, raw modality, sources, why kinds", () => {
+        const view = evaluationView({ language: "ar", number: "7391", position: 2 }, evaluation, ["a note"])
+        expect(view.backend).toBe("oracle")
+        expect(view.asOf).toBe("2025-01-23")
+        expect(view.groups.map((group) => group.outcome)).toEqual(["proved", "refuted", "unknown"])
+        const proved = view.groups[0]!.items[0]!
+        expect(proved.norm).toBe("ps-1")
+        expect(proved.modality).toBe("Obligation")
+        expect(proved.content).toBe("prepare financial statements (acme, annex 3)")
+        expect(proved.sources).toEqual([{ id: "#art_1", text: "art 1" }])
+        expect(proved.why).toEqual([{ kind: "because", items: ["prepare financial statements (acme, annex 3)"] }])
+        expect(view.groups[1]!.items[0]!.why).toEqual([{ kind: "overridden", items: ["ps-prohib-1"] }])
+        expect(view.groups[2]!.items[0]!.why).toEqual([{ kind: "needs", items: ["revenue (acme)"] }])
+        expect(view.notes).toEqual(["a note"])
     })
 
     test("a proved-apply case has no 'does not apply' noise, and an empty one says so", () => {
@@ -136,7 +152,7 @@ describe("renderCase", () => {
             facts: [{ relation: "https://example.org/revenue", args: [{ kind: "ind", iri: "https://example.org/acme" }, { kind: "ind", text: "500000 MAD" }] }],
             open: ["https://example.org/sector"],
         })
-        expect(text).toBe("Your case:\n  revenue(acme, 500000 MAD)\n  open: sector")
+        expect(text).toBe("Your case:\n  revenue (acme, 500000 MAD)\n  open: sector")
         expect(renderCase({ act: { language: "ar", number: "1", position: 0 }, facts: [] })).toBe("")
     })
 })

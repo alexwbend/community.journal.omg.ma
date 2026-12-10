@@ -153,12 +153,20 @@ export function numbered(passages: readonly Passage[]): string {
         .join("\n\n");
 }
 
-// The citations an answer points at, from the [n] markers the model writes; the ones it never
-// mentions are not its citations. No markers, all offered: an honest first answer.
-export function cited(answer: string, passages: readonly Passage[]): Passage[] {
+// The citations an answer points at, from the [n] markers the model writes, with the number it
+// cited so a reference card always links to the passage its marker meant: the number is the
+// passage's place in what the model was shown, not in the cited subset. No markers, all offered:
+// an honest first answer.
+export function citedNumbers(answer: string, passages: readonly Passage[]): { n: number; passage: Passage }[] {
     const markers = new Set((answer.match(/\[(\d+)\]/g) ?? []).map((marker) => Number(marker.slice(1, -1))));
-    const quoted = passages.filter((_, index) => markers.has(index + 1));
-    return quoted.length > 0 ? quoted.map(toPassage) : [...passages];
+    const numbered = passages.map((passage, index) => ({ n: index + 1, passage }));
+    const quoted = numbered.filter(({ n }) => markers.has(n));
+    return quoted.length > 0 ? quoted : numbered;
+}
+
+// The citations an answer points at; the ones it never mentions are not its citations.
+export function cited(answer: string, passages: readonly Passage[]): Passage[] {
+    return citedNumbers(answer, passages).map(({ passage }) => toPassage(passage));
 }
 
 function toPassage(passage: Passage): Passage {

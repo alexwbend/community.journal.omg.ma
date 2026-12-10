@@ -126,9 +126,23 @@ export function termText(term: Term): string {
     }
 }
 
+// A relation IRI as words: annualRevenuesAtLeast reads "annual revenues at least". Until the
+// vocabulary registry carries labels, the name is the label.
+export function relationWords(iri: string): string {
+    return local(iri)
+        .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+        .replace(/_/g, " ")
+        .toLowerCase()
+        .trim()
+}
+
+// A relation's words with its arguments: "annual revenues at least (acme, 500000 MAD)".
+function phrase(words: string, args: readonly string[]): string {
+    return args.length ? `${words} (${args.join(", ")})` : words
+}
+
 export function atomText(atom: Atom): string {
-    const name = local(atom.relation)
-    return atom.args.length ? `${name}(${atom.args.map(termText).join(", ")})` : name
+    return phrase(relationWords(atom.relation), atom.args.map(termText))
 }
 
 // A term with its IRI whole: the vocabulary examples the extraction prompt shows.
@@ -202,22 +216,6 @@ function sourceText(source: string): string {
         .join(", ")
 }
 
-const MODALITIES: Record<string, string> = {
-    Obligation: "obligation",
-    Permission: "permission",
-    Prohibition: "prohibition",
-    Right: "right",
-    Compliance: "compliance",
-    Reparation: "reparation",
-    Constitutive: "constitutive",
-}
-
-function statement(verdict: NormVerdict): string {
-    const modality = MODALITIES[verdict.modality] ?? verdict.modality.toLowerCase()
-    const content = verdict.outcome === "proved" ? formulaText(verdict.content) : heads(verdict.content).join(", ")
-    return `[${modality}] ${content || "the statement"}`
-}
-
 // One atom of a proof line: r_<relation>_<arity>(args) is a fact that held,
 // f_r_<relation>_<arity>(args) a fact that did not.
 interface ProofAtom {
@@ -264,7 +262,7 @@ function proofAtomText(atom: ProofAtom): string {
         if (/^_\d+$/.test(arg)) return "the subject"
         return IRIs.test(arg) ? humanIri(arg) : arg
     })
-    return `${atom.relation}(${args.join(", ")})`
+    return phrase(relationWords(atom.relation), args)
 }
 
 // One line per relation and arity: when the same condition failed in several groundings, the
@@ -281,19 +279,28 @@ function distinct(atoms: readonly ProofAtom[]): ProofAtom[] {
     return [...byShape.values()]
 }
 
-function reason(verdict: NormVerdict, missing: readonly MissingFact[]): string[] {
+// A verdict's statement in words: the content with its arguments when a ground instance decided
+// it, the subject it is about otherwise.
+function contentText(verdict: NormVerdict): string {
+    return verdict.outcome === "proved" ? formulaText(verdict.content) : heads(verdict.content).map(relationWords).join(", ")
+}
+
+// The why of a verdict, as kinds and items: a proved one stands on the facts that held, a
+// refuted one on the override that won or the conditions that were not met, an undecided one on
+// what would decide it.
+function reasons(verdict: NormVerdict, missing: readonly MissingFact[]): EvaluationWhy[] {
     if (verdict.outcome === "proved") {
         const held = distinct(proofAtoms(verdict.justification.proof ?? []).filter((atom) => !atom.negative))
-        return held.length ? [`because: ${held.map(proofAtomText).join("; ")}`] : []
+        return held.length ? [{ kind: "because", items: held.map(proofAtomText) }] : []
     }
     if (verdict.outcome === "refuted") {
-        const overridden = verdict.justification.overrides.map((edge) => edge.split("->")[0]!)
-        if (overridden.length) return [`overridden by: ${[...new Set(overridden)].join(", ")}`]
+        const overridden = [...new Set(verdict.justification.overrides.map((edge) => edge.split("->")[0]!))]
+        if (overridden.length) return [{ kind: "overridden", items: overridden }]
         const failed = distinct(proofAtoms(verdict.justification.proof ?? []).filter((atom) => atom.negative))
-        return failed.length ? [`not met: ${failed.map(proofAtomText).join("; ")}`] : ["its conditions are not met in this case"]
+        return failed.length ? [{ kind: "not-met", items: failed.map(proofAtomText) }] : []
     }
-    const deciding = missing.filter((fact) => fact.changes === verdict.norm).map((fact) => atomText(fact.atom))
-    return deciding.length ? [`would be decided by: ${[...new Set(deciding)].join("; ")}`] : ["the case leaves this undecided"]
+    const deciding = [...new Set(missing.filter((fact) => fact.changes === verdict.norm).map((fact) => atomText(fact.atom)))]
+    return deciding.length ? [{ kind: "needs", items: deciding }] : []
 }
 
 export interface EvaluationContext {
@@ -301,50 +308,121 @@ export interface EvaluationContext {
     date?: string | null
 }
 
+// The evaluation as data: what a verdict is about, what happened to it, and why - in the act's
+// own terms, never the solver's internal names. The window renders it (labels are the UI's to
+// localize); the English text below is its flattening, what the message stores.
+export interface EvaluationSource {
+    id: string // the eId, "#art_1"
+    text: string // "art 1"
+}
+
+export type WhyKind = "because" | "not-met" | "overridden" | "needs"
+
+export interface EvaluationWhy {
+    kind: WhyKind
+    items: string[]
+}
+
+export interface EvaluationVerdict {
+    norm: string
+    modality: string
+    content: string
+    sources: EvaluationSource[]
+    why: EvaluationWhy[]
+}
+
+export interface EvaluationGroup {
+    outcome: NormVerdict["outcome"]
+    items: EvaluationVerdict[]
+}
+
+export interface EvaluationView {
+    act: ActRef
+    title: string | null
+    date: string | null
+    asOf?: string
+    backend: string
+    groups: EvaluationGroup[]
+    notes: string[]
+}
+
+const OUTCOMES: NormVerdict["outcome"][] = ["proved", "refuted", "unknown"]
+
+export function evaluationView(act: ActRef, evaluation: Evaluation, findings: readonly string[] = [], context: EvaluationContext = {}): EvaluationView {
+    return {
+        act,
+        title: context.title ?? null,
+        date: context.date ?? null,
+        ...(evaluation.asOf ? { asOf: evaluation.asOf } : {}),
+        backend: evaluation.backend,
+        groups: OUTCOMES.map((outcome) => ({
+            outcome,
+            items: evaluation.norms
+                .filter((verdict) => verdict.outcome === outcome)
+                .map((verdict) => ({
+                    norm: verdict.norm,
+                    modality: verdict.modality,
+                    content: contentText(verdict),
+                    sources: verdict.justification.sources.map((source) => ({ id: source, text: sourceText(source) })),
+                    why: reasons(verdict, evaluation.missing),
+                })),
+        })).filter((group) => group.items.length > 0),
+        notes: [...findings],
+    }
+}
+
+const HEADINGS: Record<NormVerdict["outcome"], string> = {
+    proved: "What applies",
+    refuted: "What does not apply",
+    unknown: "Undecided",
+}
+
+const WHY_LABELS: Record<WhyKind, string> = {
+    because: "because",
+    "not-met": "not met",
+    overridden: "overridden by",
+    needs: "would be decided by",
+}
+
+// The English flattening of a view: the message's canonical text, and what a reader without the
+// window sees.
+export function evaluationText(view: EvaluationView): string {
+    const lines: string[] = []
+    const where = `Act ${view.act.language}/${view.act.number}/${view.act.position}`
+    lines.push(view.title ? `${where} - ${view.title}` : where)
+    if (view.date) lines.push(`Published ${view.date}.`)
+    const backend = view.backend === "scasp" ? "s(CASP)" : view.backend
+    lines.push(`Decided by the ${backend} engine${view.asOf ? `, as of ${view.asOf}` : ""}.`)
+
+    if (view.groups.length === 0) {
+        lines.push("")
+        lines.push("This companion states no statements the evaluator can decide.")
+    }
+    for (const group of view.groups) {
+        lines.push("")
+        lines.push(`${HEADINGS[group.outcome]} (${group.items.length}):`)
+        for (const item of group.items) {
+            const sources = item.sources.map((source) => source.text)
+            lines.push(`  ${item.norm}  [${item.modality.toLowerCase()}] ${item.content || "the statement"}${sources.length ? ` - ${sources.join("; ")}` : ""}`)
+            for (const why of item.why) {
+                if (why.items.length) lines.push(`      ${WHY_LABELS[why.kind]}: ${why.items.join("; ")}`)
+            }
+        }
+    }
+
+    if (view.notes.length) {
+        lines.push("")
+        lines.push("Notes - what the companion states that this reading could not carry:")
+        for (const note of view.notes) lines.push(`  - ${note}`)
+    }
+    return lines.join("\n")
+}
+
 // The evaluation as the professional reads it: the act, then what applies, what does not, and
 // what stays undecided - each statement with its article and its why, never the solver's
 // internal names.
 export function renderEvaluation(act: ActRef, evaluation: Evaluation, findings: readonly string[] = [], context: EvaluationContext = {}): string {
-    const lines: string[] = []
-    const where = `Act ${act.language}/${act.number}/${act.position}`
-    lines.push(context.title ? `${where} - ${context.title}` : where)
-    if (context.date) lines.push(`Published ${context.date}.`)
-    const backend = evaluation.backend === "scasp" ? "s(CASP)" : evaluation.backend
-    lines.push(`Decided by the ${backend} engine${evaluation.asOf ? `, as of ${evaluation.asOf}` : ""}.`)
-
-    if (evaluation.norms.length === 0) {
-        lines.push("")
-        lines.push("This companion states no statements the evaluator can decide.")
-    }
-
-    const groups: [string, NormVerdict["outcome"]][] = [
-        ["What applies", "proved"],
-        ["What does not apply", "refuted"],
-        ["Undecided", "unknown"],
-    ]
-    for (const [heading, outcome] of groups) {
-        const verdicts = evaluation.norms.filter((verdict) => verdict.outcome === outcome)
-        if (verdicts.length === 0) continue
-        lines.push("")
-        lines.push(`${heading} (${verdicts.length}):`)
-        for (const verdict of verdicts) {
-            const sources = verdict.justification.sources.map(sourceText)
-            lines.push(`  ${verdict.norm}  ${statement(verdict)}${sources.length ? ` - ${sources.join("; ")}` : ""}`)
-            for (const why of reason(verdict, evaluation.missing)) lines.push(`      ${why}`)
-        }
-    }
-
-    const allProved = evaluation.norms.every((verdict) => verdict.outcome === "proved")
-    if (evaluation.missing.length === 0 && allProved && evaluation.norms.length > 0) {
-        lines.push("")
-        lines.push("Every statement applies and is proved under this case.")
-    }
-    if (findings.length) {
-        lines.push("")
-        lines.push("Notes - what the companion states that this reading could not carry:")
-        for (const finding of findings) lines.push(`  - ${finding}`)
-    }
-    return lines.join("\n")
+    return evaluationText(evaluationView(act, evaluation, findings, context))
 }
 
 // The case as the evaluator read it, echoed back so the professional can correct one fact

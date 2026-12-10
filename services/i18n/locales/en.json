@@ -185,7 +185,29 @@
     "loadFailed": "The conversations could not be loaded.",
     "notProfessional": "The chat opens to professionals; this account does not carry the membership yet. When the subscriptions work lands, the role is what a membership grants.",
     "engine": "engine",
-    "lead": "Every answer is confined to what the corpus holds, and cites the passage it stands on — the source opens in the explorer, a click under the words. When the corpus does not hold the answer, the answer says so."
+    "lead": "Every answer is confined to what the corpus holds, and cites the passage it stands on — the source opens in the explorer, a click under the words. When the corpus does not hold the answer, the answer says so.",
+    "outcome": { "proved": "What applies", "refuted": "What does not apply", "unknown": "Undecided" },
+    "modality": {
+      "obligation": "obligation",
+      "permission": "permission",
+      "prohibition": "prohibition",
+      "right": "right",
+      "compliance": "compliance",
+      "reparation": "reparation",
+      "constitutive": "constitutive"
+    },
+    "why": "Why",
+    "reason": { "because": "because", "not-met": "not met", "overridden": "overridden by", "needs": "would be decided by" },
+    "statement": "the statement",
+    "steer": {
+      "act": "Which act do you mean?",
+      "facts": "To decide the rest, tell me:",
+      "conflict": "Your case says two things that cannot both hold:"
+    },
+    "published": "Published {{date}}.",
+    "decidedBy": "Decided by the {{engine}} engine.",
+    "asOf": "as of {{date}}",
+    "notes": "Notes"
   },
   "explorer": {
     "heading": "Bulletin officiel",

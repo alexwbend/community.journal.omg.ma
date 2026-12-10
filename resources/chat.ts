@@ -2,12 +2,16 @@ import express from "express";
 import database from "../services/database";
 import { Prisma } from "../services/database/client/client";
 import { presentation } from "../services/identity/verify";
-import { CONFINEMENT, cited, numbered, refusal, retrieve } from "../services/chat/retrieval";
+import { CONFINEMENT, citedNumbers, numbered, refusal, retrieve } from "../services/chat/retrieval";
 import { compose as modelCall } from "../services/chat/model";
-import { evaluate, evaluateScasp, normalize, readScenario, relationVocabulary, renderCase, renderEvaluation, scaspAvailable } from "../core/services/evaluate";
+import { evaluate, evaluateScasp, evaluationText, evaluationView, normalize, readScenario, relationVocabulary, scaspAvailable } from "../core/services/evaluate";
 import type { ScenarioRequest } from "../core/services/evaluate";
+import { blocksText, readBlocks } from "../services/chat/blocks";
+import type { Block, Reference } from "../services/chat/blocks";
+import { actSteer, factsSteer } from "../services/chat/steer";
 import { readCase } from "../services/chat/rules";
 import type { Companion } from "../services/chat/rules";
+import { suggest } from "../services/chat/suggest";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, paging, send, sorting } from "./jsonapi";
 import { capture } from "../services/analytics/server";
 
@@ -145,6 +149,7 @@ router.get(
                         id: message.id,
                         role: message.role,
                         text: message.text,
+                        blocks: readBlocks(message.blocks),
                         citations: message.citations ?? [],
                         createdAt: message.createdAt,
                     })),
@@ -165,10 +170,11 @@ interface Citation {
 }
 
 // A rules question, answered deterministically: the companion of the act it names, the case's
-// facts, and the verdicts rendered with their why. s(CASP) runs when the machine has it; the
-// oracle is the reference fallback, and the answer names the engine that spoke. No model
-// restates what a solver decided.
-async function answerRules(request: ScenarioRequest): Promise<{ text: string; citations: Citation[] }> {
+// facts, and the verdicts as blocks - each statement grouped by what happened to it, with its
+// article and its why. s(CASP) runs when the machine has it; the oracle is the reference
+// fallback, and the answer names the engine that spoke. No model restates what a solver decided;
+// the steer block offers the facts that would decide the rest.
+async function answerRules(request: ScenarioRequest): Promise<{ blocks: Block[]; citations: Citation[] }> {
     const { act, facts, asOf, open } = request;
     const row = await database.ruleDocument.findUnique({
         where: { language_number_position: { language: act.language, number: act.number, position: act.position } },
@@ -183,14 +189,18 @@ async function answerRules(request: ScenarioRequest): Promise<{ text: string; ci
     if (!row) {
         const known = await database.ruleDocument.findMany({ select: { language: true, number: true, position: true } });
         const list = known.map((entry) => `${entry.language}/${entry.number}/${entry.position}`).join(", ");
-        return { text: `No rules companion exists for act ${act.language}/${act.number}/${act.position}. Acts with one: ${list}.`, citations: [] };
+        return { blocks: [{ kind: "text", text: `No rules companion exists for act ${act.language}/${act.number}/${act.position}. Acts with one: ${list}.` }], citations: [] };
     }
     const base = normalize(row.xml);
     const evaluation = scaspAvailable() ? evaluateScasp(base, { facts, asOf, open }) : evaluate(base, { facts, asOf, open });
     const entry = row.Act.Text.Entry;
     const date = entry.date?.toISOString().slice(0, 10) ?? null;
+    const view = evaluationView(act, evaluation, base.findings, { title: entry.title, date });
+    const blocks: Block[] = [{ kind: "evaluation", ...view, text: evaluationText(view) }];
+    const steer = factsSteer(evaluation, open ?? []);
+    if (steer) blocks.push(steer);
     return {
-        text: [renderCase(request), renderEvaluation(act, evaluation, base.findings, { title: entry.title, date })].filter(Boolean).join("\n\n"),
+        blocks,
         citations: [{ language: row.language, issue: row.number, position: row.position, title: entry.title, date }],
     };
 }
@@ -258,59 +268,110 @@ router.post(
             const reading = readScenario(text);
             // The turns before this one: a follow-up ("revenue was 600k") builds on them.
             const history = (await messages(conversation.id)).slice(-7, -1).map((message) => ({ role: message.role, text: message.text }));
-            let full: { text: string };
-            let citations: Citation[];
+            let blocks: Block[] = [];
+            let citations: Citation[] = [];
             let retrieval: { passages: number; refused: boolean } | null = null;
             let rules = reading.kind !== "none";
+            let act: string | undefined;
+            let answered = false;
+
             if (reading.kind === "invalid") {
-                const text = `The scenario block could not be read: ${reading.reason}`;
-                full = { text };
-                citations = [];
-                say({ text });
+                const block: Block = { kind: "text", text: `The scenario block could not be read: ${reading.reason}` };
+                blocks = [block];
+                say({ block });
             } else if (reading.kind === "scenario") {
-                // A scenario block: the evaluator answers, and its answer streams as one delta.
+                // A scenario block: the evaluator answers, its blocks streamed whole.
+                act = `${reading.request.act.language}/${reading.request.act.number}/${reading.request.act.position}`;
                 const ruled = await answerRules(reading.request);
-                full = { text: ruled.text };
+                blocks = ruled.blocks;
                 citations = ruled.citations;
-                say({ text: ruled.text });
+                for (const block of blocks) say({ block });
+                answered = true;
             } else {
+                const known = await companions();
                 // Retrieval and the case reading run together: the reading only decides whether
                 // the question describes a case against a companion act, and when it does not,
                 // the ordinary confined answer takes the question.
-                const [found, request] = await Promise.all([
-                    retrieve(text),
-                    companions().then((list) => readCase(text, history, list, `chat/${conversation.id}`)),
-                ]);
-                if (request && request.facts.length > 0) {
+                const [found, read] = await Promise.all([retrieve(text), readCase(text, history, known, `chat/${conversation.id}`)]);
+                if (read.kind === "case") {
                     rules = true;
-                    const ruled = await answerRules(request);
-                    full = { text: ruled.text };
+                    act = `${read.request.act.language}/${read.request.act.number}/${read.request.act.position}`;
+                    const ruled = await answerRules(read.request);
+                    blocks = ruled.blocks;
                     citations = ruled.citations;
-                    say({ text: ruled.text });
+                    for (const block of blocks) say({ block });
+                    answered = true;
+                } else if (read.kind === "ambiguous") {
+                    // A case whose act is not clear: ask which one, never guess.
+                    rules = true;
+                    const steer = actSteer(read.candidates, known);
+                    blocks = [steer];
+                    say({ block: steer });
                 } else {
                     retrieval = { passages: found.passages.length, refused: found.passages.length === 0 };
-                    full = found.passages.length > 0
-                        ? await modelCall({
-                              system: CONFINEMENT,
-                              prompt: `${numbered(found.passages)}\n\nQuestion: ${text}`,
-                              subject: `chat/${conversation.id}`,
-                              say: (delta) => say({ text: delta }),
-                          })
-                        : { text: refusal(text, found.searched) };
-                    citations = (found.passages.length > 0 ? cited(full.text, found.passages) : found.passages).map((passage) => ({
-                        language: passage.language,
-                        issue: passage.issue,
-                        position: passage.position,
-                        title: passage.title,
-                        date: passage.date,
-                    }));
+                    if (found.passages.length === 0) {
+                        const block: Block = { kind: "text", text: refusal(text, found.searched) };
+                        blocks = [block];
+                        say({ block });
+                    } else {
+                        // The prose streams as it is written; its block is the same text, whole,
+                        // at the end, with the entries it cited as numbered references.
+                        const said = await modelCall({
+                            system: CONFINEMENT,
+                            prompt: `${numbered(found.passages)}\n\nQuestion: ${text}`,
+                            subject: `chat/${conversation.id}`,
+                            say: (delta) => say({ text: delta }),
+                        });
+                        const picked = citedNumbers(said.text, found.passages);
+                        blocks = [{ kind: "text", text: said.text, markdown: true }];
+                        if (picked.length) {
+                            const references: Block = {
+                                kind: "references",
+                                entries: picked.map(({ n, passage }) => ({
+                                    n,
+                                    language: passage.language,
+                                    issue: passage.issue,
+                                    position: passage.position,
+                                    title: passage.title,
+                                    date: passage.date,
+                                })),
+                            };
+                            blocks.push(references);
+                            say({ block: references });
+                        }
+                        citations = picked.map(({ passage }) => ({
+                            language: passage.language,
+                            issue: passage.issue,
+                            position: passage.position,
+                            title: passage.title,
+                            date: passage.date,
+                        }));
+                        answered = true;
+                    }
                 }
             }
-            const answered = await database.chatMessage.create({
-                data: { conversationId: conversation.id, role: "assistant", text: full.text, citations: citations as unknown as Prisma.InputJsonValue },
+
+            // What to ask next: an offer, never a claim - and silence when the model cannot say.
+            if (answered) {
+                const items = await suggest({ question: text, answer: blocksText(blocks), act, subject: `chat/${conversation.id}` });
+                if (items.length) {
+                    const block: Block = { kind: "suggestions", items };
+                    blocks.push(block);
+                    say({ block });
+                }
+            }
+
+            const kept = await database.chatMessage.create({
+                data: {
+                    conversationId: conversation.id,
+                    role: "assistant",
+                    text: blocksText(blocks),
+                    blocks: blocks as unknown as Prisma.InputJsonValue,
+                    citations: citations as unknown as Prisma.InputJsonValue,
+                },
             });
             await database.chatConversation.update({ where: { id: conversation.id }, data: { updatedAt: new Date() } });
-            say({ done: { messageId: answered.id, citations } });
+            say({ done: { messageId: kept.id, citations, blocks } });
             // The question's shape, not its words: what was asked stays in the account's history.
             capture("chat question answered", account, {
                 conversation: conversation.id,

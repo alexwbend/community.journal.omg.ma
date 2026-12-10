@@ -73,8 +73,9 @@ export const PRICES: Record<string, Price> = {
     "baai/bge-m3": { provider: "hetzner", input: 0, output: 0 },
 
     // SubQ's inference (api.subq.ai): Savant 1.4, a reasoning model whose thinking is billed as
-    // output. Text only (it reads no images), and no Batch API.
-    "subq-savant-1.4": { provider: "subquadratic", input: 0.1, output: 0.5 },
+    // output. It reads images (tested: exact reads of rendered text, image tokens counted), and
+    // has no Batch API.
+    "subq-savant-1.4": { provider: "subquadratic", images: true, input: 0.1, output: 0.5 },
 }
 
 // Tokens of one response. `inputTokens` counts the whole prompt, cache reads and writes included.

@@ -47,6 +47,6 @@ test("fallback: false keeps the first model only", () => {
 
 test("every shipped lane holds under the shipped prices", () => {
     for (const name of Object.keys(LANES)) expect(laneModels(name, PRICES, LANES, {}).length).toBeGreaterThan(0)
-    // Vision stands Sonnet in for Gemini; Opus is over its ceiling.
-    expect(laneModels("vision", PRICES, LANES, {})).toEqual(["google/gemini-3.8-flash", "claude-sonnet-5-5"])
+    // Vision stands Gemini and Sonnet in behind Savant; Opus is over its ceiling.
+    expect(laneModels("vision", PRICES, LANES, {})).toEqual(["subq-savant-1.4", "google/gemini-3.8-flash", "claude-sonnet-5-5"])
 })

@@ -35,7 +35,8 @@ export const LANES = {
     // A scanned page read into lines (services/pages): the index's scanned tables of contents and
     // the texts' scanned bodies. Gemini first (on a hand-checked page it misread no word); Sonnet
     // reads Arabic scans as well at about twice the price a page. Opus stays out: over the ceiling.
-    vision: { models: ["google/gemini-3.8-flash", "claude-sonnet-5-5"], images: true, ceiling: 10, legacy: "PAGES_VISION_MODEL" },
+    // Savant leads while it is the only keyed vision model: it read rendered test pages exactly.
+    vision: { models: ["subq-savant-1.4", "google/gemini-3.8-flash", "claude-sonnet-5-5"], images: true, ceiling: 10, legacy: "PAGES_VISION_MODEL" },
     // A parsed text's first conversion to Akoma Ntoso, then its retry with the gate's findings.
     // Savant leads: its account bills, while Anthropic's is paused for credit.
     akn: { models: ["subq-savant-1.4", "claude-sonnet-5-5", "z-ai/glm-5.3-flash"], legacy: "AKN_MODEL" },

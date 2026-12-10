@@ -10,6 +10,7 @@
 //   bun --env-file=secrets/pipeline.development.env enrichers/registry.ts [kind …] [--dry]
 //   REGISTRY_ONCE=drain bun --env-file=secrets/pipeline.development.env enrichers/registry.ts
 import db from "../services/database"
+import { projectIdentities } from "../services/lake/registry"
 import { keyOf } from "../services/parliament"
 import { KINDS, type Kind, type Registered, ofAdalaRow, ofBillRow, ofDecisionRow, ofEntryRow, ofIssueRow, ofProcurementRow, ofRegulatorRow, ofVersionRow } from "../services/registry"
 import { runStage } from "../services/stage"
@@ -153,7 +154,7 @@ function columns(row: Registered) {
     return rest
 }
 
-async function reconcile(kind: Kind, write: boolean): Promise<Outcome> {
+async function reconcile(kind: Kind, write: boolean, identities: Set<string>): Promise<Outcome> {
     const outcome: Outcome = { rows: 0, created: 0, updated: 0, unchanged: 0, deleted: 0, statuses: {} }
     const seen = new Set<string>()
     for await (const page of pagesOf(kind)) {
@@ -175,6 +176,9 @@ async function reconcile(kind: Kind, write: boolean): Promise<Outcome> {
         }
         outcome.created += created.length
         outcome.updated += updated.length
+        // The identities this sweep wrote: the spine's projection follows the registry's own
+        // writes, not a second sweep over all of it.
+        for (const row of [...created, ...updated]) if (row.work && row.expression) identities.add(`${row.work}\u0000${row.expression}`)
         if (!write) continue
         if (created.length) await db.sourceDocument.createMany({ data: created, skipDuplicates: true })
         for (let at = 0; at < updated.length; at += 500) {
@@ -192,14 +196,26 @@ async function reconcile(kind: Kind, write: boolean): Promise<Outcome> {
 
 async function sweep(kinds: readonly Kind[], write: boolean): Promise<number> {
     let written = 0
+    const identities = new Set<string>()
     for (const kind of kinds) {
-        const outcome = await reconcile(kind, write)
+        const outcome = await reconcile(kind, write, identities)
         written += outcome.created + outcome.updated + outcome.deleted
         const statuses = Object.entries(outcome.statuses).map(([status, count]) => `${status} ${count}`).join(", ")
         console.log(
             `registry: ${kind} — ${outcome.rows} row(s): ${outcome.created} new, ${outcome.updated} changed, ${outcome.deleted} gone, ${outcome.unchanged} unchanged` +
                 (statuses ? ` (${statuses})` : "") +
                 (write ? "" : " [dry]"),
+        )
+    }
+    if (write && identities.size) {
+        const rows = [...identities].map((identity) => {
+            const [work, expression] = identity.split("\u0000")
+            return { work: work!, expression: expression! }
+        })
+        const projection = await projectIdentities(rows)
+        console.log(
+            `registry: spine — ${projection.works} work(s), ${projection.expressions} expression(s) new` +
+                (projection.invalid ? `, ${projection.invalid} identity(ies) not under their work` : ""),
         )
     }
     return write ? written : 0

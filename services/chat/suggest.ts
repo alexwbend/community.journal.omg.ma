@@ -60,7 +60,7 @@ export async function suggest(input: { question: string; answer: string; act?: s
         input.answer.length <= 4000 ? input.answer : `${input.answer.slice(0, 4000)}…`,
     ].join("\n")
     try {
-        const answer = await compose({ system: SUGGEST, prompt, subject: input.subject, say: () => {} })
+        const answer = await compose({ system: SUGGEST, prompt, subject: input.subject, say: () => {}, timeoutMs: 60_000 })
         return parseSuggestions(answer.text)
     } catch {
         return []

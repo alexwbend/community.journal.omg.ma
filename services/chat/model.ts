@@ -41,8 +41,12 @@ interface Asked {
 }
 
 // Compose the answer as it arrives: every delta of text goes to `say` as it is written — the
-// thread the professional reads — and what the whole answer was returns when it is done.
-export async function compose(request: { system: string; prompt: string; subject: string; say: (delta: string) => void }): Promise<Answer> {
+// thread the professional reads — and what the whole answer was returns when it is done. Every
+// call is bounded (`timeoutMs`, default five minutes): the provider reasons before it answers
+// and reasoning shares the token allowance, so an unbounded call can hold a thread hostage
+// long past any professional's patience. What an overrun means is the caller's to decide -
+// extraction falls back to no reading, suggestions to none, an answer to a failure in words.
+export async function compose(request: { system: string; prompt: string; subject: string; say: (delta: string) => void; timeoutMs?: number }): Promise<Answer> {
     const asked: Asked = {
         model: MODEL,
         messages: [
@@ -54,11 +58,19 @@ export async function compose(request: { system: string; prompt: string; subject
         stream_options: { include_usage: true },
     };
 
-    const response = await fetch(`${BASE}/chat/completions`, {
-        method: "POST",
-        headers: { authorization: `Bearer ${KEY}`, "content-type": "application/json" },
-        body: JSON.stringify(asked),
-    });
+    const signal = AbortSignal.timeout(request.timeoutMs ?? 300_000);
+    let response: Response;
+    try {
+        response = await fetch(`${BASE}/chat/completions`, {
+            method: "POST",
+            headers: { authorization: `Bearer ${KEY}`, "content-type": "application/json" },
+            body: JSON.stringify(asked),
+            signal,
+        });
+    } catch (error) {
+        if (signal.aborted) throw new Error("the model took too long to answer");
+        throw error;
+    }
     if (!response.ok || !response.body) {
         const detail = await response.text().catch(() => "");
         throw new Error(`the model refused (${response.status}): ${detail.slice(0, 300)}`);
@@ -76,7 +88,14 @@ export async function compose(request: { system: string; prompt: string; subject
     const reader = response.body.getReader();
     let buffer = "";
     for (;;) {
-        const { done, value } = await reader.read();
+        let chunkRead: Awaited<ReturnType<typeof reader.read>>;
+        try {
+            chunkRead = await reader.read();
+        } catch (error) {
+            if (signal.aborted) throw new Error("the model took too long to answer");
+            throw error;
+        }
+        const { done, value } = chunkRead;
         if (done) break;
         buffer += new TextDecoder().decode(value, { stream: true });
         let boundary: number;

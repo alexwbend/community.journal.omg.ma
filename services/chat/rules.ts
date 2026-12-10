@@ -122,7 +122,9 @@ export async function readCase(
     ].join("\n")
 
     try {
-        const answer = await compose({ system: EXTRACTION, prompt, subject, say: () => {} })
+        // Bounded at 90s: the extraction is an aid, not the answer - past that, retrieval takes
+        // the question and no professional waits on a reading that may never land.
+        const answer = await compose({ system: EXTRACTION, prompt, subject, say: () => {}, timeoutMs: 90_000 })
         return readCaseAnswer(answer.text)
     } catch {
         // The extraction is an aid, not the answer: when it cannot run, ordinary chat takes over.

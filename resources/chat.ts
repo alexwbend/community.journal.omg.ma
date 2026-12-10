@@ -321,6 +321,7 @@ router.post(
                             prompt: `${numbered(found.passages)}\n\nQuestion: ${text}`,
                             subject: `chat/${conversation.id}`,
                             say: (delta) => say({ text: delta }),
+                            timeoutMs: 300_000,
                         });
                         const picked = citedNumbers(said.text, found.passages);
                         blocks = [{ kind: "text", text: said.text, markdown: true }];

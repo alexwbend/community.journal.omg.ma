@@ -60,9 +60,28 @@ function anchor(id: string): HTMLElement | null {
     return document.getElementById(id) ?? document.getElementById(id.replace(/^att_\d+__/, ""));
 }
 
+// The same, inside one document: a pane's reader must not land on another surface's element.
+function within(root: HTMLElement | null, id: string): HTMLElement | null {
+    if (!root) return null;
+    const find = (name: string) => root.querySelector<HTMLElement>(`[id="${CSS.escape(name)}"]`);
+    return find(id) ?? find(id.replace(/^att_\d+__/, ""));
+}
+
 interface Tip {
     rect: DOMRect;
     content: ReactNode;
+}
+
+// The reader inside another surface's pane (the chat's workbench) instead of on a page of its
+// own: it keeps off the page's address - the anchor to stand at is given, not read from the URL,
+// and nothing is written back - and hands its two gestures to its host: the button on an article
+// (`onAnchor`, with the article's number as printed; `anchorLabel` names what it does there), and
+// a resolved reference to another text (`onText`, instead of navigating away).
+export interface Embedding {
+    anchor?: string;
+    anchorLabel?: string;
+    onAnchor?: (id: string, label: string) => void;
+    onText?: (text: TextAddress) => void;
 }
 
 // An act's document, from its rendered html: the reader both interfaces share, and the gazette
@@ -75,14 +94,20 @@ export function ActReader(properties: {
     // Where a resolved reference opens, when a text of the corpus reads its work.
     textHref?: (text: TextAddress) => string;
     toolbar?: ReactNode;
+    embedded?: Embedding;
 }) {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const client = useQueryClient();
-    const { html, language, meta, links, textHref, toolbar } = properties;
+    const { html, language, meta, links, textHref, toolbar, embedded } = properties;
     const direction = language === "ar" ? "rtl" : "ltr";
+    const hosted = embedded !== undefined;
+    const at = embedded?.anchor;
+    // The host's callbacks as they are now, for listeners made once.
+    const host = useRef(embedded);
+    host.current = embedded;
 
-    const prepared = useMemo(() => prepare(html, t("act.copyLink")), [html, t]);
+    const prepared = useMemo(() => prepare(html, embedded?.anchorLabel ?? t("act.copyLink")), [html, t, embedded?.anchorLabel]);
     const [box, width] = useWidth();
     const wide = width >= WIDE;
     const [open, setOpen] = useState(false);
@@ -92,7 +117,17 @@ export function ActReader(properties: {
 
     // A shared address may carry an eId anchor (#art_3): the document mounts after this page, so the
     // browser's own jump happens too early — take it once the document is in, and on every change.
+    // Hosted, the anchor is the host's word, looked up inside this document only.
     useEffect(() => {
+        if (hosted) {
+            // The element asked for is stood at, and marked: in a pane the eye needs telling
+            // which provision the answer meant.
+            document_.current?.querySelector(".act-target")?.classList.remove("act-target");
+            const element = at ? within(document_.current, at) : null;
+            element?.classList.add("act-target");
+            element?.scrollIntoView({ block: "start" });
+            return;
+        }
         const jump = () => {
             if (!window.location.hash) return;
             anchor(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
@@ -100,7 +135,7 @@ export function ActReader(properties: {
         jump();
         window.addEventListener("hashchange", jump);
         return () => window.removeEventListener("hashchange", jump);
-    }, [prepared]);
+    }, [prepared, hosted, at]);
 
     // The heading being read, for the contents.
     useEffect(() => {
@@ -171,6 +206,11 @@ export function ActReader(properties: {
         const click = async (event: MouseEvent) => {
             const target = event.target as HTMLElement;
             const button = target.closest<HTMLElement>("button.act-anchor");
+            if (button?.dataset.anchor && hosted) {
+                const heading = prepared.headings.find((entry) => entry.id === button.dataset.anchor);
+                host.current?.onAnchor?.(button.dataset.anchor, heading?.num || heading?.title || button.dataset.anchor);
+                return;
+            }
             if (button?.dataset.anchor) {
                 const url = new URL(window.location.href);
                 url.hash = button.dataset.anchor;
@@ -186,7 +226,10 @@ export function ActReader(properties: {
             const to = link.dataset.to;
             if (to) {
                 setTip(null);
-                navigate(to);
+                const result = link.dataset.resolution ? (JSON.parse(link.dataset.resolution) as Resolution) : null;
+                const open = host.current?.onText;
+                if (open && result?.status === "work" && result.text) open(result.text);
+                else navigate(to);
             }
         };
         const key = (event: KeyboardEvent) => {
@@ -211,12 +254,16 @@ export function ActReader(properties: {
             container.removeEventListener("click", click);
             container.removeEventListener("keydown", key);
         };
-    }, [explain, navigate, settle, t]);
+    }, [explain, navigate, settle, t, hosted, prepared]);
 
     const go = (id: string) => {
         setOpen(false);
         // The drawer takes a moment to leave: the jump waits for the page to be scrollable again.
         window.setTimeout(() => {
+            if (hosted) {
+                within(document_.current, id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                return;
+            }
             const url = new URL(window.location.href);
             url.hash = id;
             window.history.replaceState(window.history.state, "", url);
@@ -247,14 +294,16 @@ export function ActReader(properties: {
                 )}
                 <Space wrap className="ms-auto">
                     {contents && !wide && <Button onClick={() => setOpen(true)}>{t("act.contents")}</Button>}
-                    <Button
-                        onClick={() => {
-                            void navigator.clipboard.writeText(window.location.href);
-                            void message.success(t("act.linkCopied"));
-                        }}
-                    >
-                        {t("act.share")}
-                    </Button>
+                    {!hosted && (
+                        <Button
+                            onClick={() => {
+                                void navigator.clipboard.writeText(window.location.href);
+                                void message.success(t("act.linkCopied"));
+                            }}
+                        >
+                            {t("act.share")}
+                        </Button>
+                    )}
                     {links && (
                         <>
                             <Button href={links.xml} target="_blank" rel="noopener noreferrer" download>
@@ -310,9 +359,11 @@ export default function Act(properties: {
     position: string | number;
     meta: ActMeta;
     textHref?: (text: TextAddress) => string;
+    embedded?: Embedding;
+    toolbar?: ReactNode;
 }) {
     const { t } = useTranslation();
-    const { language, number, position, meta, textHref } = properties;
+    const { language, number, position, meta, textHref, embedded, toolbar } = properties;
     const suffix = actSuffix(language, number, position);
 
     const html = useQuery({
@@ -341,6 +392,8 @@ export default function Act(properties: {
             meta={meta}
             textHref={textHref ?? ((text) => `/explorer/${text.language}/${encodeURIComponent(text.issue)}/${encodeURIComponent(text.position)}`)}
             links={{ xml: new URL(`/akns/${suffix}/xml`, API).toString(), html: new URL(`/akns/${suffix}/akn.html`, API).toString() }}
+            embedded={embedded}
+            toolbar={toolbar}
         />
     );
 }

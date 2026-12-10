@@ -1,0 +1,148 @@
+{
+    "namespace": "https://journal.omg.ma/ontology/vocab#",
+    "version": "0.1.0",
+    "aliases": ["http://journal.omg.ma/ontology/"],
+    "closed": false,
+    "terms": [
+        {
+            "id": "ge",
+            "kind": "relation",
+            "labels": { "ar": "أكبر من أو يساوي", "fr": "supérieur ou égal", "en": "greater than or equal" },
+            "definition": "The first number is greater than or equal to the second.",
+            "signature": { "args": ["number", "number"] },
+            "status": "shared"
+        },
+        {
+            "id": "gt",
+            "kind": "relation",
+            "labels": { "ar": "أكبر من", "fr": "supérieur à", "en": "greater than" },
+            "definition": "The first number is greater than the second.",
+            "signature": { "args": ["number", "number"] },
+            "status": "shared"
+        },
+        {
+            "id": "le",
+            "kind": "relation",
+            "labels": { "ar": "أصغر من أو يساوي", "fr": "inférieur ou égal", "en": "less than or equal" },
+            "definition": "The first number is less than or equal to the second.",
+            "signature": { "args": ["number", "number"] },
+            "status": "shared"
+        },
+        {
+            "id": "lt",
+            "kind": "relation",
+            "labels": { "ar": "أصغر من", "fr": "inférieur à", "en": "less than" },
+            "definition": "The first number is less than the second.",
+            "signature": { "args": ["number", "number"] },
+            "status": "shared"
+        },
+        {
+            "id": "eq",
+            "kind": "relation",
+            "labels": { "ar": "يساوي", "fr": "égal à", "en": "equal" },
+            "definition": "The first value equals the second.",
+            "signature": { "args": ["any", "any"] },
+            "status": "shared"
+        },
+        {
+            "id": "between",
+            "kind": "relation",
+            "labels": { "ar": "بين", "fr": "entre", "en": "between" },
+            "definition": "The first number lies between the second and the third, bounds included.",
+            "signature": { "args": ["number", "number", "number"] },
+            "status": "shared"
+        },
+        {
+            "id": "annualRevenue",
+            "kind": "relation",
+            "labels": { "ar": "رقم المعاملات السنوي", "fr": "chiffre d'affaires annuel", "en": "annual revenue" },
+            "definition": "The annual revenue of a document's subject, in MAD.",
+            "signature": { "args": ["document", "amount"] },
+            "status": "candidate"
+        },
+        {
+            "id": "hasAccountingPeriod",
+            "kind": "relation",
+            "labels": { "ar": "له فترة محاسبية", "fr": "a un exercice comptable", "en": "has accounting period" },
+            "definition": "The period a document's accounting runs over, from its first day to its last.",
+            "signature": { "args": ["document", "date", "date"] },
+            "status": "candidate"
+        },
+        {
+            "id": "implements",
+            "kind": "relation",
+            "labels": { "ar": "يطبق", "fr": "met en œuvre", "en": "implements" },
+            "definition": "The first document puts the second into effect.",
+            "signature": { "args": ["document", "document"] },
+            "status": "candidate"
+        },
+        {
+            "id": "holdsRole",
+            "kind": "relation",
+            "labels": { "ar": "يشغل منصبا", "fr": "occupe un poste", "en": "holds role" },
+            "definition": "A person holds a role in an organization between two dates.",
+            "signature": { "args": ["person", "role", "organization", "date", "date"] },
+            "status": "candidate"
+        },
+        {
+            "id": "isDelegateOf",
+            "kind": "relation",
+            "labels": { "ar": "مندوب عن", "fr": "délégué de", "en": "is delegate of" },
+            "definition": "A person acts as a delegate of an organization.",
+            "signature": { "args": ["person", "organization"] },
+            "status": "candidate"
+        },
+        {
+            "id": "signsOnBehalfOf",
+            "kind": "relation",
+            "labels": { "ar": "يوقع باسم", "fr": "signe au nom de", "en": "signs on behalf of" },
+            "definition": "A person signs a document on behalf of an organization.",
+            "signature": { "args": ["person", "organization", "document"] },
+            "status": "candidate"
+        },
+        {
+            "id": "publishesInOfficialGazette",
+            "kind": "relation",
+            "labels": { "ar": "ينشر في الجريدة الرسمية", "fr": "publié au Bulletin officiel", "en": "published in the Official Gazette" },
+            "definition": "A document is published in an issue of the Official Gazette.",
+            "signature": { "args": ["document", "text"] },
+            "status": "candidate"
+        },
+        {
+            "id": "pertainsToSector",
+            "kind": "relation",
+            "labels": { "ar": "يتعلق بقطاع", "fr": "relève du secteur", "en": "pertains to sector" },
+            "definition": "A document concerns a sector, as a concept names it.",
+            "signature": { "args": ["document", "concept"] },
+            "status": "candidate"
+        },
+        {
+            "id": "DelegateForSignature",
+            "kind": "role",
+            "labels": { "ar": "مندوب للتوقيع", "fr": "délégué à la signature", "en": "delegate for signature" },
+            "definition": "The role of a person who may sign on an organization's behalf.",
+            "status": "candidate"
+        },
+        {
+            "id": "MissionOrder",
+            "kind": "class",
+            "labels": { "ar": "أمر بمهمة", "fr": "ordre de mission", "en": "mission order" },
+            "definition": "A document authorizing a named person to travel on official business.",
+            "status": "candidate"
+        },
+        {
+            "id": "FinancialStatements",
+            "kind": "class",
+            "labels": { "ar": "القوائم المالية", "fr": "états financiers", "en": "financial statements" },
+            "definition": "The balance sheet, income statement and notes an entity prepares.",
+            "status": "candidate"
+        },
+        {
+            "id": "AccountingPeriod",
+            "kind": "class",
+            "labels": { "ar": "الفترة المحاسبية", "fr": "exercice comptable", "en": "accounting period" },
+            "definition": "The twelve-month (exceptionally longer) period an entity's accounts cover.",
+            "status": "candidate"
+        }
+    ]
+}

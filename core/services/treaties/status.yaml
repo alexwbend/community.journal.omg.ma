@@ -1,0 +1,19 @@
+# The reviewed status of the treaties whose texts the corpus holds (services/treaties/status.ts,
+# issue #19). One record per treaty; every fact is dated and keeps its source.
+#
+# A record:
+#   - id: a short stable key (the treaty's usual name and year, no spaces)
+#   - title: the treaty's official title
+#   - unNumber: the UN Treaty Series registration number, when registered there
+#   - approvalTextNumber / approvalTitle: the Bulletin officiel entry that published the loi
+#     portant approbation (Entry.textNumber, or its title when no number is printed)
+#   - events: [{ kind, date (YYYY-MM-DD), source (URL or citation), note? }]
+#     kinds: signed · approved · ratified · deposited · in-force · provisional-application ·
+#            reservation · denunciation · objection
+#   - unknown: { reason, source? } REQUIRED when events is empty: a status is never inferred
+#     from the approval law, and isInForce() answers false for an unknown one.
+#
+# The sources: the UN Treaty Collection (treaties.un.org) for UN-registered treaties; the MFA
+# publishes no public register today (checked 2026-12-08). Fill a record when its treaty is
+# reviewed; the nightly check (sources/treaties) reports convention entries with no record.
+treaties: []

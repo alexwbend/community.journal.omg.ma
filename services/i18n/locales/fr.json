@@ -3,6 +3,8 @@
     "language": "Langue",
     "home": "Accueil",
     "explorer": "Explorateur",
+    "coverage": "Couverture",
+    "whitepaper": "Livre blanc",
     "research": "Recherche",
     "chat": "Conversation",
     "apiDocumentation": "Documentation de l'API",
@@ -89,9 +91,79 @@
     "links": {
       "title": "Pour commencer",
       "explorer": "L'explorateur",
+      "whitepaper": "Le livre blanc",
       "api": "Documentation de l'API",
       "source": "Code source"
     }
+  },
+  "whitepaper": {
+    "heading": "Le livre blanc de journal.omg.ma",
+    "lead": "L'ordre juridique marocain comme corpus ouvert et calculable : ce que nous construisons, pourquoi c'est important, et où cela va.",
+    "more": "Le corpus grandit en public : lisez la couverture, interrogez l'API, ou ouvrez le code."
+  },
+  "coverage": {
+    "hero": {
+      "title": "Ce que couvre le corpus",
+      "text": "Les documents acquis par le registre, source par source : combien portent une identité, combien en attendent encore une, et les types de documents et langues qu'ils couvrent."
+    },
+    "summary": {
+      "documents": "Documents au registre",
+      "identified": "Identifiés",
+      "sources": "Sources",
+      "identifiedShare": "{{share}} des documents portent un identifiant forgé ({{identified}} sur {{total}})."
+    },
+    "status": {
+      "title": "Par statut d'identité",
+      "identified": "Identifiés",
+      "identity-pending": "Identité en attente",
+      "type-unknown": "Type inconnu"
+    },
+    "source": {
+      "title": "Par source",
+      "source": "Source",
+      "total": "Documents"
+    },
+    "type": {
+      "title": "Par type de document"
+    },
+    "language": {
+      "title": "Par langue",
+      "ar": "Arabe",
+      "fr": "Français",
+      "en": "Anglais",
+      "unknown": "Non précisée"
+    },
+    "kind": {
+      "title": "Par genre de registre"
+    },
+    "pipeline": {
+      "title": "Dans le pipeline",
+      "text": "Les workflows de sources que le pipeline exécute aujourd'hui, lus dans ses propres DAG.",
+      "dag": "Workflow",
+      "schedule": "Planification",
+      "sources": "Sources",
+      "steps": "Étapes",
+      "manual": "À la demande"
+    },
+    "roadmap": {
+      "title": "Feuille de route",
+      "text": "Cibles que le pipeline ne couvre pas encore : {{count}} en attente d'un workflow.",
+      "target": "Cible",
+      "state": "État",
+      "workflow": "Workflow",
+      "missing": "Pas encore de workflow",
+      "links": "Liens",
+      "states": {
+        "not-started": "Non commencé",
+        "wip": "En cours",
+        "pending": "En attente",
+        "parked": "En pause",
+        "done": "Terminé"
+      }
+    },
+    "loading": "Chargement de la couverture…",
+    "error": "La couverture n'a pas pu être chargée. Réessayez plus tard.",
+    "retry": "Réessayer"
   },
   "research": {
     "heading": "Recherche",
@@ -105,7 +177,7 @@
     "heading": "Interrogez le corpus",
     "locked": null,
     "placeholder": "Posez votre question au corpus…",
-    "welcome": "Un fil vide. Demandez ce que contient le Bulletin officiel — les réponses citent.",
+    "welcome": "Un fil vide. Interrogez ce que contient le Bulletin officiel — les réponses citent, et chaque citation s'ouvre à côté de la conversation.",
     "untitled": "Sans titre",
     "newChat": "Nouvelle conversation",
     "delete": "Supprimer",
@@ -113,7 +185,149 @@
     "loadFailed": "Impossible de charger les conversations.",
     "notProfessional": "Le chat s'ouvre aux professionnels ; ce compte ne porte pas encore l'adhésion. Quand le travail des abonnements sera là, le rôle est ce qu'une adhésion accorde.",
     "engine": "moteur",
-    "lead": "Chaque réponse est confinée à ce que le corpus contient, et cite le passage sur lequel elle repose — la source s'ouvre dans l'explorateur, à un clic des mots. Quand le corpus ne contient pas la réponse, la réponse le dit."
+    "lead": "Chaque réponse est confinée à ce que le corpus contient, et cite le passage sur lequel elle repose — la source s'ouvre dans l'explorateur, à un clic des mots. Quand le corpus ne contient pas la réponse, la réponse le dit.",
+    "outcome": {
+      "proved": "Ce qui s'applique",
+      "refuted": "Ce qui ne s'applique pas",
+      "unknown": "Indécis"
+    },
+    "modality": {
+      "obligation": "obligation",
+      "permission": "permission",
+      "prohibition": "interdiction",
+      "right": "droit",
+      "compliance": "conformité",
+      "reparation": "réparation",
+      "constitutive": "constitutif"
+    },
+    "why": "Pourquoi",
+    "reason": {
+      "because": "parce que",
+      "not-met": "non rempli",
+      "overridden": "écarté par",
+      "needs": "serait décidé par"
+    },
+    "statement": "l'énoncé",
+    "interrupted": "La réponse a été interrompue avant sa fin. Reposez la question.",
+    "case": {
+      "title": "Votre cas, tel qu'il a été lu",
+      "open": "laissé ouvert",
+      "hint": "Corrigez un fait en le redisant."
+    },
+    "steer": {
+      "act": "De quel texte parlez-vous ?",
+      "facts": "Pour décider le reste, dites-moi :"
+    },
+    "published": "Publié le {{date}}.",
+    "decidedBy": "Décidé par le moteur {{engine}}.",
+    "asOf": "à la date du {{date}}",
+    "notes": "Notes",
+    "welcomeTips": "Tapez @ pour référencer un texte — la réponse est alors tirée de vos seules références, sauf si vous l'élargissez. Les indications resserrent la recherche. ⌘K / Ctrl K donne accès à tout.",
+    "pane": {
+      "views": {
+        "act": "Acte",
+        "text": "Texte",
+        "citations": "Citations",
+        "rules": "Règles",
+        "pdf": "Page imprimée"
+      },
+      "cites": "Il cite",
+      "citesNone": "Cet acte n'en cite aucun autre.",
+      "citedBy": "Cité par",
+      "citedByNone": "Aucun acte du corpus ne cite celui-ci.",
+      "citedFrom": "à",
+      "notInCorpus": "pas encore dans le corpus",
+      "reference": "Référencer",
+      "referenceHelp": "Poser la prochaine question sur ce texte",
+      "referenceArticle": "Référencer cette disposition dans votre question",
+      "pin": "Épingler",
+      "pinHelp": "Épingler ce texte au dossier : ses questions sont posées sur lui",
+      "explorer": "Explorateur",
+      "empty": "Rien n'est ouvert. Une citation, une référence ou une recherche ouvre un texte ici.",
+      "close": "Masquer le lecteur",
+      "hide": "Masquer le lecteur",
+      "show": "Afficher le lecteur"
+    },
+    "scope": {
+      "mode": {
+        "references": "D'après vos seules références",
+        "first": "D'après vos références d'abord, puis le corpus",
+        "corpus": "D'après le corpus"
+      },
+      "only": "Elles seules",
+      "widen": "Aussi le corpus"
+    },
+    "hints": {
+      "title": "Indications",
+      "edition": {
+        "label": "Édition",
+        "all": "Les deux"
+      },
+      "type": "Nature du texte",
+      "any": "Toutes",
+      "period": "Publié entre",
+      "from": "Du",
+      "to": "Au",
+      "asOf": "La question se place au",
+      "asOfHelp": "Rien de ce qui est publié après cette date n'est lu ; un cas sans date propre est tranché à cette date.",
+      "note": "Comment lire la question",
+      "notePlaceholder": "Dans vos mots — une indication, jamais une source.",
+      "noteSaid": "Votre note",
+      "clear": "Effacer",
+      "standing": "Garder pour le dossier",
+      "standingHelp": "Chaque nouvelle conversation de ce dossier commence sous ces indications",
+      "standingSaved": "Les indications du dossier sont gardées."
+    },
+    "picker": {
+      "title": "Référencer un texte",
+      "open": "Référencer un texte (@)",
+      "placeholder": "Un titre, ou le numéro du texte (2.23.700, 50-25)…",
+      "allEditions": "Les deux éditions",
+      "help": "Trouvez un texte par son titre ou son propre numéro. Le référencer y confine la réponse ; ouvrez-le d'abord pour ne référencer qu'un article.",
+      "none": "Aucun texte du corpus ne correspond.",
+      "read": "Lire"
+    },
+    "palette": {
+      "placeholder": "Une commande, un dossier, une conversation, un texte…",
+      "none": "Rien ne correspond.",
+      "text": "texte",
+      "action": "faire",
+      "conversation": "conversation",
+      "tab": "ouvert",
+      "help": "Commandes, dossiers, conversations, textes"
+    },
+    "reference": {
+      "added": "Référencé dans votre prochaine question.",
+      "already": "Déjà référencé.",
+      "full": "Une question porte au plus {{count}} références."
+    },
+    "dossier": {
+      "label": "Dossier",
+      "unfiled": "Sans dossier",
+      "new": "Nouveau dossier",
+      "create": "Créer",
+      "rename": "Renommer",
+      "delete": "Supprimer le dossier",
+      "manage": "Actions sur le dossier",
+      "loadFailed": "Les dossiers n'ont pas pu être chargés.",
+      "empty": "Aucune conversation ici pour l'instant.",
+      "move": "Déplacer vers",
+      "sources": "Sources épinglées",
+      "noSources": "Rien d'épinglé. Épinglez un texte depuis le lecteur : les questions de ce dossier sont alors posées sur lui.",
+      "unpin": "Désépingler",
+      "pinned": "Épinglé au dossier.",
+      "deleteConfirm": "Supprimer le dossier « {{title}} » ?",
+      "deleteDetail": "Ses conversations ({{count}}), leurs messages et ses sources épinglées partent avec lui.",
+      "namePlaceholder": "Le nom de l'affaire",
+      "heading": "Dossiers",
+      "outside": "Hors dossier",
+      "expand": "Montrer ce qu'il contient",
+      "collapse": "Masquer ce qu'il contient",
+      "none": "Aucun dossier pour l'instant. Un dossier tient une affaire ensemble : ses conversations, ses sources, ses indications."
+    },
+    "conversation": {
+      "manage": "Actions sur la conversation"
+    }
   },
   "explorer": {
     "heading": "Bulletin officiel",
@@ -406,7 +620,8 @@
       "orchestrator": "Orchestrateur (Dagu)",
       "open": "Ouvrir le menu du backoffice",
       "collapse": "Replier le menu",
-      "expand": "Déplier le menu"
+      "expand": "Déplier le menu",
+      "regulatory": "Veille réglementaire"
     },
     "gazette": {
       "title": "Bulletin officiel",
@@ -731,6 +946,89 @@
     },
     "home": {
       "lead": "Le corpus tel que le pipeline l’a acquis et identifié jusqu’ici."
+    },
+    "regulatory": {
+      "heading": "Veille réglementaire",
+      "lead": "Les documents des portails des régulateurs, rapprochés de ce que votre organisation surveille, triés et datés.",
+      "signIn": "Connectez-vous pour utiliser la veille réglementaire.",
+      "onboarding": "Créez une organisation pour commencer la veille.",
+      "name": "Nom",
+      "slug": "Identifiant",
+      "slugRule": "2 à 63 caractères parmi a-z, 0-9 et -, commençant par une lettre ou un chiffre.",
+      "create": "Créer",
+      "total": "{{total}} documents",
+      "filters": {
+        "q": "Rechercher dans le titre",
+        "portal": "Portail",
+        "state": "État"
+      },
+      "states": {
+        "new": "Nouveau",
+        "reading": "En lecture",
+        "action": "Action requise",
+        "dismissed": "Écarté",
+        "archived": "Archivé"
+      },
+      "columns": {
+        "document": "Document",
+        "portal": "Portail",
+        "section": "Section",
+        "date": "Date",
+        "matched": "Correspond à",
+        "state": "État",
+        "assignee": "Assigné à",
+        "notes": "Notes",
+        "kind": "Type"
+      },
+      "changed": "Modifié",
+      "source": "Source",
+      "pdf": "Ouvrir le document",
+      "assignToMe": "M'assigner",
+      "unassign": "Désassigner",
+      "notes": "Notes",
+      "noNotes": "Aucune note pour l'instant.",
+      "notePlaceholder": "Laisser une note",
+      "addNote": "Ajouter la note",
+      "tabs": {
+        "inbox": "Boîte de réception",
+        "digest": "Synthèse",
+        "watchlists": "Surveillances"
+      },
+      "digest": {
+        "days": "{{days}} derniers jours",
+        "export": "Exporter en CSV",
+        "watchlists": "{{count}} surveillances",
+        "total": "Documents",
+        "changed": "Modifiés",
+        "latest": "Le plus récent",
+        "empty": "Rien dans cette fenêtre"
+      },
+      "watchlists": {
+        "name": "Nom",
+        "portal": "Portail",
+        "anyPortal": "Tous les portails",
+        "sections": "Sections (séparées par des virgules)",
+        "keywords": "Mots-clés (séparés par des virgules)",
+        "create": "Enregistrer",
+        "remove": "Supprimer",
+        "empty": "Aucune surveillance : tous les documents comptent."
+      },
+      "text": "Texte",
+      "kinds": {
+        "law": "Loi",
+        "decree": "Décret",
+        "order": "Arrêté",
+        "circular": "Circulaire",
+        "instruction": "Instruction",
+        "decision": "Décision",
+        "sanction": "Sanction",
+        "authorization": "Agrément / autorisation",
+        "communique": "Communiqué",
+        "report": "Rapport",
+        "consultation": "Consultation",
+        "press": "Communiqué de presse",
+        "other": "Autre"
+      }
     }
   },
   "act": {

@@ -158,7 +158,7 @@ const ARABIC_TYPES: [string, string][] = [
     ["استدراك خطإ", "erratum"], ["استدراك خطأ", "erratum"], ["استدراك", "erratum"],
     ["بلاغ", "communiqué"], ["إعلان", "avis"], ["رأي", "avis"], ["نظام داخلي", "règlement intérieur"],
     ["موجز", "summary"], ["لائحة", "list"], ["سجل", "register"], ["محضر", "minutes"], ["تقرير", "report"],
-    ["اتفاقية", "convention"], ["اتفاق", "accord"], ["بروتوكول", "protocole"],
+    ["اتفاقية", "convention"], ["اتفاق", "accord"], ["بروتوكول", "protocole"], ["معاهدة", "traité"],
 ]
 const FRENCH_TYPES: [string, string][] = [
     ["dahir portant loi", "dahir-loi"], ["règlement intérieur", "règlement intérieur"],
@@ -168,7 +168,7 @@ const FRENCH_TYPES: [string, string][] = [
     ["décision conjointe", "décision conjointe"], ["décision", "décision"],
     ["circulaire", "circulaire"], ["ordre", "ordre"], ["lettre", "lettre"],
     ["erratum", "erratum"], ["communiqué", "communiqué"], ["avis", "avis"],
-    ["convention", "convention"], ["accord", "accord"], ["protocole", "protocole"],
+    ["convention", "convention"], ["accord", "accord"], ["protocole", "protocole"], ["traité", "traité"],
     ["dahir", "dahir"],
 ]
 

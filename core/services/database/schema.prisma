@@ -63,11 +63,23 @@ model RegulatorDocument {
   change    Json?
   changedAt DateTime?
 
+  // The text layer of the archived PDF, read by core after archiving (services/pdf), the kind it
+  // was classified as (core/services/regulators/classify.ts), and when that pass ran. "" is a file
+  // with no text layer (a scan): textAt tells "read, nothing" from "not read yet". The api
+  // searches `text`, and serves it on one document's detail, never in a listing.
+  text      String?
+  textChars Int? // its length once read (0: a scan, no text layer); null before the pass
+  kind      String?
+  textAt    DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@id([portal, id])
   @@index([portal, seenAt])
+  @@index([kind])
+
+  Triage RegulatorTriage[]
 }
 
 // An issue of the Bulletin officiel in one of its editions, as listed by sgg.gov.ma
@@ -919,12 +931,57 @@ model ChatConversation {
   subject String
   title   String
 
+  // The dossier the conversation belongs to, when it was opened in one: a dossier is the unit of
+  // isolation, and a conversation outside any is unfiled. A dossier's conversations go with it.
+  dossierId String?
+  Dossier   ChatDossier? @relation(fields: [dossierId], references: [id], onDelete: Cascade)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   Messages ChatMessage[]
 
   @@index([subject, updatedAt])
+  @@index([dossierId, updatedAt])
+}
+
+// A dossier: one matter of a professional's, and the workbench's unit of isolation - several
+// conversations, the sources pinned to it, and the standing hints its questions are asked under
+// (services/chat/scope.ts). Nothing of one dossier is read while answering in another.
+model ChatDossier {
+  id      String @id @default(uuid())
+  subject String
+  title   String
+  hints   Json? // the standing hints: { widen, language, type, from, to, asOf, note }
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Sources       ChatDossierSource[]
+  Conversations ChatConversation[]
+
+  @@index([subject, updatedAt])
+}
+
+// A source pinned to a dossier: a text of the corpus by its address, and optionally one element
+// of its act (an article's eId). The title and date are the entry's, copied when it was pinned so
+// the list reads without a join; the address is what answers are confined to.
+model ChatDossierSource {
+  id        String      @id @default(uuid())
+  dossierId String
+  Dossier   ChatDossier @relation(fields: [dossierId], references: [id], onDelete: Cascade)
+
+  language String
+  number   String
+  position Int
+  eId      String?
+  label    String? // the element as printed ("Article 3"), when an eId names one
+  title    String?
+  date     String? // the entry's date, yyyy-mm-dd
+
+  createdAt DateTime @default(now())
+
+  @@index([dossierId, createdAt])
 }
 
 model ChatMessage {
@@ -933,7 +990,8 @@ model ChatMessage {
   Conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   role      String // "user" | "assistant": who spoke
-  text      String
+  text      String // the message's English flattening - always written, blocksText(blocks)
+  blocks    Json? // the rich message: the blocks the window renders (services/chat/blocks.ts)
   citations Json? // the entries the answer cited: [{ id, language, issue, position, title, date }]
 
   createdAt DateTime @default(now())
@@ -1231,4 +1289,102 @@ model WorkRelation {
   @@id([subject, relation, target])
   @@index([object])
   @@index([relation, outcome])
+}
+
+// ── Regulatory watch (the product of RFC-0002) ───────────────────────────────────────────────
+// The organizations watching the regulator portals, who belongs to them, their saved criteria,
+// and their reading of each document. Identity stays Keycloak's: `subject` is the token's `sub`
+// (services/identity/verify.ts), never a name or an email, and an organization's role lives here
+// because Keycloak knows users, not tenants. core owns the corpus (RegulatorDocument) and the api
+// owns these rows: the two meet at the document's composite key, never by copying it.
+
+// One tenant. `slug` is what its URLs carry (/organizations/{slug}/…), stable once created.
+model Organization {
+  id   String @id @default(uuid())
+  slug String @unique
+  name String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Memberships Membership[]
+  Watchlists  Watchlist[]
+  Triage      RegulatorTriage[]
+}
+
+// Who acts for an organization: one row per signed-in account, `owner` or `member`. A subject may
+// belong to several organizations; the api resolves the caller's organizations from this table.
+model Membership {
+  id             String       @id @default(uuid())
+  organizationId String
+  Organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  subject String // the Keycloak account (`sub`)
+  role    String @default("member") // owner | member
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, subject])
+  @@index([subject])
+}
+
+// A saved criterion: what an organization watches. `portal` null means every portal; empty
+// `sections` or `keywords` mean any. Matching is services/regulators/matching.ts (pure, tested):
+// a document matches when its portal, section and title satisfy every set criterion.
+model Watchlist {
+  id             String       @id @default(uuid())
+  organizationId String
+  Organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  name     String
+  portal   String? // "bam.ma", "ammc.ma", … ; null: every portal
+  sections String[] // the listing sections, as each portal spells them
+  keywords String[] // words looked for in the title, diacritics and case folded
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, name])
+}
+
+// One organization's reading of one regulator document: its triage state, who holds it, and the
+// notes left on it. Created on first action (or by the digest), never by the corpus pipeline: a
+// document exists whether or not anyone watched it, and deleting the document deletes its trail.
+model RegulatorTriage {
+  id             String       @id @default(uuid())
+  organizationId String
+  Organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  portal     String
+  documentId String
+  Document   RegulatorDocument @relation(fields: [portal, documentId], references: [portal, id], onDelete: Cascade)
+
+  state    String  @default("new") // new | reading | action | dismissed | archived
+  assignee String? // the Keycloak account holding it
+  watchlist String? // the watchlist that surfaced it, when it came through one
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Notes RegulatorNote[]
+
+  @@unique([organizationId, portal, documentId])
+  @@index([organizationId, state])
+  @@index([assignee])
+}
+
+// A person's note on a triaged document. Append-only: a note is never edited, only superseded by
+// another, so the trail stays what was actually said.
+model RegulatorNote {
+  id       String          @id @default(uuid())
+  triageId String
+  Triage   RegulatorTriage @relation(fields: [triageId], references: [id], onDelete: Cascade)
+
+  subject String // the Keycloak account that wrote it
+  body    String
+
+  createdAt DateTime @default(now())
+
+  @@index([triageId, createdAt])
 }

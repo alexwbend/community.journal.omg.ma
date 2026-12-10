@@ -21,8 +21,11 @@ tags:
   - name: ontology
   - name: flags
   - name: registry
+  - name: coverage
   - name: works
   - name: research
+  - name: regulators
+  - name: organizations
 paths:
   /issues:
     get:
@@ -815,6 +818,24 @@ paths:
                 $ref: "#/components/schemas/RegistryCounts"
         "400":
           $ref: "#/components/responses/Error"
+  /coverage:
+    get:
+      tags: [coverage]
+      operationId: getCoverage
+      summary: The coverage roadmap and the pipeline's source workflows
+      description: |
+        What the pipeline runs today (its source DAGs and steps) and what is still missing
+        (the roadmap of targets without a workflow). A target whose module a DAG step runs
+        is `shipped`, whatever state the roadmap declares.
+      responses:
+        "200":
+          description: The roadmap and the workflows.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/Coverage"
+        "500":
+          $ref: "#/components/responses/Error"
   /registry/{kind}/{key}:
     get:
       tags: [registry]
@@ -1199,7 +1220,14 @@ paths:
         (Authorization: Bearer …, verified against the identity's realm, services/identity/verify.ts):
         the account is the token's `sub`, the professional role decides the door, and anything else
         answers 404, quietly — whoever asks without proof cannot tell which conversations exist.
+        `filter[dossier]` narrows the list to one dossier's conversations, or - `none` - to the
+        ones outside any.
       parameters:
+        - name: filter[dossier]
+          in: query
+          description: A dossier's id, or `none` for the conversations outside any. Omitted means all.
+          schema:
+            type: string
         - $ref: "#/components/parameters/pageNumber"
         - $ref: "#/components/parameters/pageSize"
       responses:
@@ -1219,7 +1247,7 @@ paths:
         - bearerAuth: []
       operationId: createChatConversation
       summary: Open a conversation
-      description: The window opens a conversation when its first question is asked; the client sends the question's first words as the title.
+      description: The window opens a conversation when its first question is asked; the client sends the question's first words as the title, and the dossier it is opened in, when it is opened in one.
       parameters: []
       requestBody:
         required: true
@@ -1263,6 +1291,48 @@ paths:
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
+    patch:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: updateChatConversation
+      summary: Rename or file a conversation
+      description: The conversation renamed, or filed - moved into a dossier, or (`dossier` null) out of any. Its messages stay as they were answered - an answer keeps the scope it was given.
+      parameters:
+        - $ref: "#/components/parameters/chatConversationId"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  type: object
+                  required: [type, attributes]
+                  properties:
+                    type:
+                      const: chat-conversations
+                    attributes:
+                      type: object
+                      properties:
+                        title:
+                          type: string
+                        dossier:
+                          type: ["string", "null"]
+                          format: uuid
+      responses:
+        "200":
+          description: The conversation, as it now is.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatConversationDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
     delete:
       tags: [chat]
       security:
@@ -1289,12 +1359,31 @@ paths:
         extracted bodies, acts), a model is shown the passages under confinement — no claim without
         a cited source — and the composed answer streams to the browser as server-sent events,
         followed by the citations it stands on. When the corpus holds nothing, the refusal streams
-        instead, with no model call behind it. The server writes both halves into history; the
-        window reads. Not a JSON:API document — an event stream of `data: {"text": …}` deltas,
-        starting with `data: {"messageId": …}` for the question's record and ending with
-        `data: {"done": { "messageId", "citations" }}`; a failure after the stream began arrives as
-        `data: {"failed": detail}`. Each answered question writes a row in the model-call ledgers
-        (the meter the tier bills on).
+        instead, with no model call behind it. A question carrying a scenario block, or describing a
+        case against an act with a rules companion, is answered by the rule evaluator instead: its
+        verdicts, the articles they rest on, and the facts that would decide the rest. The server
+        writes both halves into history; the window reads. Not a JSON:API document — an event stream
+        starting with `data: {"messageId": …}` for the question's record, carrying the answer as
+        `data: {"text": …}` deltas and `data: {"block": …}` blocks (services/chat/blocks.ts), and
+        then `data: {"done": { "messageId", "citations", "blocks" }}` once the answer is kept;
+        follow-up suggestions, when there are any, arrive after it as one more `data: {"block": …}`
+        before the stream closes. A failure after the stream began arrives as
+        `data: {"failed": words}` - words for the professional - and is kept in history as an
+        `error` block. A question longer than 8000 characters is refused (400), and so is one asked
+        while the conversation is still answering its last (409). Each answered question writes a
+        row in the model-call ledgers (the meter the tier bills on).
+
+        A question may carry `references` - texts of the corpus, or one element of an act by its
+        eId - and `hints` (services/chat/scope.ts). With references the answer is drawn from them
+        alone - an act read by its articles, each citation landing on the article - unless
+        `hints.widen` also searches the corpus after them; a case is then read only against the
+        referenced acts' rules companions. The other hints narrow what is searched (edition, kind
+        of text, period, the date the question stands at) and carry the professional's note on
+        how to read the question. In a dossier's conversation, a question that names no
+        `references` inherits the dossier's pinned sources, and one that names no `hints` its
+        standing hints. A reference that is not a text of the corpus, or names an element its act
+        does not have, is refused by name (400). The scope is said back - a `scope` block on the
+        question's message and, first, on the answer's.
       parameters:
         - $ref: "#/components/parameters/chatConversationId"
       requestBody:
@@ -1318,6 +1407,14 @@ paths:
                         text:
                           type: string
                           description: The question, as asked.
+                        references:
+                          type: array
+                          maxItems: 12
+                          description: The sources the answer is drawn from. Omitted in a dossier's conversation, the dossier's pinned sources apply; an empty list means none.
+                          items:
+                            $ref: "#/components/schemas/ChatReference"
+                        hints:
+                          $ref: "#/components/schemas/ChatHints"
       responses:
         "200":
           description: The stream of the composed answer, ending with its citations.
@@ -1330,6 +1427,640 @@ paths:
         "401":
           $ref: "#/components/responses/Error"
         "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /chat/dossiers:
+    get:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: listChatDossiers
+      summary: List the asking account's dossiers
+      description: |
+        A dossier is one matter of the professional's and the workbench's unit of isolation: its
+        conversations, the sources pinned to it, and the standing hints its questions are asked
+        under. Nothing of one dossier is read while answering in another. Recently worked in first.
+      parameters:
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+      responses:
+        "200":
+          description: A page of dossiers.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: createChatDossier
+      summary: Open a dossier
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  $ref: "#/components/schemas/ChatDossierWrite"
+      responses:
+        "201":
+          description: The dossier, opened.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+  /chat/dossiers/{id}:
+    get:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: getChatDossier
+      summary: Get one dossier, with its pinned sources and standing hints
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+      responses:
+        "200":
+          description: The dossier.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+    patch:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: updateChatDossier
+      summary: Rename a dossier, or replace its standing hints
+      description: The hints given are the hints kept, whole.
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  $ref: "#/components/schemas/ChatDossierWrite"
+      responses:
+        "200":
+          description: The dossier, as it now is.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+    delete:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: deleteChatDossier
+      summary: Delete a dossier
+      description: The matter closed - its conversations, their messages and its pinned sources go with it.
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+      responses:
+        "204":
+          description: Gone, with everything in it.
+        "404":
+          $ref: "#/components/responses/Error"
+  /chat/dossiers/{id}/sources:
+    post:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: pinChatDossierSource
+      summary: Pin a source to a dossier
+      description: |
+        A text of the corpus - or one element of its act, by its eId - pinned to the dossier; its
+        title, date and the element's number as printed are the corpus's own, looked up here.
+        Pinning what is already pinned answers 200 with the dossier as it is; a dossier pins at
+        most 12 sources (409).
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  type: object
+                  required: [type, attributes]
+                  properties:
+                    type:
+                      const: chat-dossier-sources
+                    attributes:
+                      $ref: "#/components/schemas/ChatReference"
+      responses:
+        "200":
+          description: Already pinned; the dossier.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "201":
+          description: Pinned; the dossier.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /chat/dossiers/{id}/sources/{source}:
+    delete:
+      tags: [chat]
+      security:
+        - bearerAuth: []
+      operationId: unpinChatDossierSource
+      summary: Unpin a source
+      description: The answers that cited it keep their citations.
+      parameters:
+        - $ref: "#/components/parameters/chatDossierId"
+        - name: source
+          in: path
+          required: true
+          description: The pin's id, as the dossier lists it.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Unpinned; the dossier.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/ChatDossierDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+  /regulators:
+    get:
+      tags: [regulators]
+      operationId: listRegulatorDocuments
+      summary: List the regulator portals' documents
+      description: |
+        The documents core's sources acquired from the regulator portals (Bank Al-Maghrib, the
+        AMMC, and the portals scoped beside them). Read-only: core owns the corpus and is its only
+        writer. A document's id is `{portal}/{documentId}`; its `change` is the portal's entry when
+        it was re-published under the same address, kept for review, never overwritten.
+      parameters:
+        - name: filter[portal]
+          in: query
+          description: One or more portal keys, comma-separated (for example `bam.ma,ammc.ma`).
+          schema: { type: string }
+        - name: filter[section]
+          in: query
+          description: One or more listing sections, comma-separated, as each portal spells them.
+          schema: { type: string }
+        - name: filter[q]
+          in: query
+          description: A word or phrase looked for in the title or the text layer, case-insensitively.
+          schema: { type: string }
+        - name: filter[kind]
+          in: query
+          description: One or more classified kinds, comma-separated (`loi`, `circulaire`…).
+          schema: { type: string }
+        - name: filter[changed]
+          in: query
+          description: "`true` keeps the documents whose listing entry changed since acquisition."
+          schema: { type: string, enum: ["true", "false"] }
+        - name: filter[from]
+          in: query
+          description: Documents dated on or after this day.
+          schema: { type: string, format: date }
+        - name: filter[to]
+          in: query
+          description: Documents dated on or before this day.
+          schema: { type: string, format: date }
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: Comma-separated `date`, `title`, `portal`, `seen`, each optionally prefixed by `-` for descending.
+          schema: { type: string, default: "-date" }
+      responses:
+        "200":
+          description: A page of regulator documents.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/RegulatorDocumentCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /regulators/{portal}/{id}:
+    get:
+      tags: [regulators]
+      operationId: getRegulatorDocument
+      summary: Get one regulator document
+      parameters:
+        - name: portal
+          in: path
+          required: true
+          description: The portal key, such as `bam.ma`.
+          schema: { type: string }
+        - name: id
+          in: path
+          required: true
+          description: The document's URL path within the portal, URL-encoded (its slashes included).
+          schema: { type: string }
+      responses:
+        "200":
+          description: The document.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/RegulatorDocumentDocument"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations:
+    get:
+      tags: [organizations]
+      operationId: listOrganizations
+      summary: The caller's organizations
+      description: One entry per organization the signed-in account belongs to, with the account's role in it.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The caller's organizations.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/OrganizationCollection"
+        "401":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [organizations]
+      operationId: createOrganization
+      summary: Create an organization
+      description: The caller becomes its owner. `slug` is what its URLs carry, stable once created.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: "#/components/schemas/OrganizationInput"
+      responses:
+        "201":
+          description: The organization.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/OrganizationDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations/{slug}:
+    get:
+      tags: [organizations]
+      operationId: getOrganization
+      summary: Get one organization the caller belongs to
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The organization.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/OrganizationDocument"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations/{slug}/watchlists:
+    get:
+      tags: [organizations]
+      operationId: listWatchlists
+      summary: The organization's watchlists
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The watchlists.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/WatchlistCollection"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [organizations]
+      operationId: createWatchlist
+      summary: Save a watchlist
+      description: |
+        What the organization watches: a portal, listing sections, title keywords. A document matches
+        when every set criterion holds (portal equal, section one of, at least one keyword in the title).
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: "#/components/schemas/WatchlistInput"
+      responses:
+        "201":
+          description: The watchlist.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/WatchlistDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations/{slug}/watchlists/{id}:
+    delete:
+      tags: [organizations]
+      operationId: deleteWatchlist
+      summary: Remove a watchlist
+      description: Owners only.
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Removed.
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations/{slug}/documents:
+    get:
+      tags: [organizations]
+      operationId: listInbox
+      summary: The corpus as this organization reads it
+      description: |
+        Regulator documents with the organization's triage merged in: its state (`new` when it has
+        none), its assignee, its note count, and which watchlists matched. The filters are the
+        public ones plus `state`, which takes `new` (no triage row yet) or a triage state.
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+        - name: filter[portal]
+          in: query
+          schema: { type: string }
+        - name: filter[section]
+          in: query
+          schema: { type: string }
+        - name: filter[q]
+          in: query
+          schema: { type: string }
+        - name: filter[kind]
+          in: query
+          schema: { type: string }
+        - name: filter[changed]
+          in: query
+          schema: { type: string, enum: ["true", "false"] }
+        - name: filter[from]
+          in: query
+          schema: { type: string, format: date }
+        - name: filter[to]
+          in: query
+          schema: { type: string, format: date }
+        - name: filter[state]
+          in: query
+          description: One or more of `new`, `reading`, `action`, `dismissed`, `archived`, comma-separated.
+          schema: { type: string }
+        - $ref: "#/components/parameters/pageNumber"
+        - $ref: "#/components/parameters/pageSize"
+        - name: sort
+          in: query
+          description: Comma-separated `date`, `title`, `portal`, each optionally prefixed by `-`.
+          schema: { type: string, default: "-date" }
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: A page of documents with the organization's reading.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/InboxCollection"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations/{slug}/documents/{portal}/{id}:
+    get:
+      tags: [organizations]
+      operationId: getInboxDocument
+      summary: One document, its reading, and its notes
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+        - $ref: "#/components/parameters/regulatorPortal"
+        - $ref: "#/components/parameters/regulatorId"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The document with its triage and notes.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/InboxDocument"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+    patch:
+      tags: [organizations]
+      operationId: triageDocument
+      summary: Triage a document
+      description: Sets the organization's state and assignee for the document, creating the row on first use.
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+        - $ref: "#/components/parameters/regulatorPortal"
+        - $ref: "#/components/parameters/regulatorId"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: "#/components/schemas/TriageInput"
+      responses:
+        "200":
+          description: The triage row.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/TriageDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations/{slug}/documents/{portal}/{id}/notes:
+    post:
+      tags: [organizations]
+      operationId: noteDocument
+      summary: Leave a note on a document
+      description: Append-only; a note is never edited. The triage row is created if the document had none.
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+        - $ref: "#/components/parameters/regulatorPortal"
+        - $ref: "#/components/parameters/regulatorId"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: "#/components/schemas/NoteInput"
+      responses:
+        "201":
+          description: The note.
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/NoteDocument"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations/{slug}/digest:
+    get:
+      tags: [organizations]
+      operationId: getDigest
+      summary: What changed in a window
+      description: |
+        The documents of the last `days` that match any of the organization's watchlists (every
+        document when it has none), grouped per portal with the count of re-published ones.
+        Plain JSON, not JSON:API: a report, like /pipeline.
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+        - name: days
+          in: query
+          description: The window, 1 to 90 days (default 7).
+          schema: { type: integer, minimum: 1, maximum: 90, default: 7 }
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The digest.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Digest"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /organizations/{slug}/export.csv:
+    get:
+      tags: [organizations]
+      operationId: exportDocuments
+      summary: Export the watched documents as CSV
+      description: The same window as the digest, as CSV (portal, documentId, title, section, kind, date, changedAt, url). Plain text, not JSON:API.
+      parameters:
+        - $ref: "#/components/parameters/organizationSlug"
+        - name: days
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 90, default: 7 }
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The CSV file.
+          content:
+            text/csv:
+              schema:
+                type: string
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
           $ref: "#/components/responses/Error"
         "404":
           $ref: "#/components/responses/Error"
@@ -1346,6 +2077,27 @@ components:
         as Authorization: Bearer …; verified by the api against the realm's keys. The chat surface
         asks of it the account (`sub`) and the professional's role.
   parameters:
+    organizationSlug:
+      name: slug
+      in: path
+      required: true
+      description: The organization's slug.
+      schema:
+        type: string
+    regulatorPortal:
+      name: portal
+      in: path
+      required: true
+      description: The portal key, such as `bam.ma`.
+      schema:
+        type: string
+    regulatorId:
+      name: id
+      in: path
+      required: true
+      description: The document's URL path within the portal, URL-encoded (its slashes included).
+      schema:
+        type: string
     language:
       name: language
       in: path
@@ -1391,6 +2143,14 @@ components:
       in: path
       required: true
       description: The conversation's id, as /chat/conversations lists it.
+      schema:
+        type: string
+        format: uuid
+    chatDossierId:
+      name: id
+      in: path
+      required: true
+      description: The dossier's id, as /chat/dossiers lists it.
       schema:
         type: string
         format: uuid
@@ -3148,6 +3908,10 @@ components:
             title:
               type: string
               description: The first question's first words.
+            dossier:
+              type: ["string", "null"]
+              format: uuid
+              description: The dossier the conversation belongs to; null when it is outside any.
             createdAt:
               type: string
               format: date-time
@@ -3208,6 +3972,159 @@ components:
           properties:
             title:
               type: string
+            dossier:
+              type: ["string", "null"]
+              format: uuid
+              description: The dossier the conversation is opened in, when it is opened in one.
+    ChatReference:
+      type: object
+      description: A source by its address - a text of the corpus, and optionally one element of its act. Only the address is read; what the source is called is the corpus's to say.
+      required: [language, issue, position]
+      properties:
+        language:
+          type: string
+          enum: [ar, fr]
+        issue:
+          type: string
+          description: The issue's number.
+        position:
+          type: integer
+          description: The text's place in the issue.
+        eId:
+          type: string
+          description: One element of the text's act, e.g. art_3.
+    ChatSource:
+      description: A reference as the corpus names it.
+      allOf:
+        - $ref: "#/components/schemas/ChatReference"
+        - type: object
+          properties:
+            label:
+              type: ["string", "null"]
+              description: The element's number as printed ("Article 3"), when an eId names one.
+            title:
+              type: ["string", "null"]
+            date:
+              type: ["string", "null"]
+              format: date
+    ChatHints:
+      type: object
+      description: The hints a question is asked under - all optional, all the professional's. An unknown or malformed hint is refused, never ignored.
+      additionalProperties: false
+      properties:
+        widen:
+          type: boolean
+          description: With references, also search the corpus after them. The default is the references only.
+        language:
+          type: string
+          enum: [ar, fr]
+          description: The edition to search.
+        type:
+          type: string
+          description: The kind of text, as the corpus names it (dahir, décret, …).
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        asOf:
+          type: string
+          format: date
+          description: The date the question stands at - nothing published after it is read, and a case without a date of its own is decided at it.
+        note:
+          type: string
+          maxLength: 500
+          description: How to read the question, in the professional's words - guidance to the model, never a source.
+    ChatDossier:
+      type: object
+      required: [type, id, attributes, links]
+      properties:
+        type:
+          const: chat-dossiers
+        id:
+          type: string
+          format: uuid
+        attributes:
+          type: object
+          required: [title, hints, sources, conversations, createdAt, updatedAt]
+          properties:
+            title:
+              type: string
+            hints:
+              $ref: "#/components/schemas/ChatHints"
+            sources:
+              type: array
+              description: The sources pinned to the dossier, in the order they were pinned.
+              items:
+                allOf:
+                  - $ref: "#/components/schemas/ChatSource"
+                  - type: object
+                    required: [id]
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+            conversations:
+              type: integer
+              description: How many conversations the dossier holds.
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+        links:
+          type: object
+          required: [self]
+          properties:
+            self:
+              type: string
+    ChatDossierDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/ChatDossier"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    ChatDossierCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatDossier"
+        meta:
+          type: object
+          required: [total]
+          properties:
+            total:
+              type: integer
+        links:
+          $ref: "#/components/schemas/IssueCollection/properties/links"
+    ChatDossierWrite:
+      type: object
+      required: [type, attributes]
+      properties:
+        type:
+          const: chat-dossiers
+        attributes:
+          type: object
+          properties:
+            title:
+              type: string
+              description: The matter's name; required when the dossier is opened.
+            hints:
+              $ref: "#/components/schemas/ChatHints"
     ChatMessage:
       type: object
       required: [id, role, text, citations, createdAt]
@@ -3220,6 +4137,12 @@ components:
           enum: [user, assistant]
         text:
           type: string
+          description: The message's English flattening, always written.
+        blocks:
+          type: array
+          description: The rich message, as services/chat/blocks.ts describes it; empty or absent on messages stored before blocks.
+          items:
+            type: object
         citations:
           type: array
           items:
@@ -3237,3 +4160,526 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Error"
+    RegulatorDocument:
+      type: object
+      required: [type, id, attributes, links]
+      properties:
+        type:
+          const: regulator-documents
+        id:
+          type: string
+          description: "{portal}/{documentId}"
+        attributes:
+          type: object
+          required: [portal, documentId, title, section, date, url, kind, hasText, changed, change, changedAt, seenAt]
+          properties:
+            portal:
+              type: string
+            documentId:
+              type: string
+              description: The file's URL path within the portal.
+            title:
+              type: string
+            section:
+              type: [string, "null"]
+            date:
+              type: [string, "null"]
+              format: date-time
+            url:
+              type: string
+            kind:
+              type: [string, "null"]
+              description: The classified kind (core/services/regulators/classify.ts), null until the text pass ran.
+            hasText:
+              type: boolean
+              description: Whether a text layer was read (false for a scan, or before the pass).
+            text:
+              type: [string, "null"]
+              description: The text layer; only on the single document, never in a listing.
+            changed:
+              type: boolean
+            change:
+              type: [object, "null"]
+            changedAt:
+              type: [string, "null"]
+              format: date-time
+            seenAt:
+              type: string
+              format: date-time
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    RegulatorDocumentDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/RegulatorDocument"
+    RegulatorDocumentCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/RegulatorDocument"
+        meta:
+          type: object
+          properties:
+            total:
+              type: integer
+        links:
+          type: object
+          properties:
+            self: { type: string }
+            first: { type: string }
+            prev: { type: [string, "null"] }
+            next: { type: [string, "null"] }
+            last: { type: string }
+    Organization:
+      type: object
+      required: [type, id, attributes]
+      properties:
+        type:
+          const: organizations
+        id:
+          type: string
+          description: The organization's slug.
+        attributes:
+          type: object
+          required: [slug, name, role]
+          properties:
+            slug:
+              type: string
+            name:
+              type: string
+            role:
+              type: string
+              enum: [owner, member]
+    OrganizationDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Organization"
+    OrganizationCollection:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Organization"
+    OrganizationInput:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, attributes]
+          properties:
+            type:
+              const: organizations
+            attributes:
+              type: object
+              required: [slug, name]
+              properties:
+                slug:
+                  type: string
+                  pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+                name:
+                  type: string
+    Watchlist:
+      type: object
+      required: [type, id, attributes]
+      properties:
+        type:
+          const: watchlists
+        id:
+          type: string
+          format: uuid
+        attributes:
+          type: object
+          required: [name, portal, sections, keywords, createdAt, updatedAt]
+          properties:
+            name:
+              type: string
+            portal:
+              type: [string, "null"]
+            sections:
+              type: array
+              items:
+                type: string
+            keywords:
+              type: array
+              items:
+                type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+    WatchlistDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Watchlist"
+    WatchlistCollection:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Watchlist"
+    WatchlistInput:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, attributes]
+          properties:
+            type:
+              const: watchlists
+            attributes:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                portal:
+                  type: [string, "null"]
+                sections:
+                  type: array
+                  items:
+                    type: string
+                keywords:
+                  type: array
+                  items:
+                    type: string
+    InboxDocument:
+      type: object
+      required: [type, id, attributes, links]
+      properties:
+        type:
+          const: regulator-documents
+        id:
+          type: string
+        attributes:
+          type: object
+          required: [portal, documentId, title, section, date, url, kind, hasText, changed, changedAt, state, assignee, watchlists, notes, updatedAt]
+          properties:
+            portal:
+              type: string
+            documentId:
+              type: string
+            title:
+              type: string
+            section:
+              type: [string, "null"]
+            date:
+              type: [string, "null"]
+              format: date-time
+            url:
+              type: string
+            kind:
+              type: [string, "null"]
+            hasText:
+              type: boolean
+            changed:
+              type: boolean
+            changedAt:
+              type: [string, "null"]
+              format: date-time
+            state:
+              type: string
+              enum: [new, reading, action, dismissed, archived]
+            assignee:
+              type: [string, "null"]
+            watchlists:
+              type: array
+              items:
+                type: string
+            notes:
+              type: integer
+            updatedAt:
+              type: [string, "null"]
+              format: date-time
+            text:
+              type: [string, "null"]
+              description: Only on the single document.
+            notesList:
+              type: array
+              description: Only on the single document.
+              items:
+                $ref: "#/components/schemas/NoteAttributes"
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+    InboxCollection:
+      type: object
+      required: [jsonapi, data, meta, links]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/InboxDocument"
+        meta:
+          type: object
+          properties:
+            total:
+              type: integer
+            watchlists:
+              type: integer
+        links:
+          type: object
+          properties:
+            self: { type: string }
+            first: { type: string }
+            prev: { type: [string, "null"] }
+            next: { type: [string, "null"] }
+            last: { type: string }
+    Triage:
+      type: object
+      required: [type, id, attributes]
+      properties:
+        type:
+          const: triage
+        id:
+          type: string
+          format: uuid
+        attributes:
+          type: object
+          required: [state, assignee, updatedAt]
+          properties:
+            state:
+              type: string
+              enum: [new, reading, action, dismissed, archived]
+            assignee:
+              type: [string, "null"]
+            updatedAt:
+              type: string
+              format: date-time
+    TriageDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          $ref: "#/components/schemas/Triage"
+    TriageInput:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, attributes]
+          properties:
+            type:
+              const: triage
+            attributes:
+              type: object
+              properties:
+                state:
+                  type: string
+                  enum: [new, reading, action, dismissed, archived]
+                assignee:
+                  type: [string, "null"]
+                  description: An account subject, `@me` for the caller, or null to unassign.
+    NoteAttributes:
+      type: object
+      required: [id, subject, body, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        subject:
+          type: string
+        body:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    NoteDocument:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: object
+          required: [type, id, attributes]
+          properties:
+            type:
+              const: notes
+            id:
+              type: string
+              format: uuid
+            attributes:
+              $ref: "#/components/schemas/NoteAttributes"
+    NoteInput:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, attributes]
+          properties:
+            type:
+              const: notes
+            attributes:
+              type: object
+              required: [body]
+              properties:
+                body:
+                  type: string
+                  maxLength: 10000
+    Digest:
+      type: object
+      required: [since, days, portals, watchlists, documents, total]
+      properties:
+        since:
+          type: string
+          format: date-time
+        days:
+          type: integer
+        portals:
+          type: array
+          items:
+            type: object
+            required: [portal, total, changed, latest]
+            properties:
+              portal:
+                type: string
+              total:
+                type: integer
+              changed:
+                type: integer
+              latest:
+                type: [string, "null"]
+                format: date-time
+        watchlists:
+          type: integer
+        documents:
+          type: array
+          items:
+            type: object
+            required: [portal, documentId, title, section, kind, date, url, changedAt]
+            properties:
+              portal:
+                type: string
+              documentId:
+                type: string
+              title:
+                type: string
+              section:
+                type: [string, "null"]
+              kind:
+                type: [string, "null"]
+              date:
+                type: [string, "null"]
+                format: date-time
+              url:
+                type: string
+              changedAt:
+                type: [string, "null"]
+                format: date-time
+        total:
+          type: integer
+    Coverage:
+      type: object
+      required: [jsonapi, data]
+      properties:
+        jsonapi:
+          $ref: "#/components/schemas/JsonApi"
+        data:
+          type: object
+          required: [type, id, attributes, links]
+          properties:
+            type:
+              const: coverage
+            id:
+              const: coverage
+            attributes:
+              type: object
+              required: [workflows, targets]
+              properties:
+                workflows:
+                  type: array
+                  description: The DAGs that run a source module, with their steps.
+                  items:
+                    type: object
+                    required: [dag, schedule, steps]
+                    properties:
+                      dag:
+                        type: string
+                      schedule:
+                        type: [string, "null"]
+                      steps:
+                        type: array
+                        items:
+                          type: object
+                          required: [id, source]
+                          properties:
+                            id:
+                              type: string
+                            source:
+                              type: [string, "null"]
+                              description: The source module the step runs.
+                targets:
+                  type: array
+                  description: The roadmap's targets; `shipped` when a workflow runs its module.
+                  items:
+                    type: object
+                    required: [id, name, module, portal, issue, state, note, shipped, workflows]
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      module:
+                        type: [string, "null"]
+                      portal:
+                        type: [string, "null"]
+                        description: The portal's domain.
+                      issue:
+                        type: [integer, "null"]
+                        description: The GitHub issue number of journal.omg.ma.
+                      state:
+                        type: string
+                        enum: [not-started, wip, pending, parked]
+                      note:
+                        type: [string, "null"]
+                      shipped:
+                        type: boolean
+                      workflows:
+                        type: array
+                        items:
+                          type: string
+            links:
+              type: object
+              properties:
+                self:
+                  type: string

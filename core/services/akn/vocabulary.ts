@@ -86,6 +86,7 @@ export const NAMES = {
     "convention": { type: "act", ar: "اتفاقية", fr: "Convention", en: "Convention" },
     "accord": { type: "act", ar: "اتفاق", fr: "Accord", en: "Agreement" },
     "protocole": { type: "act", ar: "بروتوكول", fr: "Protocole", en: "Protocol" },
+    "traite": { type: "act", ar: "معاهدة", fr: "Traité", en: "Treaty" },
 
     // ── bill: texts on their way to becoming acts ──
     "projet-de-loi": { type: "bill", ar: "مشروع قانون", fr: "Projet de loi", en: "Government bill" },

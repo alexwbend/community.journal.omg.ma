@@ -1,0 +1,38 @@
+description: |
+  Acquisition des documents d'urbanisme homologués publiés par l'Agence Urbaine de
+  Taza-Taounate sur www.autt.ma : son tableau « Documents d'urbanisme homologués »
+  (service_documents/documents_homologues.php) liste, commune et centre par commune et centre,
+  chaque plan d'aménagement (PA), plan d'aménagement sectoriel (PAS), plan de développement des
+  agglomérations rurales (PDAR) et SDAU homologué, avec la décision d'homologation (liée à sa
+  date BO), le plan graphique, le règlement et, quand il existe, la note de présentation en PDF.
+  La passe de listing réconcilie chaque fichier listé avec les RegulatorDocument stockés
+  (nouveaux créés, entrées modifiées signalées) ; la passe d'archive stocke ensuite dans R2
+  chaque fichier listé absent, sous regulators/autt.ma/ ; la passe de textes lit enfin la couche
+  texte de chaque PDF archivé et enregistre son type.
+tags: [ingestion]
+working_dir: /app
+# 05:30, après les passes de la nuit (04:00–05:25 : courconstitutionnelle, regulators,
+# conseillers, représentants, adala, marchespublics, parlement, cndp, anrt, acaps) et hors du
+# registre horaire (:40), pour que deux passes ne démarrent jamais ensemble.
+schedule: "10 5 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: autt-listing
+    description: "www.autt.ma documents d'urbanisme homologués → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/autt.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: autt-archive
+    description: "RegulatorDocument (autt.ma) files not yet in R2 → R2 (regulators/autt.ma/…)"
+    command: bun run sources/autt.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [autt-listing]
+
+  - id: autt-texts
+    description: "RegulatorDocument (autt.ma) archived PDFs → text layer and kind"
+    command: bun run sources/autt.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [autt-archive]

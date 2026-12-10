@@ -76,6 +76,8 @@ export const ModelName = {
   CrossCheck: 'CrossCheck',
   ResearchProject: 'ResearchProject',
   ChatConversation: 'ChatConversation',
+  ChatDossier: 'ChatDossier',
+  ChatDossierSource: 'ChatDossierSource',
   ChatMessage: 'ChatMessage',
   ModelCall: 'ModelCall',
   ModelBatch: 'ModelBatch',
@@ -86,7 +88,12 @@ export const ModelName = {
   AknManifestation: 'AknManifestation',
   SourceDocument: 'SourceDocument',
   WorkResolution: 'WorkResolution',
-  WorkRelation: 'WorkRelation'
+  WorkRelation: 'WorkRelation',
+  Organization: 'Organization',
+  Membership: 'Membership',
+  Watchlist: 'Watchlist',
+  RegulatorTriage: 'RegulatorTriage',
+  RegulatorNote: 'RegulatorNote'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -125,6 +132,10 @@ export const RegulatorDocumentScalarFieldEnum = {
   seenAt: 'seenAt',
   change: 'change',
   changedAt: 'changedAt',
+  text: 'text',
+  textChars: 'textChars',
+  kind: 'kind',
+  textAt: 'textAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -579,6 +590,7 @@ export const ChatConversationScalarFieldEnum = {
   id: 'id',
   subject: 'subject',
   title: 'title',
+  dossierId: 'dossierId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -586,11 +598,40 @@ export const ChatConversationScalarFieldEnum = {
 export type ChatConversationScalarFieldEnum = (typeof ChatConversationScalarFieldEnum)[keyof typeof ChatConversationScalarFieldEnum]
 
 
+export const ChatDossierScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  title: 'title',
+  hints: 'hints',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChatDossierScalarFieldEnum = (typeof ChatDossierScalarFieldEnum)[keyof typeof ChatDossierScalarFieldEnum]
+
+
+export const ChatDossierSourceScalarFieldEnum = {
+  id: 'id',
+  dossierId: 'dossierId',
+  language: 'language',
+  number: 'number',
+  position: 'position',
+  eId: 'eId',
+  label: 'label',
+  title: 'title',
+  date: 'date',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatDossierSourceScalarFieldEnum = (typeof ChatDossierSourceScalarFieldEnum)[keyof typeof ChatDossierSourceScalarFieldEnum]
+
+
 export const ChatMessageScalarFieldEnum = {
   id: 'id',
   conversationId: 'conversationId',
   role: 'role',
   text: 'text',
+  blocks: 'blocks',
   citations: 'citations',
   createdAt: 'createdAt'
 } as const
@@ -759,6 +800,69 @@ export const WorkRelationScalarFieldEnum = {
 } as const
 
 export type WorkRelationScalarFieldEnum = (typeof WorkRelationScalarFieldEnum)[keyof typeof WorkRelationScalarFieldEnum]
+
+
+export const OrganizationScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+
+
+export const MembershipScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  subject: 'subject',
+  role: 'role',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
+
+
+export const WatchlistScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  portal: 'portal',
+  sections: 'sections',
+  keywords: 'keywords',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WatchlistScalarFieldEnum = (typeof WatchlistScalarFieldEnum)[keyof typeof WatchlistScalarFieldEnum]
+
+
+export const RegulatorTriageScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  portal: 'portal',
+  documentId: 'documentId',
+  state: 'state',
+  assignee: 'assignee',
+  watchlist: 'watchlist',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RegulatorTriageScalarFieldEnum = (typeof RegulatorTriageScalarFieldEnum)[keyof typeof RegulatorTriageScalarFieldEnum]
+
+
+export const RegulatorNoteScalarFieldEnum = {
+  id: 'id',
+  triageId: 'triageId',
+  subject: 'subject',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type RegulatorNoteScalarFieldEnum = (typeof RegulatorNoteScalarFieldEnum)[keyof typeof RegulatorNoteScalarFieldEnum]
 
 
 export const SortOrder = {

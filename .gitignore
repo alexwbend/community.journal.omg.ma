@@ -9,6 +9,8 @@ dist
 # code coverage
 coverage
 *.lcov
+# …but the site's coverage page is source, not a report
+!features/coverage/
 
 # logs
 logs

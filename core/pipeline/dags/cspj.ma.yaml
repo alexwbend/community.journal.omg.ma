@@ -1,0 +1,38 @@
+description: |
+  Acquisition de la jurisprudence de la Cour de cassation depuis juriscassation.cspj.ma, le
+  portail de jurisprudence du Conseil supérieur du pouvoir judiciaire (cspj.ma) : décisions,
+  arrêts d'appel, arrêts élémentaires, études et arrêts commentés. La chambre administrative de
+  la Cour de cassation fait partie de cette jurisprudence ; les décisions propres aux
+  juridictions administratives sont sur le portail des tribunaux (mahakim.ma), aucun site
+  distinct de jurisprudence administrative n'étant lisible depuis ce point d'accès.
+  BLOQUÉ (sondes du 2026-12-10, GET uniquement) : juriscassation.cspj.ma résout
+  (81.192.6.147) mais ne répond jamais sur TCP 80 ni 443 ; cspj.ma et www.cspj.ma non plus.
+  La passe de listing sonde le portail, constate le blocage et se termine en « deferred »
+  (code 0) ; les passes d'archive et de textes n'ont rien à traiter tant que le listing n'a
+  rien listé. L'historique complet des sondes est dans l'en-tête de sources/cspj.ma/index.ts.
+tags: [ingestion]
+working_dir: /app
+# 05:50, après le dernier créneau de la fenêtre de nuit (service-public 05:35, collectivités
+# 05:45) ; le DAG d'enrichissement tourne à :00/:15/:30/:45, donc pas à :50.
+schedule: "50 5 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: cspj-listing
+    description: "juriscassation.cspj.ma probe → deferred (TCP timeout; the blocker is in sources/cspj.ma/index.ts)"
+    command: bun run sources/cspj.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: cspj-archive
+    description: "RegulatorDocument (cspj.ma) files not yet in R2 → R2 (regulators/cspj.ma/…)"
+    command: bun run sources/cspj.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [cspj-listing]
+
+  - id: cspj-texts
+    description: "RegulatorDocument (cspj.ma) archived PDFs → text layer and kind"
+    command: bun run sources/cspj.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [cspj-archive]

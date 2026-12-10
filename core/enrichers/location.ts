@@ -35,7 +35,7 @@ import { locate, type EntryInput, type Location, type PageInput } from "../servi
 import type { Line } from "../services/pages"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
-import type { Language } from "../sources/sgg.gov.ma/editions"
+import { languageOf, type Edition } from "../sources/sgg.gov.ma/editions"
 import { SOURCE as SEED } from "../sources/digits.solutions/map"
 
 const BATCH = Number(process.env.LOCATION_BATCH ?? 20)
@@ -61,7 +61,7 @@ function textState(location: Location): string {
 }
 
 // Locates one issue's entries; writes the outcome unless `write` is false.
-export async function locateIssue(language: Language, number: string, write = true): Promise<Outcome> {
+export async function locateIssue(language: Edition, number: string, write = true): Promise<Outcome> {
     const where = { language_number: { language, number } }
     const issue = await db.issue.findUniqueOrThrow({
         where,
@@ -94,7 +94,7 @@ export async function locateIssue(language: Language, number: string, write = tr
     }
 
     const { entries: locations, orphans } = locate(
-        { language, pages: issue.pages!, printedFirst: issue.printedFirst, printedLast: issue.printedLast },
+        { language: languageOf(language), pages: issue.pages!, printedFirst: issue.printedFirst, printedLast: issue.printedLast },
         pages.map((page): PageInput => ({ ...page, lines: (page.lines as Line[] | null) ?? null })),
         entries as EntryInput[],
     )
@@ -191,7 +191,7 @@ function log(label: string, outcome: Outcome, ms: number): void {
     )
 }
 
-async function run(language: Language, number: string): Promise<void> {
+async function run(language: Edition, number: string): Promise<void> {
     const label = `${language}/${number}`
     try {
         const started = Date.now()
@@ -221,7 +221,7 @@ async function batch(): Promise<number> {
         take: BATCH,
         select: { language: true, number: true },
     })
-    for (const { language, number } of issues) await run(language as Language, number)
+    for (const { language, number } of issues) await run(language as Edition, number)
     return issues.length
 }
 

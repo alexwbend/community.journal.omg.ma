@@ -20,8 +20,18 @@ export type RegulatorDocumentModel = runtime.Types.Result.DefaultSelection<Prism
 
 export type AggregateRegulatorDocument = {
   _count: RegulatorDocumentCountAggregateOutputType | null
+  _avg: RegulatorDocumentAvgAggregateOutputType | null
+  _sum: RegulatorDocumentSumAggregateOutputType | null
   _min: RegulatorDocumentMinAggregateOutputType | null
   _max: RegulatorDocumentMaxAggregateOutputType | null
+}
+
+export type RegulatorDocumentAvgAggregateOutputType = {
+  textChars: number | null
+}
+
+export type RegulatorDocumentSumAggregateOutputType = {
+  textChars: number | null
 }
 
 export type RegulatorDocumentMinAggregateOutputType = {
@@ -34,6 +44,10 @@ export type RegulatorDocumentMinAggregateOutputType = {
   hash: string | null
   seenAt: Date | null
   changedAt: Date | null
+  text: string | null
+  textChars: number | null
+  kind: string | null
+  textAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +62,10 @@ export type RegulatorDocumentMaxAggregateOutputType = {
   hash: string | null
   seenAt: Date | null
   changedAt: Date | null
+  text: string | null
+  textChars: number | null
+  kind: string | null
+  textAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,11 +81,23 @@ export type RegulatorDocumentCountAggregateOutputType = {
   seenAt: number
   change: number
   changedAt: number
+  text: number
+  textChars: number
+  kind: number
+  textAt: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type RegulatorDocumentAvgAggregateInputType = {
+  textChars?: true
+}
+
+export type RegulatorDocumentSumAggregateInputType = {
+  textChars?: true
+}
 
 export type RegulatorDocumentMinAggregateInputType = {
   portal?: true
@@ -79,6 +109,10 @@ export type RegulatorDocumentMinAggregateInputType = {
   hash?: true
   seenAt?: true
   changedAt?: true
+  text?: true
+  textChars?: true
+  kind?: true
+  textAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -93,6 +127,10 @@ export type RegulatorDocumentMaxAggregateInputType = {
   hash?: true
   seenAt?: true
   changedAt?: true
+  text?: true
+  textChars?: true
+  kind?: true
+  textAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -108,6 +146,10 @@ export type RegulatorDocumentCountAggregateInputType = {
   seenAt?: true
   change?: true
   changedAt?: true
+  text?: true
+  textChars?: true
+  kind?: true
+  textAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -151,6 +193,18 @@ export type RegulatorDocumentAggregateArgs<ExtArgs extends runtime.Types.Extensi
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: RegulatorDocumentAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: RegulatorDocumentSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: RegulatorDocumentMinAggregateInputType
@@ -181,6 +235,8 @@ export type RegulatorDocumentGroupByArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   _count?: RegulatorDocumentCountAggregateInputType | true
+  _avg?: RegulatorDocumentAvgAggregateInputType
+  _sum?: RegulatorDocumentSumAggregateInputType
   _min?: RegulatorDocumentMinAggregateInputType
   _max?: RegulatorDocumentMaxAggregateInputType
 }
@@ -196,9 +252,15 @@ export type RegulatorDocumentGroupByOutputType = {
   seenAt: Date
   change: runtime.JsonValue | null
   changedAt: Date | null
+  text: string | null
+  textChars: number | null
+  kind: string | null
+  textAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: RegulatorDocumentCountAggregateOutputType | null
+  _avg: RegulatorDocumentAvgAggregateOutputType | null
+  _sum: RegulatorDocumentSumAggregateOutputType | null
   _min: RegulatorDocumentMinAggregateOutputType | null
   _max: RegulatorDocumentMaxAggregateOutputType | null
 }
@@ -232,8 +294,13 @@ export type RegulatorDocumentWhereInput = {
   seenAt?: Prisma.DateTimeFilter<"RegulatorDocument"> | Date | string
   change?: Prisma.JsonNullableFilter<"RegulatorDocument">
   changedAt?: Prisma.DateTimeNullableFilter<"RegulatorDocument"> | Date | string | null
+  text?: Prisma.StringNullableFilter<"RegulatorDocument"> | string | null
+  textChars?: Prisma.IntNullableFilter<"RegulatorDocument"> | number | null
+  kind?: Prisma.StringNullableFilter<"RegulatorDocument"> | string | null
+  textAt?: Prisma.DateTimeNullableFilter<"RegulatorDocument"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RegulatorDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RegulatorDocument"> | Date | string
+  Triage?: Prisma.RegulatorTriageListRelationFilter
 }
 
 export type RegulatorDocumentOrderByWithRelationInput = {
@@ -247,8 +314,13 @@ export type RegulatorDocumentOrderByWithRelationInput = {
   seenAt?: Prisma.SortOrder
   change?: Prisma.SortOrderInput | Prisma.SortOrder
   changedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  text?: Prisma.SortOrderInput | Prisma.SortOrder
+  textChars?: Prisma.SortOrderInput | Prisma.SortOrder
+  kind?: Prisma.SortOrderInput | Prisma.SortOrder
+  textAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  Triage?: Prisma.RegulatorTriageOrderByRelationAggregateInput
 }
 
 export type RegulatorDocumentWhereUniqueInput = Prisma.AtLeast<{
@@ -266,8 +338,13 @@ export type RegulatorDocumentWhereUniqueInput = Prisma.AtLeast<{
   seenAt?: Prisma.DateTimeFilter<"RegulatorDocument"> | Date | string
   change?: Prisma.JsonNullableFilter<"RegulatorDocument">
   changedAt?: Prisma.DateTimeNullableFilter<"RegulatorDocument"> | Date | string | null
+  text?: Prisma.StringNullableFilter<"RegulatorDocument"> | string | null
+  textChars?: Prisma.IntNullableFilter<"RegulatorDocument"> | number | null
+  kind?: Prisma.StringNullableFilter<"RegulatorDocument"> | string | null
+  textAt?: Prisma.DateTimeNullableFilter<"RegulatorDocument"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RegulatorDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RegulatorDocument"> | Date | string
+  Triage?: Prisma.RegulatorTriageListRelationFilter
 }, "portal_id">
 
 export type RegulatorDocumentOrderByWithAggregationInput = {
@@ -281,11 +358,17 @@ export type RegulatorDocumentOrderByWithAggregationInput = {
   seenAt?: Prisma.SortOrder
   change?: Prisma.SortOrderInput | Prisma.SortOrder
   changedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  text?: Prisma.SortOrderInput | Prisma.SortOrder
+  textChars?: Prisma.SortOrderInput | Prisma.SortOrder
+  kind?: Prisma.SortOrderInput | Prisma.SortOrder
+  textAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.RegulatorDocumentCountOrderByAggregateInput
+  _avg?: Prisma.RegulatorDocumentAvgOrderByAggregateInput
   _max?: Prisma.RegulatorDocumentMaxOrderByAggregateInput
   _min?: Prisma.RegulatorDocumentMinOrderByAggregateInput
+  _sum?: Prisma.RegulatorDocumentSumOrderByAggregateInput
 }
 
 export type RegulatorDocumentScalarWhereWithAggregatesInput = {
@@ -302,6 +385,10 @@ export type RegulatorDocumentScalarWhereWithAggregatesInput = {
   seenAt?: Prisma.DateTimeWithAggregatesFilter<"RegulatorDocument"> | Date | string
   change?: Prisma.JsonNullableWithAggregatesFilter<"RegulatorDocument">
   changedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RegulatorDocument"> | Date | string | null
+  text?: Prisma.StringNullableWithAggregatesFilter<"RegulatorDocument"> | string | null
+  textChars?: Prisma.IntNullableWithAggregatesFilter<"RegulatorDocument"> | number | null
+  kind?: Prisma.StringNullableWithAggregatesFilter<"RegulatorDocument"> | string | null
+  textAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RegulatorDocument"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RegulatorDocument"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RegulatorDocument"> | Date | string
 }
@@ -317,8 +404,13 @@ export type RegulatorDocumentCreateInput = {
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   changedAt?: Date | string | null
+  text?: string | null
+  textChars?: number | null
+  kind?: string | null
+  textAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  Triage?: Prisma.RegulatorTriageCreateNestedManyWithoutDocumentInput
 }
 
 export type RegulatorDocumentUncheckedCreateInput = {
@@ -332,8 +424,13 @@ export type RegulatorDocumentUncheckedCreateInput = {
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   changedAt?: Date | string | null
+  text?: string | null
+  textChars?: number | null
+  kind?: string | null
+  textAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  Triage?: Prisma.RegulatorTriageUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type RegulatorDocumentUpdateInput = {
@@ -347,8 +444,13 @@ export type RegulatorDocumentUpdateInput = {
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   changedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textChars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  kind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Triage?: Prisma.RegulatorTriageUpdateManyWithoutDocumentNestedInput
 }
 
 export type RegulatorDocumentUncheckedUpdateInput = {
@@ -362,8 +464,13 @@ export type RegulatorDocumentUncheckedUpdateInput = {
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   changedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textChars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  kind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Triage?: Prisma.RegulatorTriageUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type RegulatorDocumentCreateManyInput = {
@@ -377,6 +484,10 @@ export type RegulatorDocumentCreateManyInput = {
   seenAt: Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   changedAt?: Date | string | null
+  text?: string | null
+  textChars?: number | null
+  kind?: string | null
+  textAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -392,6 +503,10 @@ export type RegulatorDocumentUpdateManyMutationInput = {
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   changedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textChars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  kind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -407,6 +522,10 @@ export type RegulatorDocumentUncheckedUpdateManyInput = {
   seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   changedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textChars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  kind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -427,8 +546,16 @@ export type RegulatorDocumentCountOrderByAggregateInput = {
   seenAt?: Prisma.SortOrder
   change?: Prisma.SortOrder
   changedAt?: Prisma.SortOrder
+  text?: Prisma.SortOrder
+  textChars?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  textAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type RegulatorDocumentAvgOrderByAggregateInput = {
+  textChars?: Prisma.SortOrder
 }
 
 export type RegulatorDocumentMaxOrderByAggregateInput = {
@@ -441,6 +568,10 @@ export type RegulatorDocumentMaxOrderByAggregateInput = {
   hash?: Prisma.SortOrder
   seenAt?: Prisma.SortOrder
   changedAt?: Prisma.SortOrder
+  text?: Prisma.SortOrder
+  textChars?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  textAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -455,8 +586,21 @@ export type RegulatorDocumentMinOrderByAggregateInput = {
   hash?: Prisma.SortOrder
   seenAt?: Prisma.SortOrder
   changedAt?: Prisma.SortOrder
+  text?: Prisma.SortOrder
+  textChars?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  textAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type RegulatorDocumentSumOrderByAggregateInput = {
+  textChars?: Prisma.SortOrder
+}
+
+export type RegulatorDocumentScalarRelationFilter = {
+  is?: Prisma.RegulatorDocumentWhereInput
+  isNot?: Prisma.RegulatorDocumentWhereInput
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
@@ -467,6 +611,149 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type RegulatorDocumentCreateNestedOneWithoutTriageInput = {
+  create?: Prisma.XOR<Prisma.RegulatorDocumentCreateWithoutTriageInput, Prisma.RegulatorDocumentUncheckedCreateWithoutTriageInput>
+  connectOrCreate?: Prisma.RegulatorDocumentCreateOrConnectWithoutTriageInput
+  connect?: Prisma.RegulatorDocumentWhereUniqueInput
+}
+
+export type RegulatorDocumentUpdateOneRequiredWithoutTriageNestedInput = {
+  create?: Prisma.XOR<Prisma.RegulatorDocumentCreateWithoutTriageInput, Prisma.RegulatorDocumentUncheckedCreateWithoutTriageInput>
+  connectOrCreate?: Prisma.RegulatorDocumentCreateOrConnectWithoutTriageInput
+  upsert?: Prisma.RegulatorDocumentUpsertWithoutTriageInput
+  connect?: Prisma.RegulatorDocumentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RegulatorDocumentUpdateToOneWithWhereWithoutTriageInput, Prisma.RegulatorDocumentUpdateWithoutTriageInput>, Prisma.RegulatorDocumentUncheckedUpdateWithoutTriageInput>
+}
+
+export type RegulatorDocumentCreateWithoutTriageInput = {
+  portal: string
+  id: string
+  title: string
+  section?: string | null
+  date?: Date | string | null
+  url: string
+  hash: string
+  seenAt: Date | string
+  change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  changedAt?: Date | string | null
+  text?: string | null
+  textChars?: number | null
+  kind?: string | null
+  textAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type RegulatorDocumentUncheckedCreateWithoutTriageInput = {
+  portal: string
+  id: string
+  title: string
+  section?: string | null
+  date?: Date | string | null
+  url: string
+  hash: string
+  seenAt: Date | string
+  change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  changedAt?: Date | string | null
+  text?: string | null
+  textChars?: number | null
+  kind?: string | null
+  textAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type RegulatorDocumentCreateOrConnectWithoutTriageInput = {
+  where: Prisma.RegulatorDocumentWhereUniqueInput
+  create: Prisma.XOR<Prisma.RegulatorDocumentCreateWithoutTriageInput, Prisma.RegulatorDocumentUncheckedCreateWithoutTriageInput>
+}
+
+export type RegulatorDocumentUpsertWithoutTriageInput = {
+  update: Prisma.XOR<Prisma.RegulatorDocumentUpdateWithoutTriageInput, Prisma.RegulatorDocumentUncheckedUpdateWithoutTriageInput>
+  create: Prisma.XOR<Prisma.RegulatorDocumentCreateWithoutTriageInput, Prisma.RegulatorDocumentUncheckedCreateWithoutTriageInput>
+  where?: Prisma.RegulatorDocumentWhereInput
+}
+
+export type RegulatorDocumentUpdateToOneWithWhereWithoutTriageInput = {
+  where?: Prisma.RegulatorDocumentWhereInput
+  data: Prisma.XOR<Prisma.RegulatorDocumentUpdateWithoutTriageInput, Prisma.RegulatorDocumentUncheckedUpdateWithoutTriageInput>
+}
+
+export type RegulatorDocumentUpdateWithoutTriageInput = {
+  portal?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  changedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textChars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  kind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RegulatorDocumentUncheckedUpdateWithoutTriageInput = {
+  portal?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  seenAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  change?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  changedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textChars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  kind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  textAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type RegulatorDocumentCountOutputType
+ */
+
+export type RegulatorDocumentCountOutputType = {
+  Triage: number
+}
+
+export type RegulatorDocumentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Triage?: boolean | RegulatorDocumentCountOutputTypeCountTriageArgs
+}
+
+/**
+ * RegulatorDocumentCountOutputType without action
+ */
+export type RegulatorDocumentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RegulatorDocumentCountOutputType
+   */
+  select?: Prisma.RegulatorDocumentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * RegulatorDocumentCountOutputType without action
+ */
+export type RegulatorDocumentCountOutputTypeCountTriageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RegulatorTriageWhereInput
+}
 
 
 export type RegulatorDocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -480,8 +767,14 @@ export type RegulatorDocumentSelect<ExtArgs extends runtime.Types.Extensions.Int
   seenAt?: boolean
   change?: boolean
   changedAt?: boolean
+  text?: boolean
+  textChars?: boolean
+  kind?: boolean
+  textAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  Triage?: boolean | Prisma.RegulatorDocument$TriageArgs<ExtArgs>
+  _count?: boolean | Prisma.RegulatorDocumentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["regulatorDocument"]>
 
 export type RegulatorDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -495,6 +788,10 @@ export type RegulatorDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.T
   seenAt?: boolean
   change?: boolean
   changedAt?: boolean
+  text?: boolean
+  textChars?: boolean
+  kind?: boolean
+  textAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["regulatorDocument"]>
@@ -510,6 +807,10 @@ export type RegulatorDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   seenAt?: boolean
   change?: boolean
   changedAt?: boolean
+  text?: boolean
+  textChars?: boolean
+  kind?: boolean
+  textAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["regulatorDocument"]>
@@ -525,15 +826,27 @@ export type RegulatorDocumentSelectScalar = {
   seenAt?: boolean
   change?: boolean
   changedAt?: boolean
+  text?: boolean
+  textChars?: boolean
+  kind?: boolean
+  textAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RegulatorDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"portal" | "id" | "title" | "section" | "date" | "url" | "hash" | "seenAt" | "change" | "changedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["regulatorDocument"]>
+export type RegulatorDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"portal" | "id" | "title" | "section" | "date" | "url" | "hash" | "seenAt" | "change" | "changedAt" | "text" | "textChars" | "kind" | "textAt" | "createdAt" | "updatedAt", ExtArgs["result"]["regulatorDocument"]>
+export type RegulatorDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Triage?: boolean | Prisma.RegulatorDocument$TriageArgs<ExtArgs>
+  _count?: boolean | Prisma.RegulatorDocumentCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type RegulatorDocumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type RegulatorDocumentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $RegulatorDocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "RegulatorDocument"
-  objects: {}
+  objects: {
+    Triage: Prisma.$RegulatorTriagePayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     portal: string
     id: string
@@ -545,6 +858,10 @@ export type $RegulatorDocumentPayload<ExtArgs extends runtime.Types.Extensions.I
     seenAt: Date
     change: runtime.JsonValue | null
     changedAt: Date | null
+    text: string | null
+    textChars: number | null
+    kind: string | null
+    textAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["regulatorDocument"]>
@@ -941,6 +1258,7 @@ readonly fields: RegulatorDocumentFieldRefs;
  */
 export interface Prisma__RegulatorDocumentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  Triage<T extends Prisma.RegulatorDocument$TriageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RegulatorDocument$TriageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RegulatorTriagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -980,6 +1298,10 @@ export interface RegulatorDocumentFieldRefs {
   readonly seenAt: Prisma.FieldRef<"RegulatorDocument", 'DateTime'>
   readonly change: Prisma.FieldRef<"RegulatorDocument", 'Json'>
   readonly changedAt: Prisma.FieldRef<"RegulatorDocument", 'DateTime'>
+  readonly text: Prisma.FieldRef<"RegulatorDocument", 'String'>
+  readonly textChars: Prisma.FieldRef<"RegulatorDocument", 'Int'>
+  readonly kind: Prisma.FieldRef<"RegulatorDocument", 'String'>
+  readonly textAt: Prisma.FieldRef<"RegulatorDocument", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"RegulatorDocument", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"RegulatorDocument", 'DateTime'>
 }
@@ -999,6 +1321,10 @@ export type RegulatorDocumentFindUniqueArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
+  /**
    * Filter, which RegulatorDocument to fetch.
    */
   where: Prisma.RegulatorDocumentWhereUniqueInput
@@ -1017,6 +1343,10 @@ export type RegulatorDocumentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
+  /**
    * Filter, which RegulatorDocument to fetch.
    */
   where: Prisma.RegulatorDocumentWhereUniqueInput
@@ -1034,6 +1364,10 @@ export type RegulatorDocumentFindFirstArgs<ExtArgs extends runtime.Types.Extensi
    * Omit specific fields from the RegulatorDocument
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
   /**
    * Filter, which RegulatorDocument to fetch.
    */
@@ -1083,6 +1417,10 @@ export type RegulatorDocumentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
+  /**
    * Filter, which RegulatorDocument to fetch.
    */
   where?: Prisma.RegulatorDocumentWhereInput
@@ -1130,6 +1468,10 @@ export type RegulatorDocumentFindManyArgs<ExtArgs extends runtime.Types.Extensio
    * Omit specific fields from the RegulatorDocument
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
   /**
    * Filter, which RegulatorDocuments to fetch.
    */
@@ -1179,6 +1521,10 @@ export type RegulatorDocumentCreateArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
+  /**
    * The data needed to create a RegulatorDocument.
    */
   data: Prisma.XOR<Prisma.RegulatorDocumentCreateInput, Prisma.RegulatorDocumentUncheckedCreateInput>
@@ -1226,6 +1572,10 @@ export type RegulatorDocumentUpdateArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the RegulatorDocument
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
   /**
    * The data needed to update a RegulatorDocument.
    */
@@ -1293,6 +1643,10 @@ export type RegulatorDocumentUpsertArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
+  /**
    * The filter to search for the RegulatorDocument to update in case it exists.
    */
   where: Prisma.RegulatorDocumentWhereUniqueInput
@@ -1319,6 +1673,10 @@ export type RegulatorDocumentDeleteArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
+  /**
    * Filter which RegulatorDocument to delete.
    */
   where: Prisma.RegulatorDocumentWhereUniqueInput
@@ -1339,6 +1697,30 @@ export type RegulatorDocumentDeleteManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
+ * RegulatorDocument.Triage
+ */
+export type RegulatorDocument$TriageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RegulatorTriage
+   */
+  select?: Prisma.RegulatorTriageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RegulatorTriage
+   */
+  omit?: Prisma.RegulatorTriageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorTriageInclude<ExtArgs> | null
+  where?: Prisma.RegulatorTriageWhereInput
+  orderBy?: Prisma.RegulatorTriageOrderByWithRelationInput | Prisma.RegulatorTriageOrderByWithRelationInput[]
+  cursor?: Prisma.RegulatorTriageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RegulatorTriageScalarFieldEnum | Prisma.RegulatorTriageScalarFieldEnum[]
+}
+
+/**
  * RegulatorDocument without action
  */
 export type RegulatorDocumentDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1350,4 +1732,8 @@ export type RegulatorDocumentDefaultArgs<ExtArgs extends runtime.Types.Extension
    * Omit specific fields from the RegulatorDocument
    */
   omit?: Prisma.RegulatorDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegulatorDocumentInclude<ExtArgs> | null
 }

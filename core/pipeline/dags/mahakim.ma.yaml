@@ -1,0 +1,36 @@
+description: |
+  Acquisition des décisions des cours d'appel et des tribunaux depuis www.mahakim.ma, la
+  « porte des tribunaux » du ministère de la Justice.
+  BLOQUÉ (sondes du 2026-12-10, GET uniquement) : le portail résout et répond sur TCP 443,
+  mais chaque route servie est un défi JavaScript F5 BIG-IP (TSPD, APM_DO_NOT_TOUCH), y
+  compris robots.txt. Le défi n'est jamais exécuté : contourner la défense anti-automatisation
+  d'un site est hors périmètre. La passe de listing sonde le portail, constate le défi et se
+  termine en « deferred » (code 0) ; les passes d'archive et de textes n'ont rien à traiter
+  tant que le listing n'a rien listé. L'historique complet des sondes est dans l'en-tête de
+  sources/mahakim.ma/index.ts.
+tags: [ingestion]
+working_dir: /app
+# 03:50, après courdecassation.ma (03:40), avant courconstitutionnelle (04:00) : aucun autre
+# DAG ne démarre à cette minute.
+schedule: "50 3 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: mahakim-listing
+    description: "www.mahakim.ma probe → deferred (F5 challenge; the blocker is in sources/mahakim.ma/index.ts)"
+    command: bun run sources/mahakim.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: mahakim-archive
+    description: "RegulatorDocument (mahakim.ma) files not yet in R2 → R2 (regulators/mahakim.ma/…)"
+    command: bun run sources/mahakim.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [mahakim-listing]
+
+  - id: mahakim-texts
+    description: "RegulatorDocument (mahakim.ma) archived PDFs → text layer and kind"
+    command: bun run sources/mahakim.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [mahakim-archive]

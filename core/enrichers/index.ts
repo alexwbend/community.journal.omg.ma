@@ -42,7 +42,7 @@ import { verifyEntries, type EntryFacts } from "../services/index/verify"
 import pages from "../services/pages"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
-import type { Language } from "../sources/sgg.gov.ma/editions"
+import { languageOf, type Edition } from "../sources/sgg.gov.ma/editions"
 import { SOURCE as SEED } from "../sources/digits.solutions/map"
 
 const BATCH = Number(process.env.INDEX_BATCH ?? 10)
@@ -103,7 +103,7 @@ function differs(
 }
 
 // Indexes one issue; writes the outcome unless `write` is false.
-export async function indexIssue(language: Language, number: string, write = true): Promise<Outcome> {
+export async function indexIssue(language: Edition, number: string, write = true): Promise<Outcome> {
     const issue = await db.issue.findUniqueOrThrow({
         where: { language_number: { language, number } },
         select: { pages: true, date: true, hasIndex: true, indexState: true, indexSource: true, printedFirst: true, printedLast: true },
@@ -112,7 +112,7 @@ export async function indexIssue(language: Language, number: string, write = tru
         pages.readRange(language, number, 1, Math.min(issue.pages ?? 1, to), options)
     const parse = (readings: Awaited<ReturnType<typeof read>>): Scan =>
         scanIssue(
-            language,
+            languageOf(language),
             issue.pages!,
             readings.map((page) => ({ from: page.source, model: page.model, printed: page.printed, lines: page.lines })),
         )
@@ -294,7 +294,7 @@ function log(label: string, outcome: Outcome, ms: number): void {
     )
 }
 
-async function run(language: Language, number: string, write = true): Promise<void> {
+async function run(language: Edition, number: string, write = true): Promise<void> {
     const label = `${language}/${number}`
     try {
         const started = Date.now()
@@ -323,7 +323,7 @@ async function batch(): Promise<number> {
         take: BATCH,
         select: { language: true, number: true },
     })
-    for (const { language, number } of issues) await run(language as Language, number)
+    for (const { language, number } of issues) await run(language as Edition, number)
     return issues.length
 }
 

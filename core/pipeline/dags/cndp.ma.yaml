@@ -1,0 +1,33 @@
+description: |
+  Acquisition des délibérations de la CNDP depuis www.cndp.ma (les onglets Délibérations :
+  historique, nouvelles et en cours), chacun une grille JetEngine de fichiers PDF paginée par
+  ?jsf=jet-engine&pagenum=N. La passe de listing réconcilie chaque fichier listé avec les
+  RegulatorDocument stockés (nouveaux créés, entrées modifiées signalées) ; la passe d'archive
+  stocke ensuite dans R2 chaque fichier listé absent, sous regulators/cndp.ma/ ; la passe de
+  textes lit enfin la couche texte de chaque PDF archivé et enregistre son type.
+tags: [ingestion]
+working_dir: /app
+# 05:15, after the 04:00–05:05 runs of the night window (courconstitutionnelle, regulators,
+# conseillers, représentants, adala, marchespublics, parlement), so no two passes start together.
+schedule: "15 5 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: cndp-listing
+    description: "www.cndp.ma Délibérations listings → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/cndp.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: cndp-archive
+    description: "RegulatorDocument (cndp.ma) files not yet in R2 → R2 (regulators/cndp.ma/…)"
+    command: bun run sources/cndp.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [cndp-listing]
+
+  - id: cndp-texts
+    description: "RegulatorDocument (cndp.ma) archived PDFs → text layer and kind"
+    command: bun run sources/cndp.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [cndp-archive]

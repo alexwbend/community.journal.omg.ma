@@ -1,0 +1,38 @@
+description: |
+  Acquisition des textes législatifs et réglementaires publiés par service-public.ma,
+  le portail de l'administration pour les citoyens et les entreprises.
+  BLOQUÉ (sondes du 2026-12-10, GET uniquement) : le portail répond 403 (page nginx
+  derrière Cloudflare) à toutes ses routes sauf robots.txt, en IPv4 comme en IPv6, HTTP/1.1
+  comme HTTP/2, avec un agent de navigateur comme avec n'importe quel autre ; ce n'est pas
+  un défi (aucun script à exécuter, aucun cookie à gagner) et aucune route officielle
+  alternative n'existe (aucun sous-domaine ni domaine voisin ne répond). La passe de
+  listing sonde le site, constate le blocage et se termine en « deferred » (code 0) ; les
+  passes d'archive et de textes n'ont rien à traiter tant que le listing n'a rien listé.
+  L'historique complet des sondes est dans l'en-tête de sources/service-public.ma/index.ts.
+tags: [ingestion]
+working_dir: /app
+# 05:35, après les passes 04:00–05:30 de la fenêtre de nuit (courconstitutionnelle,
+# regulators, représentants, conseillers, adala, marchespublics, parlement, cndp, acaps,
+# anrt, archive.org), pour qu'aucune ne démarre en même temps.
+schedule: "35 5 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: "service-public.ma probe → deferred (403; the blocker is in sources/service-public.ma/index.ts)"
+    command: bun run sources/service-public.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: "RegulatorDocument (service-public.ma) files not yet in R2 → R2 (regulators/service-public.ma/…)"
+    command: bun run sources/service-public.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]
+
+  - id: texts
+    description: "RegulatorDocument (service-public.ma) archived PDFs → text layer and kind"
+    command: bun run sources/service-public.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [archive]

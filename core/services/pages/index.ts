@@ -36,7 +36,7 @@ import defaultDb from "../database"
 import { Prisma, type PrismaClient } from "../database/client/client"
 import defaultModels, { Unavailable, type Models } from "../models"
 import { withDocument } from "../pdf"
-import { key as pdfKey, type Language } from "../../sources/sgg.gov.ma/editions"
+import { key as pdfKey, languageOf, type Edition } from "../../sources/sgg.gov.ma/editions"
 import { layerOf, type Layer } from "./layer"
 import { linesOf, type Line } from "./lines"
 import { readable, unshift } from "./readable"
@@ -62,11 +62,11 @@ export interface ReadOptions {
 }
 
 export interface Pages {
-    read(language: Language, number: string, index: number, options?: ReadOptions): Promise<PageReading>
-    readRange(language: Language, number: string, from: number, to: number, options?: ReadOptions): Promise<PageReading[]>
+    read(language: Edition, number: string, index: number, options?: ReadOptions): Promise<PageReading>
+    readRange(language: Edition, number: string, from: number, to: number, options?: ReadOptions): Promise<PageReading[]>
     // Reads and stores the text layer of the issue's pages not read yet (all of them by default),
     // in one opening of the PDF. Never calls a model. What the reading enricher runs.
-    readText(language: Language, number: string, indexes?: number[]): Promise<TextSummary>
+    readText(language: Edition, number: string, indexes?: number[]): Promise<TextSummary>
 }
 
 export interface TextSummary {
@@ -82,7 +82,7 @@ export interface PagesOptions {
     models?: Models
     model?: string // one model only (the tests); default: the vision lane's
     concurrency?: number // default PAGES_VISION_CONCURRENCY, else 4
-    key?: (language: Language, number: string) => string // the PDF's R2 key (tests use another issue's)
+    key?: (language: Edition, number: string) => string // the PDF's R2 key (tests use another issue's)
     log?: (line: string) => void
 }
 
@@ -105,7 +105,8 @@ interface Text {
     source: "text" | "text:shifted"
 }
 
-export function textOf(layer: Layer, language: Language): Text {
+export function textOf(layer: Layer, edition: Edition): Text {
+    const language = languageOf(edition)
     const lines = linesOf(layer, language)
     if (readable(join(lines), language)) return { readable: true, lines, source: "text" }
     const shifted = unshift(layer.glyphs)
@@ -136,7 +137,7 @@ export function createPages(options: PagesOptions = {}): Pages {
     const keyOf = options.key ?? pdfKey
     const log = options.log ?? ((line: string) => console.log(line))
 
-    async function rowsOf(language: Language, number: string, from: number, to: number): Promise<Row[]> {
+    async function rowsOf(language: Edition, number: string, from: number, to: number): Promise<Row[]> {
         const rows = await db.page.findMany({
             where: { language, number, index: { gte: from, lte: to } },
             orderBy: { index: "asc" },
@@ -148,7 +149,7 @@ export function createPages(options: PagesOptions = {}): Pages {
     }
 
     // Reads the text layers of `rows` (the non-image ones, in one opening of the PDF) and stores them.
-    async function store(language: Language, number: string, rows: Row[]): Promise<TextSummary> {
+    async function store(language: Edition, number: string, rows: Row[]): Promise<TextSummary> {
         const summary: TextSummary = { read: 0, readable: 0, shifted: 0, images: 0, fetched: 0 }
         const texts = new Map<number, Text>()
         const open = rows.filter((row) => !row.image)
@@ -199,7 +200,7 @@ export function createPages(options: PagesOptions = {}): Pages {
         return summary
     }
 
-    async function readText(language: Language, number: string, indexes?: number[]): Promise<TextSummary> {
+    async function readText(language: Edition, number: string, indexes?: number[]): Promise<TextSummary> {
         const rows = await db.page.findMany({
             where: { language, number, readAt: null, ...(indexes ? { index: { in: indexes } } : {}) },
             orderBy: { index: "asc" },
@@ -209,7 +210,7 @@ export function createPages(options: PagesOptions = {}): Pages {
         return store(language, number, rows)
     }
 
-    async function readRange(language: Language, number: string, from: number, to: number, options: ReadOptions = {}) {
+    async function readRange(language: Edition, number: string, from: number, to: number, options: ReadOptions = {}) {
         const rows = await rowsOf(language, number, from, to)
         const unread = rows.filter((row) => row.readAt === null)
         if (unread.length) await store(language, number, unread)
@@ -235,8 +236,8 @@ export function createPages(options: PagesOptions = {}): Pages {
             // pay twice.
             const key = { purpose: PURPOSE, subject: subject(language, number, row.index) }
             const cached =
-                (await models.latest({ ...key, model }, (stored) => sameQuestion(stored, language))) ??
-                (await models.latest(key, (stored) => sameQuestion(stored, language) || imported(stored)))
+                (await models.latest({ ...key, model }, (stored) => sameQuestion(stored, languageOf(language)))) ??
+                (await models.latest(key, (stored) => sameQuestion(stored, languageOf(language)) || imported(stored)))
             if (cached) readings.set(row.index, visionReading(row, cached.text, cached.stopReason, cached.model))
             else blind.push(row)
         }

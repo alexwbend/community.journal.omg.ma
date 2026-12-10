@@ -3,6 +3,8 @@
     "language": "Language",
     "home": "Home",
     "explorer": "Explorer",
+    "coverage": "Coverage",
+    "whitepaper": "Whitepaper",
     "research": "Research",
     "chat": "Chat",
     "apiDocumentation": "API documentation",
@@ -89,9 +91,79 @@
     "links": {
       "title": "Start here",
       "explorer": "The explorer",
+      "whitepaper": "The whitepaper",
       "api": "API documentation",
       "source": "Source code"
     }
+  },
+  "whitepaper": {
+    "heading": "The journal.omg.ma whitepaper",
+    "lead": "Morocco's legal order as an open, computable corpus: what we build, why it matters, and where it goes.",
+    "more": "The corpus grows in public: read the coverage, query the API, or open the source."
+  },
+  "coverage": {
+    "hero": {
+      "title": "What the corpus covers",
+      "text": "The documents the registry has acquired, source by source: how many carry an identity, how many still wait for one, and the document types and languages they span."
+    },
+    "summary": {
+      "documents": "Documents in the registry",
+      "identified": "Identified",
+      "sources": "Sources",
+      "identifiedShare": "{{share}} of documents carry a minted identifier ({{identified}} of {{total}})."
+    },
+    "status": {
+      "title": "By identity status",
+      "identified": "Identified",
+      "identity-pending": "Identity pending",
+      "type-unknown": "Type unknown"
+    },
+    "source": {
+      "title": "By source",
+      "source": "Source",
+      "total": "Documents"
+    },
+    "type": {
+      "title": "By document type"
+    },
+    "language": {
+      "title": "By language",
+      "ar": "Arabic",
+      "fr": "French",
+      "en": "English",
+      "unknown": "Not stated"
+    },
+    "kind": {
+      "title": "By registry kind"
+    },
+    "pipeline": {
+      "title": "In the pipeline",
+      "text": "The source workflows the pipeline runs today, read from its own DAGs.",
+      "dag": "Workflow",
+      "schedule": "Schedule",
+      "sources": "Sources",
+      "steps": "Steps",
+      "manual": "On demand"
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "text": "Targets the pipeline does not cover yet: {{count}} waiting for a workflow.",
+      "target": "Target",
+      "state": "State",
+      "workflow": "Workflow",
+      "missing": "No workflow yet",
+      "links": "Links",
+      "states": {
+        "not-started": "Not started",
+        "wip": "In progress",
+        "pending": "Pending",
+        "parked": "Parked",
+        "done": "Done"
+      }
+    },
+    "loading": "Loading the coverage…",
+    "error": "The coverage could not be loaded. Try again later.",
+    "retry": "Retry"
   },
   "research": {
     "heading": "Research",
@@ -105,7 +177,7 @@
     "heading": "Ask the corpus",
     "locked": null,
     "placeholder": "Ask the corpus…",
-    "welcome": "An empty thread. Ask about what the Bulletin officiel holds — the answers cite.",
+    "welcome": "An empty thread. Ask about what the Bulletin officiel holds — the answers cite, and every citation opens beside the conversation.",
     "untitled": "Untitled",
     "newChat": "New conversation",
     "delete": "Delete",
@@ -113,7 +185,149 @@
     "loadFailed": "The conversations could not be loaded.",
     "notProfessional": "The chat opens to professionals; this account does not carry the membership yet. When the subscriptions work lands, the role is what a membership grants.",
     "engine": "engine",
-    "lead": "Every answer is confined to what the corpus holds, and cites the passage it stands on — the source opens in the explorer, a click under the words. When the corpus does not hold the answer, the answer says so."
+    "lead": "Every answer is confined to what the corpus holds, and cites the passage it stands on — the source opens in the explorer, a click under the words. When the corpus does not hold the answer, the answer says so.",
+    "outcome": {
+      "proved": "What applies",
+      "refuted": "What does not apply",
+      "unknown": "Undecided"
+    },
+    "modality": {
+      "obligation": "obligation",
+      "permission": "permission",
+      "prohibition": "prohibition",
+      "right": "right",
+      "compliance": "compliance",
+      "reparation": "reparation",
+      "constitutive": "constitutive"
+    },
+    "why": "Why",
+    "reason": {
+      "because": "because",
+      "not-met": "not met",
+      "overridden": "overridden by",
+      "needs": "would be decided by"
+    },
+    "statement": "the statement",
+    "interrupted": "The answer was interrupted before it ended. Ask again.",
+    "case": {
+      "title": "Your case, as it was read",
+      "open": "left open",
+      "hint": "Correct a fact by stating it again."
+    },
+    "steer": {
+      "act": "Which act do you mean?",
+      "facts": "To decide the rest, tell me:"
+    },
+    "published": "Published {{date}}.",
+    "decidedBy": "Decided by the {{engine}} engine.",
+    "asOf": "as of {{date}}",
+    "notes": "Notes",
+    "welcomeTips": "Type @ to reference a text — the answer is then drawn from your references alone, unless you widen it. Hints narrow the search. ⌘K / Ctrl K reaches everything.",
+    "pane": {
+      "views": {
+        "act": "Act",
+        "text": "Text",
+        "citations": "Citations",
+        "rules": "Rules",
+        "pdf": "Printed page"
+      },
+      "cites": "It cites",
+      "citesNone": "This act cites no other.",
+      "citedBy": "Cited by",
+      "citedByNone": "No act of the corpus cites this one.",
+      "citedFrom": "at",
+      "notInCorpus": "not in the corpus yet",
+      "reference": "Reference",
+      "referenceHelp": "Ask your next question against this text",
+      "referenceArticle": "Reference this provision in your question",
+      "pin": "Pin",
+      "pinHelp": "Pin this text to the dossier: its questions are asked against it",
+      "explorer": "Explorer",
+      "empty": "Nothing is open. A citation, a reference or a search opens a text here.",
+      "close": "Hide the reader",
+      "hide": "Hide the reader",
+      "show": "Show the reader"
+    },
+    "scope": {
+      "mode": {
+        "references": "From your references only",
+        "first": "From your references first, then the corpus",
+        "corpus": "From the corpus"
+      },
+      "only": "These only",
+      "widen": "Also the corpus"
+    },
+    "hints": {
+      "title": "Hints",
+      "edition": {
+        "label": "Edition",
+        "all": "Both"
+      },
+      "type": "Kind of text",
+      "any": "Any",
+      "period": "Published between",
+      "from": "From",
+      "to": "To",
+      "asOf": "The question stands at",
+      "asOfHelp": "Nothing published after this date is read; a case without a date of its own is decided at it.",
+      "note": "How to read the question",
+      "notePlaceholder": "In your words — guidance, never a source.",
+      "noteSaid": "Your note",
+      "clear": "Clear",
+      "standing": "Keep for the dossier",
+      "standingHelp": "Every new conversation of this dossier starts under these hints",
+      "standingSaved": "The dossier's hints are kept."
+    },
+    "picker": {
+      "title": "Reference a text",
+      "open": "Reference a text (@)",
+      "placeholder": "A title, or the text's number (2.23.700, 50-25)…",
+      "allEditions": "Both editions",
+      "help": "Find a text by its title or its own number. Referencing it confines the answer to it; open it first to reference a single article.",
+      "none": "No text of the corpus matches.",
+      "read": "Read"
+    },
+    "palette": {
+      "placeholder": "A command, a dossier, a conversation, a text…",
+      "none": "Nothing matches.",
+      "text": "text",
+      "action": "do",
+      "conversation": "conversation",
+      "tab": "open",
+      "help": "Commands, dossiers, conversations, texts"
+    },
+    "reference": {
+      "added": "Referenced in your next question.",
+      "already": "Already referenced.",
+      "full": "A question carries at most {{count}} references."
+    },
+    "dossier": {
+      "label": "Dossier",
+      "unfiled": "No dossier",
+      "new": "New dossier",
+      "create": "Create",
+      "rename": "Rename",
+      "delete": "Delete the dossier",
+      "manage": "Dossier actions",
+      "loadFailed": "The dossiers could not be loaded.",
+      "empty": "No conversation here yet.",
+      "move": "Move to",
+      "sources": "Pinned sources",
+      "noSources": "Nothing pinned. Pin a text from the reader: this dossier's questions are then asked against it.",
+      "unpin": "Unpin",
+      "pinned": "Pinned to the dossier.",
+      "deleteConfirm": "Delete the dossier “{{title}}”?",
+      "deleteDetail": "Its conversations ({{count}}), their messages and its pinned sources go with it.",
+      "namePlaceholder": "The matter's name",
+      "heading": "Dossiers",
+      "outside": "Outside any dossier",
+      "expand": "Show what it holds",
+      "collapse": "Hide what it holds",
+      "none": "No dossier yet. A dossier keeps one matter together: its conversations, its sources, its hints."
+    },
+    "conversation": {
+      "manage": "Conversation actions"
+    }
   },
   "explorer": {
     "heading": "Bulletin officiel",
@@ -406,7 +620,8 @@
       "orchestrator": "Orchestrator (Dagu)",
       "open": "Open the backoffice menu",
       "collapse": "Collapse the menu",
-      "expand": "Expand the menu"
+      "expand": "Expand the menu",
+      "regulatory": "Regulatory watch"
     },
     "gazette": {
       "title": "Gazette",
@@ -731,6 +946,89 @@
     },
     "home": {
       "lead": "The corpus as the pipeline has acquired and identified it so far."
+    },
+    "regulatory": {
+      "heading": "Regulatory watch",
+      "lead": "The regulator portals' documents, matched to what your organization watches, triaged and dated.",
+      "signIn": "Sign in to use the regulatory watch.",
+      "onboarding": "Create an organization to start watching.",
+      "name": "Name",
+      "slug": "Slug",
+      "slugRule": "2 to 63 characters of a-z, 0-9 and -, starting with a letter or digit.",
+      "create": "Create",
+      "total": "{{total}} documents",
+      "filters": {
+        "q": "Search the title",
+        "portal": "Portal",
+        "state": "State"
+      },
+      "states": {
+        "new": "New",
+        "reading": "Reading",
+        "action": "Action needed",
+        "dismissed": "Dismissed",
+        "archived": "Archived"
+      },
+      "columns": {
+        "document": "Document",
+        "portal": "Portal",
+        "section": "Section",
+        "date": "Date",
+        "matched": "Matched by",
+        "state": "State",
+        "assignee": "Assignee",
+        "notes": "Notes",
+        "kind": "Type"
+      },
+      "changed": "Changed",
+      "source": "Source",
+      "pdf": "Open the document",
+      "assignToMe": "Assign to me",
+      "unassign": "Unassign",
+      "notes": "Notes",
+      "noNotes": "No note yet.",
+      "notePlaceholder": "Leave a note",
+      "addNote": "Add note",
+      "tabs": {
+        "inbox": "Inbox",
+        "digest": "Digest",
+        "watchlists": "Watchlists"
+      },
+      "digest": {
+        "days": "Last {{days}} days",
+        "export": "Export CSV",
+        "watchlists": "{{count}} watchlists",
+        "total": "Documents",
+        "changed": "Changed",
+        "latest": "Latest",
+        "empty": "Nothing in this window"
+      },
+      "watchlists": {
+        "name": "Name",
+        "portal": "Portal",
+        "anyPortal": "Every portal",
+        "sections": "Sections (comma-separated)",
+        "keywords": "Keywords (comma-separated)",
+        "create": "Save",
+        "remove": "Remove",
+        "empty": "No watchlist yet: every document counts."
+      },
+      "text": "Text",
+      "kinds": {
+        "law": "Law",
+        "decree": "Decree",
+        "order": "Order",
+        "circular": "Circular",
+        "instruction": "Instruction",
+        "decision": "Decision",
+        "sanction": "Sanction",
+        "authorization": "Authorization",
+        "communique": "Communiqué",
+        "report": "Report",
+        "consultation": "Consultation",
+        "press": "Press release",
+        "other": "Other"
+      }
     }
   },
   "act": {

@@ -167,6 +167,16 @@ export type ResearchProject = Prisma.ResearchProjectModel
  */
 export type ChatConversation = Prisma.ChatConversationModel
 /**
+ * Model ChatDossier
+ * 
+ */
+export type ChatDossier = Prisma.ChatDossierModel
+/**
+ * Model ChatDossierSource
+ * 
+ */
+export type ChatDossierSource = Prisma.ChatDossierSourceModel
+/**
  * Model ChatMessage
  * 
  */
@@ -221,3 +231,28 @@ export type WorkResolution = Prisma.WorkResolutionModel
  * 
  */
 export type WorkRelation = Prisma.WorkRelationModel
+/**
+ * Model Organization
+ * 
+ */
+export type Organization = Prisma.OrganizationModel
+/**
+ * Model Membership
+ * 
+ */
+export type Membership = Prisma.MembershipModel
+/**
+ * Model Watchlist
+ * 
+ */
+export type Watchlist = Prisma.WatchlistModel
+/**
+ * Model RegulatorTriage
+ * 
+ */
+export type RegulatorTriage = Prisma.RegulatorTriageModel
+/**
+ * Model RegulatorNote
+ * 
+ */
+export type RegulatorNote = Prisma.RegulatorNoteModel

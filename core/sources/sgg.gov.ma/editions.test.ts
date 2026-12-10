@@ -4,7 +4,7 @@
 // never read as (or overwrite) an issue of another; and the api's and the enrichment stages'
 // vocabulary (LANGUAGES, isLanguage) names the general editions alone.
 import { expect, test } from "bun:test"
-import { EDITIONS, EDITION_KEYS, isEdition, isLanguage, key, LANGUAGES } from "./editions"
+import { EDITIONS, EDITION_KEYS, isEdition, isLanguage, key, LANGUAGES, languageOf } from "./editions"
 
 test("the general editions are the keys the archive launched with", () => {
     expect(EDITIONS.ar).toEqual({
@@ -21,6 +21,15 @@ test("LANGUAGES and isLanguage speak of the general editions alone", () => {
     expect(isLanguage("ar-conventions")).toBe(false)
     expect(isLanguage("fr-conventions")).toBe(false)
     expect(isLanguage("conventions")).toBe(false)
+})
+
+test("languageOf names the language an edition reads as, not its identity", () => {
+    expect(languageOf("ar")).toBe("ar")
+    expect(languageOf("fr")).toBe("fr")
+    expect(languageOf("ar-conventions")).toBe("ar")
+    expect(languageOf("fr-conventions")).toBe("fr")
+    // The mapping is for linguistic decisions only: the edition key stays the identity.
+    expect(key("ar-conventions", "12")).toBe("ar-conventions/12.pdf")
 })
 
 test("every edition owns a disjoint key space", () => {

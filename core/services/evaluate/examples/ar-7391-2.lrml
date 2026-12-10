@@ -1,0 +1,515 @@
+<lrml:LegalRuleML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xsi:schemaLocation="http://docs.oasis-open.org/legalruleml/ns/v1.0/ http://docs.oasis-open.org/legalruleml/ns/v1.0/xsd/lrml-normal.xsd" xml:base="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700">
+
+  <lrml:hasLegalSources>
+    <lrml:LegalSources>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-art-1" sameAs="#art_1"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-art-2" sameAs="#art_2"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-art-3" sameAs="#art_3"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-ann1-art-3" sameAs="#att_1__annex_1__art_3"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-ann1-art-8" sameAs="#att_1__annex_1__art_8"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-ann1-art-9" sameAs="#att_1__annex_1__art_9"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-ann1-art-11" sameAs="#att_1__annex_1__art_11"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-ann1-art-12" sameAs="#att_1__annex_1__art_12"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-ann2-art-4" sameAs="#att_2__annex_2__art_4"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-ann2-art-8" sameAs="#att_2__annex_2__art_8"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+
+  <lrml:hasAssociations>
+    <lrml:Associations>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-1">
+          <lrml:appliesSource keyref="#ls-art-1"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Obligation"/>
+          <lrml:toTarget keyref="#ps-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-2">
+          <lrml:appliesSource keyref="#ls-art-1"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Permission"/>
+          <lrml:toTarget keyref="#ps-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-3">
+          <lrml:appliesSource keyref="#ls-art-1"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Permission"/>
+          <lrml:toTarget keyref="#ps-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-4">
+          <lrml:appliesSource keyref="#ls-art-3"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Obligation"/>
+          <lrml:toTarget keyref="#ps-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-5">
+          <lrml:appliesSource keyref="#ls-ann1-art-8"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Obligation"/>
+          <lrml:toTarget keyref="#ps-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-6">
+          <lrml:appliesSource keyref="#ls-ann1-art-9"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Obligation"/>
+          <lrml:toTarget keyref="#ps-6"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-7">
+          <lrml:appliesSource keyref="#ls-ann1-art-11"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Obligation"/>
+          <lrml:toTarget keyref="#ps-7"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-8">
+          <lrml:appliesSource keyref="#ls-ann1-art-12"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Obligation"/>
+          <lrml:toTarget keyref="#ps-8"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-9">
+          <lrml:appliesSource keyref="#ls-ann2-art-8"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Prohibition"/>
+          <lrml:toTarget keyref="#ps-9"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association key="asc-10">
+          <lrml:appliesSource keyref="#ls-ann2-art-4"/>
+          <lrml:appliesModality iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/deontic.rdfs#Obligation"/>
+          <lrml:toTarget keyref="#ps-10"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+
+  <lrml:hasContext>
+    <lrml:Context key="ctx-decret">
+      <lrml:appliesAssociation keyref="#asc-1"/>
+      <lrml:appliesAssociation keyref="#asc-2"/>
+      <lrml:appliesAssociation keyref="#asc-3"/>
+      <lrml:appliesAssociation keyref="#asc-4"/>
+      <lrml:appliesAssociation keyref="#asc-5"/>
+      <lrml:appliesAssociation keyref="#asc-6"/>
+      <lrml:appliesAssociation keyref="#asc-7"/>
+      <lrml:appliesAssociation keyref="#asc-8"/>
+      <lrml:appliesAssociation keyref="#asc-9"/>
+      <lrml:appliesAssociation keyref="#asc-10"/>
+      <lrml:inScope keyref="#ps-1"/>
+      <lrml:inScope keyref="#ps-2"/>
+      <lrml:inScope keyref="#ps-3"/>
+      <lrml:inScope keyref="#ps-4"/>
+      <lrml:inScope keyref="#ps-5"/>
+      <lrml:inScope keyref="#ps-6"/>
+      <lrml:inScope keyref="#ps-7"/>
+      <lrml:inScope keyref="#ps-8"/>
+      <lrml:inScope keyref="#ps-9"/>
+      <lrml:inScope keyref="#ps-10"/>
+      <lrml:inScope keyref="#cs-1"/>
+      <lrml:inScope keyref="#cs-2"/>
+      <lrml:inScope keyref="#cs-3"/>
+    </lrml:Context>
+  </lrml:hasContext>
+
+  <lrml:hasStatements>
+    <lrml:Statements key="stmt-block-1">
+
+      <!-- Art. 1(2): unions with revenues >= 500,000 MAD must prepare statements of annexes 3–10 -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-1" closure="universal">
+              <ruleml:if>
+                <ruleml:And>
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":atom-1">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":atom-2">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#annualRevenuesAtLeast"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind>500000 MAD</ruleml:Ind></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="oblig-1">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#unionOfCoOwners"/><ruleml:Var>U</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-3">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#prepareFinancialStatements"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#att_3__annex_3"/></ruleml:arg>
+                      <ruleml:arg index="3"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#att_10__annex_10"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Art. 1(3): unions with revenues between 200,000 and 500,000 MAD may limit themselves to annexes 10, 11, 12 -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-2" closure="universal">
+              <ruleml:if>
+                <ruleml:And>
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":atom-4">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#annualRevenuesExceed"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind>200000 MAD</ruleml:Ind></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":atom-5">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#annualRevenuesBelow"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind>500000 MAD</ruleml:Ind></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="perm-1">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#unionOfCoOwners"/><ruleml:Var>U</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-6">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#prepareSimplifiedStatements"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#att_10__annex_10"/></ruleml:arg>
+                      <ruleml:arg index="3"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#att_11__annex_11"/></ruleml:arg>
+                      <ruleml:arg index="4"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#att_12__annex_12"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Art. 1(4): unions with revenues <= 200,000 MAD may limit themselves to annexes 10, 13-1, 13-2 -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-3">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-3" closure="universal">
+              <ruleml:if>
+                <ruleml:Atom key=":atom-7">
+                  <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#annualRevenuesAtMost"/></ruleml:op>
+                  <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                  <ruleml:arg index="2"><ruleml:Ind>200000 MAD</ruleml:Ind></ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="perm-2">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#unionOfCoOwners"/><ruleml:Var>U</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-8">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#prepareSimplifiedStatements"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#att_10__annex_10"/></ruleml:arg>
+                      <ruleml:arg index="3"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#att_13__annex_13-1"/></ruleml:arg>
+                      <ruleml:arg index="4"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#att_14__annex_13-2"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Art. 3: implementation entrusted to the two ministers, each in her field -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-4">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-4" closure="universal">
+              <ruleml:if>
+                <ruleml:And/>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="oblig-2">
+                  <ruleml:slot><lrml:Bearer iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#housing"/><ruleml:Var>M</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-9">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/191#implement"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>M</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#decret"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Annex 1, Art. 8: the union must keep a journal, ledger and inventory book -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-5">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-5" closure="universal">
+              <ruleml:if>
+                <ruleml:And/>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="oblig-3">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#unionOfCoOwners"/><ruleml:Var>U</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-10">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#keepAccountingRegisters"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                      <ruleml:arg index="2"><ruleml:Ind iri="http://eurovoc.europa.eu/5314#journalLedgerInventoryBooks"/></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Annex 1, Art. 9: operations must be recorded chronologically day by day, ledgers kept without alteration, erroneous entries remain legible -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-6">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-6" closure="universal">
+              <ruleml:if>
+                <ruleml:And/>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="oblig-4">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#unionOfCoOwners"/><ruleml:Var>U</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-11">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#recordOperationsChronologicallyWithoutAlteration"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Annex 1, Art. 11: the syndic must keep original supporting documents for five years; on change of syndic, hand them to the successor -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-7">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-7" closure="universal">
+              <ruleml:if>
+                <ruleml:And/>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="oblig-5">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#syndic"/><ruleml:Var>S</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-12">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#keepSupportingDocumentsFiveYears"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>S</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Annex 1, Art. 12: unions with annual revenues over 1,000,000 MAD must have their accounts certified by a qualified professional -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-8">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-8" closure="universal">
+              <ruleml:if>
+                <ruleml:Atom key=":atom-13">
+                  <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#annualRevenuesExceed"/></ruleml:op>
+                  <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                  <ruleml:arg index="2"><ruleml:Ind>1000000 MAD</ruleml:Ind></ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="oblig-6">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#unionOfCoOwners"/><ruleml:Var>U</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-14">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#obtainAuditedAccountsReport"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Annex 2, Art. 8: no offsetting between debit-balance and credit-balance accounts -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-9">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-9" closure="universal">
+              <ruleml:if>
+                <ruleml:And/>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Prohibition key="prohib-1">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#syndic"/><ruleml:Var>S</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Neg key=":neg-1">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":atom-15">
+                          <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#offsetDebitAndCreditAccounts"/></ruleml:op>
+                          <ruleml:arg index="1"><ruleml:Var>S</ruleml:Var></ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                </lrml:Prohibition>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Annex 2, Art. 4: accounting documents must be prepared and kept without falsification or blank space -->
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="ps-10">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-10" closure="universal">
+              <ruleml:if>
+                <ruleml:And/>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="oblig-7">
+                  <ruleml:slot><lrml:Bearer iri="http://eurovoc.europa.eu/5314#unionOfCoOwners"/><ruleml:Var>U</ruleml:Var></ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":atom-16">
+                      <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#keepAccountingDocumentsWithoutFalsificationOrBlank"/></ruleml:op>
+                      <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Art. 2: entry into force at the start of the accounting period following publication (temporal/constitutive) -->
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="cs-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-11">
+              <ruleml:if>
+                <ruleml:Atom key=":atom-17">
+                  <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#accountingPeriodBeginsAfterPublication"/></ruleml:op>
+                  <ruleml:arg index="1"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#decret"/></ruleml:arg>
+                  <ruleml:arg index="2"><ruleml:Var>P</ruleml:Var></ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":atom-18">
+                  <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#decreeInForceForPeriod"/></ruleml:op>
+                  <ruleml:arg index="1"><ruleml:Ind iri="http://journal.omg.ma/akn/ma/act/decret/2025-01-23/2-23-700#decret"/></ruleml:arg>
+                  <ruleml:arg index="2"><ruleml:Var>P</ruleml:Var></ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+
+      <!-- Annex 1, Art. 3: the accounting period covers twelve months; for the first period it may not exceed eighteen months (general rule defeated by the first-period rule) -->
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="cs-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-12" closure="universal">
+              <ruleml:if>
+                <ruleml:Atom key=":atom-19">
+                  <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#hasAccountingPeriod"/></ruleml:op>
+                  <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                  <ruleml:arg index="2"><ruleml:Var>P</ruleml:Var></ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":atom-20">
+                  <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#periodDurationTwelveMonths"/></ruleml:op>
+                  <ruleml:arg index="1"><ruleml:Var>P</ruleml:Var></ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="cs-3">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":rule-13" closure="universal" strength="defeater">
+              <ruleml:if>
+                <ruleml:Atom key=":atom-21">
+                  <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#isFirstAccountingPeriod"/></ruleml:op>
+                  <ruleml:arg index="1"><ruleml:Var>U</ruleml:Var></ruleml:arg>
+                  <ruleml:arg index="2"><ruleml:Var>P</ruleml:Var></ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":atom-22">
+                  <ruleml:op><ruleml:Rel iri="http://eurovoc.europa.eu/5314#periodDurationAtMostEighteenMonths"/></ruleml:op>
+                  <ruleml:arg index="1"><ruleml:Var>P</ruleml:Var></ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+
+      <lrml:hasStatement>
+        <lrml:OverrideStatement>
+          <lrml:hasTemplate>
+            <lrml:Override over="#cs-3" under="#cs-2"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+
+    </lrml:Statements>
+  </lrml:hasStatements>
+
+</lrml:LegalRuleML>

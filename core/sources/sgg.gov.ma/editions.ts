@@ -67,6 +67,24 @@ export function isLanguage(value: unknown): value is Language {
     return value === "ar" || value === "fr"
 }
 
+// The language an edition's texts are read as. The edition key stays the identity everywhere it
+// is used as one — Issue.language, the R2 prefix of its PDFs, every database query and cache
+// subject keyed by them: ar/1 and ar-conventions/1 are different issues. This mapping is for the
+// linguistic decisions a stage makes about an edition's texts only: whether a page's layer reads
+// as text (services/pages/readable), how its lines are rebuilt (services/pages/lines), the
+// language of the vision prompt, and the grammar's reading of an index. Each conventions
+// edition is read as the general edition of its language: it prints the same Arabic or French.
+const LANGUAGE_OF: Record<Edition, Language> = {
+    ar: "ar",
+    fr: "fr",
+    "ar-conventions": "ar",
+    "fr-conventions": "fr",
+}
+
+export function languageOf(edition: Edition): Language {
+    return LANGUAGE_OF[edition]
+}
+
 // R2 key of an issue's PDF: `ar/7559.pdf`, `fr/7554-bis.pdf`. This layout is the interface other
 // projects (digits.solutions) read the gazette through.
 export function key(edition: Edition, number: string): string {

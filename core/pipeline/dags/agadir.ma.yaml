@@ -1,0 +1,35 @@
+description: |
+  Acquisition des actes du conseil communal d'Agadir depuis agadir.ma (WordPress, hors
+  Bulletin officiel) : la catégorie « دورات المجلس » (sessions du conseil), où la commune
+  publie les procès-verbaux et délibérations en fichiers PDF, lue par l'API REST
+  (/wp-json/wp/v2/posts). La passe de listing réconcilie chaque fichier listé avec les lignes
+  RegulatorDocument stockées (nouvelles créées, entrées modifiées signalées) ; la passe
+  d'archive stocke ensuite dans R2 chaque fichier listé absent, sous regulators/agadir.ma/ ;
+  la passe de textes lit enfin la couche texte de chaque PDF archivé et enregistre son type.
+tags: [ingestion]
+working_dir: /app
+# 05:50, after the 04:00–05:45 runs of the night window, so no two passes start together.
+schedule: "55 5 * * *"
+# Un tick qui tombe pendant un run en cours est ignoré, et après une panne seul le dernier
+# tick manqué s'exécute.
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: agadir-listing
+    description: "agadir.ma conseil communal acts → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/agadir.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: agadir-archive
+    description: "RegulatorDocument (agadir.ma) files not yet in R2 → R2 (regulators/agadir.ma/…)"
+    command: bun run sources/agadir.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [agadir-listing]
+
+  - id: agadir-texts
+    description: "RegulatorDocument (agadir.ma) archived PDFs → text layer and kind"
+    command: bun run sources/agadir.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [agadir-archive]

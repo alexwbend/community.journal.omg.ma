@@ -1,37 +1,68 @@
-// PARKED — no pass is shipped for the DGI's notes circulaires, and this file states why.
-// It is deliberately nothing but the record; un-commenting lines of code below this header
-// would ship a pass nobody can run honestly.
+// Source: the DGI's notes circulaires, listed by https://www.tax.gov.ma on its
+// Documentation-fiscale/Notes-circulaires page. The pass reads that page once, parses its
+// `div.decrets` rows (listing.ts: title, optional date, file URL, under the heading of the
+// row's section) and reconciles the result with the stored RegulatorDocument rows
+// (shared/regulators: new ones created, changed entries flagged). Running it twice is
+// harmless. The `impots.gov.ma` DAG (pipeline/dags/impots.gov.ma.yaml) runs it nightly, then
+// archives the PDFs (archive.ts) and reads their text (texts.ts).
 //
-// The blocker (probes of the 2026-12-08 coverage run, GET-only, never defeated):
+// Probe record (GET-only, browser user-agent, 2026-12-10; the 2026-12-08 facts this module was
+// parked with are kept where they still hold):
 //
-//   * impots.gov.ma — the domain the issue names — has its own DNS zone under
-//     dns1/2/3.impots.gov.ma (81.192.6.231, 102.64.4.250, 102.64.5.250) which do not answer
-//     this vantage at all: no resolution, authoritatively-confirmed. A DNS geo-fence, the
-//     same shape bam.ma's zone has.
-//   * The DGI's own public site, https://www.tax.gov.ma (WPS/IBM portal, WCM content), is
-//     reachable — but its notes-circulaires content area (the WCM path
-//     `documentation fiscale2/notes circulaires`, reached from the homepage through
-//     `?1dmy&urile=wcm:path:/DGI-Fr/DGI-vfr/Documentation+fiscale2/Notes+circulaires/`)
-//     serves an F5 BIG-IP `f5_cspm` JavaScript challenge — `<script id="f5_cspm">` — to every
-//     non-JS client, on every route they serve it (www.tax.gov.ma and portail.tax.gov.ma;
-//     curl and Bun fetch alike, fresh sessions, browser-y headers, HTTP/2). The challenge's
-//     script computes a latency cookie a real browser sets; implementing it would be defeating
-//     the site's automation defense, which the issue forbids. Other WCM areas of the same
-//     site serve normally, so the rule is on this area, not the vantage.
-//   * No alternative listing route exists: sitemap.xml and robots.txt are absent (503 site
-//     page), the DGI's other public frontends are logged-in e-services (tl.tax.gov.ma = SIMPL)
-//     or the same portal.
-//   * Files are NOT blocked: any WCM file URL under /wps/wcm/connect/... downloads cleanly
-//     (verified live, a 12.6 MB convention PDF). The archive half of a module would work
-//     as soon as a listing exists to feed it.
+//   * impots.gov.ma, the domain the issue names: no A record from this vantage, and none from
+//     a public resolver either (dig @1.1.1.1 impots.gov.ma → no answer). Its own zone is
+//     delegated to dns1/2/3.impots.gov.ma (81.192.6.231, 102.64.4.250, 102.64.5.250), which do
+//     not answer this vantage at all: a DNS geo-fence. No route through it.
+//   * www.tax.gov.ma (102.64.4.110, also portail.tax.gov.ma): reachable. robots.txt and
+//     sitemap.xml are absent: both answer the portal's 503 "Not Found" page.
+//   * the WCM notes-circulaires area,
+//     https://www.tax.gov.ma/wps/wcm/connect/dgi-fr/dgi-vfr/documentation%20fiscale2/notes%20circulaires
+//     (and its /wps/portal/... redirect form): still the F5 BIG-IP JavaScript challenge, a
+//     1,559-byte page whose only content is <script id="f5_cspm">, on both www.tax.gov.ma and
+//     portail.tax.gov.ma, fresh sessions, HTTP/2, browser-y headers. Never defeated: no cookie
+//     was computed and no script was executed (the issue forbids it).
+//   * the portal's own navigation page,
+//     https://www.tax.gov.ma/wps/portal/DGI/Documentation-fiscale/Notes-circulaires: 200,
+//     124,009 bytes, the full "Notes circulaires et jurisprudence" listing in plain HTML — 70
+//     rows, every one a PDF link, no pager (the oldest notes go back to 1996). The f5_cspm
+//     script is embedded in the page like it is on the homepage, but the listing is served:
+//     this is the honest route, and what this module reads.
+//   * the files are not blocked: a listed file URL under /wps/wcm/connect/... downloads
+//     cleanly (NC 737 LF 2026: 200 application/pdf, 1,273,627 bytes, %PDF-1.7).
+//   * Bulletin officiel (sgg.gov.ma): reachable, but its BO summaries search
+//     (/arabe/Legislation/rechercheSommairesBO.aspx) is a POST ASP.NET WebForms form with
+//     viewstate and there is no GET search route (/arabe/Search?q=... answers 404). The BO
+//     issues themselves are already acquired by sources/sgg.gov.ma; no GET listing of notes
+//     circulaires was found there.
+//   * service-public.ma: 403 Forbidden on / and /web/guest (robots.txt alone answers 200).
+//     No route.
+//   * data.gov.ma (the open-data portal): its CKAN API answers; package_search for
+//     "circulaire" and "DGI" returns 0 datasets, "impots" returns 7, all HCP
+//     national-accounts datasets. No DGI notes circulaires dataset exists there.
+//   * finances.gov.ma (the DGI's ministry): the connection times out from this vantage.
 //
-// What a pass here would be, when the blocker lifts (an egress the site serves without
-// the challenge, or the F5 rule going away): the same shape as sources/bam.ma — a listing
-// pass walking the WCM notes-circulaires area following the portal's own redirect
-// (?1dmy&urile=wcm:path:...) — the page's portable-URL form — extracting the PDF links of
-// each note circulaire (their titles sit next to them on the page), and an archive pass
-// storing them under regulators/impots.gov.ma/. The model and the shared plumbing
-// (sources/shared/regulators.ts) already fit unchanged.
+// What this module takes: every row the Notes-circulaires page lists, under the heading it is
+// listed under (the notes on the finance laws, note 717 on the Code général des impôts, the
+// other notes, and the jurisprudence newsletters the DGI publishes in the same section) —
+// the page is the DGI's own unit for the material, and `section` keeps its own headings.
 //
-// Until then this module stays out of pipeline/dags/regulators.yaml: the daily schedule
-// runs nothing for it.
+//   bun run sources/impots.gov.ma/index.ts
+import { fetchBody, reconcile, done } from "../shared/regulators"
+import { challenge, parse } from "./listing"
+import { LISTING, PORTAL, SITE } from "./portal"
+
+await done(PORTAL, async () => {
+    const html = await fetchBody(new URL(LISTING, SITE).toString())
+    if (challenge(html)) {
+        console.warn(
+            `regulators ${PORTAL}: ${LISTING} served the F5 BIG-IP challenge ` +
+                `(${html.length} bytes, f5_cspm script, no listing rows); not defeated`,
+        )
+        console.log(`regulators ${PORTAL}: challenge, deferred`)
+        return 0
+    }
+    const listed = parse(html)
+    if (!listed.length) console.warn(`regulators ${PORTAL}: ${LISTING} served no document row`)
+    await reconcile(PORTAL, listed)
+    return 0
+})

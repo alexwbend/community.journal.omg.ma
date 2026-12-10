@@ -1,13 +1,16 @@
 // The mechanical gate of the LegalRuleML conversion, the twin of the Akoma Ntoso one: the answer
 // must be *valid* (against the OASIS LegalRuleML 1.0 XSD, checked with xmllint like the act's own
 // gate), *grounded* (every rule's LegalSource anchors an eId that exists in its own act — the
-// pair travels, so the anchors must resolve inside the paired act), and *confined* (every deontic
+// pair travels, so the anchors must resolve inside the paired act), *confined* (every deontic
 // modality names one of LegalRuleML's own terms, from the deontic module schema/deontic.rdf: an
-// obligation is an Obligation, never an invented modality). The counts the store keeps ride the
-// same walk. Pure: no database, no model — the OASIS specimens under rules/examples are the
+// obligation is an Obligation, never an invented modality), and, when a vocabulary is supplied,
+// *spoken*: every relation is a term of the registry or a proposal the review gate will read, and
+// no atom contradicts its term's signature (services/vocabulary). The counts the store keeps ride
+// the same walk. Pure: no database, no model — the OASIS specimens under rules/examples are the
 // harness, all four of them valid against the schema here.
 import { spawnSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
+import { checkUses, resolve, type Use, type Vocabulary } from "../vocabulary"
 
 const SCHEMA = fileURLToPath(new URL("./schema/normal/lrml-normal.xsd", import.meta.url))
 
@@ -27,6 +30,17 @@ export interface RulesCheck {
     sources: number // how many LegalSource anchors the document declares
     ungrounded: string[] // the anchors that miss their act
     unconfined: string[] // the modalities outside the vocabulary
+    vocabulary: VocabularyCheck | null // null when no registry was supplied
+}
+
+// The fourth check: how the companion speaks. An unresolved relation is a proposal for the
+// review gate (a failure only once the registry is closed); a relation whose atom contradicts
+// its term's signature is always a failure.
+export interface VocabularyCheck {
+    uses: number
+    unresolved: string[] // IRIs the registry does not hold yet
+    mismatched: string[] // "iri: finding" for an atom contradicting its term
+    unnamed: string[] // "iri: finding" for a name carrying a value, unit or comparator
 }
 
 // Validity against the OASIS schema (xmllint reads the document on stdin); like the act gate, a
@@ -58,7 +72,58 @@ function bare(anchor: string): string {
     return separator > 0 ? tail.slice(separator + 2) : tail
 }
 
-export function checkRules(act: string, xml: string): RulesCheck {
+// The xsi:type a Data argument declares, mapped to the vocabulary's argument kinds.
+const DATA_KINDS: Record<string, string> = {
+    integer: "number",
+    int: "number",
+    long: "number",
+    short: "number",
+    decimal: "number",
+    double: "number",
+    float: "number",
+    date: "date",
+    dateTime: "date",
+    boolean: "boolean",
+    string: "text",
+}
+
+// An argument's kind as far as the document states it: a Data's declared type, a Var's unknown,
+// an Ind's term when the registry names the IRI it carries.
+function argumentKind(body: string, vocabulary: Vocabulary): string {
+    const data = body.match(/<ruleml:Data\b[^>]*\bxsi:type="([^"]+)"/)
+    if (data) return DATA_KINDS[data[1]!.replace(/^.*:/, "")] ?? "text"
+    if (/<ruleml:Var\b/.test(body)) return "any"
+    const individual = body.match(/<ruleml:Ind\b[^>]*\biri="([^"]+)"/)
+    if (individual) return resolve(vocabulary, individual[1]!)?.id ?? "any"
+    return "any"
+}
+
+// The relation uses the document walks: every Atom's Rel and the kind of each of its arguments,
+// in index order.
+function uses(xml: string, vocabulary: Vocabulary): Use[] {
+    return [...xml.matchAll(/<ruleml:Atom\b[^>]*>([\s\S]*?)<\/ruleml:Atom>/g)].flatMap((match) => {
+        const body = match[1]!
+        const iri = body.match(/<ruleml:Rel\b[^>]*\biri="([^"]+)"/)?.[1]
+        if (!iri) return []
+        const args = [...body.matchAll(/<ruleml:arg\b[^>]*>([\s\S]*?)<\/ruleml:arg>/g)].map((arg) => argumentKind(arg[1]!, vocabulary))
+        return [{ iri, args }]
+    })
+}
+
+// The use check flattened to the strings a retry (or the review queue) reads.
+function speak(uses: Use[], vocabulary: Vocabulary): VocabularyCheck {
+    const check = checkUses(vocabulary, uses)
+    const findings = (entries: { iri: string; findings: string[] }[]) =>
+        entries.flatMap((entry) => entry.findings.map((finding) => `${entry.iri}: ${finding}`))
+    return {
+        uses: check.uses,
+        unresolved: check.unresolved,
+        mismatched: findings(check.mismatched),
+        unnamed: findings(check.unnamed),
+    }
+}
+
+export function checkRules(act: string, xml: string, vocabulary?: Vocabulary): RulesCheck {
     const verdict = validate(xml)
     // The document's sources, as its LegalSources declare them (sameAs carries the anchor).
     const anchors = [...xml.matchAll(/<lrml:LegalSource\b[^>]*\bsameAs="([^"]+)"/g)].map((match) => match[1]!)
@@ -81,6 +146,7 @@ export function checkRules(act: string, xml: string): RulesCheck {
         sources: anchors.length,
         ungrounded,
         unconfined,
+        vocabulary: vocabulary ? speak(uses(xml, vocabulary), vocabulary) : null,
     }
 }
 
@@ -91,17 +157,32 @@ export interface Verdict {
 }
 
 // The gate as the enricher reads it: the schema must validate AND the rule reading must stand on
-// its own act — grounding and confinement both, on pain of retry with these findings.
-export function judge(act: string, xml: string | null): Verdict {
+// its own act (grounding and confinement), and — when a vocabulary is supplied — no atom may
+// contradict its term. Unresolved relations are reported as proposals, and fail only once the
+// registry is closed.
+export function judge(act: string, xml: string | null, vocabulary?: Vocabulary): Verdict {
     if (!xml) {
-        const missing: RulesCheck = { valid: false, schemaError: "no LegalRuleML document in the answer", grounded: false, confined: false, obligations: 0, permissions: 0, prohibitions: 0, rules: 0, sources: 0, ungrounded: [], unconfined: [] }
+        const missing: RulesCheck = { valid: false, schemaError: "no LegalRuleML document in the answer", grounded: false, confined: false, obligations: 0, permissions: 0, prohibitions: 0, rules: 0, sources: 0, ungrounded: [], unconfined: [], vocabulary: null }
         return { ok: false, findings: "no LegalRuleML document in the answer", check: missing }
     }
-    const check = checkRules(act, xml)
+    const check = checkRules(act, xml, vocabulary)
     const findings: string[] = []
     if (!check.valid) findings.push(`schema invalid (${check.schemaError})`)
     if (check.sources === 0) findings.push("no LegalSources: every rule needs its source — the act's provisions, anchored by their eIds")
     else if (check.ungrounded.length) findings.push(`sources that anchor nothing in the act: ${[...new Set(check.ungrounded.map(bare))].slice(0, 6).join(", ")} — anchor the act's own eIds`)
     if (check.unconfined.length) findings.push(`modalities outside LegalRuleML's vocabulary: ${[...new Set(check.unconfined.map((iri) => iri.replace(/^.*[#/]/, "")))].slice(0, 4).join(", ")} — only ${[...MODALITIES].join(", ")}`)
-    return { ok: check.valid && check.grounded && check.confined, findings: findings.join("; ") || "passed the gate", check }
+    if (check.vocabulary) {
+        const spoken = check.vocabulary
+        if (spoken.mismatched.length) findings.push(`atoms that contradict their term: ${spoken.mismatched.slice(0, 6).join("; ")}`)
+        if (spoken.unresolved.length) {
+            findings.push(
+                vocabulary?.closed
+                    ? `relations outside the closed vocabulary: ${spoken.unresolved.slice(0, 8).join(", ")}`
+                    : `proposed relations (unresolved; the review gate will read them): ${spoken.unresolved.slice(0, 8).join(", ")}`,
+            )
+        }
+        if (spoken.unnamed.length) findings.push(`names carrying a value, unit or comparator: ${spoken.unnamed.slice(0, 4).join("; ")}`)
+    }
+    const vocabularyOk = !check.vocabulary || (check.vocabulary.mismatched.length === 0 && (!vocabulary?.closed || check.vocabulary.unresolved.length === 0))
+    return { ok: check.valid && check.grounded && check.confined && vocabularyOk, findings: findings.join("; ") || "passed the gate", check }
 }

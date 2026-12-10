@@ -63,6 +63,11 @@ import registry from "./resources/registry";
 
 api.use("/registry", registry);
 
+// The coverage roadmap and the pipeline's source workflows, for the site's coverage page.
+import coverage from "./resources/coverage";
+
+api.use("/coverage", coverage);
+
 // The work hub: one legal work, all its expressions across sources, its relations (resources/works.ts).
 import works from "./resources/works";
 
@@ -77,6 +82,16 @@ api.use("/pipeline", pipeline);
 import flags from "./resources/flags";
 
 api.use("/flags", flags);
+
+// The regulator portals' documents (resources/regulators.ts) and the organizations watching them
+// (resources/organizations.ts, the product of RFC-0002).
+import regulators from "./resources/regulators";
+
+api.use("/regulators", regulators);
+
+import organizations from "./resources/organizations";
+
+api.use("/organizations", organizations);
 
 import research from "./resources/research";
 

@@ -4,7 +4,7 @@
 // Legal texts: dahir, dahir-loi, loi, loi organique, loi-cadre, décret, décret-loi, arrêté,
 // arrêté conjoint, décision, décision conjointe, circulaire, ordre, lettre.
 // Other items: erratum, communiqué, avis, règlement intérieur, convention, accord, protocole,
-// summary, list, register, minutes, report, and `other` (a heading that is none of these).
+// traité, summary, list, register, minutes, report, and `other` (a heading that is none of these).
 
 export const TYPES = [
     "dahir", "dahir-loi", "loi", "loi organique", "loi-cadre",
@@ -13,7 +13,7 @@ export const TYPES = [
     "décision", "décision conjointe",
     "circulaire", "ordre", "lettre",
     "erratum", "communiqué", "avis", "règlement intérieur",
-    "convention", "accord", "protocole",
+    "convention", "accord", "protocole", "traité",
     "summary", "list", "register", "minutes", "report",
     "other",
 ] as const

@@ -1,0 +1,41 @@
+description: |
+  Acquisition des documents du Conseil de la concurrence depuis conseil-concurrence.ma
+  (WordPress): l'arbre « Avis et décisions » (avis consultatifs, contrôle des opérations de
+  concentration, pratiques anticoncurrentielles), l'arbre « Publications » (rapports annuels,
+  études et monographies sectorielles, actes de conférence) et les « Lignes directrices ».
+  La passe de listing parcourt la liste REST des articles de ces catégories, lit chaque page
+  d'article pour les fichiers qu'elle publie, et réconcilie le tout avec les lignes
+  RegulatorDocument stockées (nouvelles créées, entrées modifiées signalées, jamais
+  écrasées) ; la passe d'archivage stocke ensuite sous regulators/conseil-concurrence.ma/
+  chaque PDF pas encore dans R2 ; la passe de textes lit enfin la couche texte de chaque PDF
+  archivé et enregistre son type (RFC-0002, W-4). Les communiqués et les pages
+  institutionnelles restent hors corpus : des annonces, pas des documents réglementaires
+  (sources/conseil-concurrence.ma/portal.ts le documente).
+tags: [ingestion]
+working_dir: /app
+# 4 h 20 : entre la Cour constitutionnelle (4 h) et les portails des régulateurs (4 h 30),
+# sans collision avec les autres DAG de la nuit.
+schedule: "20 4 * * *"
+# Un tick qui tombe pendant un run en cours est ignoré, et après une panne seul le dernier
+# tick manqué s'exécute.
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: conseil-concurrence.ma posts → RegulatorDocument (new, unchanged, changed)
+    command: bun run sources/conseil-concurrence.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: RegulatorDocument (conseil-concurrence.ma) files not yet in R2 → R2 (regulators/conseil-concurrence.ma/…)
+    command: bun run sources/conseil-concurrence.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]
+
+  - id: texts
+    description: RegulatorDocument (conseil-concurrence.ma) archived PDFs → text layer and kind
+    command: bun run sources/conseil-concurrence.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [archive]

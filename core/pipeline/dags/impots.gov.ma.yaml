@@ -1,0 +1,36 @@
+description: |
+  Acquisition of the DGI's notes circulaires (impots.gov.ma): the listing pass reads
+  www.tax.gov.ma's Documentation-fiscale/Notes-circulaires page and reconciles its PDF rows
+  with the stored RegulatorDocument rows (new ones created, changed ones flagged); the archive
+  pass stores every listed file not yet in R2 under regulators/impots.gov.ma/; the text pass
+  reads each archived PDF's text layer and records its kind (RFC-0002, W-4).
+  Le domaine impots.gov.ma ne résout que depuis le Maroc ; la zone WCM « notes circulaires »
+  de www.tax.gov.ma répond par un défi JavaScript F5 BIG-IP, que ce pipeline ne cherche jamais
+  à contourner : si le défi apparaît sur la page lue, la passe de listing le consigne et
+  s'arrête sans échouer (« challenge, deferred »).
+tags: [ingestion]
+working_dir: /app
+# 04:12: inside the night window, off the other source DAGs' night slots; the enrichment
+# DAG runs every 15 minutes on its own.
+schedule: "12 4 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: impots-listing
+    description: "www.tax.gov.ma notes circulaires listing → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/impots.gov.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: impots-archive
+    description: "RegulatorDocument (impots.gov.ma) files not yet in R2 → R2 (regulators/impots.gov.ma/…)"
+    command: bun run sources/impots.gov.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [impots-listing]
+
+  - id: impots-texts
+    description: "RegulatorDocument (impots.gov.ma) archived PDFs → text layer and kind"
+    command: bun run sources/impots.gov.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [impots-archive]

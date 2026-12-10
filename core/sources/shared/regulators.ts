@@ -15,6 +15,8 @@
 //                   `regulators/<portal>/…` (key() below): running it twice is harmless.
 import { createHash } from "node:crypto"
 import db from "../../services/database"
+import { readText } from "../../services/pdf"
+import { kindOf } from "../../services/regulators/classify"
 import { exists, save } from "../../services/storage"
 
 // What a portal's listing pass extracts of one document.
@@ -214,6 +216,54 @@ export async function archive(portal: string, key: (document: { id: string }) =>
             `${failed.length} failed, ${documents.length} documents`,
     )
     if (missing.length) console.log(`regulators ${portal}: missing ${missing.join(", ")}`)
+    return failed.length
+}
+
+// The text pass of one portal: every stored document whose text layer has not been read yet
+// gets it (services/pdf reads the archived PDF in R2, ranges only), then its kind
+// (services/regulators/classify). A file with no text layer (a scan) is stored as "" so it is
+// not read again: OCR is not done here. A file not in R2 is left for the archive pass, which
+// runs before this one in the DAG. Idempotent: a document with textAt set is skipped. Returns
+// the number of documents that failed for another reason than the file being absent.
+export async function texts(portal: string, key: (document: { id: string }) => string): Promise<number> {
+    const documents = await db.regulatorDocument.findMany({
+        where: { portal, textAt: null },
+        select: { id: true, title: true, section: true },
+        orderBy: { seenAt: "desc" },
+    })
+    let read = 0
+    const missing: string[] = []
+    const failed: string[] = []
+
+    await pool(documents, Number(process.env.REGULATOR_TEXT_CONCURRENCY ?? 2), async (document) => {
+        const target = key(document)
+        try {
+            if (!(await exists(target))) {
+                missing.push(document.id)
+                return
+            }
+            const reading = await readText(target)
+            const text = reading.pages
+                .map((page) => page.text)
+                .filter(Boolean)
+                .join("\n\n")
+            await db.regulatorDocument.update({
+                where: { portal_id: { portal, id: document.id } },
+                data: { text, textChars: text.length, kind: kindOf({ title: document.title, section: document.section, text }), textAt: new Date() },
+            })
+            read++
+            console.log(`regulators ${portal}: read ${document.id} (${reading.pages.length} pages, ${text.length} characters)`)
+        } catch (error) {
+            failed.push(document.id)
+            console.error(`regulators ${portal}: ${document.id}: ${(error as Error).message}`)
+        }
+    })
+
+    console.log(
+        `regulators ${portal}: ${read} read, ${missing.length} not archived yet, ${failed.length} failed, ` +
+            `${documents.length} documents`,
+    )
+    if (missing.length) console.log(`regulators ${portal}: not in R2: ${missing.join(", ")}`)
     return failed.length
 }
 

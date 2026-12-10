@@ -41,7 +41,7 @@ their English flattening, always written.
 | `text` | prose; `markdown: true` only for model prose | retrieval path, rules path |
 | `evaluation` | act, title, date, asOf, backend, verdict groups, notes | `answerRules` from `core/services/evaluate` |
 | `references` | the cited entries, numbered as the answer cites them (`[n]`) | retrieval path |
-| `steer` | why the answer is blocked (`act` / `facts` / `conflict`) and options: `fill` the composer or `send` a question | `readCase` ambiguity, evaluation's missing facts |
+| `steer` | why the answer is blocked (`act` / `facts`) and options: `fill` the composer or `send` a question | `readCase` ambiguity, evaluation's missing facts |
 | `suggestions` | up to three follow-up questions, model-proposed, validated | `suggest.ts` |
 | `error` | a failure, in words | the route |
 

@@ -201,8 +201,7 @@
     "statement": "l'énoncé",
     "steer": {
       "act": "De quel texte parlez-vous ?",
-      "facts": "Pour décider le reste, dites-moi :",
-      "conflict": "Votre cas affirme deux choses incompatibles :"
+      "facts": "Pour décider le reste, dites-moi :"
     },
     "published": "Publié le {{date}}.",
     "decidedBy": "Décidé par le moteur {{engine}}.",

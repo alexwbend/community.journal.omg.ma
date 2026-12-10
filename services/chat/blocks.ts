@@ -27,8 +27,10 @@ export interface EvaluationBlock extends EvaluationView {
 }
 
 // Why the question could not be answered as asked, and the ways forward: an option either fills
-// the composer (the professional completes and corrects it) or sends a question outright.
-export type SteerReason = "act" | "facts" | "conflict"
+// the composer (the professional completes and corrects it) or sends a question outright. Only
+// reasons a path can actually emit are listed: an unclear act, and facts that would decide the
+// rest. A contradiction between statements is the solver's to report, in its verdicts.
+export type SteerReason = "act" | "facts"
 
 export interface SteerOption {
     label: string
@@ -79,12 +81,7 @@ export function blocksText(blocks: readonly Block[]): string {
                 parts.push(block.text)
                 break
             case "steer": {
-                const prompt =
-                    block.reason === "act"
-                        ? "Which act do you mean?"
-                        : block.reason === "conflict"
-                          ? "Your case says two things that cannot both hold:"
-                          : "To decide the rest, tell me:"
+                const prompt = block.reason === "act" ? "Which act do you mean?" : "To decide the rest, tell me:"
                 const lines = [prompt, ...block.detail.map((line) => `  ${line}`)]
                 if (block.options.length) lines.push(`  (e.g. ${block.options.map((option) => option.label).join("; ")})`)
                 parts.push(lines.join("\n"))

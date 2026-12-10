@@ -201,8 +201,7 @@
     "statement": "the statement",
     "steer": {
       "act": "Which act do you mean?",
-      "facts": "To decide the rest, tell me:",
-      "conflict": "Your case says two things that cannot both hold:"
+      "facts": "To decide the rest, tell me:"
     },
     "published": "Published {{date}}.",
     "decidedBy": "Decided by the {{engine}} engine.",

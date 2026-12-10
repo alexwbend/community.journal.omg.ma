@@ -8,6 +8,7 @@ import { useFormat } from "../../../services/i18n/format";
 import { textPath } from "../texts";
 import Flow from "./flow";
 import Story from "./story";
+import Throughput, { PaceLine } from "./throughput";
 import type { Report, Stage } from "./report";
 import PageHeader from "../../../components/PageHeader";
 
@@ -15,8 +16,8 @@ import PageHeader from "../../../components/PageHeader";
 // leave it — one card a stage, stacked flow bars of what is done, queued, held and failed — the
 // answer to "did it progress, where is it blocked, what needs our eye" without opening Dagu.
 // Dagu stays the machine room (the header button); this page is the walk past the machine floor:
-// the verdict in one line, the stages in the pipeline's own order, the failures as a worklist
-// that links straight to the issue or text each one is about.
+// the verdict in one line, the throughput at a glance, the stages in the pipeline's own order,
+// the failures as a worklist that links straight to the issue or text each one is about.
 //
 // Every number is one read of the corpus database, so the page refreshes itself (30 s) and the
 // verdicts read: a stage that finished nothing with a queue standing is stalled — the heart rate
@@ -175,7 +176,11 @@ export default function Pipeline() {
                 }
             />
 
-            {/* The corpus in prose first: artifact by artifact, what exists and what is owed — the
+            {/* The volume first: what the stages finished over the last day and the hour, against
+                the day before, and what stands queued or in flight right now. */}
+            <Throughput report={report} />
+
+            {/* The corpus in prose: artifact by artifact, what exists and what is owed — the
                 reading view; the graph and the cards below are the machine view of the same. */}
             <Story report={report} />
 
@@ -263,6 +268,7 @@ export default function Pipeline() {
                                 <Typography.Text type="secondary" className="text-xs">
                                     {t("backoffice.pipeline.last", { when: stage.last ? format.moment(stage.last) : t("backoffice.pipeline.never") })}
                                 </Typography.Text>
+                                <PaceLine flow={report.flow.stages[stage.id]} backlog={stage.queue + stage.awaiting} />
                             </div>
                         </Card>
                     );
@@ -278,6 +284,7 @@ export default function Pipeline() {
                             <Typography.Text type="secondary" className="text-xs">
                                 {t("backoffice.pipeline.last", { when: refs.last ? format.moment(refs.last) : t("backoffice.pipeline.never") })}
                             </Typography.Text>
+                            <PaceLine flow={report.flow.stages[refs.id]} backlog={0} />
                         </div>
                     </Card>
                 )}

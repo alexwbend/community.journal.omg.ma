@@ -455,6 +455,18 @@
         "rows": "ligne(s)",
         "uncounted": "pas encore compté"
       },
+      "throughput": {
+        "heading": "Débit",
+        "note": "ce que les étapes ont terminé, heure par heure sur le dernier jour, et ce qui attend maintenant",
+        "day": "terminé(s) sur les dernières 24 h",
+        "hour": "cette heure-ci pour l'instant",
+        "inflight": "en cours chez les fournisseurs",
+        "queued": "en file maintenant",
+        "card": "{{day}}/jour {{trend}}",
+        "drainHours": "se vide en ~{{hours}} h",
+        "drainDays": "se vide en ~{{days}} j",
+        "hint": "les finitions du dernier jour, la tendance sur la veille, et le temps que la file restante met à se vider à cette allure"
+      },
       "models": {
         "heading": "Les appels payants",
         "calls": "appel(s)"

@@ -455,6 +455,18 @@
         "rows": "row(s)",
         "uncounted": "not counted yet"
       },
+      "throughput": {
+        "heading": "Throughput",
+        "note": "what the stages finished, hour by hour over the last day, and what stands now",
+        "day": "finished in the last 24 h",
+        "hour": "this hour so far",
+        "inflight": "in flight at the providers",
+        "queued": "queued now",
+        "card": "{{day}}/day {{trend}}",
+        "drainHours": "drains in ~{{hours}} h",
+        "drainDays": "drains in ~{{days}} d",
+        "hint": "the last day's finishes, the trend on the day before, and how long the standing backlog takes to drain at that pace"
+      },
       "models": {
         "heading": "The paid calls",
         "calls": "call(s)"

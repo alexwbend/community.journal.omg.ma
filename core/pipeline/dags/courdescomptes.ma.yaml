@@ -1,0 +1,34 @@
+description: |
+  Acquisition of the Cour des comptes' publications from www.courdescomptes.ma: the listing
+  pass walks /publications/ (one page carrying the whole publication corpus) and each
+  publication page it names, keeping every PDF those pages link, and reconciles the result
+  with the stored RegulatorDocument rows (new ones created, changed ones flagged); the
+  archive pass then stores every listed file not yet in R2 under
+  regulators/courdescomptes.ma/ (which cannot collide with the gazette's ar/ and fr/
+  keyspace); the text pass finally reads each archived PDF's text layer and records its kind
+  (RFC-0002, W-4).
+tags: [ingestion]
+working_dir: /app
+# 04:55, after the other regulator and court DAGs of the night window, before the 05:00 ones.
+schedule: "55 4 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: "www.courdescomptes.ma publications → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/courdescomptes.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: "RegulatorDocument (courdescomptes.ma) files not yet in R2 → R2 (regulators/courdescomptes.ma/…)"
+    command: bun run sources/courdescomptes.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]
+
+  - id: texts
+    description: "RegulatorDocument (courdescomptes.ma) archived PDFs → text layer and kind"
+    command: bun run sources/courdescomptes.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [archive]

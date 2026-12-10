@@ -157,7 +157,8 @@
         "not-started": "Non commencé",
         "wip": "En cours",
         "pending": "En attente",
-        "parked": "En pause"
+        "parked": "En pause",
+        "done": "Terminé"
       }
     },
     "loading": "Chargement de la couverture…",

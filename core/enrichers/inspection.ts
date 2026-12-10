@@ -21,7 +21,7 @@ import { readText, type Page as PdfPage } from "../services/pdf"
 import { runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import { exists } from "../services/storage"
-import { key, type Language } from "../sources/sgg.gov.ma/editions"
+import { key, languageOf, type Edition, type Language } from "../sources/sgg.gov.ma/editions"
 
 const BATCH = Number(process.env.INSPECTION_BATCH ?? 20)
 const MAX_ATTEMPTS = Number(process.env.INSPECTION_MAX_ATTEMPTS ?? 3)
@@ -117,7 +117,7 @@ function printedNumbers(lines: (string | undefined)[]): (number | null)[] {
     })
 }
 
-export function inspect(read: PdfPage[], language: string): Inspection {
+export function inspect(read: PdfPage[], edition: Edition): Inspection {
     const lines = read.map(runningLine)
     const printed = printedNumbers(lines.map((line) => line?.normalized))
     const pages = read.map((page, at) => {
@@ -137,7 +137,7 @@ export function inspect(read: PdfPage[], language: string): Inspection {
     // Found anywhere in the first pages: true. Not found: false, unless the cover (where the
     // index starts) cannot be read, in which case it cannot be told: null.
     const opening = read.slice(0, INDEX_PAGES).map((page) => normalize(page.text))
-    const readable = !pages[0]!.image && READABLE[language as Language].test(opening[0]!)
+    const readable = !pages[0]!.image && READABLE[languageOf(edition)].test(opening[0]!)
     const hasIndex = opening.some((text) => INDEX.test(text)) ? true : readable ? false : null
 
     return { pages, layer, hasIndex }
@@ -157,7 +157,7 @@ function offsets(pages: Inspection["pages"]): string {
 }
 
 // Inspects one issue's PDF and records the outcome on the issue (one opening of the PDF).
-export async function inspectIssue(language: Language, number: string): Promise<void> {
+export async function inspectIssue(language: Edition, number: string): Promise<void> {
     const where = { language_number: { language, number } }
     const target = key(language, number)
     try {
@@ -223,7 +223,7 @@ async function batch(): Promise<number> {
         select: { language: true, number: true },
     })
 
-    for (const { language, number } of issues) await inspectIssue(language as Language, number)
+    for (const { language, number } of issues) await inspectIssue(language as Edition, number)
     return issues.length
 }
 

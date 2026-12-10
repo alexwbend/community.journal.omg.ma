@@ -1,0 +1,38 @@
+description: |
+  Acquisition of the ACAPS portal (acaps.ma): its regulation texts, the six publication types
+  of each language listing (loi, décret, arrêté, circulaire, décision/instruction/lettre
+  circulaire, autre), the French and the Arabic ones both because they are not mirrors (23
+  files listed only in Arabic on the probe date, portal at sources/acaps.ma/portal.ts). The
+  listing pass reconciles the whole listing with the stored RegulatorDocument rows (new ones
+  created, changed ones flagged); the archive pass then stores every listed PDF not yet in R2,
+  under regulators/acaps.ma/; the text pass finally reads each archived PDF's text layer and
+  records its kind (RFC-0002, W-4).
+tags: [ingestion]
+working_dir: /app
+# Acquisition du portail ACAPS : textes réglementaires (listings FR et AR), archivage des PDF,
+# puis lecture de leur texte.
+# 05:25 keeps out of the other DAGs' slots (21:00, 04:00–05:20, the hourly registry at :40).
+schedule: "25 5 * * *"
+# A tick that fires while a run is still going is skipped, and after downtime only the latest
+# missed tick runs.
+overlap_policy: latest
+timeout_sec: 7200
+hist_retention_days: 30
+
+steps:
+  - id: acaps-listing
+    description: "www.acaps.ma regulation listings (FR and AR) → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/acaps.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: acaps-archive
+    description: "RegulatorDocument (acaps.ma) files not yet in R2 → R2 (regulators/acaps.ma/…)"
+    command: bun run sources/acaps.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [acaps-listing]
+
+  - id: acaps-texts
+    description: "RegulatorDocument (acaps.ma) archived PDFs → text layer and kind"
+    command: bun run sources/acaps.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [acaps-archive]

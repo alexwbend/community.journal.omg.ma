@@ -1,0 +1,39 @@
+description: |
+  Acquisition des documents publiés par la HACA sur haca.ma, le site de la Haute Autorité
+  de la Communication Audiovisuelle : les décisions individuelles du CSCA (toute la liste
+  paginée), les décisions normatives, les avis, les textes juridiques relatifs à la
+  communication audiovisuelle, et les rapports (pluralisme, études, annuels) et la
+  bibliothèque. La passe de listing réconcilie chaque liste avec les lignes
+  RegulatorDocument stockées (nouvelles créées, entrées modifiées signalées) ; la passe
+  d'archive stocke ensuite chaque PDF absent de R2 sous regulators/haca.ma/ ; la passe de
+  texte lit la couche texte de chaque PDF archivé et enregistre sa nature.
+tags: [ingestion]
+working_dir: /app
+# 4 h 50, dans la fenêtre de nuit : le créneau 4–5 h déjà pris par les autres DAG
+# d'ingestion (regulators 4 h 30, courconstitutionnelle 4 h, chambres 4 h 30/4 h 40...).
+schedule: "50 4 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: "haca.ma listings (décisions, normatives, avis, textes, rapports) → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/haca.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  # robots.txt asks Crawl-delay: 10; the listing pass paces itself (HACA_PACE_MS), and the
+  # archive keeps two downloads at a time instead of the shared default of four.
+  - id: archive
+    description: "RegulatorDocument (haca.ma) PDFs not yet in R2 → R2 (regulators/haca.ma/…)"
+    command: bun run sources/haca.ma/archive.ts
+    env:
+      - REGULATOR_ARCHIVE_CONCURRENCY: "2"
+    signal_on_stop: SIGTERM
+    depends: [listing]
+
+  - id: texts
+    description: "RegulatorDocument (haca.ma) archived PDFs → text layer and kind"
+    command: bun run sources/haca.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [archive]

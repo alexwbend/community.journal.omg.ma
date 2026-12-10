@@ -1,0 +1,34 @@
+description: |
+  Acquisition des décisions de la Cour de cassation depuis www.courdecassation.ma.
+  BLOQUÉ (sondes du 2026-12-10, GET uniquement) : le site résout (81.192.4.178, plus une
+  adresse privée 192.168.2.2 publiée par erreur) mais ne répond jamais sur TCP 80 ni 443 ; le
+  domaine apex n'a aucun enregistrement d'adresse. La passe de listing sonde le site, constate
+  le blocage et se termine en « deferred » (code 0) ; les passes d'archive et de textes n'ont
+  rien à traiter tant que le listing n'a rien listé. L'historique complet des sondes est dans
+  l'en-tête de sources/courdecassation.ma/index.ts.
+tags: [ingestion]
+working_dir: /app
+# 03:40, après traités (03:10) et annonces (03:30), avant courconstitutionnelle (04:00) :
+# aucun autre DAG ne démarre à cette minute.
+schedule: "40 3 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: courdecassation-listing
+    description: "www.courdecassation.ma probe → deferred (TCP timeout; the blocker is in sources/courdecassation.ma/index.ts)"
+    command: bun run sources/courdecassation.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: courdecassation-archive
+    description: "RegulatorDocument (courdecassation.ma) files not yet in R2 → R2 (regulators/courdecassation.ma/…)"
+    command: bun run sources/courdecassation.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [courdecassation-listing]
+
+  - id: courdecassation-texts
+    description: "RegulatorDocument (courdecassation.ma) archived PDFs → text layer and kind"
+    command: bun run sources/courdecassation.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [courdecassation-archive]

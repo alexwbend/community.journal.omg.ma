@@ -1,0 +1,36 @@
+description: |
+  Acquisition des publications du CESE depuis www.cese.ma : les documents des cinq sections
+  de documentation du site (avis et rapports, rapports annuels, études et enquêtes,
+  auto-saisines, saisines), chaque page /docs/<slug>/ portant les fichiers PDF de son document
+  (éditions arabe et française, fiches de synthèse, résumé anglais). La passe de listing
+  réconcilie chaque fichier listé avec les RegulatorDocument stockés (nouveaux créés, entrées
+  modifiées signalées) ; la passe d'archive stocke ensuite dans R2 chaque fichier listé absent,
+  sous regulators/cese.ma/ ; la passe de textes lit enfin la couche texte de chaque PDF archivé
+  et enregistre son type.
+tags: [ingestion]
+working_dir: /app
+# 04:50, entre les passes de la fenêtre de nuit (04:00–05:25) et hors des tics du registry
+# (toutes les heures à :40) et de l'enrichissement (toutes les 15 minutes), pour qu'aucune
+# passe ne démarre en même temps qu'une autre.
+schedule: "5 4 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: cese-listing
+    description: "www.cese.ma documentation listings → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/cese.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: cese-archive
+    description: "RegulatorDocument (cese.ma) files not yet in R2 → R2 (regulators/cese.ma/…)"
+    command: bun run sources/cese.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [cese-listing]
+
+  - id: cese-texts
+    description: "RegulatorDocument (cese.ma) archived PDFs → text layer and kind"
+    command: bun run sources/cese.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [cese-archive]

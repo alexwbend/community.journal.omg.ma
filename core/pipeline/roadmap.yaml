@@ -16,104 +16,165 @@ targets:
   # regulator portals (the coverage: regulator portals workload, issue #5)
   - id: regulator-portals
     name: Regulator portals
-    state: wip
+    state: done
     issue: 5
-    note: bam.ma and ammc.ma ship; acaps.ma and anrt.ma are probed reachable; impots.gov.ma is parked.
+    note: bam.ma and ammc.ma ship in the regulators DAG; acaps.ma, anrt.ma and impots.gov.ma have drafted workflows, each tracked by its own target.
   - id: acaps.ma
     name: ACAPS
-    state: not-started
+    state: wip
+    module: acaps.ma
     portal: acaps.ma
-    note: Probed reachable; the shared regulator plumbing (sources/shared/regulators.ts) fits unchanged.
+    note: Workflow drafted (acaps.ma.yaml); not yet run against the database.
   - id: anrt.ma
     name: ANRT
-    state: not-started
+    state: wip
+    module: anrt.ma
     portal: anrt.ma
-    note: Probed reachable; the shared regulator plumbing (sources/shared/regulators.ts) fits unchanged.
+    note: Workflow drafted (anrt.ma.yaml); not yet run against the database.
   - id: dgi-tax-notes
     name: DGI tax notes circulaires (impots.gov.ma)
-    state: parked
+    state: wip
     module: impots.gov.ma
     portal: impots.gov.ma
-    note: The notes-circulaires area serves an F5 challenge; sources/impots.gov.ma/index.ts states the blocker.
+    note: Workflow drafted (impots.gov.ma.yaml); the WCM area stays F5-guarded (detected, deferred), the portal's navigation page serves the listing.
 
   # courts and case law
   - id: cours-appel-tribunaux
     name: Cours d'appel and tribunaux decisions
-    state: not-started
+    state: wip
+    module: mahakim.ma
+    portal: mahakim.ma
+    note: Workflow drafted (mahakim.ma.yaml); the courts portal serves an F5 JS challenge, so the pass defers (detected, never bypassed).
   - id: cour-de-cassation
     name: Cour de cassation decisions
-    state: not-started
+    state: wip
+    module: courdecassation.ma
+    portal: courdecassation.ma
+    note: Workflow drafted (courdecassation.ma.yaml); the site does not answer (TCP connect timeout) from this vantage, so the pass defers.
   - id: case-law
     name: Case law (Cour de cassation and the administrative judiciary)
-    state: pending
+    state: wip
+    module: cspj.ma
+    portal: cspj.ma
+    note: Workflow drafted (cspj.ma.yaml); the CSPJ case-law portal does not answer from this vantage, so the pass defers.
   - id: cour-des-comptes
     name: Cour des comptes
-    state: not-started
+    state: wip
+    module: courdescomptes.ma
+    portal: courdescomptes.ma
+    note: Workflow drafted (courdescomptes.ma.yaml); not yet run against the database.
   - id: conseil-de-la-concurrence
     name: Conseil de la concurrence
-    state: not-started
+    state: wip
+    module: conseil-concurrence.ma
+    portal: conseil-concurrence.ma
+    note: Workflow drafted (conseil-concurrence.ma.yaml); not yet run against the database.
 
   # institutions and authorities
   - id: cndp
     name: CNDP
-    state: not-started
+    state: wip
+    module: cndp.ma
+    portal: cndp.ma
+    note: Workflow drafted (cndp.ma.yaml); not yet run against the database.
   - id: haca
     name: HACA
-    state: not-started
+    state: wip
+    module: haca.ma
+    portal: haca.ma
+    note: Workflow drafted (haca.ma.yaml); not yet run against the database.
   - id: office-des-changes
     name: Office des Changes
-    state: not-started
+    state: wip
+    module: oc.gov.ma
+    portal: oc.gov.ma
+    note: Workflow drafted (oc.gov.ma.yaml); not yet run against the database.
   - id: douanes
     name: Administration des douanes
-    state: not-started
+    state: wip
+    module: douane.gov.ma
+    portal: douane.gov.ma
+    note: Workflow drafted (douane.gov.ma.yaml); the F5 front blocks the circulaires listing from this vantage (detected, deferred, never bypassed), while the document files themselves download.
   - id: adii-customs
     name: ADII customs circulars and doctrine
-    state: pending
+    state: wip
+    module: douane.gov.ma
+    portal: douane.gov.ma
     issue: 21
+    note: The same workflow as douanes (douane.gov.ma.yaml); discovery of the JSF circulaires listing waits on the F5 front.
   - id: cese-opinions
     name: CESE opinions and Conseil de gouvernement communiqués
-    state: pending
+    state: wip
+    module: cese.ma
+    portal: cese.ma
     issue: 25
+    note: Workflow drafted (cese.ma.yaml) for the CESE's avis, rapports, études and saisines (690 PDFs); the Conseil de gouvernement records are on sgg.gov.ma, whose order-of-business source already runs.
 
   # gazette editions and bulletins
   - id: bo-collectivites
     name: Bulletin officiel des collectivités territoriales
-    state: not-started
+    state: wip
+    module: collectivites-territoriales.gov.ma
+    portal: collectivites-territoriales.gov.ma
+    note: Workflow drafted (collectivites-territoriales.gov.ma.yaml); not yet run against the database.
   - id: local-bulletin
     name: Local bulletin — Bulletin officiel des collectivités territoriales
-    state: pending
+    state: wip
+    module: collectivites-territoriales.gov.ma
+    portal: collectivites-territoriales.gov.ma
     issue: 24
+    note: The same workflow as bo-collectivites (collectivites-territoriales.gov.ma.yaml); the former pnct.ma portal is NXDOMAIN, so seven old issues cannot be downloaded.
   - id: annonces-bulletins
     name: Annonces bulletins (légales, judiciaires, administratives, immatriculation foncière)
-    state: pending
+    state: wip
+    module: annonces.gov.ma
+    portal: annonces.gov.ma
+    note: Workflow drafted (annonces.gov.ma.yaml) for the BOAL (622 listed issues, 2015-2026); the BOACF (immatriculation foncière) has no public listing route yet, so that half stays open.
   - id: urban-planning
     name: Urban-planning documents (Plans d'Aménagement)
-    state: pending
+    state: wip
+    module: autt.ma
+    portal: autt.ma
     issue: 26
+    note: Workflow drafted (autt.ma.yaml) from the Agence Urbaine de Taza-Taounate's homologated-documents table (382 PDFs); other agencies have no usable listing yet.
   - id: communal-prefectural-acts
     name: Communal and prefectural acts (off-bulletin)
-    state: pending
+    state: wip
+    module: agadir.ma
+    portal: agadir.ma
     issue: 27
+    note: Workflow drafted (agadir.ma.yaml) from Agadir's council-session listing (42 PDFs); prefectural acts and other communes still need their own listings.
   - id: historical-gazettes
     name: Historical gazettes (evaluate and decide)
     state: wip
+    module: archive.org
+    portal: archive.org
     issue: 7
+    note: Workflow drafted (archive.org.yaml); the BO back to 1912 is already acquired by sgg.gov.ma, pre-1912/colonial gazettes have no usable listing (Gallica, LoC, HathiTrust blocked), so the pass defers until archive.org lists one.
   - id: legislation-sources
     name: Legislation sources
     state: wip
+    module: service-public.ma
+    portal: service-public.ma
+    note: Workflow drafted (service-public.ma.yaml); the site answers 403 from this vantage, so the pass defers until it opens.
 
   # the corpus's own reading
   - id: akn-french-edition
     name: Akoma Ntoso for the French edition (bilingual conversion)
-    state: pending
+    state: done
+    note: The akn enricher converts every edition's texts; classify.ofEdition files the French edition as the fr expression of the same gazette work.
   - id: edition-language-mapping
     name: Edition-to-language mapping (readability for new editions)
-    state: pending
+    state: done
     issue: 23
+    note: languageOf(edition) maps each edition to the language it is read as; the stages carry the edition key (identity, R2 prefix) and map only for linguistic decisions, and the conventions editions' traité type is classified.
   - id: treaty-status
     name: Treaty status (ratification, entry into force)
-    state: pending
+    state: wip
+    module: treaties
     issue: 19
+    note: Reviewed status store (services/treaties/status.yaml) with a nightly check against the conventions entries (treaties.yaml); records are filled from the UN Treaty Collection as they are reviewed, since the MFA publishes no register.
   - id: landing-coverage
     name: Document corpus coverage on the landing page
-    state: pending
+    state: done
+    note: The landing page's counts strip reports the corpus from /registry/counts.

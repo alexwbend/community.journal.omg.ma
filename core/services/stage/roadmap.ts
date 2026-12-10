@@ -21,7 +21,9 @@ export interface Target {
 
 // The roadmap sits beside the DAGs, two directories up from this one (core/pipeline).
 const FILE = fileURLToPath(new URL("../../pipeline/roadmap.yaml", import.meta.url));
-const STATES = ["not-started", "wip", "pending", "parked"] as const;
+// The roadmap's own states (core/pipeline/roadmap.yaml), plus done: a target the coverage
+// workload closed stays in the file as a record, but the page leaves it out of the roadmap.
+const STATES = ["not-started", "wip", "pending", "parked", "done"] as const;
 
 // The source module a step command runs, if any: `bun run sources/<module>/…`.
 export function moduleOf(command: string | null): string | null {

@@ -143,7 +143,7 @@ function RoadmapSection() {
             </div>
         );
     } else {
-        const missing = query.data.targets.filter((target) => !target.shipped);
+        const missing = query.data.targets.filter((target) => !target.shipped && target.state !== "done");
         const workflowColumns: TableProps<Workflow>["columns"] = [
             { title: t("coverage.pipeline.dag"), dataIndex: "dag", key: "dag", render: (value: string) => <code>{value}</code> },
             {

@@ -21,13 +21,13 @@ import db from "../services/database"
 import pages from "../services/pages"
 import { runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
-import type { Language } from "../sources/sgg.gov.ma/editions"
+import type { Edition } from "../sources/sgg.gov.ma/editions"
 
 const BATCH = Number(process.env.READING_BATCH ?? 10)
 const MAX_ATTEMPTS = Number(process.env.READING_MAX_ATTEMPTS ?? 3)
 
 // Reads one issue's text layers and records the outcome on the issue.
-export async function readIssue(language: Language, number: string): Promise<void> {
+export async function readIssue(language: Edition, number: string): Promise<void> {
     const where = { language_number: { language, number } }
     const label = `${language}/${number}`
     try {
@@ -75,7 +75,7 @@ async function batch(): Promise<number> {
         select: { language: true, number: true },
     })
 
-    for (const { language, number } of issues) await readIssue(language as Language, number)
+    for (const { language, number } of issues) await readIssue(language as Edition, number)
     return issues.length
 }
 

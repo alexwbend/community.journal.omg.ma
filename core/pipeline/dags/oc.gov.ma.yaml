@@ -1,0 +1,33 @@
+description: |
+  Acquisition des documents réglementaires de l'Office des Changes depuis www.oc.gov.ma
+  (la liste /fr/reglementations : circulaires, instructions, lois et dahirs, décrets, arrêtés
+  et décisions, publiés en PDF). La passe de listing réconcilie chaque fichier listé avec les
+  RegulatorDocument stockés (nouveaux créés, entrées modifiées signalées) ; la passe d'archive
+  stocke ensuite dans R2 chaque fichier listé absent, sous regulators/oc.gov.ma/ ; la passe de
+  textes lit enfin la couche texte de chaque PDF archivé et enregistre son type.
+tags: [ingestion]
+working_dir: /app
+# 04:45, between the night window's 04:30–04:40 runs (regulators, représentants,
+# conseillers) and its 05:00 ones (adala, marchespublics), so no two passes start together.
+schedule: "45 4 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: oc-listing
+    description: "www.oc.gov.ma /fr/reglementations → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/oc.gov.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: oc-archive
+    description: "RegulatorDocument (oc.gov.ma) files not yet in R2 → R2 (regulators/oc.gov.ma/…)"
+    command: bun run sources/oc.gov.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [oc-listing]
+
+  - id: oc-texts
+    description: "RegulatorDocument (oc.gov.ma) archived PDFs → text layer and kind"
+    command: bun run sources/oc.gov.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [oc-archive]

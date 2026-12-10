@@ -1,0 +1,37 @@
+description: |
+  Acquisition des circulaires de l'Administration des douanes et impôts indirects (ADII) depuis
+  www.douane.gov.ma : la passe de listing réconcilie les circulaires listées avec les
+  RegulatorDocument stockés (nouvelles créées, entrées modifiées signalées) ; la passe d'archive
+  stocke dans R2 chaque fichier listé absent, sous regulators/douane.gov.ma/ ; la passe de textes
+  lit enfin la couche texte de chaque PDF archivé et enregistre son type.
+  Le portail est protégé par un F5 BIG-IP qui rejette toute requête de page depuis ce point
+  d'accès (page « Request Rejected » ou aucune réponse) : la passe de listing sonde, consigne le
+  blocage et sort en 0 (« deferred ») ; elle ne réconcilie que si une liste passe un jour. Les
+  fichiers /dms/loadDocument, eux, se téléchargent (PDF vérifiés) : dès qu'une liste existe,
+  l'archive et les textes fonctionnent. Aucun contournement n'est tenté.
+tags: [ingestion]
+working_dir: /app
+# 06:00, after the night window of the other source DAGs (03:10–05:45), so no two passes start
+# together.
+schedule: "0 6 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: douane-listing
+    description: "www.douane.gov.ma circulaires listing → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/douane.gov.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: douane-archive
+    description: "RegulatorDocument (douane.gov.ma) files not yet in R2 → R2 (regulators/douane.gov.ma/…)"
+    command: bun run sources/douane.gov.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [douane-listing]
+
+  - id: douane-texts
+    description: "RegulatorDocument (douane.gov.ma) archived PDFs → text layer and kind"
+    command: bun run sources/douane.gov.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [douane-archive]

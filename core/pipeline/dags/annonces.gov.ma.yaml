@@ -1,0 +1,39 @@
+description: |
+  Acquisition of the Bulletin officiel des annonces légales, judiciaires et administratives
+  (BOAL) from annonces.gov.ma, the SGG's announcements platform: its public listing
+  (/bulletins-officiels) gives each issue's number, publication date and PDF. The listing pass
+  reconciles the whole listing with the stored RegulatorDocument rows (new ones created,
+  changed ones flagged); the archive pass then stores every listed file not yet in R2, under
+  regulators/annonces.gov.ma/; the text pass finally reads each archived PDF's text layer and
+  records its kind (RFC-0002, W-4).
+  Le BOACF (immatriculation foncière) n'a pas de liste publique : seul le dernier numéro est lié
+  depuis la page d'accueil de sgg.gov.ma, sans historique ; sources/annonces.gov.ma/portal.ts le
+  consigne.
+tags: [ingestion]
+working_dir: /app
+# 03:30, avant la fenêtre de nuit des autres DAGs (04:00–05:40 : courconstitutionnelle 04:00,
+# regulators 04:30, conseillers 04:40, oc 04:45, adala et marchespublics 05:00, parlement 05:05,
+# cndp et impots 05:15, anrt 05:20, acaps 05:25, représentants 05:30), après le sgg de 21:00
+# (timeout de 6 h) et hors du registre horaire (:40).
+schedule: "30 3 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: annonces-listing
+    description: "annonces.gov.ma BOAL listing → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/annonces.gov.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: annonces-archive
+    description: "RegulatorDocument (annonces.gov.ma) files not yet in R2 → R2 (regulators/annonces.gov.ma/…)"
+    command: bun run sources/annonces.gov.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [annonces-listing]
+
+  - id: annonces-texts
+    description: "RegulatorDocument (annonces.gov.ma) archived PDFs → text layer and kind"
+    command: bun run sources/annonces.gov.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [annonces-archive]

@@ -1,0 +1,34 @@
+description: |
+  Acquisition des documents réglementaires publiés par l'ANRT sur anrt.ma : les décisions,
+  arrêtés, lois, décrets, cahiers des charges et conventions d'opérateurs listés en PDF sur les
+  pages /reglementation du portail. La passe de listing réconcilie l'intégralité des listes
+  (pagination comprise) avec les lignes RegulatorDocument stockées (nouvelles créées, entrées
+  modifiées signalées) ; la passe d'archivage stocke ensuite sous regulators/anrt.ma/ chaque
+  fichier pas encore dans R2 ; la passe de textes lit enfin la couche texte de chaque PDF
+  archivé et enregistre son type (RFC-0002, W-4).
+tags: [ingestion]
+working_dir: /app
+# Vingt minutes après parlement.ma (5 h 05), dans la fenêtre de nuit et sans chevaucher les
+# autres DAG.
+schedule: "20 5 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: "anrt.ma /reglementation listings → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/anrt.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: "RegulatorDocument (anrt.ma) files not yet in R2 → R2 (regulators/anrt.ma/…)"
+    command: bun run sources/anrt.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]
+
+  - id: texts
+    description: "RegulatorDocument (anrt.ma) archived PDFs → text layer and kind"
+    command: bun run sources/anrt.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [archive]

@@ -15,7 +15,7 @@
 import { PROVIDER as IMPORTED } from "../models/imported"
 import { PRICES } from "../models/prices"
 import type { ModelRequest } from "../models"
-import type { Language } from "../../sources/sgg.gov.ma/editions"
+import { languageOf, type Edition, type Language } from "../../sources/sgg.gov.ma/editions"
 import type { Line } from "./lines"
 
 export const PURPOSE = "page"
@@ -73,16 +73,18 @@ Answer in plain text, no JSON and no code fence: the first line is exactly «PRI
 number printed in the header, digits only, or NONE>», then the transcription.`
 }
 
-export function subject(language: Language, number: string, index: number): string {
-    return `${language}/${number}#p${index}`
+// The subject is the issue's identity in ModelCall and the cache: the edition key, never the
+// language it reads as (ar-conventions/12 and ar/12 are different issues).
+export function subject(edition: Edition, number: string, index: number): string {
+    return `${edition}/${number}#p${index}`
 }
 
-export function request(language: Language, number: string, index: number, model: string, png: Uint8Array): ModelRequest {
+export function request(edition: Edition, number: string, index: number, model: string, png: Uint8Array): ModelRequest {
     return {
         purpose: PURPOSE,
-        subject: subject(language, number, index),
+        subject: subject(edition, number, index),
         model,
-        prompt: prompt(language),
+        prompt: prompt(languageOf(edition)),
         images: [{ mediaType: "image/png", data: png }],
         maxTokens: MAX_TOKENS,
         parameters: parametersFor(model),

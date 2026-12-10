@@ -21,7 +21,7 @@ import pages from "../services/pages"
 import { extractText } from "../services/texts"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
-import type { Language } from "../sources/sgg.gov.ma/editions"
+import type { Edition } from "../sources/sgg.gov.ma/editions"
 import { SOURCE as SEED } from "../sources/digits.solutions/map"
 
 const BATCH = Number(process.env.TEXTS_BATCH ?? 20)
@@ -62,7 +62,7 @@ interface Body {
 }
 
 // Cuts one issue's located texts; writes the bodies unless `write` is false.
-export async function extractIssue(language: Language, number: string, write = true): Promise<Outcome> {
+export async function extractIssue(language: Edition, number: string, write = true): Promise<Outcome> {
     const outcome = empty()
     const { locations } = await locateIssue(language, number, false)
     const byPosition = new Map((await db.text.findMany({
@@ -173,7 +173,7 @@ function log(label: string, outcome: Outcome, ms: number): void {
     )
 }
 
-async function run(language: Language, number: string): Promise<void> {
+async function run(language: Edition, number: string): Promise<void> {
     const label = `${language}/${number}`
     try {
         const started = Date.now()
@@ -194,7 +194,7 @@ async function batch(): Promise<number> {
          ORDER BY i.date DESC
          LIMIT ${Number(BATCH)}`,
     )
-    for (const { language, number } of issues) await run(language as Language, number)
+    for (const { language, number } of issues) await run(language as Edition, number)
     return issues.length
 }
 

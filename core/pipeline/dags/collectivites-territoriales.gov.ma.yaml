@@ -1,0 +1,39 @@
+description: |
+  Acquisition du Bulletin officiel des collectivités territoriales (BOCT) depuis
+  collectivites-territoriales.gov.ma (Direction générale des collectivités territoriales,
+  ministère de l'Intérieur) : les pages de l'édition française (/fr/bulletin-officiel-des-cts) et
+  de l'édition arabe (/ar/aljrydt-alrsmyt-lljmaat-altrabyt) listent chaque numéro comme un
+  fichier PDF. La passe de listing réconcilie chaque fichier listé avec les RegulatorDocument
+  stockés (nouveaux créés, entrées modifiées signalées) ; la passe d'archive stocke ensuite dans
+  R2 chaque fichier listé absent, sous regulators/collectivites-territoriales.gov.ma/ ; la passe
+  de textes lit enfin la couche texte de chaque PDF archivé et enregistre son type.
+tags: [ingestion]
+working_dir: /app
+# 05:30, after the night window's passes (04:00–05:20: courconstitutionnelle, regulators,
+# conseillers, représentants, adala, marchespublics, parlement, cndp, anrt, acaps), so no two
+# passes start together.
+schedule: "45 5 * * *"
+overlap_policy: latest
+timeout_sec: 14400
+hist_retention_days: 30
+
+steps:
+  - id: boct-listing
+    description: "collectivites-territoriales.gov.ma BOCT listings → RegulatorDocument (new, unchanged, changed)"
+    command: bun run sources/collectivites-territoriales.gov.ma/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: boct-archive
+    description: "RegulatorDocument (BOCT) files not yet in R2 → R2 (regulators/collectivites-territoriales.gov.ma/…)"
+    command: bun run sources/collectivites-territoriales.gov.ma/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [boct-listing]
+    # The old issues linked to www.pnct.ma (NXDOMAIN, portal.ts) fail every pass: the texts
+    # pass must still run for the files that are archived.
+    continue_on: failed
+
+  - id: boct-texts
+    description: "RegulatorDocument (BOCT) archived PDFs → text layer and kind"
+    command: bun run sources/collectivites-territoriales.gov.ma/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [boct-archive]

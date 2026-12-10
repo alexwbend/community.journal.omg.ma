@@ -1,0 +1,38 @@
+description: |
+  Acquisition des gazettes historiques : l'ancien Bulletin officiel (1912–) est déjà
+  entièrement listé par sgg.gov.ma et acquis par le DAG sgg.gov.ma ; pour les gazettes
+  coloniales hors BO (zone espagnole, zone de Tanger, avant 1912), aucun hôte n'offre de
+  liste utilisable depuis ce point de vue. La passe de listing sonde archive.org, le seul
+  hôte ouvert et interrogeable, et se termine en « deferred » tant qu'aucun bulletin
+  historique marocain n'y est publié ; Gallica/BnF, HathiTrust et la Library of Congress
+  répondent par un défi Cloudflare, le catalogue de la BNRM exige une session CAS et sa
+  bibliothèque numérique répond par un détecteur de robots (les relevés de sondage sont
+  dans sources/archive.org/portal.ts). Si archive.org publie un jour ces volumes, la
+  passe les réconcilie en RegulatorDocument, la passe d'archivage stocke leurs PDF sous
+  regulators/archive.org/ et la passe de textes en lit la couche texte.
+tags: [ingestion]
+working_dir: /app
+# 05:30, juste après acaps.ma (05:25) : dans la fenêtre de nuit, sans chevaucher les autres DAG
+# (21:00, 04:00–05:25, le registre horaire à :40).
+schedule: "30 5 * * *"
+overlap_policy: latest
+timeout_sec: 7200
+hist_retention_days: 30
+
+steps:
+  - id: listing
+    description: "archive.org historical gazette probe → RegulatorDocument (deferred while nothing is listed)"
+    command: bun run sources/archive.org/index.ts
+    signal_on_stop: SIGTERM
+
+  - id: archive
+    description: "RegulatorDocument (archive.org) files not yet in R2 → R2 (regulators/archive.org/…)"
+    command: bun run sources/archive.org/archive.ts
+    signal_on_stop: SIGTERM
+    depends: [listing]
+
+  - id: texts
+    description: "RegulatorDocument (archive.org) archived PDFs → text layer and kind"
+    command: bun run sources/archive.org/texts.ts
+    signal_on_stop: SIGTERM
+    depends: [archive]

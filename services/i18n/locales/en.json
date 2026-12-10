@@ -157,7 +157,8 @@
         "not-started": "Not started",
         "wip": "In progress",
         "pending": "Pending",
-        "parked": "Parked"
+        "parked": "Parked",
+        "done": "Done"
       }
     },
     "loading": "Loading the coverage…",

@@ -627,9 +627,10 @@ function readAnswers(base: RuleBase, scenario: Scenario, program: ScaspProgram, 
     return { backend: "scasp", asOf: scenario.asOf, norms, missing }
 }
 
-// Whether s(CASP) can run here at all: the tests skip, rather than fail, on a machine without it.
+// Whether s(CASP) can run here at all: SWI-Prolog and the s(CASP) pack it loads. The tests
+// skip, rather than fail, on a machine without it, and the chat falls back to the oracle.
 export function available(): boolean {
-    const probe = spawnSync("swipl", ["-q", "-g", "halt"], { encoding: "utf8" })
+    const probe = spawnSync("swipl", ["-q", "-g", "use_module(library(sscasp)),halt"], { encoding: "utf8" })
     return probe.status === 0
 }
 

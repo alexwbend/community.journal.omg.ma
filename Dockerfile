@@ -1,8 +1,8 @@
 # Dependencies shared by both images. integration.identity.mathematikoi.co is a private GitHub
 # repo fetched over SSH with the host's forwarded ssh-agent (compose `build.ssh`);
 # the key is only mounted for this step and never stored in the image.
-FROM node:24-alpine AS dependencies
-RUN apk add --no-cache git openssh-client python3 make g++ && mkdir -p ~/.ssh && ssh-keyscan github.com >> ~/.ssh/known_hosts
+FROM node:24-bookworm-slim AS dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client python3 make g++ ca-certificates && rm -rf /var/lib/apt/lists/* && mkdir -p ~/.ssh && ssh-keyscan github.com >> ~/.ssh/known_hosts
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=ssh npm ci
@@ -17,11 +17,36 @@ FROM nginx:alpine AS web
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
+# SWI-Prolog: the rule evaluator's solver (core/services/evaluate). Built from source because no
+# distribution package or image reaches the version s(CASP) requires (>= 10) - this is the same
+# 11.0.2 the evaluator is developed and tested against. The runtime libraries are installed where
+# it is copied, in the api stage; this stage's layers are cached between deploys.
+FROM debian:bookworm-slim AS swipl
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential cmake pkg-config curl ca-certificates \
+        libgmp-dev libreadline-dev libarchive-dev libssl-dev libpcre2-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://www.swi-prolog.org/download/stable/src/swipl-11.0.2.tar.gz -o /tmp/swipl.tar.gz \
+    && mkdir -p /src \
+    && tar -xzf /tmp/swipl.tar.gz -C /src --strip-components=1
+WORKDIR /src
+RUN cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local . \
+    && make -j"$(nproc)" \
+    && make install
+
 # API: Express server run with Node through tsx. It reads the corpus database (Postgres) whose
 # migrations core applies; services/database/client is generated from core's schema.
-FROM node:24-alpine AS api
-# qpdf: PDF extraction, libxslt (xsltproc): HTML rendering, for services/akomantoso.
-RUN apk add --no-cache qpdf libxslt
+FROM node:24-bookworm-slim AS api
+# qpdf: PDF extraction, xsltproc: HTML rendering, for services/akomantoso; the rest are the shared
+# libraries SWI-Prolog links against, and git, to fetch the s(CASP) pack from its repository.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        qpdf xsltproc libgmp10 libreadline8 libarchive13 libssl3 libpcre2-8-0 zlib1g libstdc++6 ca-certificates git \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=swipl /usr/local/lib/swipl /usr/local/lib/swipl
+COPY --from=swipl /usr/local/bin/swipl /usr/local/bin/swipl
+# The s(CASP) pack the driver loads (library(sscasp)), under root's home, where swipl finds it.
+RUN swipl -q -g "pack_install(scasp, [interactive(false)])" -t halt \
+    && swipl -q -g "use_module(library(sscasp)),halt" -t halt
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY package.json tsconfig.json instrumentation.ts index.ts openapi.yaml ./

@@ -38,8 +38,10 @@ import db from "../services/database"
 import type { TransactionClient } from "../services/database/client/client"
 import { detections, record, type Detection, type Subject } from "../services/flags"
 import { scanIssue, type ParsedEntry, type Scan } from "../services/index/grammar"
+import { spanOf, spanQuestions, spanState } from "../services/index/span"
 import { verifyEntries, type EntryFacts } from "../services/index/verify"
-import pages from "../services/pages"
+import models, { ModelError } from "../services/models"
+import pages, { type PageReading } from "../services/pages"
 import { Stop, runStage } from "../services/stage"
 import { targets } from "../services/stage/targets"
 import { languageOf, type Edition } from "../sources/sgg.gov.ma/editions"
@@ -48,6 +50,7 @@ import { SOURCE as SEED } from "../sources/digits.solutions/map"
 const BATCH = Number(process.env.INDEX_BATCH ?? 10)
 const MAX_ATTEMPTS = Number(process.env.INDEX_MAX_ATTEMPTS ?? 3)
 const READ_PAGES = 12 // an index never spans more (grammar.ts)
+const GATE_LANE = "categorize" // the decision lane (services/models/lanes.ts): SubQ Snap
 
 export interface Outcome {
     state: Scan["state"]
@@ -117,6 +120,34 @@ export async function indexIssue(language: Edition, number: string, write = true
             readings.map((page) => ({ from: page.source, model: page.model, printed: page.printed, lines: page.lines })),
         )
 
+    // The last page of the index, per a decision model (SubQ Snap): one decision over the first
+    // pages' text and the images of those that have none, one noul per page. It only chooses
+    // which pages are worth paying to read - the grammar stays the authority on entries, and a
+    // caller that finds nothing in the decided span pays for the rest anyway (below). Null when
+    // no decision can be made (no key, no model): the caller keeps its own ladder.
+    async function span(readings: PageReading[]): Promise<number | null> {
+        const choice = await models.resolve(GATE_LANE)
+        if (!choice.model) return null
+        const blind = readings.filter((reading) => reading.source === "none")
+        const images = await pages.images(language, number, blind.map((reading) => reading.index))
+        const imageAt = new Map(blind.map((reading, position) => [reading.index, position + 1]))
+        try {
+            const answer = await models.call({
+                purpose: "index-span",
+                subject: `${language}/${number}`,
+                model: choice.model,
+                prompt: JSON.stringify({ state: spanState(readings, imageAt), questions: spanQuestions(readings, imageAt) }),
+                images: blind.map((reading) => ({ mediaType: "image/png", data: images.get(reading.index)! })),
+                maxTokens: 1,
+            })
+            return spanOf(JSON.parse(answer.text))
+        } catch (error) {
+            if (!(error instanceof ModelError)) throw error
+            console.log(`index: ${language}/${number}: the page decision failed (${error.message}); reading the first pages`)
+            return null
+        }
+    }
+
     // Free first: the text layers reading stored, and cached transcriptions (digits.solutions'
     // imports included) — a vision read is paid for only when the free pass cannot see the whole
     // index: a page of it nobody could read (an image cover), or none of the starting pages shows
@@ -128,11 +159,23 @@ export async function indexIssue(language: Edition, number: string, write = true
         readings.slice(0, scan.pages).some((page) => page.source === "none") || scan.state === "error"
         || (scan.state === "none" && issue.hasIndex !== false)
     if (blocked()) {
-        readings = await read(4)
-        scan = parse(readings)
-        if (blocked()) {
-            readings = await read(READ_PAGES)
+        const last = await span(readings)
+        if (last !== null) {
+            readings = last > 0 ? await read(last) : readings
             scan = parse(readings)
+            // The decision undershot: the index was not where it said. Pay for the rest before
+            // giving up, exactly as the ladder below does.
+            if (last < READ_PAGES && blocked()) {
+                readings = await read(READ_PAGES)
+                scan = parse(readings)
+            }
+        } else {
+            readings = await read(4)
+            scan = parse(readings)
+            if (blocked()) {
+                readings = await read(READ_PAGES)
+                scan = parse(readings)
+            }
         }
     }
     const ours = scan.model ?? "text" // the reading's source, on Entry.source too

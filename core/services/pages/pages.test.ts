@@ -291,3 +291,13 @@ test("greyPng writes a 4-bit greyscale PNG", () => {
     image.src = Buffer.from(png)
     expect([image.width, image.height]).toEqual([3, 2])
 })
+
+test("images renders pages without a model call", async () => {
+    const { pages, fake } = reader()
+    const rendered = await pages.images("ar", SCAN, [2])
+    expect(fake.calls).toBe(0)
+    const image = new Image()
+    image.src = Buffer.from(rendered.get(2)!)
+    expect(image.width).toBeGreaterThan(1200) // the same render the vision read would send
+    expect(await pages.images("ar", SCAN, [])).toEqual(new Map())
+})

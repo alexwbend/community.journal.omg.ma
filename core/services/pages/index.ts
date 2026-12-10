@@ -67,6 +67,9 @@ export interface Pages {
     // Reads and stores the text layer of the issue's pages not read yet (all of them by default),
     // in one opening of the PDF. Never calls a model. What the reading enricher runs.
     readText(language: Edition, number: string, indexes?: number[]): Promise<TextSummary>
+    // Renders the given pages to PNG, no model involved: a page is decided about before it is
+    // paid for (enrichers/index.ts asks a decision model which pages are the index).
+    images(language: Edition, number: string, indexes: number[]): Promise<Map<number, Uint8Array>>
 }
 
 export interface TextSummary {
@@ -292,6 +295,23 @@ export function createPages(options: PagesOptions = {}): Pages {
         readText,
         readRange,
         read: async (language, number, index, options) => (await readRange(language, number, index, index, options))[0]!,
+        images: async (language, number, indexes) => {
+            if (!indexes.length) return new Map()
+            const opened = await withDocument(
+                keyOf(language, number),
+                async (document) => {
+                    const rendered = new Map<number, Uint8Array>()
+                    for (const index of indexes) {
+                        const page = await document.getPage(index)
+                        rendered.set(index, (await render(page)).png)
+                        page.cleanup()
+                    }
+                    return rendered
+                },
+                { maxImageSize: 1 },
+            )
+            return opened.value
+        },
     }
 }
 

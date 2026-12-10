@@ -51,10 +51,19 @@ export function body(request: ModelRequest): Record<string, unknown> {
 export const decides = (model: string): boolean => model.startsWith("subq-snap")
 
 // The decision body of a request: its prompt is the JSON of the state to judge and the named
-// questions to ask about it (snap's own contract, docs.subq.ai: Decisions API).
+// questions to ask about it (snap's own contract, docs.subq.ai: Decisions API). Images go
+// beside the state as base64 objects, in the order the questions name them.
 export function decisionBody(request: ModelRequest): Record<string, unknown> {
     const asked = JSON.parse(request.prompt) as { state: unknown; questions: Record<string, unknown> }
-    return { model: request.model, state: asked.state, questions: asked.questions, ...request.parameters }
+    return {
+        model: request.model,
+        state: asked.state,
+        questions: asked.questions,
+        ...((request.images ?? []).length
+            ? { images: request.images!.map((image) => ({ mediaType: image.mediaType, base64: base64(image.data) })) }
+            : {}),
+        ...request.parameters,
+    }
 }
 
 function usage(reply: any): Usage {

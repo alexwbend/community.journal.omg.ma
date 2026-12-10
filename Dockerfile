@@ -30,9 +30,9 @@ RUN curl -fsSL https://www.swi-prolog.org/download/stable/src/swipl-11.0.2.tar.g
     && mkdir -p /src \
     && tar -xzf /tmp/swipl.tar.gz -C /src --strip-components=1
 WORKDIR /src
-RUN cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local . \
-    && make -j"$(nproc)" \
-    && make install
+RUN cmake -S /src -B /src/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
+    && cmake --build /src/build -j"$(nproc)" \
+    && cmake --install /src/build
 
 # API: Express server run with Node through tsx. It reads the corpus database (Postgres) whose
 # migrations core applies; services/database/client is generated from core's schema.

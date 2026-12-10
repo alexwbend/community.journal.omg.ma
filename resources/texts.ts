@@ -7,6 +7,8 @@ import { isLanguage, LANGUAGES, type Language } from "../core/sources/sgg.gov.ma
 import { codes } from "../core/services/flags/rules";
 // Open flags as the entries and texts rows carry them, worst first.
 import { openFlags } from "./flags";
+// The lake's address for an act: registry expression, manifestation, R2 object.
+import { actXmlOf } from "../core/services/lake/address";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
 
 // The texts the issues publish, as JSON:API 1.1, described by /openapi.yaml. A text is the body of what an
@@ -222,14 +224,9 @@ router.get(
     handler(async (request, response) => {
         const { language, number, position } = request.params as Record<string, string>;
         if (!isLanguage(language)) throw new ApiError(404, "Not found", `No edition "${language}"; expected one of: ${LANGUAGES.join(", ")}.`);
-        const row = /^\d+$/.test(position!)
-            ? await database.aknDocument.findUnique({
-                  where: { language_number_position: { language: language as Language, number: number!, position: Number(position) } },
-                  select: { xml: true },
-              })
-            : null;
-        if (!row) throw new ApiError(404, "Not found", `No act for text ${position} in issue ${number} of the ${language} edition.`);
-        response.type("application/akn+xml; charset=utf-8").send(row.xml);
+        const xml = /^\d+$/.test(position!) ? await actXmlOf(language, number!, Number(position)) : null;
+        if (xml === null) throw new ApiError(404, "Not found", `No act for text ${position} in issue ${number} of the ${language} edition.`);
+        response.type("application/akn+xml; charset=utf-8").send(xml);
     }),
 );
 

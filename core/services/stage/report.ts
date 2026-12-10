@@ -277,6 +277,8 @@ export const REPORTS: readonly StageReport[] = [
             done: `SELECT count(*)::int AS value FROM "AknManifestation" WHERE format = 'akn' AND valid`,
             awaiting: `SELECT count(*)::int AS value FROM "ModelBatchItem" WHERE purpose = 'akn' AND state = 'submitted'`,
             last: `SELECT max("updatedAt") AS value FROM "AknManifestation" WHERE format = 'akn'`,
+            // Steering: the texts an operator put ahead of the akn/rules queues.
+            extras: { prioritized: `SELECT count(*)::int AS value FROM "Text" WHERE "priority" > 0` },
             flow: { table: `"AknManifestation"`, column: `"createdAt"`, tail: `AND format = 'akn' AND "seededAt" IS NULL` },
             failures: {
                 groups: `SELECT "schemaError" AS message, count(*)::int AS count FROM "AknManifestation"

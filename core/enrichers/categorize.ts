@@ -23,6 +23,7 @@ import { createHash } from "node:crypto"
 import db from "../services/database"
 import models, { ModelError } from "../services/models"
 import { Stop, runStage } from "../services/stage"
+import { AREAS, ISSUERS, areaName } from "../services/index/areas"
 import { TYPES } from "../services/index/types"
 
 const BATCH = Number(process.env.CATEGORIZE_BATCH ?? 200)
@@ -33,48 +34,7 @@ const VERSION = 1
 
 // The subject areas. Fixed and versioned: a steering parameter must mean the same thing across
 // runs, so the list changes only with VERSION. Multi-label (a noul each), "autre" last.
-export const AREAS = [
-    "constitution et institutions",
-    "organisation administrative",
-    "fonction publique",
-    "justice et procédure",
-    "droit pénal",
-    "droit civil",
-    "famille et personnes",
-    "commerce et sociétés",
-    "propriété et sûretés",
-    "travail et emploi",
-    "sécurité sociale",
-    "fiscalité",
-    "finances publiques et budget",
-    "banque et assurance",
-    "économie et concurrence",
-    "investissement et affaires",
-    "agriculture et pêche",
-    "eau et forêts",
-    "environnement",
-    "énergie et mines",
-    "industrie et artisanat",
-    "transports",
-    "urbanisme et construction",
-    "santé",
-    "éducation et recherche",
-    "culture et information",
-    "défense et armée",
-    "sécurité publique",
-    "étrangers et nationalité",
-    "relations internationales",
-    "commerce extérieur",
-    "télécommunications et numérique",
-    "presse et médias",
-    "marchés publics",
-    "collectivités territoriales",
-    "sport et jeunesse",
-    "tourisme",
-    "autre",
-] as const
-
-export const ISSUERS = ["ministère", "parlement", "gouvernement", "roi", "cour et justice", "autorité de régulation", "administration territoriale", "autre"] as const
+export { AREAS, ISSUERS }
 
 // The entry fields a decision reads, and the ones the cache key is made of. The key leaves out
 // dates and page numbers on purpose: a reprinted text is the same text.
@@ -98,8 +58,6 @@ export function keyOf(entry: Pick<Classified, "section" | "type" | "issuer" | "t
     const fields = [entry.title, entry.type, entry.issuer, entry.section].map(normalize)
     return createHash("sha256").update(JSON.stringify(fields)).digest("hex")
 }
-
-const slug = (label: string): string => normalize(label).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/gi, "_")
 
 export function stateOf(entry: Classified): Record<string, unknown> {
     return {
@@ -148,7 +106,7 @@ export function questions(): Record<string, unknown> {
         },
         ...Object.fromEntries(
             AREAS.map((area) => [
-                `area_${slug(area)}`,
+                areaName(area),
                 { type: "noul", instructions: `Does this text concern ${area}?` },
             ]),
         ),

@@ -298,6 +298,10 @@ model Text {
   attempts Int     @default(0)
   error    String?
 
+  // Steering: the operator's priority over this text's own queues (akn, rules), as Issue's
+  // is over the issue-level ones. 0 is the ordinary corpus.
+  priority Int @default(0)
+
   source   String?
   vision   Boolean   @default(false)
   seededAt DateTime? // when the seed imported it
@@ -322,6 +326,7 @@ model Text {
   @@index([language, number])
   @@index([state])
   @@index([source])
+  @@index([priority])
 }
 
 // A work of the legislative process, as one of the three parliamentary sites lists it: the

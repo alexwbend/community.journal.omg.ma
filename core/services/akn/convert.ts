@@ -108,23 +108,21 @@ export function maxTokens(chars: number): number {
 }
 
 // The reasoning models read the same dial differently: their thinking takes the output tokens
-// too (digits' Anthropic texts were billed answers; GLM's come with their reasoning inside),
-// and its medium effort thinks at length over a legal conversion — a 16k cap cuts the document
-// and the gate bounces it into a retry that caps the same way. The GLM/Kolibri floor rises.
+// too (digits' Anthropic texts were billed answers; GLM's and Savant's come with their reasoning
+// inside), and its medium effort thinks at length over a legal conversion — a 16k cap cuts the
+// document and the gate bounces it into a retry that caps the same way. Their floor rises.
+// GLM/Kolibri come vendor-prefixed; SubQ's Savant is named plainly (subq-savant-1.4).
 const REASONING_FLOOR = 32_000
+const reasons = (model: string): boolean => /(z-ai|Aleph-Alpha|baai)\//.test(model) || model.startsWith("subq-")
 export function requestTokens(model: string, chars: number): number {
-    return /(z-ai|Aleph-Alpha|baai)\//.test(model)
-        ? Math.min(128_000, Math.max(REASONING_FLOOR, chars * 2))
-        : maxTokens(chars)
+    return reasons(model) ? Math.min(128_000, Math.max(REASONING_FLOOR, chars * 2)) : maxTokens(chars)
 }
 
 // The effort dial follows the serving API: Anthropic reads output_config.effort, the
-// OpenAI-shaped services (Hetzner's, OpenRouter's) read reasoning_effort. Digits' conversions
-// ran at medium on Anthropic; medium it stays on whichever carries it.
+// OpenAI-shaped services (Hetzner's, OpenRouter's, SubQ's) read reasoning_effort. Digits'
+// conversions ran at medium on Anthropic; medium it stays on whichever carries it.
 function parameters(model: string): Record<string, unknown> {
-    return /(z-ai|Aleph-Alpha|baai)\//.test(model)
-        ? { reasoning_effort: "medium" }
-        : { output_config: { effort: "medium" } }
+    return reasons(model) ? { reasoning_effort: "medium" } : { output_config: { effort: "medium" } }
 }
 
 export function request(model: string, subject: string, meta: Meta, source: string, findings?: string): ModelRequest {

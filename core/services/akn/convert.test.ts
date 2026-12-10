@@ -72,6 +72,12 @@ test("request: purpose akn, the subject the queue names, max tokens by the body'
     expect(built.system).toBe(systemPrompt())
     expect(built.prompt).toBe(userPrompt(meta, pair.source))
     expect(built.maxTokens).toBe(built.model.startsWith("claude") ? maxTokens(pair.source.length) : Math.min(128_000, Math.max(32_000, pair.source.length * 2)))
+    // Savant reasons before it answers, so it gets the reasoning floor and effort dial too (its
+    // 16k cap was cutting half its answers before they left the reasoning).
+    const savant = request("subq-savant-1.4", "ar/7082#2", meta, pair.source)
+    expect(savant.maxTokens).toBe(Math.min(128_000, Math.max(32_000, pair.source.length * 2)))
+    expect(savant.parameters).toEqual({ reasoning_effort: "medium" })
+    expect(built.parameters).toEqual({ output_config: { effort: "medium" } })
     // The retry differs from the first attempt only by its model and its findings — a new cache
     // key, the same metadata.
     const retry = request("claude-opus-5-5", "ar/7082#2", meta, pair.source, "the findings")

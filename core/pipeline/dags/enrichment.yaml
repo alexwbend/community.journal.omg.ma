@@ -10,7 +10,9 @@ schedule: "*/15 * * * *"
 # A tick that fires while a run is still draining is skipped, and after downtime only
 # the latest missed tick runs (Dagu otherwise replays up to 6 hours of ticks).
 overlap_policy: latest
-timeout_sec: 7200
+timeout_sec: 21600
+# Six hours, not Dagu's usual short window: a drain run works the whole queue, and at two
+# hours every run was killed mid-drain (and its in-flight paid calls with it).
 hist_retention_days: 14
 
 steps:

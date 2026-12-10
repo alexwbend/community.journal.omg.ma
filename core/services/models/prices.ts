@@ -71,6 +71,10 @@ export const PRICES: Record<string, Price> = {
     "z-ai/glm-5.3-flash": { provider: "hetzner", input: 0, output: 0 },
     "Aleph-Alpha/Kolibri-1": { provider: "hetzner", input: 0, output: 0 },
     "baai/bge-m3": { provider: "hetzner", input: 0, output: 0 },
+
+    // SubQ's inference (api.subq.ai): Savant 1.4, a reasoning model whose thinking is billed as
+    // output. Text only (it reads no images), and no Batch API.
+    "subq-savant-1.4": { provider: "subquadratic", input: 0.1, output: 0.5 },
 }
 
 // Tokens of one response. `inputTokens` counts the whole prompt, cache reads and writes included.

@@ -12,7 +12,7 @@ credit pauses instead of crashing. Spending limits are the provider's, set in it
 | `attempts.ts` | `settle`: gated work in attempts, one lane per attempt (the akn and rules enrichers). |
 | `prices.ts` | The models core may call, their provider, whether they read images, and their price (USD per MTok), with sources. |
 | `provider.ts` | The `Provider` interface, its errors, and the HTTP helper (retries, retry-after). |
-| `anthropic.ts`, `openrouter.ts` | The two providers, plain `fetch`. |
+| `anthropic.ts`, `openrouter.ts`, `hetzner.ts`, `subquadratic.ts` | The providers, plain `fetch`. |
 | `imported.ts` | digits.solutions' imported answers as a provider: nothing is ever called through it — `text()` serves a stored transcription in the reader's protocol. |
 | `fake.ts`, `*.test.ts` | A fake provider and the tests (no paid call). |
 
@@ -105,11 +105,11 @@ already did.
   about each `submitted` batch and, once it has ended, stores the answers in `ModelCall` and each
   item's outcome. Everything is in the database: a restarted process continues from there.
 - **Credit.** A provider that refuses to bill (Anthropic: a 400 about the credit balance, a 402, or
-  the 429 of a reached spend cap; OpenRouter: a 402 other than the in-flight budget) gets a
-  `ModelPause` row. Calls to it wait; every `MODEL_PROBE_MS` one process sends a minimal call
-  (Claude Haiku 5.5 or Qwen 3.7 Flash, 16 output tokens at most) and logs one line; when it goes
-  through, the row is deleted and every waiting call resumes. The stage keeps running all along,
-  so Dagu shows it running, and a SIGTERM ends the wait cleanly.
+  the 429 of a reached spend cap; OpenRouter: a 402 other than the in-flight budget; SubQ: a 402 or
+  a 429 carrying its quota code) gets a `ModelPause` row. Calls to it wait; every `MODEL_PROBE_MS`
+  one process sends a minimal call (Claude Haiku 5.5 or Qwen 3.7 Flash, 16 output tokens at most)
+  and logs one line; when it goes through, the row is deleted and every waiting call resumes. The
+  stage keeps running all along, so Dagu shows it running, and a SIGTERM ends the wait cleanly.
 - **No budget.** The service sets no spending limit of its own: a cap is the provider's, set in its
   console, and reaching it is a refusal to bill like any other (above).
 - **Transient errors** (408, 409, 429, 5xx, 529, dropped connections) are retried up to six times
@@ -118,7 +118,7 @@ already did.
 
 | Variable | Default | |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `HETZNER_KEY` | | Whichever are set decide what each lane resolves to. |
+| `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `HETZNER_KEY`, `SUBQ_API_KEY` | | Whichever are set decide what each lane resolves to. |
 | `MODELS_<LANE>` | `lanes.ts` | A lane's models, in order, comma-separated. |
 | `MODEL_PROBE_MS` | `900000` (15 min) | |
 | `MODEL_MAX_TRIES` | `3` | Failed tries of a batch request. |

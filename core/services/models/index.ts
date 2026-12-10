@@ -31,6 +31,7 @@ import { LANES, laneModels, type Lane } from "./lanes"
 import { openrouter } from "./openrouter"
 import { PRICES, cost, type Price } from "./prices"
 import { CreditExhausted, ModelError, OutcomeUnknown, type ModelRequest, type Provider } from "./provider"
+import { subquadratic } from "./subquadratic"
 
 export { PRICES, cost, type Price, type Rates, type Usage } from "./prices"
 export { LANES, laneModels, type Lane, type LaneName } from "./lanes"
@@ -219,7 +220,7 @@ function sleep(ms: number, signal: AbortSignal, provider: string): Promise<void>
 
 export function createModels(options: ModelsOptions = {}): Models {
     const db = options.db ?? defaultDb
-    const providers = options.providers ?? { anthropic: anthropic(), hetzner: hetzner(), openrouter: openrouter(), "digits.solutions": imported() }
+    const providers = options.providers ?? { anthropic: anthropic(), hetzner: hetzner(), openrouter: openrouter(), subquadratic: subquadratic(), "digits.solutions": imported() }
     const prices = options.prices ?? PRICES
     const lanes = options.lanes ?? LANES
     const probeMs = options.probeMs ?? number("MODEL_PROBE_MS", 15 * 60_000)!

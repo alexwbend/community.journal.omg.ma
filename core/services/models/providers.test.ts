@@ -7,6 +7,7 @@ import { afterAll, beforeEach, expect, test } from "bun:test"
 import { anthropic } from "./anthropic"
 import { imported } from "./imported"
 import { openrouter } from "./openrouter"
+import { subquadratic } from "./subquadratic"
 import { CreditExhausted, ModelError, type ModelRequest } from "./provider"
 
 type Answer = { status: number; body: unknown; headers?: Record<string, string> }
@@ -199,4 +200,42 @@ test("openrouter: images as data URLs, usage.cost kept, 402 is credit", async ()
     answers.push({ status: 200, body: { error: { code: 502, message: "provider disconnected" } } })
     answers.push({ status: 200, body: { choices: [{ message: { content: "again" }, finish_reason: "stop" }], usage: {} } })
     expect(provider.text((await provider.call(page)).response)).toBe("again")
+})
+
+test("subquadratic: Savant's chat body and usage, a 402 is credit, a 429 is retried", async () => {
+    const provider = subquadratic({ apiKey: "test", baseUrl: base, baseMs: 10 })
+    answers.push({
+        status: 200,
+        body: {
+            choices: [{ message: { role: "assistant", content: "الجريدة الرسمية" }, finish_reason: "stop" }],
+            usage: { prompt_tokens: 900, completion_tokens: 200, prompt_tokens_details: { cached_tokens: 100 } },
+        },
+    })
+    const reply = await provider.call({ ...page, model: "subq-savant-1.4", parameters: undefined })
+    expect(received[0]!.path).toBe("/chat/completions")
+    expect(received[0]!.headers.get("authorization")).toBe("Bearer test")
+    expect(received[0]!.body).toEqual({
+        model: "subq-savant-1.4",
+        max_tokens: 4000,
+        messages: [
+            { role: "system", content: "You transcribe pages of the Bulletin officiel." },
+            {
+                role: "user",
+                content: [
+                    { type: "image_url", image_url: { url: "data:image/png;base64,AQID" } },
+                    { type: "text", text: "Transcribe this page." },
+                ],
+            },
+        ],
+    })
+    expect(provider.text(reply.response)).toBe("الجريدة الرسمية")
+    expect(provider.stopReason(reply.response)).toBe("stop")
+    expect(reply.usage).toEqual({ inputTokens: 900, outputTokens: 200, cacheWriteTokens: 0, cacheReadTokens: 100 })
+
+    answers.push({ status: 402, body: { error: { code: "insufficient_quota", message: "out of credit" } } })
+    await expect(provider.call(page)).rejects.toBeInstanceOf(CreditExhausted)
+
+    answers.push({ status: 429, body: { error: { message: "slow down" } } })
+    answers.push({ status: 200, body: { choices: [{ message: { content: "ok" }, finish_reason: "stop" }], usage: {} } })
+    expect(provider.text((await provider.call(page)).response)).toBe("ok")
 })

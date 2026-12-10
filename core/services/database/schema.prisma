@@ -221,6 +221,11 @@ model Entry {
   source   String // "text" (the text layer), a model name, or "digits.solutions"
   seededAt DateTime? // when the seed imported it
 
+  // Its classification (enrichers/categorize.ts), when it has one: a row of EntryCategory
+  // keyed by the hash of its normalized text, shared with every entry that reads the same.
+  categoryKey String?
+  Category    EntryCategory? @relation(fields: [categoryKey], references: [key], onDelete: SetNull)
+
   Text  Text?
   Flags Flag[]
 
@@ -232,6 +237,22 @@ model Entry {
   @@index([type])
   @@index([date])
   @@index([textNumber]) // the cross-check pairing: its queue asks by the text's own number
+  @@index([categoryKey])
+}
+
+// The categorization cache: one row per distinct entry text, SubQ Snap's answers kept so the same
+// text in a thousand issues is decided once (enrichers/categorize.ts). `answers` is the decision
+// API's answers object as returned, `version` the question set that produced it: a changed set
+// writes rows of the new version beside the old, never over them.
+model EntryCategory {
+  key       String   @id // sha256 over the entry's normalized classifying fields
+  title     String? // the title it was asked about, for reading the cache
+  answers   Json // Snap's answers, as returned
+  model     String // the model that decided it
+  version   Int      @default(1)
+  createdAt DateTime @default(now())
+
+  Entries Entry[]
 }
 
 // The body of a text published in an issue: one per Entry, with the same key. Filled by the

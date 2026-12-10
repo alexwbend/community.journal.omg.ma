@@ -239,3 +239,26 @@ test("subquadratic: Savant's chat body and usage, a 402 is credit, a 429 is retr
     answers.push({ status: 200, body: { choices: [{ message: { content: "ok" }, finish_reason: "stop" }], usage: {} } })
     expect(provider.text((await provider.call(page)).response)).toBe("ok")
 })
+
+test("subquadratic: a decision model answers on /v1/systemone, its answers are the text", async () => {
+    const provider = subquadratic({ apiKey: "test", baseUrl: base })
+    const answersBody = { kind: { type: "choice", choice: "décret", probabilities: { décret: 1 }, confidence: 1 } }
+    answers.push({ status: 200, body: { model: "subq-snap-1.3", answers: answersBody, usage: { input_tokens: 477, output_tokens: 0 } } })
+    const asked = { kind: { type: "choice", instructions: "Which kind?", criteria: ["décret", "loi"] } }
+    const reply = await provider.call({
+        purpose: "categorize",
+        subject: "abc",
+        model: "subq-snap-1.3",
+        prompt: JSON.stringify({ state: { title: "مرسوم" }, questions: asked }),
+        maxTokens: 1,
+    })
+    expect(received[0]!.path).toBe("/systemone")
+    expect(received[0]!.body).toEqual({ model: "subq-snap-1.3", state: { title: "مرسوم" }, questions: asked })
+    expect(provider.text(reply.response)).toBe(JSON.stringify(answersBody))
+    expect(provider.stopReason(reply.response)).toBe("stop")
+    expect(reply.usage).toEqual({ inputTokens: 477, outputTokens: 0, cacheWriteTokens: 0, cacheReadTokens: 0 })
+
+    // The decision API's errors are nested under detail, and a 402 is still credit.
+    answers.push({ status: 402, body: { detail: { error_type: "insufficient_credits", message: "out of credit" } } })
+    await expect(provider.call(page)).rejects.toBeInstanceOf(CreditExhausted)
+})

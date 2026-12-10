@@ -74,8 +74,11 @@ export const PRICES: Record<string, Price> = {
 
     // SubQ's inference (api.subq.ai): Savant 1.4, a reasoning model whose thinking is billed as
     // output. It reads images (tested: exact reads of rendered text, image tokens counted), and
-    // has no Batch API.
-    "subq-savant-1.4": { provider: "subquadratic", images: true, input: 0.1, output: 0.5 },
+    // has no Batch API. Cached input is a tenth of the input price (subq.ai's pricing).
+    "subq-savant-1.4": { provider: "subquadratic", images: true, input: 0.1, output: 0.5, cacheRead: 0.01 },
+    // SubQ Snap 1.3, the decision model: typed answers with probabilities on /v1/systemone,
+    // text in at $0.04 per MTok, output free (subq.ai's pricing).
+    "subq-snap-1.3": { provider: "subquadratic", input: 0.04, output: 0 },
 }
 
 // Tokens of one response. `inputTokens` counts the whole prompt, cache reads and writes included.

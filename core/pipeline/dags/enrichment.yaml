@@ -74,6 +74,13 @@ steps:
       - RULES_ONCE: drain
     signal_on_stop: SIGTERM
 
+  - id: categorize
+    description: "Index entries -> EntryCategory (SubQ Snap: kind, section, EuroVoc domains, significance; cached by the entry's text so a repeat is free) and Entry.categoryKey — the steering parameters"
+    command: bun run enrichers/categorize.ts
+    env:
+      - CATEGORIZE_ONCE: drain
+    signal_on_stop: SIGTERM
+
   - id: review
     description: "The backoffice's flag decisions (dismiss / reopen) waiting in FlagDecision → applied to their flag"
     command: bun run enrichers/review.ts

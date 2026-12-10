@@ -47,17 +47,29 @@ export function body(request: ModelRequest): Record<string, unknown> {
     }
 }
 
+// A decision model's name (SubQ Snap). It answers on the decision API, not chat completions.
+export const decides = (model: string): boolean => model.startsWith("subq-snap")
+
+// The decision body of a request: its prompt is the JSON of the state to judge and the named
+// questions to ask about it (snap's own contract, docs.subq.ai: Decisions API).
+export function decisionBody(request: ModelRequest): Record<string, unknown> {
+    const asked = JSON.parse(request.prompt) as { state: unknown; questions: Record<string, unknown> }
+    return { model: request.model, state: asked.state, questions: asked.questions, ...request.parameters }
+}
+
 function usage(reply: any): Usage {
     const usage = reply?.usage ?? {}
     return {
-        inputTokens: usage.prompt_tokens ?? 0,
-        outputTokens: usage.completion_tokens ?? 0,
+        inputTokens: usage.prompt_tokens ?? usage.input_tokens ?? 0,
+        outputTokens: usage.completion_tokens ?? usage.output_tokens ?? 0,
         cacheWriteTokens: 0,
         cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0,
     }
 }
 
 function text(answer: any): string {
+    // A decision's answer is its structured answers; a chat answer is its message's content.
+    if (answer?.answers && typeof answer.answers === "object") return JSON.stringify(answer.answers)
     const content = answer?.choices?.[0]?.message?.content
     if (typeof content === "string") return content
     if (Array.isArray(content)) return content.map((part: any) => (typeof part === "string" ? part : String(part?.text ?? ""))).join("")
@@ -69,8 +81,9 @@ function text(answer: any): string {
 // stage for credit. 429 without the quota code is a rate limit, 5xx their side: both retried.
 function classify(status: number, headers: Headers, reply: any): Error | undefined {
     if (status >= 200 && status < 300) return undefined
-    const note = message(reply)
-    const code = reply?.error?.code ?? reply?.error?.type
+    // The decision API nests its errors as { detail: { error_type, message } }.
+    const note = typeof reply?.detail?.message === "string" ? reply.detail.message : message(reply)
+    const code = reply?.error?.code ?? reply?.error?.type ?? reply?.detail?.error_type
     if (status === 402 || code === "insufficient_quota" || code === "billing_error") return new CreditExhausted("subquadratic", note)
     if (status === 401 || status === 403) return new ModelError(`subquadratic ${status}: ${note}`, status)
     if (status === 408 || status === 409 || status === 429 || status >= 500) return new Transient(`subquadratic ${status}: ${note}`, retryAfter(headers))
@@ -91,12 +104,17 @@ export function subquadratic(options: SubquadraticOptions = {}): Provider {
         return { response, usage: usage(response) }
     }
 
+    async function decide(params: Record<string, unknown>): Promise<Reply> {
+        const response = await send(`${baseUrl}/systemone`, { method: "POST", headers: headers(), body: JSON.stringify(params) }, classify, options)
+        return { response, usage: usage(response) }
+    }
+
     return {
         name: "subquadratic",
         available: () => (options.apiKey ?? process.env.SUBQ_API_KEY ? null : "no SUBQ_API_KEY"),
-        call: (request) => complete(body(request)),
+        call: (request) => (decides(request.model) ? decide(decisionBody(request)) : complete(body(request))),
         text,
-        stopReason: (response: any) => response?.choices?.[0]?.finish_reason ?? null,
+        stopReason: (response: any) => (response?.answers ? "stop" : (response?.choices?.[0]?.finish_reason ?? null)),
         async probe() {
             // Savant reasons before it answers and the reasoning shares max_tokens, which the
             // provider wants above 16k or absent (as the chat engine asks it).

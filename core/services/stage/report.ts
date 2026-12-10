@@ -324,6 +324,23 @@ export const REPORTS: readonly StageReport[] = [
             flow: { table: `"Ref"`, column: `"createdAt"` },
         },
     },
+    // The categorization: each index entry decided once by SubQ Snap (kind, section, EuroVoc
+    // domains, significance), cached by the entry's text and linked from the entry.
+    {
+        id: "categorize",
+        dag: "enrichment",
+        name: "categorization",
+        describe: "Index entries classified by SubQ Snap: kind, section, EuroVoc domains, significance; one decision per distinct text.",
+        depends: ["index"],
+        label: "rows",
+        ledger: {
+            queue: `SELECT count(*)::int AS value FROM "Entry" WHERE "categoryKey" IS NULL`,
+            done: `SELECT count(*)::int AS value FROM "EntryCategory"`,
+            last: `SELECT max("createdAt") AS value FROM "EntryCategory"`,
+            extras: { linked: `SELECT count(*)::int AS value FROM "Entry" WHERE "categoryKey" IS NOT NULL` },
+            flow: { table: `"EntryCategory"`, column: `"createdAt"` },
+        },
+    },
     // The review stage, fed through the flags the index, location and texts stages raise
     // (their verification failures are Flag rows; a person's decision is an order the stage
     // applies — and deletes, so it leaves no throughput behind).

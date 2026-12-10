@@ -45,6 +45,9 @@ export const LANES = {
     // back with the gate's findings, as akn's retry does.
     rules: { models: ["subq-savant-1.4", "z-ai/glm-5.3-flash", "claude-sonnet-5-5"], legacy: "RULES_MODEL" },
     "rules-retry": { models: ["subq-savant-1.4", "claude-opus-5-5", "z-ai/glm-5.3"], legacy: "RULES_RETRY_MODEL" },
+    // Classifying index entries (enrichers/categorize.ts): a decision model's typed answers, not
+    // generated text - Snap scores every option in one call.
+    categorize: { models: ["subq-snap-1.3"] },
 } satisfies Record<string, Lane>
 
 export type LaneName = keyof typeof LANES

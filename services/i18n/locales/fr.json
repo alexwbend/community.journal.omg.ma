@@ -457,15 +457,18 @@
       },
       "throughput": {
         "heading": "Débit",
-        "note": "ce que les étapes ont terminé, heure par heure sur le dernier jour, et ce qui attend maintenant",
-        "day": "terminé(s) sur les dernières 24 h",
+        "note": "la semaine, jour par jour : ce que les étapes ont terminé et ce qui attend maintenant",
+        "average": "par jour en moyenne cette semaine",
+        "week": "terminé(s) cette semaine",
+        "day": "sur les dernières 24 h",
         "hour": "cette heure-ci pour l'instant",
         "inflight": "en cours chez les fournisseurs",
         "queued": "en file maintenant",
-        "card": "{{day}}/jour {{trend}}",
+        "card": "{{day}}/jour en moy. · {{last}} sur 24 h {{trend}}",
         "drainHours": "se vide en ~{{hours}} h",
         "drainDays": "se vide en ~{{days}} j",
-        "hint": "les finitions du dernier jour, la tendance sur la veille, et le temps que la file restante met à se vider à cette allure"
+        "hint": "la moyenne par jour de la semaine, les dernières 24 h contre la veille, et le temps de vidage de la file à cette moyenne",
+        "active": "{{rate}}/h pendant les {{hours}} h actives de la semaine"
       },
       "models": {
         "heading": "Les appels payants",

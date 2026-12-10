@@ -176,8 +176,8 @@ export default function Pipeline() {
                 }
             />
 
-            {/* The volume first: what the stages finished over the last day and the hour, against
-                the day before, and what stands queued or in flight right now. */}
+            {/* The volume first: the week's average a day, the last day against the one before,
+                and what stands queued or in flight right now. */}
             <Throughput report={report} />
 
             {/* The corpus in prose: artifact by artifact, what exists and what is owed — the

@@ -8,7 +8,7 @@ import { codes } from "../core/services/flags/rules";
 // Open flags as the entries and texts rows carry them, worst first.
 import { openFlags } from "./flags";
 // The lake's address for an act: registry expression, manifestation, R2 object.
-import { actXmlOf } from "../core/services/lake/address";
+import { actXmlOf } from "../services/lake/address";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
 
 // The texts the issues publish, as JSON:API 1.1, described by /openapi.yaml. A text is the body of what an

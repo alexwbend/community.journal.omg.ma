@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { S3Client, HeadObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, HeadObjectCommand, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 
 // Cloudflare R2, through its S3-compatible API. Configured by the R2_* variables of secrets/api*.env.
 export const s3 = new S3Client({
@@ -41,6 +41,14 @@ export async function exists(key: string): Promise<boolean> {
     }
     throw error;
   }
+}
+
+// A whole stored object.
+export async function read(key: string): Promise<Uint8Array> {
+  const command = new GetObjectCommand({ Bucket: bucket, Key: key });
+  const object = await s3.send(command);
+  if (!object.Body) throw new Error(`No body for ${key}`);
+  return object.Body.transformToByteArray();
 }
 
 // Public URL of a key: under R2_PUBLIC_URL when set, otherwise the bare key.

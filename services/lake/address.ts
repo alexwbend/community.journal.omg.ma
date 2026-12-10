@@ -5,6 +5,8 @@
 // Every step can miss: a text the registry has not identified yet, an expression the lake has
 // not stored, or an object R2 cannot read. A miss answers null and the caller falls back to the
 // database row, so the legacy routes stay byte-identical while the lake fills.
+// The api's own clients: the Node Prisma client (services/database) and the Node S3 client
+// (services/storage). Core's are Bun's, so a reader in core would drag Bun into the api.
 import db from "../database"
 import * as storage from "../storage"
 

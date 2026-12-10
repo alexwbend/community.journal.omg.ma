@@ -4,7 +4,7 @@ import { Prisma } from "../services/database/client/client";
 // The editions are defined by core, which acquires the issues and extracts their texts.
 import { isLanguage, LANGUAGES, type Language } from "../core/sources/sgg.gov.ma/editions";
 // The lake's address for an act: registry expression, manifestation, R2 object.
-import { actXmlOf } from "../core/services/lake/address";
+import { actXmlOf } from "../services/lake/address";
 import { ApiError, DEFAULT_SIZE, MAX_SIZE, badParameter, group, handler, integer, list, paging, send, sorting } from "./jsonapi";
 // The act's HTML rendering, for <la-akoma-ntoso> — the same stylesheet the issue transform serves.
 import render from "../services/akomantoso/render";
@@ -99,7 +99,7 @@ router.get(
         const unknown = Object.keys(request.query).find((name) => !["filter", "page", "sort"].includes(name));
         if (unknown) throw badParameter(unknown, `Unknown query parameter "${unknown}"; expected filter[...], page[...] or sort.`);
 
-        const filter = group(request.query, "filter", ["language", "issue", "source", "valid", "type", "title", "textNumber"]);
+        const filter = group(request.query, "filter", ["language", "issue", "position", "source", "valid", "type", "title", "textNumber"]);
         const page = group(request.query, "page", ["number", "size"]);
         const languages = filter.language ? list("filter[language]", filter.language, LANGUAGES) : LANGUAGES;
         const valid = boolean("filter[valid]", filter.valid);
@@ -108,6 +108,7 @@ router.get(
 
         const where: Prisma.AknDocumentWhereInput = { language: { in: languages } };
         if (filter.issue) where.number = filter.issue;
+        if (filter.position) where.position = integer("filter[position]", filter.position, 1);
         if (filter.source) where.source = filter.source;
         if (valid !== undefined) where.valid = valid;
         const about: Prisma.TextWhereInput = {};

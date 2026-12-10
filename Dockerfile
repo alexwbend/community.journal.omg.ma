@@ -23,7 +23,7 @@ COPY --from=build /app/dist /usr/share/nginx/html
 # it is copied, in the api stage; this stage's layers are cached between deploys.
 FROM debian:bookworm-slim AS swipl
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential cmake pkg-config curl ca-certificates \
+        build-essential cmake pkg-config curl ca-certificates git \
         libgmp-dev libreadline-dev libarchive-dev libssl-dev libpcre2-dev zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL https://www.swi-prolog.org/download/stable/src/swipl-11.0.2.tar.gz -o /tmp/swipl.tar.gz \
@@ -33,20 +33,26 @@ WORKDIR /src
 RUN cmake -S /src -B /src/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DINSTALL_DOCUMENTATION=OFF \
     && cmake --build /src/build -j"$(nproc)" \
     && cmake --install /src/build
+# The s(CASP) pack the driver loads (library(sscasp)). Installed here because pack installation
+# builds with make; the api image only receives the result.
+RUN swipl -q -g "pack_install(scasp, [interactive(false)])" -t halt \
+    && swipl -q -g "use_module(library(sscasp)),halt" -t halt \
+    && rm -rf /root/.local/share/swi-prolog/pack/scasp/.git
 
 # API: Express server run with Node through tsx. It reads the corpus database (Postgres) whose
 # migrations core applies; services/database/client is generated from core's schema.
 FROM node:24-bookworm-slim AS api
 # qpdf: PDF extraction, xsltproc: HTML rendering, for services/akomantoso; the rest are the shared
-# libraries SWI-Prolog links against, and git, to fetch the s(CASP) pack from its repository.
+# libraries SWI-Prolog links against.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        qpdf xsltproc libgmp10 libreadline8 libarchive13 libssl3 libpcre2-8-0 zlib1g libstdc++6 ca-certificates git \
+        qpdf xsltproc libgmp10 libreadline8 libarchive13 libssl3 libpcre2-8-0 zlib1g libstdc++6 ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=swipl /usr/local/lib/swipl /usr/local/lib/swipl
 COPY --from=swipl /usr/local/bin/swipl /usr/local/bin/swipl
-# The s(CASP) pack the driver loads (library(sscasp)), under root's home, where swipl finds it.
-RUN swipl -q -g "pack_install(scasp, [interactive(false)])" -t halt \
-    && swipl -q -g "use_module(library(sscasp)),halt" -t halt
+# The s(CASP) pack, under root's home, where swipl finds it: the solver is available, or the
+# build stops here.
+COPY --from=swipl /root/.local/share/swi-prolog/pack /root/.local/share/swi-prolog/pack
+RUN swipl -q -g "use_module(library(sscasp)),halt" -t halt
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY package.json tsconfig.json instrumentation.ts index.ts openapi.yaml ./

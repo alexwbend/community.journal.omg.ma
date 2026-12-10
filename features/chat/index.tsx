@@ -1,7 +1,7 @@
-import { EllipsisOutlined, MenuOutlined, PushpinOutlined, ReadOutlined, SearchOutlined } from "@ant-design/icons";
-import { Bubble, Conversations } from "@ant-design/x";
+import { MenuOutlined, ReadOutlined, SearchOutlined } from "@ant-design/icons";
+import { Bubble } from "@ant-design/x";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Button, Drawer, Dropdown, Grid, Input, Modal, Select, Spin, Splitter, Tooltip, message } from "antd";
+import { Button, Drawer, Grid, Input, Modal, Spin, Splitter, Tooltip, message } from "antd";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
@@ -18,6 +18,7 @@ import Composer from "./Composer";
 import Palette, { type Command } from "./Palette";
 import Pane, { type Tab } from "./Pane";
 import Picker from "./Picker";
+import Rail from "./Rail";
 import {
     type Citation,
     type Dossier,
@@ -34,7 +35,7 @@ import {
     unpinSource,
     updateDossier,
 } from "./history";
-import { asTarget, sourceName, targetKey, type Target } from "./workbench";
+import { asTarget, targetKey, type Target } from "./workbench";
 
 // The professional's workbench over the corpus. The engine composes every answer server-side -
 // confined to what the corpus holds, cited back to it, streamed delta by delta (resources/chat.ts
@@ -42,7 +43,8 @@ import { asTarget, sourceName, targetKey, type Target } from "./workbench";
 //
 // - a dossier is one matter and the unit of isolation: its conversations, the sources pinned to
 //   it, the hints its questions stand under, and the reader tabs left open in it. Switching
-//   dossier switches all of it; nothing of one shows in another;
+//   dossier switches all of it; nothing of one shows in another. The rail lists the dossiers
+//   with what each holds nested under it (features/chat/Rail.tsx);
 // - the thread, in the middle, reads the answer's blocks (services/chat/blocks.ts);
 // - the reader pane, beside it, opens whatever an answer points at - at the article it cited -
 //   and drills from there (features/chat/Pane.tsx);
@@ -105,6 +107,8 @@ export default function Chat() {
     const answering = useRef(false);
     // The dossier whose sources and hints the composer last took.
     const applied = useRef<string | undefined>(undefined);
+    // A conversation picked under a dossier that is not in front yet: opened once it is.
+    const awaited = useRef<string | undefined>(undefined);
 
     // The session's word: the access token, refreshed when it is about to age out. History rides
     // on it; the api names the account from it.
@@ -145,6 +149,11 @@ export default function Chat() {
         setMessages([]);
         setReferences(dossier ? dossier.attributes.sources.map(({ id: _, ...source }) => source) : []);
         setHints(dossier?.attributes.hints ?? {});
+        const wanted = awaited.current;
+        awaited.current = undefined;
+        if (wanted) void open(wanted);
+        // `open` reads the session's word and sets state: nothing of it this effect should re-run on.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [place, dossierId, dossier, dossiers.isSuccess, go]);
 
     // ⌘K / Ctrl+K: the palette.
@@ -278,7 +287,8 @@ export default function Chat() {
             const where = current ?? (await createConversation(await word(), question.slice(0, 80), dossierId));
             if (current === undefined) {
                 setCurrent(where);
-                void navigation.invalidateQueries({ queryKey: ["chat", "conversations"] });
+                // The rail lists it under its dossier, and the dossier counts it.
+                void navigation.invalidateQueries({ queryKey: ["chat"] });
             }
             await stream(answer, where, question, scope);
         } catch (error) {
@@ -341,6 +351,23 @@ export default function Chat() {
         } catch (error) {
             complain(error);
         }
+    }
+
+    // Enter a dossier - or step outside them all - on a fresh thread; in the one already in
+    // front, that is a new conversation.
+    function enter(id: string | null) {
+        setRail(false);
+        if (id === (dossier?.id ?? null)) fresh();
+        else go(id);
+    }
+
+    // Open a conversation from the rail: straight away under the dossier in front, and after
+    // entering its dossier otherwise - the change of context comes first.
+    function openIn(id: string | null, conversation: string) {
+        if (id === (dossier?.id ?? null)) return void open(conversation);
+        awaited.current = conversation;
+        setRail(false);
+        go(id);
     }
 
     function remove(id: string) {
@@ -506,111 +533,24 @@ export default function Chat() {
         ),
     }));
 
-    const others = (dossiers.data ?? []).filter((entry) => entry.id !== dossierId);
     const side = (
-        <div className="h-full min-h-0 flex flex-col gap-4 p-4">
-            <div className="flex flex-col gap-1.5">
-                <span className="text-xs uppercase tracking-wide text-[var(--muted)]">{t("chat.dossier.label")}</span>
-                <div className="flex items-center gap-1">
-                    <Select
-                        className="grow min-w-0"
-                        value={dossier?.id ?? NONE}
-                        loading={dossiers.isPending}
-                        onChange={(value) => go(value === NONE ? null : value)}
-                        options={[{ value: NONE, label: t("chat.dossier.unfiled") }, ...(dossiers.data ?? []).map((entry) => ({ value: entry.id, label: entry.attributes.title }))]}
-                    />
-                    <Dropdown
-                        trigger={["click"]}
-                        menu={{
-                            items: [
-                                { key: "new", label: t("chat.dossier.new") },
-                                ...(dossier
-                                    ? [
-                                          { key: "rename", label: t("chat.dossier.rename") },
-                                          { key: "delete", label: t("chat.dossier.delete"), danger: true },
-                                      ]
-                                    : []),
-                            ],
-                            onClick: ({ key }) => {
-                                if (key === "new") setNaming({ title: "" });
-                                else if (key === "rename" && dossier) setNaming({ id: dossier.id, title: dossier.attributes.title });
-                                else if (key === "delete" && dossier) close(dossier);
-                            },
-                        }}
-                    >
-                        <Button icon={<EllipsisOutlined />} aria-label={t("chat.dossier.manage")} />
-                    </Dropdown>
-                </div>
-                {dossiers.isError && <p className="text-xs text-[var(--fail)] m-0">{t("chat.dossier.loadFailed")}</p>}
-            </div>
-            <Button onClick={fresh}>{t("chat.newChat")}</Button>
-            <div className="grow min-h-0 overflow-y-auto -mx-2">
-                {conversations.isError ? (
-                    <p className="text-[var(--fail)] px-2">{t("chat.loadFailed")}</p>
-                ) : conversations.data?.length === 0 ? (
-                    <p className="text-sm text-[var(--muted)] px-2 m-0">{t("chat.dossier.empty")}</p>
-                ) : (
-                    <Conversations
-                        items={(conversations.data ?? []).map((conversation) => ({
-                            key: conversation.id,
-                            label: <span dir="auto">{conversation.attributes.title}</span>,
-                        }))}
-                        activeKey={current}
-                        onActiveChange={(key) => void open(key as string)}
-                        menu={(conversation) => ({
-                            items: [
-                                ...(others.length || dossierId
-                                    ? [
-                                          {
-                                              key: "move",
-                                              label: t("chat.dossier.move"),
-                                              children: [
-                                                  ...(dossierId ? [{ key: `move:${NONE}`, label: t("chat.dossier.unfiled") }] : []),
-                                                  ...others.map((entry) => ({ key: `move:${entry.id}`, label: entry.attributes.title })),
-                                              ],
-                                          },
-                                      ]
-                                    : []),
-                                { key: "delete", label: t("chat.delete"), danger: true },
-                            ],
-                            onClick: ({ key, domEvent }) => {
-                                domEvent.stopPropagation();
-                                if (key === "delete") remove(conversation.key as string);
-                                else if (key.startsWith("move:")) void move(conversation.key as string, key.slice(5) === NONE ? null : key.slice(5));
-                            },
-                        })}
-                    />
-                )}
-            </div>
-            {dossier && (
-                <section className="shrink-0 max-h-[35%] min-h-0 flex flex-col gap-1.5 border-t border-[var(--line)] pt-3">
-                    <span className="text-xs uppercase tracking-wide text-[var(--muted)]">
-                        {t("chat.dossier.sources")} ({dossier.attributes.sources.length})
-                    </span>
-                    {dossier.attributes.sources.length === 0 ? (
-                        <p className="text-xs text-[var(--muted)] m-0">{t("chat.dossier.noSources")}</p>
-                    ) : (
-                        <ul className="list-none p-0 m-0 flex flex-col gap-1 overflow-y-auto">
-                            {dossier.attributes.sources.map((source) => (
-                                <li key={source.id} className="flex items-start gap-1">
-                                    <button
-                                        type="button"
-                                        dir="auto"
-                                        className="grow min-w-0 text-start text-sm line-clamp-2 bg-transparent border-0 p-0 cursor-pointer text-inherit hover:text-[var(--accent)]"
-                                        onClick={() => openTarget(asTarget(source))}
-                                    >
-                                        {sourceName(source, t("chat.untitled"))}
-                                    </button>
-                                    <Tooltip title={t("chat.dossier.unpin")}>
-                                        <Button size="small" type="text" icon={<PushpinOutlined />} onClick={() => void unpin(source.id)} aria-label={t("chat.dossier.unpin")} />
-                                    </Tooltip>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </section>
-            )}
-        </div>
+        <Rail
+            dossiers={dossiers.data}
+            loading={dossiers.isPending}
+            failed={dossiers.isError}
+            place={dossier?.id ?? null}
+            current={current}
+            word={word}
+            onEnter={enter}
+            onConversation={openIn}
+            onMove={(id, to) => void move(id, to)}
+            onRemove={remove}
+            onNew={() => setNaming({ title: "" })}
+            onRename={(entry) => setNaming({ id: entry.id, title: entry.attributes.title })}
+            onDelete={close}
+            onOpenSource={(source) => openTarget(asTarget(source))}
+            onUnpin={(id) => void unpin(id)}
+        />
     );
 
     const shown = reading.shown && reading.tabs.length > 0;
@@ -688,7 +628,7 @@ export default function Chat() {
         <div className="h-dvh flex flex-col">
             <TopBar />
             <div className="grow min-h-0 flex">
-                {screens.md && <aside className="w-72 shrink-0 border-e border-[var(--line)] bg-[var(--surface)]">{side}</aside>}
+                {screens.md && <aside className="w-72 shrink-0 min-h-0 border-e border-[var(--line)] bg-[var(--surface)]">{side}</aside>}
                 <main className="grow min-w-0 min-h-0">
                     {screens.lg && shown ? (
                         <Splitter className="h-full">

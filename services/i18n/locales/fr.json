@@ -308,7 +308,7 @@
       "create": "Créer",
       "rename": "Renommer",
       "delete": "Supprimer le dossier",
-      "manage": "Gérer les dossiers",
+      "manage": "Actions sur le dossier",
       "loadFailed": "Les dossiers n'ont pas pu être chargés.",
       "empty": "Aucune conversation ici pour l'instant.",
       "move": "Déplacer vers",
@@ -318,7 +318,15 @@
       "pinned": "Épinglé au dossier.",
       "deleteConfirm": "Supprimer le dossier « {{title}} » ?",
       "deleteDetail": "Ses conversations ({{count}}), leurs messages et ses sources épinglées partent avec lui.",
-      "namePlaceholder": "Le nom de l'affaire"
+      "namePlaceholder": "Le nom de l'affaire",
+      "heading": "Dossiers",
+      "outside": "Hors dossier",
+      "expand": "Montrer ce qu'il contient",
+      "collapse": "Masquer ce qu'il contient",
+      "none": "Aucun dossier pour l'instant. Un dossier tient une affaire ensemble : ses conversations, ses sources, ses indications."
+    },
+    "conversation": {
+      "manage": "Actions sur la conversation"
     }
   },
   "explorer": {

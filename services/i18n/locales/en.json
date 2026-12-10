@@ -308,7 +308,7 @@
       "create": "Create",
       "rename": "Rename",
       "delete": "Delete the dossier",
-      "manage": "Manage dossiers",
+      "manage": "Dossier actions",
       "loadFailed": "The dossiers could not be loaded.",
       "empty": "No conversation here yet.",
       "move": "Move to",
@@ -318,7 +318,15 @@
       "pinned": "Pinned to the dossier.",
       "deleteConfirm": "Delete the dossier “{{title}}”?",
       "deleteDetail": "Its conversations ({{count}}), their messages and its pinned sources go with it.",
-      "namePlaceholder": "The matter's name"
+      "namePlaceholder": "The matter's name",
+      "heading": "Dossiers",
+      "outside": "Outside any dossier",
+      "expand": "Show what it holds",
+      "collapse": "Hide what it holds",
+      "none": "No dossier yet. A dossier keeps one matter together: its conversations, its sources, its hints."
+    },
+    "conversation": {
+      "manage": "Conversation actions"
     }
   },
   "explorer": {

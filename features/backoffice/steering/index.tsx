@@ -84,6 +84,21 @@ async function json(response: Response, what: string): Promise<any> {
     return body;
 }
 
+// A request that cannot hang the page: it gives up after ten seconds, so a restarting api
+// reads as an error, never as numbers that quietly stopped following the filters.
+async function request(url: string, what: string, init?: RequestInit): Promise<any> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000);
+    try {
+        return await json(await fetch(url, { ...init, signal: controller.signal }), what);
+    } catch (error) {
+        if ((error as Error).name === "AbortError") throw new Error(`${what}: no answer within 10 s`);
+        throw error;
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
 export default function Steering() {
     const { t } = useTranslation();
     const navigation = useQueryClient();
@@ -95,24 +110,25 @@ export default function Steering() {
     // Live preview: every change of the filters asks the api what it targets (counts only).
     const preview = useQuery({
         queryKey: ["steering", "preview", filters],
-        queryFn: async (): Promise<Preview> => json(await fetch(`${API}/steering/preview?${search(filters)}`), "Failed to preview"),
+        queryFn: async (): Promise<Preview> => request(`${API}/steering/preview?${search(filters)}`, "Failed to preview"),
         placeholderData: keepPreviousData,
     });
 
     const prioritized = useQuery({
         queryKey: ["steering", "prioritized"],
-        queryFn: async (): Promise<Prioritized[]> => (await json(await fetch(`${API}/steering/prioritized`), "Failed to list")).issues,
+        queryFn: async (): Promise<Prioritized[]> => (await request(`${API}/steering/prioritized`, "Failed to list")).issues,
     });
 
     const apply = useMutation({
         mutationFn: async (order: { priority: number; scope: "issue" | "text" }) =>
-            json(
-                await fetch(`${API}/steering`, {
+            request(
+                `${API}/steering`,
+                "Failed to apply",
+                {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ ...filters, ...order }),
-                }),
-                "Failed to apply",
+                },
             ),
         onSuccess: (body) => {
             message.success(t("backoffice.steering.applied", { priority: body.priority, changed: body.issues ?? body.texts }));
@@ -216,7 +232,15 @@ export default function Steering() {
                 </div>
             </Card>
 
-            <Card title={t("backoffice.steering.preview")} size="small">
+            <Card
+                title={
+                    <Space>
+                        {t("backoffice.steering.preview")}
+                        {preview.isFetching && <Tag color="processing">{t("common.loading")}</Tag>}
+                    </Space>
+                }
+                size="small"
+            >
                 {preview.error ? (
                     <Alert type="error" showIcon message={(preview.error as Error).message} />
                 ) : (

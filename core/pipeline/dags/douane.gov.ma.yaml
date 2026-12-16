@@ -19,19 +19,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: douane-listing
+  - id: douane_listing
     description: "www.douane.gov.ma circulaires listing → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/douane.gov.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: douane-archive
+  - id: douane_archive
     description: "RegulatorDocument (douane.gov.ma) files not yet in R2 → R2 (regulators/douane.gov.ma/…)"
     command: bun run sources/douane.gov.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [douane-listing]
+    depends: [douane_listing]
 
-  - id: douane-texts
+  - id: douane_texts
     description: "RegulatorDocument (douane.gov.ma) archived PDFs → text layer and kind"
     command: bun run sources/douane.gov.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [douane-archive]
+    depends: [douane_archive]

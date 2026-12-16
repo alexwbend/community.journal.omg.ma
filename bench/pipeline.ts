@@ -8,9 +8,11 @@
 // It adapts to the subbenchmark it answers for (the Task): an MCQ is asked for option
 // texts (and never for a refusal it could instead decide), an open question for prose.
 // Three forks answer:
-//   pipeline        the product's own model call (services/chat/model.ts)
-//   pipeline+savant SubQ's Savant, the same confined prompt
-//   pipeline+snap   SubQ's Snap decision model, which scores the options - MCQ only
+//   pipeline           the product's own model call (services/chat/model.ts)
+//   pipeline+savant    SubQ's Savant, the same confined prompt
+//   pipeline+snap      SubQ's Snap decision model, which scores the options - MCQ only
+//   pipeline+retrieval no model: the passages are the answer, so the score is retrieval's
+//                      ceiling (did the context carry the gold answer at all)
 //
 // It needs the deployment's environment: DATABASE_URL and HETZNER_KEY (secrets/api.env
 // on the bench service) for the product fork; SUBQ_API_KEY for the SubQ forks.
@@ -65,9 +67,22 @@ async function decideOptions(item: { question: string; options?: string[] }, pas
     return { selected, probabilities, confidence: answer?.confidence, usage }
 }
 
-export function pipeline(options: { rules?: boolean; task?: Task; answer?: "product" | "savant" | "snap" } = {}): ModelAdapter {
-    const rules = options.rules ?? true
+// Arabic and French answers are compared as the corpus could carry them: case, spacing,
+// diacritics and the alef/ya/ta-marbuta variants a text and a question spell differently.
+const fold = (text: string) =>
+    text
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+        .replace(/[أإآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/\s+/g, " ")
+        .trim()
+
+export function pipeline(options: { rules?: boolean; task?: Task; answer?: "product" | "savant" | "snap" | "retrieval" } = {}): ModelAdapter {
+    // Retrieval never reaches the rules stage: its id does not claim one.
     const answer = options.answer ?? "product"
+    const rules = answer === "retrieval" ? false : (options.rules ?? true)
     const kind = options.task?.manifest.kind
     const savant = answer === "savant" ? subq() : null
     return {
@@ -79,6 +94,17 @@ export function pipeline(options: { rules?: boolean; task?: Task; answer?: "prod
             const meta: Record<string, unknown> = { answer, passages: found.passages.length, searched: found.searched, mode: found.mode, rules: false }
             if (found.passages.length === 0) {
                 return { text: `The corpus holds nothing for: ${item.question}`, tools, meta }
+            }
+
+            // The retrieval-only fork: no model call, the passages are the answer. What the
+            // task then scores is whether retrieval carried the gold answer at all - the
+            // ceiling every answering fork is bounded by.
+            if (answer === "retrieval") {
+                const body = fold(found.passages.map((passage) => passage.text).join("\n"))
+                const carried = (item.answers ?? []).filter((gold) => body.includes(fold(gold)))
+                meta.carried = carried.length
+                meta.gold = item.answers?.length ?? 0
+                return { text: found.passages.map((passage) => passage.text).join("\n"), tools, meta }
             }
 
             // The case the question describes, read against the acts that have a rules

@@ -20,19 +20,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: cspj-listing
+  - id: cspj_listing
     description: "juriscassation.cspj.ma probe → deferred (TCP timeout; the blocker is in sources/cspj.ma/index.ts)"
     command: bun run sources/cspj.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: cspj-archive
+  - id: cspj_archive
     description: "RegulatorDocument (cspj.ma) files not yet in R2 → R2 (regulators/cspj.ma/…)"
     command: bun run sources/cspj.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [cspj-listing]
+    depends: [cspj_listing]
 
-  - id: cspj-texts
+  - id: cspj_texts
     description: "RegulatorDocument (cspj.ma) archived PDFs → text layer and kind"
     command: bun run sources/cspj.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [cspj-archive]
+    depends: [cspj_archive]

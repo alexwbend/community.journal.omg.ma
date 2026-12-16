@@ -18,22 +18,22 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: boct-listing
+  - id: boct_listing
     description: "collectivites-territoriales.gov.ma BOCT listings → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/collectivites-territoriales.gov.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: boct-archive
+  - id: boct_archive
     description: "RegulatorDocument (BOCT) files not yet in R2 → R2 (regulators/collectivites-territoriales.gov.ma/…)"
     command: bun run sources/collectivites-territoriales.gov.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [boct-listing]
+    depends: [boct_listing]
     # The old issues linked to www.pnct.ma (NXDOMAIN, portal.ts) fail every pass: the texts
     # pass must still run for the files that are archived.
     continue_on: failed
 
-  - id: boct-texts
+  - id: boct_texts
     description: "RegulatorDocument (BOCT) archived PDFs → text layer and kind"
     command: bun run sources/collectivites-territoriales.gov.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [boct-archive]
+    depends: [boct_archive]

@@ -18,19 +18,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: mahakim-listing
+  - id: mahakim_listing
     description: "www.mahakim.ma probe → deferred (F5 challenge; the blocker is in sources/mahakim.ma/index.ts)"
     command: bun run sources/mahakim.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: mahakim-archive
+  - id: mahakim_archive
     description: "RegulatorDocument (mahakim.ma) files not yet in R2 → R2 (regulators/mahakim.ma/…)"
     command: bun run sources/mahakim.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [mahakim-listing]
+    depends: [mahakim_listing]
 
-  - id: mahakim-texts
+  - id: mahakim_texts
     description: "RegulatorDocument (mahakim.ma) archived PDFs → text layer and kind"
     command: bun run sources/mahakim.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [mahakim-archive]
+    depends: [mahakim_archive]

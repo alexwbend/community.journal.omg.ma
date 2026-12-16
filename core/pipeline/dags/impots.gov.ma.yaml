@@ -18,19 +18,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: impots-listing
+  - id: impots_listing
     description: "www.tax.gov.ma notes circulaires listing → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/impots.gov.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: impots-archive
+  - id: impots_archive
     description: "RegulatorDocument (impots.gov.ma) files not yet in R2 → R2 (regulators/impots.gov.ma/…)"
     command: bun run sources/impots.gov.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [impots-listing]
+    depends: [impots_listing]
 
-  - id: impots-texts
+  - id: impots_texts
     description: "RegulatorDocument (impots.gov.ma) archived PDFs → text layer and kind"
     command: bun run sources/impots.gov.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [impots-archive]
+    depends: [impots_archive]

@@ -89,6 +89,11 @@ import bench from "./resources/bench";
 
 api.use("/bench", bench);
 
+// The notebooks: temporary labs and inspection surfaces (resources/notebooks.ts).
+import notebooks from "./resources/notebooks";
+
+api.use("/notebooks", notebooks);
+
 import flags from "./resources/flags";
 
 api.use("/flags", flags);
@@ -106,6 +111,11 @@ api.use("/organizations", organizations);
 import research from "./resources/research";
 
 api.use("/research-projects", research);
+
+// The versioned corpus datasets and their manifests (services/datasets), for research tooling.
+import datasets from "./resources/datasets";
+
+api.use("/dataset", datasets);
 
 import chat from "./resources/chat";
 

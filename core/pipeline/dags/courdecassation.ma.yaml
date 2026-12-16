@@ -16,19 +16,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: courdecassation-listing
+  - id: courdecassation_listing
     description: "www.courdecassation.ma probe → deferred (TCP timeout; the blocker is in sources/courdecassation.ma/index.ts)"
     command: bun run sources/courdecassation.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: courdecassation-archive
+  - id: courdecassation_archive
     description: "RegulatorDocument (courdecassation.ma) files not yet in R2 → R2 (regulators/courdecassation.ma/…)"
     command: bun run sources/courdecassation.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [courdecassation-listing]
+    depends: [courdecassation_listing]
 
-  - id: courdecassation-texts
+  - id: courdecassation_texts
     description: "RegulatorDocument (courdecassation.ma) archived PDFs → text layer and kind"
     command: bun run sources/courdecassation.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [courdecassation-archive]
+    depends: [courdecassation_archive]

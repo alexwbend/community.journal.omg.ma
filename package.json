@@ -10,9 +10,10 @@
         "build": "npm run application:build && npm run api:build",
         "bench": "tsx bench/run.ts",
         "bench:fetch": "tsx bench/fetch.ts",
+        "datasets:publish": "tsx datasets/publish.ts",
         "bench:test": "node --import tsx --test bench/bench.test.ts",
         "typecheck": "tsc --noEmit -p .",
-        "test": "node --import tsx --test services/regulators/*.test.ts services/chat/*.test.ts core/services/regulators/*.test.ts",
+        "test": "node --import tsx --test services/regulators/*.test.ts services/chat/*.test.ts services/datasets/*.test.ts core/services/regulators/*.test.ts",
         "test:integration": "node --import tsx --test resources/*.integration.test.ts"
     },
     "dependencies": {

@@ -10,9 +10,9 @@ schedule: "*/15 * * * *"
 # A tick that fires while a run is still draining is skipped, and after downtime only
 # the latest missed tick runs (Dagu otherwise replays up to 6 hours of ticks).
 overlap_policy: latest
-timeout_sec: 21600
-# Six hours, not Dagu's usual short window: a drain run works the whole queue, and at two
-# hours every run was killed mid-drain (and its in-flight paid calls with it).
+timeout_sec: 7200
+# A backstop for the fast stages: the multi-hour drain (index) moved to its own DAG (index.yaml),
+# so a two-hour run here is already pathological.
 hist_retention_days: 14
 
 steps:
@@ -32,13 +32,6 @@ steps:
     signal_on_stop: SIGTERM
 
   # An enricher that needs another's output declares it, and runs after it.
-  - id: index
-    description: "Read pages → Entry (the index: one per published text, with the verify flags); vision paid per page on the vision lane (services/models/lanes.ts)"
-    command: bun run enrichers/index.ts
-    env:
-      - INDEX_ONCE: drain
-    signal_on_stop: SIGTERM
-
   - id: location
     description: "Read pages and index entries → Text (pdfStart, pdfEnd, located, startLine), the page-unconfirmed flag; free"
     command: bun run enrichers/location.ts
@@ -46,39 +39,12 @@ steps:
       - LOCATION_ONCE: drain
     signal_on_stop: SIGTERM
 
-  - id: texts
-    description: "Read pages → Text bodies cut to their entry's range, with the opening/closing checks; free, unreadable pages leave needs-vision"
-    command: bun run enrichers/texts.ts
-    env:
-      - TEXTS_ONCE: drain
-    signal_on_stop: SIGTERM
-
-  - id: akn
-    description: "Parsed bodies → the AKN lake (each text an Akoma Ntoso act, gated on the schema and fidelity, stored at its manifestation key in R2; the akn lane, then akn-retry with the check's findings — services/models/lanes.ts, whichever model has a key)"
-    command: bun run enrichers/akn.ts
-    env:
-      - AKN_ONCE: drain
-    signal_on_stop: SIGTERM
-
+  # The bodies are cut in their own DAG (texts.yaml): with vision on it is a long drain too.
   - id: refs
     description: "Stored acts -> Ref (the citation edges of the corpus, resolved against its own acts); free"
     command: bun run enrichers/refs.ts
     env:
       - REFS_ONCE: drain
-    signal_on_stop: SIGTERM
-
-  - id: rules
-    description: "Stored acts -> RuleDocument (each act's LegalRuleML companion: obligations, permissions, prohibitions, gated on the schema, its own act and the deontic vocabulary) on the rules lane, then rules-retry — services/models/lanes.ts, whichever model has a key"
-    command: bun run enrichers/rules.ts
-    env:
-      - RULES_ONCE: drain
-    signal_on_stop: SIGTERM
-
-  - id: categorize
-    description: "Index entries -> EntryCategory (SubQ Snap: kind, section, EuroVoc domains, significance; cached by the entry's text so a repeat is free) and Entry.categoryKey — the steering parameters"
-    command: bun run enrichers/categorize.ts
-    env:
-      - CATEGORIZE_ONCE: drain
     signal_on_stop: SIGTERM
 
   - id: review

@@ -178,6 +178,11 @@ export type ModelBatchItem = Prisma.ModelBatchItemModel
  */
 export type ModelPause = Prisma.ModelPauseModel
 /**
+ * Model ModelLease
+ * 
+ */
+export type ModelLease = Prisma.ModelLeaseModel
+/**
  * Model AknWork
  * 
  */

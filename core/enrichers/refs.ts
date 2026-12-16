@@ -12,7 +12,7 @@
 //   bun --env-file=secrets/pipeline.development.env enrichers/refs.ts [ar/2315 …]
 //   bun --env-file=secrets/pipeline.development.env enrichers/refs.ts --dry
 import db from "../services/database"
-import type { TransactionClient } from "../services/database/client/client"
+import type { Prisma, TransactionClient } from "../services/database/client/client"
 import { parseReferences, parseSelf, type Reference } from "../services/akn/refs"
 import { expressionOrNull } from "../services/lake"
 import { withXml } from "../services/lake/source"
@@ -56,20 +56,40 @@ interface Edge {
 const canonical = (edge: Edge): string =>
     JSON.stringify([edge.expression, edge.href, edge.eId, edge.term, edge.targetDoctype, edge.targetNumber, edge.targetDate, edge.resolvedLanguage, edge.resolvedNumber, edge.resolvedPosition])
 
-// The corpus' own work index: FRBR identity to act, as each act's document names itself. A work
-// that two acts claim is still addressable — an edge resolves only when exactly one answers.
-function index(acts: Act[]): Map<string, Act[]> {
-    const works = new Map<string, Act[]>()
-    for (const act of acts) {
-        const self = parseSelf(act.xml)
-        if (!self?.doctype || !self.number) continue
-        const key = `${self.doctype}/${self.number}`
-        works.set(key, [...(works.get(key) ?? []), act])
-    }
-    return works
+// What the corpus' own work index keeps of an act: its FRBR identity and where it lives. A work
+// that two acts claim is still addressable - an edge resolves only when exactly one answers.
+interface Identity {
+    language: string
+    number: string
+    position: number
+    date: string | null
 }
 
-function resolve(reference: Reference, works: Map<string, Act[]>, expression: string | null): Edge {
+// An act whose XML was read and dropped: its references, kept until every act's identity is
+// known (resolution needs the whole index).
+interface Citing {
+    language: string
+    number: string
+    position: number
+    expression: string | null
+    references: Reference[]
+}
+
+// A stored edge, as canonicalOf reads it.
+interface StoredEdge {
+    expression: string | null
+    href: string
+    eId: string | null
+    term: string | null
+    targetDoctype: string | null
+    targetNumber: string | null
+    targetDate: string | null
+    resolvedLanguage: string | null
+    resolvedNumber: string | null
+    resolvedPosition: number | null
+}
+
+function resolve(reference: Reference, works: Map<string, Identity[]>, expression: string | null): Edge {
     const claim = works.get(`${reference.doctype}/${reference.number}`)
     const edge: Edge = {
         expression,
@@ -85,30 +105,64 @@ function resolve(reference: Reference, works: Map<string, Act[]>, expression: st
     }
     if (!claim || claim.length === 0) return edge
     // A unique answer resolves; several collapse to a date match, else the edge stays named.
-    const byDate = reference.date ? claim.filter((act) => parseSelf(act.xml)?.date === reference.date) : []
+    const byDate = reference.date ? claim.filter((act) => act.date === reference.date) : []
     const answer = claim.length === 1 ? claim[0]! : byDate.length === 1 ? byDate[0]! : undefined
     if (answer) return { ...edge, resolvedLanguage: answer.language, resolvedNumber: answer.number, resolvedPosition: answer.position }
     return edge
 }
 
-async function sweep(rows: Act[], write: boolean): Promise<Outcome> {
+// Acts read per page: one page of XML is in memory at a time, never the whole corpus.
+const PAGE = Number(process.env.REFS_PAGE ?? 500)
+
+async function sweep(write: boolean, where: Prisma.TextWhereInput = { Manifestation: { isNot: null } }): Promise<Outcome> {
     const outcome = empty()
-    const works = index(rows)
-    const wanted = new Map(rows.map((act) => [`${act.language}\u0000${act.number}\u0000${act.position}`, act]))
-    const stored = await db.ref.findMany({
-        where: { OR: rows.map((act) => ({ language: act.language, number: act.number, position: act.position })) },
-    })
-    const byAct = new Map<string, (typeof stored)[number][]>()
-    for (const row of stored) {
-        const key = `${row.language}\u0000${row.number}\u0000${row.position}`
-        byAct.set(key, [...(byAct.get(key) ?? []), row])
+    const works = new Map<string, Identity[]>()
+    const citing: Citing[] = []
+    const byAct = new Map<string, StoredEdge[]>()
+
+    // Page by page, in a stable order (the text's own key): each page's XML is parsed and dropped,
+    // the works index and the references kept are small.
+    for (let skip = 0; ; skip += PAGE) {
+        const rows = await db.text.findMany({
+            where,
+            select: { language: true, number: true, position: true, Manifestation: { select: { key: true } } },
+            orderBy: [{ language: "asc" }, { number: "asc" }, { position: "asc" }],
+            skip,
+            take: PAGE,
+        })
+        if (!rows.length) break
+        const acts = (await withXml(rows)) as Act[]
+        for (const act of acts) {
+            const self = parseSelf(act.xml)
+            if (self?.doctype && self.number) {
+                const key = `${self.doctype}/${self.number}`
+                works.set(key, [...(works.get(key) ?? []), { language: act.language, number: act.number, position: act.position, date: self.date }])
+            }
+            citing.push({
+                language: act.language,
+                number: act.number,
+                position: act.position,
+                expression: expressionOrNull(act.xml),
+                references: parseReferences(act.xml),
+            })
+        }
+        // The stored edges of this page's acts: chunked, so one OR never holds thousands of branches.
+        const keys = rows.map((row) => ({ language: row.language, number: row.number, position: row.position }))
+        for (let at = 0; at < keys.length; at += 500) {
+            const stored = await db.ref.findMany({ where: { OR: keys.slice(at, at + 500) } })
+            for (const row of stored) {
+                const key = `${row.language}\u0000${row.number}\u0000${row.position}`
+                byAct.set(key, [...(byAct.get(key) ?? []), row])
+            }
+        }
+        if (rows.length < PAGE) break
     }
+
     const writes: ((tx: TransactionClient) => unknown)[] = []
-    for (const act of rows) {
+    for (const act of citing) {
         outcome.acts++
         const key = `${act.language}\u0000${act.number}\u0000${act.position}`
-        const expression = expressionOrNull(act.xml)
-        const edges = parseReferences(act.xml).map((reference) => resolve(reference, works, expression))
+        const edges = act.references.map((reference) => resolve(reference, works, act.expression))
         outcome.edges += edges.length
         outcome.resolved += edges.filter((edge) => edge.resolvedLanguage !== null).length
         const before = (byAct.get(key) ?? []).map(canonicalOf).sort()
@@ -142,12 +196,18 @@ async function sweep(rows: Act[], write: boolean): Promise<Outcome> {
         })
         outcome.written++
     }
-    if (write && writes.length) await db.$transaction(async (tx) => { for (const execute of writes) await execute(tx) })
+    // Bounded transactions: a corpus-wide write in one transaction would outgrow its timeout, and
+    // each act's rows are independent (a re-run compares and rewrites only what differs).
+    if (write)
+        for (let at = 0; at < writes.length; at += 100)
+            await db.$transaction(async (tx) => {
+                for (const execute of writes.slice(at, at + 100)) await execute(tx)
+            })
     return outcome
 }
 
-// A stored row as the comparison shape — the same fields the re-read reads out of the document.
-function canonicalOf(row: { expression: string | null; href: string; eId: string | null; term: string | null; targetDoctype: string | null; targetNumber: string | null; targetDate: string | null; resolvedLanguage: string | null; resolvedNumber: string | null; resolvedPosition: number | null }): string {
+// A stored row as the comparison shape - the same fields the re-read reads out of the document.
+function canonicalOf(row: StoredEdge): string {
     return JSON.stringify([row.expression, row.href, row.eId, row.term, row.targetDoctype, row.targetNumber, row.targetDate, row.resolvedLanguage, row.resolvedNumber, row.resolvedPosition])
 }
 
@@ -162,23 +222,13 @@ const DRY = process.argv.includes("--dry")
 
 async function sweepIssue(language: Language, number: string): Promise<void> {
     const started = Date.now()
-    const rows = await db.text.findMany({
-        where: { language, number, Manifestation: { isNot: null } },
-        select: { language: true, number: true, position: true, Manifestation: { select: { key: true } } },
-    })
-    log(`${language}/${number}`, await sweep(await withXml(rows) as Act[], !DRY), Date.now() - started)
+    log(`${language}/${number}`, await sweep(!DRY, { language, number, Manifestation: { isNot: null } }), Date.now() - started)
 }
 
 async function batch(): Promise<number> {
     const started = Date.now()
-    const rows = await db.text.findMany({
-        where: { Manifestation: { isNot: null } },
-        select: { language: true, number: true, position: true, Manifestation: { select: { key: true } } },
-        orderBy: [{ Manifestation: { updatedAt: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
-    })
-    const acts = await withXml(rows) as Act[]
-    const outcome = await sweep(acts, !DRY)
-    log(`sweep (${acts.length} act(s))`, outcome, Date.now() - started)
+    const outcome = await sweep(!DRY)
+    log("sweep", outcome, Date.now() - started)
     return outcome.written
 }
 

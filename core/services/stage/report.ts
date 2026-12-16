@@ -170,7 +170,7 @@ export const REPORTS: readonly StageReport[] = [
     },
     {
         id: "index",
-        dag: "enrichment",
+        dag: "index",
         name: "index reading",
         describe: "The issue's table of contents, one entry per published text.",
         depends: ["inspection"],
@@ -183,8 +183,9 @@ export const REPORTS: readonly StageReport[] = [
             failed: `SELECT count(*)::int AS value FROM "Issue"
                      WHERE "indexState" = 'error' AND "indexAttempts" >= 3`,
             done: `SELECT count(*)::int AS value FROM "Issue" WHERE "indexState" IN ('ok', 'none', 'review')`,
-            last: `SELECT max("indexedAt") AS value FROM "Issue"`,
-            flow: { table: `"Issue"`, column: `"indexedAt"` },
+            // indexedAt is the last attempt: a failure is not a finished piece of work.
+            last: `SELECT max("indexedAt") AS value FROM "Issue" WHERE "indexState" IS DISTINCT FROM 'error'`,
+            flow: { table: `"Issue"`, column: `"indexedAt"`, tail: `AND "indexState" IS DISTINCT FROM 'error'` },
             failures: {
                 groups: `SELECT "indexError" AS message, count(*)::int AS count FROM "Issue"
                          WHERE "indexState" = 'error' AND "indexAttempts" >= 3 GROUP BY 1`,
@@ -225,7 +226,7 @@ export const REPORTS: readonly StageReport[] = [
     // starts (only located rows are its queue); needs-vision waits for a paid reading.
     {
         id: "texts",
-        dag: "enrichment",
+        dag: "texts",
         name: "extraction",
         describe: "The texts' bodies cut from the read pages, with the opening and closing checks.",
         depends: ["location"],
@@ -257,7 +258,7 @@ export const REPORTS: readonly StageReport[] = [
     // items join the worklist under the stage that sent them.
     {
         id: "akn",
-        dag: "enrichment",
+        dag: "drains",
         name: "conversion",
         describe: "Each parsed text converted to its Akoma Ntoso act, gated on the schema and fidelity.",
         depends: ["texts"],
@@ -267,13 +268,16 @@ export const REPORTS: readonly StageReport[] = [
             states: { table: `(SELECT * FROM "AknManifestation" WHERE format = 'akn') AS m`, column: `CASE WHEN valid THEN 'valid' ELSE 'invalid' END` },
             queue: `SELECT count(*)::int AS value FROM "Text" t
                     WHERE t.state = 'ok' AND t."chars" IS NOT NULL AND t."chars" <= 40000
+                      AND (t."aknRejectedAt" IS NULL OR t."aknRejectedAt" < now() - interval '30 days')
                       AND NOT EXISTS (SELECT 1 FROM "AknManifestation" m
                                       WHERE m.expression = t."manifestationExpression" AND m.format = 'akn' AND m.key IS NOT NULL)`,
             held: `SELECT count(*)::int AS value FROM "Text" t
                    WHERE t.state = 'ok' AND t."chars" IS NOT NULL AND t."chars" > 40000
                      AND NOT EXISTS (SELECT 1 FROM "AknManifestation" m
                                      WHERE m.expression = t."manifestationExpression" AND m.format = 'akn' AND m.key IS NOT NULL)`,
-            failed: `SELECT count(*)::int AS value FROM "AknManifestation" WHERE format = 'akn' AND NOT valid`,
+            failed: `SELECT ((SELECT count(*) FROM "AknManifestation" WHERE format = 'akn' AND NOT valid)
+                            + (SELECT count(*) FROM "Text"
+                               WHERE "aknRejectedAt" IS NOT NULL AND "aknRejectedAt" >= now() - interval '30 days'))::int AS value`,
             done: `SELECT count(*)::int AS value FROM "AknManifestation" WHERE format = 'akn' AND valid`,
             awaiting: `SELECT count(*)::int AS value FROM "ModelBatchItem" WHERE purpose = 'akn' AND state = 'submitted'`,
             last: `SELECT max("updatedAt") AS value FROM "AknManifestation" WHERE format = 'akn'`,
@@ -293,7 +297,7 @@ export const REPORTS: readonly StageReport[] = [
     },
     {
         id: "rules",
-        dag: "enrichment",
+        dag: "drains",
         name: "companions",
         describe: "Each stored act's LegalRuleML companion: the norm reading of the workload.",
         depends: ["akn"],
@@ -302,8 +306,11 @@ export const REPORTS: readonly StageReport[] = [
         ledger: {
             queue: `SELECT count(*)::int AS value FROM "Text" t
                     WHERE t."manifestationExpression" IS NOT NULL
+                      AND (t."rulesRejectedAt" IS NULL OR t."rulesRejectedAt" < now() - interval '30 days')
                       AND NOT EXISTS (SELECT 1 FROM "RuleDocument" r
                                       WHERE r.language = t.language AND r.number = t.number AND r.position = t.position)`,
+            failed: `SELECT count(*)::int AS value FROM "Text"
+                     WHERE "rulesRejectedAt" IS NOT NULL AND "rulesRejectedAt" >= now() - interval '30 days'`,
             done: `SELECT count(*)::int AS value FROM "RuleDocument"`,
             awaiting: `SELECT count(*)::int AS value FROM "ModelBatchItem" WHERE purpose = 'rules' AND state = 'submitted'`,
             last: `SELECT max("updatedAt") AS value FROM "RuleDocument"`,
@@ -330,7 +337,7 @@ export const REPORTS: readonly StageReport[] = [
     // domains, significance), cached by the entry's text and linked from the entry.
     {
         id: "categorize",
-        dag: "enrichment",
+        dag: "drains",
         name: "categorization",
         describe: "Index entries classified by SubQ Snap: kind, section, EuroVoc domains, significance; one decision per distinct text.",
         depends: ["index"],
@@ -379,7 +386,7 @@ export const STEP_LEDGERS: Record<string, { count: string; last: string; flow?: 
         count: `SELECT count(*)::int AS value FROM "Bill"`,
         last: `SELECT max("seenAt") AS value FROM "Bill"`,
     },
-    "sgg.gov.ma:bills-reading": {
+    "sgg.gov.ma:bills_reading": {
         count: `SELECT count(*)::int AS value FROM "BillPage"`,
         last: `SELECT max("readAt") AS value FROM "BillPage"`,
         flow: { table: `"BillPage"`, column: `"readAt"` },
@@ -421,11 +428,11 @@ export const STEP_LEDGERS: Record<string, { count: string; last: string; flow?: 
         last: `SELECT max("seenAt") AS value FROM "Version" WHERE "source" = 'chambredesconseillers.ma'`,
         flow: { table: `"Version"`, column: `"createdAt"`, tail: `AND "source" = 'chambredesconseillers.ma'` },
     },
-    "regulators:bam-listing": {
+    "regulators:bam_listing": {
         count: `SELECT count(*)::int AS value FROM "RegulatorDocument" WHERE "portal" = 'bam.ma'`,
         last: `SELECT max("seenAt") AS value FROM "RegulatorDocument" WHERE "portal" = 'bam.ma'`,
     },
-    "regulators:ammc-listing": {
+    "regulators:ammc_listing": {
         count: `SELECT count(*)::int AS value FROM "RegulatorDocument" WHERE "portal" = 'ammc.ma'`,
         last: `SELECT max("seenAt") AS value FROM "RegulatorDocument" WHERE "portal" = 'ammc.ma'`,
     },

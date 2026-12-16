@@ -295,3 +295,37 @@ test("attempts settle on the stand-in: passed, rejected after the retry lane, or
     expect(blocked.rows[0]!.state).toBe("blocked")
     expect(blocked.blocked[0]).toContain("no OTHER_KEY")
 })
+
+// A provider that records how many of its calls ran at once, holding each long enough for a
+// second caller to overlap it.
+class CountingProvider extends FakeProvider {
+    active = 0
+    most = 0
+
+    override async call(request: ModelRequest) {
+        this.active++
+        this.most = Math.max(this.most, this.active)
+        try {
+            await Bun.sleep(25)
+            return await super.call(request)
+        } finally {
+            this.active--
+        }
+    }
+}
+
+test("the model budget caps calls running at once, across callers", async () => {
+    const provider = new CountingProvider(PROVIDER)
+    const { models: instance } = models(provider, { modelConcurrency: 1 })
+    await Promise.all([instance.call(request("budget-a", "ar/1#p1")), instance.call(request("budget-b", "ar/2#p1"))])
+    expect(provider.most).toBe(1)
+})
+
+test("an identical request in flight is paid for once", async () => {
+    const provider = new CountingProvider(PROVIDER)
+    const { models: instance } = models(provider, { modelConcurrency: 2 })
+    const same = request("dedupe", "ar/3#p1", "The same prompt.")
+    const [first, second] = await Promise.all([instance.call(same), instance.call(same)])
+    expect(provider.calls).toBe(1)
+    expect(first.text).toBe(second.text)
+})

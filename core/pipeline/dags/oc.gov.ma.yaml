@@ -15,19 +15,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: oc-listing
+  - id: oc_listing
     description: "www.oc.gov.ma /fr/reglementations → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/oc.gov.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: oc-archive
+  - id: oc_archive
     description: "RegulatorDocument (oc.gov.ma) files not yet in R2 → R2 (regulators/oc.gov.ma/…)"
     command: bun run sources/oc.gov.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [oc-listing]
+    depends: [oc_listing]
 
-  - id: oc-texts
+  - id: oc_texts
     description: "RegulatorDocument (oc.gov.ma) archived PDFs → text layer and kind"
     command: bun run sources/oc.gov.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [oc-archive]
+    depends: [oc_archive]

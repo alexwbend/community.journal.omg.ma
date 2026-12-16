@@ -75,6 +75,32 @@ at the `Bill` model in `core/services/database/schema.prisma`.
 
 The api serves, as JSON:API 1.1, the issues under `/issues` (`/issues/<language>/<number>`, plus `/akn`, `/akn.xml`, `/akn.html` for Akoma Ntoso) and the entries of their indexes under `/entries` (`/entries/<language>/<number>/<position>`; one entry per text an issue publishes). The texts themselves are under `/texts` (same ids as their entries; the body comes with a single text, or as plain text at `…/body.txt`). The plumbing both share is `resources/jsonapi.ts`. The registry of every acquired document is under `/registry`, and `/coverage` joins the pipeline's source workflows (from its DAGs) with the roadmap of targets they do not run yet (`core/pipeline/roadmap.yaml`): the site's coverage page reads both. The OpenAPI description is `openapi.yaml`, served at `GET /openapi.yaml`; its Swagger UI is the api's `/docs` page, which is where the landing page's “API documentation” button sends people.
 
+## Corpus datasets
+
+Research reads the corpus as versioned datasets, not by paginating the api (`services/datasets`,
+`datasets/publish.ts`). One version is an immutable snapshot of the selected tables as gzipped
+NDJSON (one row per line), with a manifest and a changelog:
+
+- `GET /dataset` is the latest manifest, `GET /dataset/{version}` a pinned one, and
+  `GET /dataset/{version}/{file}` downloads one of its files through the api (whether or not the
+  corpus bucket is public). Deliberately plain JSON, not JSON:API: it is a document for research
+  tooling.
+- `asOf` is the exclusive cut of the snapshot (one millisecond past the newest timestamp it saw);
+  a row stamped after it belongs to the next version. A result cites the version it pinned.
+- The changelog between two versions follows the timestamps: it carries inserts and updates, not
+  deletes (a deleted row leaves nothing to read).
+- Files live in the corpus bucket under `corpus/`, or in a directory with `--storage=local`.
+
+Publish with the corpus database in the environment:
+
+```
+DATABASE_URL=postgresql://… npm run datasets:publish
+DATABASE_URL=… npm run datasets:publish -- --tables=entries,issues --storage=local --dir=/tmp/datasets
+```
+
+The R2 driver is the default; `DATASETS_STORAGE=local`, `DATASETS_DIR` and `DATASETS_PREFIX` move it.
+The tables, their keys and their timestamp fields are `services/datasets/tables.ts`.
+
 Run the listing or the archive pass by hand, for one edition or all of them, and the bills' passes
 over sgg.gov.ma's legislation pipeline:
 

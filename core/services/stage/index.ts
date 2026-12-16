@@ -9,7 +9,7 @@
 // throws Stop ends the stage cleanly: its message is logged and the run succeeds.
 
 // An error that ends a stage cleanly rather than failing its run (services/models throws one
-// when the run's spending limit is reached).
+// when no model of a lane can be called, or a paused provider waits too long).
 export class Stop extends Error {}
 
 // Aborted on SIGINT/SIGTERM, for code that waits a long time inside a batch (services/models,

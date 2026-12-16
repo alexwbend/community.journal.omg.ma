@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next"
 import Markdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { API } from "../../../services/api"
+import type { Report } from "../pipeline/report"
 
 interface Manifest {
     id: string
@@ -125,6 +126,70 @@ const fetchJson = async (path: string) => {
 const distinct = (values: string[]) => [...new Set(values)]
 const metric = (value: number | undefined) => (value === undefined ? "–" : Number.isInteger(value) ? value : value.toFixed(3))
 
+// The pipeline's alerts, here rather than an external channel: what the /pipeline report says
+// needs a person - a source that stopped looking, a stage that stopped moving, a provider that
+// stopped billing, batches stuck or failed, rows failed past their tries - as one list.
+interface AlertItem {
+    key: string
+    severity: "error" | "warning"
+    title: string
+    detail: string
+}
+
+function pipelineAlerts(report: Report): AlertItem[] {
+    const alerts: AlertItem[] = []
+    const when = (value: string | null) => (value ? new Date(value).toLocaleString() : "never")
+    if (report.source.stale)
+        alerts.push({
+            key: "source",
+            severity: "error",
+            title: "source intake is stale",
+            detail: `sgg.gov.ma last looked at the listing ${when(report.source.last)} (${report.source.issues} issues stored).`,
+        })
+    for (const pause of report.pauses) {
+        // A pause that has stood for a day is status, not news (the pipeline page keeps it):
+        // alert only while it is fresh.
+        if (Date.now() - new Date(pause.since).getTime() > 24 * 3_600_000) continue
+        alerts.push({
+            key: `pause-${pause.provider}`,
+            severity: "warning",
+            title: `${pause.provider} is not billing`,
+            detail: `${pause.reason} (since ${when(pause.since)}, ${pause.probes} probes)`,
+        })
+    }
+    for (const stage of Object.values(report.stages)) {
+        if (stage.stale)
+            alerts.push({
+                key: `stale-${stage.id}`,
+                severity: "error",
+                title: `${stage.id} has stalled`,
+                detail: `${stage.queue} queued, ${stage.held} held, nothing finished in its window (last ${when(stage.last)}).`,
+            })
+        for (const failure of stage.failures)
+            alerts.push({
+                key: `failure-${stage.id}-${failure.message ?? "?"}`,
+                severity: "warning",
+                title: `${stage.id}: ${failure.count} row(s) failed`,
+                detail: failure.message ?? "no message",
+            })
+    }
+    for (const batch of report.batches.stuck)
+        alerts.push({
+            key: `stuck-${batch.id}`,
+            severity: "error",
+            title: `batch ${batch.id} is stuck`,
+            detail: `${batch.provider} ${batch.purpose}, ${batch.items} item(s), submitting since ${when(batch.createdAt)}.`,
+        })
+    for (const batch of report.batches.failed)
+        alerts.push({
+            key: `failed-${batch.id}`,
+            severity: "error",
+            title: `batch ${batch.id} failed`,
+            detail: `${batch.provider} ${batch.purpose}, ${batch.items} item(s): ${batch.error ?? "no error"}`,
+        })
+    return alerts.sort((left, right) => (left.severity === right.severity ? 0 : left.severity === "error" ? -1 : 1))
+}
+
 const contamination = (value: Manifest["contamination"]) =>
     value === "checked" ? <Tag color="success">checked</Tag> : value === "exposed" ? <Tag color="error">exposed</Tag> : <Tag color="warning">unknown</Tag>
 
@@ -190,6 +255,9 @@ export default function Bench() {
         enabled: open !== null,
         refetchInterval: detail.data?.status === "running" ? 15_000 : false,
     })
+    // The pipeline's alerts ride the same tracker: the api's own report, refreshed.
+    const pipeline = useQuery({ queryKey: ["pipeline", "alerts"], queryFn: () => fetchJson("/pipeline") as Promise<Report>, refetchInterval: 60_000 })
+    const alerts = pipeline.data ? pipelineAlerts(pipeline.data) : []
 
     const taskColumnsWithActions: TableProps<Manifest>["columns"] = [
         ...taskColumns,
@@ -404,6 +472,25 @@ export default function Bench() {
                     refresh
                 </Button>
             </Flex>
+
+            <Card
+                title={`Alerts${pipeline.data ? ` (${alerts.length})` : ""}`}
+                extra={<Typography.Text type="secondary">the pipeline report - no external channel</Typography.Text>}
+            >
+                {pipeline.isLoading ? (
+                    <Spin />
+                ) : pipeline.isError ? (
+                    <Alert type="error" showIcon message="Failed to load the pipeline report" description={(pipeline.error as Error).message} />
+                ) : alerts.length ? (
+                    <Flex vertical gap={8}>
+                        {alerts.map((alert) => (
+                            <Alert key={alert.key} type={alert.severity} showIcon message={alert.title} description={alert.detail} />
+                        ))}
+                    </Flex>
+                ) : (
+                    <Empty description="No pipeline alerts" />
+                )}
+            </Card>
 
             <Card title="Tasks" extra={<Typography.Text type="secondary">the harness's registered subbenchmarks</Typography.Text>}>
                 {tasks.isLoading ? (

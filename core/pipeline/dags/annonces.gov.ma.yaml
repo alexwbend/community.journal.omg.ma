@@ -21,19 +21,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: annonces-listing
+  - id: annonces_listing
     description: "annonces.gov.ma BOAL listing → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/annonces.gov.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: annonces-archive
+  - id: annonces_archive
     description: "RegulatorDocument (annonces.gov.ma) files not yet in R2 → R2 (regulators/annonces.gov.ma/…)"
     command: bun run sources/annonces.gov.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [annonces-listing]
+    depends: [annonces_listing]
 
-  - id: annonces-texts
+  - id: annonces_texts
     description: "RegulatorDocument (annonces.gov.ma) archived PDFs → text layer and kind"
     command: bun run sources/annonces.gov.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [annonces-archive]
+    depends: [annonces_archive]

@@ -162,7 +162,9 @@ export async function inspectIssue(language: Edition, number: string): Promise<v
     const target = key(language, number)
     try {
         if (!(await exists(target))) {
-            await db.issue.update({ where, data: { inspectionState: "waiting" } })
+            // The archive pass owns the PDF: queue it again (its state said stored, or the
+            // object was never there).
+            await db.issue.update({ where, data: { inspectionState: "waiting", archiveState: "pending" } })
             console.log(`inspection: ${target}: not in R2, waiting for the archive pass`)
             return
         }
@@ -170,10 +172,14 @@ export async function inspectIssue(language: Edition, number: string): Promise<v
         const started = Date.now()
         const reading = await readText(target)
         const { pages, layer, hasIndex } = inspect(reading.pages, language)
-        await db.$transaction([
-            db.page.deleteMany({ where: { language, number } }),
-            db.page.createMany({ data: pages.map((page) => ({ language, number, ...page })) }),
-            db.issue.update({
+        await db.$transaction(async (tx) => {
+            // The issue row first: two inspection processes on one issue (a manual run beside
+            // the scheduled one) would otherwise both delete the pages and race on creating them
+            // (Page_pkey).
+            await tx.$queryRaw`SELECT 1 FROM "Issue" WHERE language = ${language} AND number = ${number} FOR UPDATE`
+            await tx.page.deleteMany({ where: { language, number } })
+            await tx.page.createMany({ data: pages.map((page) => ({ language, number, ...page })) })
+            await tx.issue.update({
                 where,
                 data: {
                     inspectionState: "ok",
@@ -187,8 +193,8 @@ export async function inspectIssue(language: Edition, number: string): Promise<v
                     readingAttempts: 0,
                     readingError: null,
                 },
-            }),
-        ])
+            })
+        })
 
         const printed = pages.filter((page) => page.printed !== null).length
         console.log(

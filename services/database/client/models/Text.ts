@@ -69,6 +69,8 @@ export type TextMinAggregateOutputType = {
   state: string | null
   attempts: number | null
   error: string | null
+  aknRejectedAt: Date | null
+  rulesRejectedAt: Date | null
   priority: number | null
   source: string | null
   vision: boolean | null
@@ -96,6 +98,8 @@ export type TextMaxAggregateOutputType = {
   state: string | null
   attempts: number | null
   error: string | null
+  aknRejectedAt: Date | null
+  rulesRejectedAt: Date | null
   priority: number | null
   source: string | null
   vision: boolean | null
@@ -124,6 +128,8 @@ export type TextCountAggregateOutputType = {
   state: number
   attempts: number
   error: number
+  aknRejectedAt: number
+  rulesRejectedAt: number
   priority: number
   source: number
   vision: number
@@ -179,6 +185,8 @@ export type TextMinAggregateInputType = {
   state?: true
   attempts?: true
   error?: true
+  aknRejectedAt?: true
+  rulesRejectedAt?: true
   priority?: true
   source?: true
   vision?: true
@@ -206,6 +214,8 @@ export type TextMaxAggregateInputType = {
   state?: true
   attempts?: true
   error?: true
+  aknRejectedAt?: true
+  rulesRejectedAt?: true
   priority?: true
   source?: true
   vision?: true
@@ -234,6 +244,8 @@ export type TextCountAggregateInputType = {
   state?: true
   attempts?: true
   error?: true
+  aknRejectedAt?: true
+  rulesRejectedAt?: true
   priority?: true
   source?: true
   vision?: true
@@ -349,6 +361,8 @@ export type TextGroupByOutputType = {
   state: string
   attempts: number
   error: string | null
+  aknRejectedAt: Date | null
+  rulesRejectedAt: Date | null
   priority: number
   source: string | null
   vision: boolean
@@ -400,6 +414,8 @@ export type TextWhereInput = {
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
+  aknRejectedAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
+  rulesRejectedAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
   priority?: Prisma.IntFilter<"Text"> | number
   source?: Prisma.StringNullableFilter<"Text"> | string | null
   vision?: Prisma.BoolFilter<"Text"> | boolean
@@ -434,6 +450,8 @@ export type TextOrderByWithRelationInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrderInput | Prisma.SortOrder
+  aknRejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rulesRejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   priority?: Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
   vision?: Prisma.SortOrder
@@ -472,6 +490,8 @@ export type TextWhereUniqueInput = Prisma.AtLeast<{
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
+  aknRejectedAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
+  rulesRejectedAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
   priority?: Prisma.IntFilter<"Text"> | number
   source?: Prisma.StringNullableFilter<"Text"> | string | null
   vision?: Prisma.BoolFilter<"Text"> | boolean
@@ -506,6 +526,8 @@ export type TextOrderByWithAggregationInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrderInput | Prisma.SortOrder
+  aknRejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rulesRejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   priority?: Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
   vision?: Prisma.SortOrder
@@ -542,6 +564,8 @@ export type TextScalarWhereWithAggregatesInput = {
   state?: Prisma.StringWithAggregatesFilter<"Text"> | string
   attempts?: Prisma.IntWithAggregatesFilter<"Text"> | number
   error?: Prisma.StringNullableWithAggregatesFilter<"Text"> | string | null
+  aknRejectedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Text"> | Date | string | null
+  rulesRejectedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Text"> | Date | string | null
   priority?: Prisma.IntWithAggregatesFilter<"Text"> | number
   source?: Prisma.StringNullableWithAggregatesFilter<"Text"> | string | null
   vision?: Prisma.BoolWithAggregatesFilter<"Text"> | boolean
@@ -567,6 +591,8 @@ export type TextCreateInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -599,6 +625,8 @@ export type TextUncheckedCreateInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -627,6 +655,8 @@ export type TextUpdateInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -659,6 +689,8 @@ export type TextUncheckedUpdateInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -690,6 +722,8 @@ export type TextCreateManyInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -715,6 +749,8 @@ export type TextUpdateManyMutationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -741,6 +777,8 @@ export type TextUncheckedUpdateManyInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -790,6 +828,8 @@ export type TextCountOrderByAggregateInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrder
+  aknRejectedAt?: Prisma.SortOrder
+  rulesRejectedAt?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   source?: Prisma.SortOrder
   vision?: Prisma.SortOrder
@@ -830,6 +870,8 @@ export type TextMaxOrderByAggregateInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrder
+  aknRejectedAt?: Prisma.SortOrder
+  rulesRejectedAt?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   source?: Prisma.SortOrder
   vision?: Prisma.SortOrder
@@ -857,6 +899,8 @@ export type TextMinOrderByAggregateInput = {
   state?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   error?: Prisma.SortOrder
+  aknRejectedAt?: Prisma.SortOrder
+  rulesRejectedAt?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   source?: Prisma.SortOrder
   vision?: Prisma.SortOrder
@@ -1058,6 +1102,8 @@ export type TextCreateWithoutIssueInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1087,6 +1133,8 @@ export type TextUncheckedCreateWithoutIssueInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1147,6 +1195,8 @@ export type TextScalarWhereInput = {
   state?: Prisma.StringFilter<"Text"> | string
   attempts?: Prisma.IntFilter<"Text"> | number
   error?: Prisma.StringNullableFilter<"Text"> | string | null
+  aknRejectedAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
+  rulesRejectedAt?: Prisma.DateTimeNullableFilter<"Text"> | Date | string | null
   priority?: Prisma.IntFilter<"Text"> | number
   source?: Prisma.StringNullableFilter<"Text"> | string | null
   vision?: Prisma.BoolFilter<"Text"> | boolean
@@ -1172,6 +1222,8 @@ export type TextCreateWithoutEntryInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1200,6 +1252,8 @@ export type TextUncheckedCreateWithoutEntryInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1244,6 +1298,8 @@ export type TextUpdateWithoutEntryInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1272,6 +1328,8 @@ export type TextUncheckedUpdateWithoutEntryInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1300,6 +1358,8 @@ export type TextCreateWithoutRefsInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1331,6 +1391,8 @@ export type TextUncheckedCreateWithoutRefsInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1374,6 +1436,8 @@ export type TextUpdateWithoutRefsInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1405,6 +1469,8 @@ export type TextUncheckedUpdateWithoutRefsInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1432,6 +1498,8 @@ export type TextCreateWithoutRulesInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1463,6 +1531,8 @@ export type TextUncheckedCreateWithoutRulesInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1506,6 +1576,8 @@ export type TextUpdateWithoutRulesInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1537,6 +1609,8 @@ export type TextUncheckedUpdateWithoutRulesInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1564,6 +1638,8 @@ export type TextCreateWithoutCrossCheckInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1595,6 +1671,8 @@ export type TextUncheckedCreateWithoutCrossCheckInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1638,6 +1716,8 @@ export type TextUpdateWithoutCrossCheckInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1669,6 +1749,8 @@ export type TextUncheckedUpdateWithoutCrossCheckInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1696,6 +1778,8 @@ export type TextCreateWithoutManifestationInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1727,6 +1811,8 @@ export type TextUncheckedCreateWithoutManifestationInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1780,6 +1866,8 @@ export type TextCreateManyIssueInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1805,6 +1893,8 @@ export type TextUpdateWithoutIssueInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1834,6 +1924,8 @@ export type TextUncheckedUpdateWithoutIssueInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1863,6 +1955,8 @@ export type TextUncheckedUpdateManyWithoutIssueInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1891,6 +1985,8 @@ export type TextCreateManyManifestationInput = {
   state?: string
   attempts?: number
   error?: string | null
+  aknRejectedAt?: Date | string | null
+  rulesRejectedAt?: Date | string | null
   priority?: number
   source?: string | null
   vision?: boolean
@@ -1914,6 +2010,8 @@ export type TextUpdateWithoutManifestationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1945,6 +2043,8 @@ export type TextUncheckedUpdateWithoutManifestationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1974,6 +2074,8 @@ export type TextUncheckedUpdateManyWithoutManifestationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aknRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rulesRejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vision?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2031,6 +2133,8 @@ export type TextSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   state?: boolean
   attempts?: boolean
   error?: boolean
+  aknRejectedAt?: boolean
+  rulesRejectedAt?: boolean
   priority?: boolean
   source?: boolean
   vision?: boolean
@@ -2066,6 +2170,8 @@ export type TextSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   state?: boolean
   attempts?: boolean
   error?: boolean
+  aknRejectedAt?: boolean
+  rulesRejectedAt?: boolean
   priority?: boolean
   source?: boolean
   vision?: boolean
@@ -2097,6 +2203,8 @@ export type TextSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   state?: boolean
   attempts?: boolean
   error?: boolean
+  aknRejectedAt?: boolean
+  rulesRejectedAt?: boolean
   priority?: boolean
   source?: boolean
   vision?: boolean
@@ -2128,6 +2236,8 @@ export type TextSelectScalar = {
   state?: boolean
   attempts?: boolean
   error?: boolean
+  aknRejectedAt?: boolean
+  rulesRejectedAt?: boolean
   priority?: boolean
   source?: boolean
   vision?: boolean
@@ -2138,7 +2248,7 @@ export type TextSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "pdfStart" | "pdfEnd" | "located" | "startLine" | "lines" | "chars" | "lineCount" | "articles" | "imagePages" | "opening" | "closing" | "state" | "attempts" | "error" | "priority" | "source" | "vision" | "seededAt" | "manifestationExpression" | "manifestationFormat" | "createdAt" | "updatedAt", ExtArgs["result"]["text"]>
+export type TextOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"language" | "number" | "position" | "pdfStart" | "pdfEnd" | "located" | "startLine" | "lines" | "chars" | "lineCount" | "articles" | "imagePages" | "opening" | "closing" | "state" | "attempts" | "error" | "aknRejectedAt" | "rulesRejectedAt" | "priority" | "source" | "vision" | "seededAt" | "manifestationExpression" | "manifestationFormat" | "createdAt" | "updatedAt", ExtArgs["result"]["text"]>
 export type TextInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Entry?: boolean | Prisma.EntryDefaultArgs<ExtArgs>
   Issue?: boolean | Prisma.IssueDefaultArgs<ExtArgs>
@@ -2187,6 +2297,8 @@ export type $TextPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     state: string
     attempts: number
     error: string | null
+    aknRejectedAt: Date | null
+    rulesRejectedAt: Date | null
     priority: number
     source: string | null
     vision: boolean
@@ -2641,6 +2753,8 @@ export interface TextFieldRefs {
   readonly state: Prisma.FieldRef<"Text", 'String'>
   readonly attempts: Prisma.FieldRef<"Text", 'Int'>
   readonly error: Prisma.FieldRef<"Text", 'String'>
+  readonly aknRejectedAt: Prisma.FieldRef<"Text", 'DateTime'>
+  readonly rulesRejectedAt: Prisma.FieldRef<"Text", 'DateTime'>
   readonly priority: Prisma.FieldRef<"Text", 'Int'>
   readonly source: Prisma.FieldRef<"Text", 'String'>
   readonly vision: Prisma.FieldRef<"Text", 'Boolean'>

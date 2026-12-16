@@ -14,14 +14,15 @@ import { imported } from "../models/imported"
 import { arabicShare, frenchShare, readable, unshift } from "./readable"
 import type { Glyph } from "./layer"
 import { greyPng } from "./render"
-import { CONFIDENCE, MAX_TOKENS, PARAMETERS, UNSURE, parse, prompt } from "./vision"
+import { CONFIDENCE, MAX_TOKENS, PARAMETERS, UNSURE, parse, prompt, split } from "./vision"
 
 const run = crypto.randomUUID().slice(0, 8)
 const PROVIDER = `fake-${run}`
 const MODEL = `fake-${run}/vision`
 const TEXT = `test-${run}-text` // pages 1 and 2 of ar/7559 (text layer)
 const SCAN = `test-${run}-scan` // page 2 of ar/3000 (a scan)
-const SOURCES: Record<string, string> = { [TEXT]: "ar/7559.pdf", [SCAN]: "ar/3000.pdf" }
+const SCAN2 = `test-${run}-scan2` // pages 2 and 3 of ar/3000 (scans read together)
+const SOURCES: Record<string, string> = { [TEXT]: "ar/7559.pdf", [SCAN]: "ar/3000.pdf", [SCAN2]: "ar/3000.pdf" }
 
 const ANSWER = "PRINTED_PAGE: 5\n## ظهير شريف رقم 1.58.008\nبتنفيذ القانون [?]\nالمادة الأولى"
 
@@ -33,7 +34,12 @@ function reader(model: string = MODEL) {
     const fake = new FakeProvider(PROVIDER)
     fake.reply = (request) => {
         sent.push(request)
-        return { response: { text: ANSWER, stop: "end_turn" }, usage: { inputTokens: 1500, outputTokens: 300 } }
+        // A request carrying several pages answers with the marked per-page shape `index` asks for.
+        const text =
+            (request.images?.length ?? 1) > 1
+                ? request.images!.map((_, position) => `=== PDF_PAGE: ${2 + position} ===\nPRINTED_PAGE: ${5 + position}\nline ${position}`).join("\n")
+                : ANSWER
+        return { response: { text, stop: "end_turn" }, usage: { inputTokens: 1500, outputTokens: 300 } }
     }
     const models = createModels({
         providers: { [PROVIDER]: fake, "digits.solutions": imported() },
@@ -55,12 +61,14 @@ function reader(model: string = MODEL) {
 
 beforeAll(async () => {
     const issue = { language: "ar", sourceId: -1, date: new Date("2026-12-01"), url: "", hash: "", seenAt: new Date() }
-    await db.issue.createMany({ data: [{ ...issue, number: TEXT }, { ...issue, number: SCAN }] })
+    await db.issue.createMany({ data: [{ ...issue, number: TEXT }, { ...issue, number: SCAN }, { ...issue, number: SCAN2 }] })
     await db.page.createMany({
         data: [
             { language: "ar", number: TEXT, index: 1, words: 400, image: false, printed: null },
             { language: "ar", number: TEXT, index: 2, words: 800, image: false, printed: 8394 },
             { language: "ar", number: SCAN, index: 2, words: 0, image: true, printed: null },
+            { language: "ar", number: SCAN2, index: 2, words: 0, image: true, printed: null },
+            { language: "ar", number: SCAN2, index: 3, words: 0, image: true, printed: null },
         ],
     })
 })
@@ -146,6 +154,27 @@ test("a scanned page is rendered and read by the vision model once; vision: fals
     // A cached reading is returned even when paying is refused.
     expect((await other.read("ar", SCAN, 2, { vision: false })).source).toBe("vision")
 }, 60_000) // the scan is fetched from R2 and rendered
+
+test("batch: a range's blind pages go to the vision model in one request, answered per page", async () => {
+    const { pages, fake } = reader()
+    const [second, third] = await pages.readRange("ar", SCAN2, 2, 3, { batch: true })
+    expect(fake.calls).toBe(1) // both pages in one call
+    expect(sent.at(-1)!.images).toHaveLength(2)
+    expect(sent.at(-1)!.subject).toBe(`ar/${SCAN2}#p2-3`)
+    expect(second!.source).toBe("vision")
+    expect(third!.source).toBe("vision")
+    expect([second!.printed, third!.printed]).toEqual([5, 6])
+    expect(second!.lines.map((line) => line.text)).toEqual(["line 0"])
+    expect(third!.lines.map((line) => line.text)).toEqual(["line 1"])
+}, 60_000)
+
+test("a batched answer is split per page; a page it does not cover is read alone", () => {
+    const text = "=== PDF_PAGE: 2 ===\nPRINTED_PAGE: 5\nline a\n=== PDF_PAGE: 3 ===\nnot a transcription\n=== PDF_PAGE: 4 ===\nPRINTED_PAGE: 7\nline b"
+    const sections = split(text, [2, 3, 4])
+    expect([...sections.keys()]).toEqual([2, 4])
+    expect(sections.get(2)).toBe("PRINTED_PAGE: 5\nline a")
+    expect(sections.get(4)).toBe("PRINTED_PAGE: 7\nline b")
+})
 
 test("a page transcribed by another model is answered from the cache, never repaid", async () => {
     // A page digits.solutions paid for would read the same way; this keeps the test database

@@ -28,6 +28,7 @@ import { anthropic } from "./anthropic"
 import { hetzner } from "./hetzner"
 import { imported } from "./imported"
 import { LANES, laneModels, type Lane } from "./lanes"
+import { createLeases, type Lease } from "./lease"
 import { openrouter } from "./openrouter"
 import { PRICES, cost, type Price } from "./prices"
 import { CreditExhausted, ModelError, OutcomeUnknown, type ModelRequest, type Provider } from "./provider"
@@ -131,6 +132,8 @@ export interface ModelsOptions {
     prices?: Record<string, Price> // default PRICES
     lanes?: Record<string, Lane> // default LANES
     probeMs?: number // default MODEL_PROBE_MS, else 15 minutes
+    creditWaitMs?: number // how long a call waits for paused credit before ending the run: default MODEL_CREDIT_WAIT_MS, else 15 minutes (0: wait forever)
+    modelConcurrency?: number // cross-process model calls at once, through the database: default MODEL_CONCURRENCY, else no cap
     maxTries?: number // default MODEL_MAX_TRIES, else 3
     signal?: AbortSignal // gives up waiting for credit; default: the stage's SIGINT/SIGTERM
     log?: (line: string) => void
@@ -224,9 +227,16 @@ export function createModels(options: ModelsOptions = {}): Models {
     const prices = options.prices ?? PRICES
     const lanes = options.lanes ?? LANES
     const probeMs = options.probeMs ?? number("MODEL_PROBE_MS", 15 * 60_000)!
+    // A provider out of credit waits, but not forever: past this the stage ends cleanly and the
+    // next run retries, instead of holding a DAG-run to its timeout.
+    const creditWaitMs = options.creditWaitMs ?? number("MODEL_CREDIT_WAIT_MS", 15 * 60_000)!
     const maxTries = options.maxTries ?? number("MODEL_MAX_TRIES", 3)!
     const signal = options.signal ?? stopped
     const log = options.log ?? ((line: string) => console.log(line))
+    // Off unless asked for: with a cap, calls go through the database's leases (a slot and a claim
+    // per request), so separate stage processes share one budget and never pay twice.
+    const modelConcurrency = options.modelConcurrency ?? number("MODEL_CONCURRENCY", 0)!
+    const leases = modelConcurrency > 0 ? createLeases(db, modelConcurrency, signal, log) : null
 
     let spent = 0
     // One wait per provider in this process: concurrent calls share it, and its log lines.
@@ -332,13 +342,18 @@ export function createModels(options: ModelsOptions = {}): Models {
     // Probes once every probeMs until the provider bills again. Processes sharing the database
     // share the pause: whoever moves lastProbeAt first probes; the others see the row go.
     async function probeUntilBack(provider: Provider): Promise<void> {
+        const deadline = creditWaitMs > 0 ? Date.now() + creditWaitMs : Infinity
         for (;;) {
             const paused = await db.modelPause.findUnique({ where: { provider: provider.name } })
             if (!paused) {
                 log(`models: ${provider.name} is billing again; resuming`)
                 return
             }
-            const due = paused.lastProbeAt.getTime() + probeMs - Date.now()
+            if (Date.now() >= deadline)
+                throw new Stop(
+                    `${provider.name} still out of credit after ${Math.round(creditWaitMs / 60_000)} min; ending this run (the next one retries)`,
+                )
+            const due = Math.min(paused.lastProbeAt.getTime() + probeMs - Date.now(), deadline - Date.now())
             if (due > 0) {
                 await sleep(due, signal, provider.name)
                 continue
@@ -404,29 +419,47 @@ export function createModels(options: ModelsOptions = {}): Models {
         checkAvailable(prepared.provider, request.model)
         for (;;) {
             await whilePaused(prepared.provider)
+            // The cross-process budget (when MODEL_CONCURRENCY is set): a slot, then the claim on
+            // this exact request, so a second stage waits for the answer instead of paying again.
+            const slot = leases ? await leases.slot() : null
+            let claim: Lease | null = null
+            let credit: CreditExhausted | null = null
             let reply
             try {
-                reply = await prepared.provider.call(request)
-            } catch (error) {
-                if (!(error instanceof CreditExhausted)) throw error
-                await pause(prepared.provider, error.message)
-                continue
+                if (leases) {
+                    claim = await leases.claim(`call:${prepared.customId}`)
+                    const answered = await lookup(prepared)
+                    if (answered) return answered
+                }
+                try {
+                    reply = await prepared.provider.call(request)
+                } catch (error) {
+                    if (!(error instanceof CreditExhausted)) throw error
+                    credit = error
+                }
+                if (!credit) {
+                    const costUsd = cost(prepared.price, reply!.usage)
+                    spent += costUsd
+                    const row = {
+                        ...prepared.key,
+                        provider: prepared.provider.name,
+                        request: prepared.summary as Prisma.InputJsonValue,
+                        response: reply!.response as Prisma.InputJsonValue,
+                        inputTokens: reply!.usage.inputTokens,
+                        outputTokens: reply!.usage.outputTokens,
+                        costUsd,
+                        batchId: null,
+                    }
+                    // Another process may have stored the same answer meanwhile: the first one stays.
+                    await db.modelCall.createMany({ data: [row], skipDuplicates: true })
+                    return result(row, false)
+                }
+            } finally {
+                await claim?.release()
+                await slot?.release()
             }
-            const costUsd = cost(prepared.price, reply.usage)
-            spent += costUsd
-            const row = {
-                ...prepared.key,
-                provider: prepared.provider.name,
-                request: prepared.summary as Prisma.InputJsonValue,
-                response: reply.response as Prisma.InputJsonValue,
-                inputTokens: reply.usage.inputTokens,
-                outputTokens: reply.usage.outputTokens,
-                costUsd,
-                batchId: null,
-            }
-            // Another process may have stored the same answer meanwhile: the first one stays.
-            await db.modelCall.createMany({ data: [row], skipDuplicates: true })
-            return result(row, false)
+            // Out of credit: wait outside the leases (a paused call must hold neither).
+            if (credit) await pause(prepared.provider, credit.message)
         }
     }
 

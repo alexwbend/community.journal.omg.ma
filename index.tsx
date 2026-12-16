@@ -10,6 +10,7 @@ import { Identify } from "./services/analytics";
 import Landing from "./features/landing";
 import Research from "./features/research";
 import ResearchProject from "./features/research/Project";
+import Datasets from "./features/datasets";
 import Coverage from "./features/coverage";
 import Whitepaper from "./features/whitepaper";
 import Chat from "./features/chat";
@@ -34,6 +35,7 @@ import Rules from "./features/backoffice/rules";
 import Pipeline from "./features/backoffice/pipeline";
 import Steering from "./features/backoffice/steering";
 import Bench from "./features/backoffice/bench";
+import Notebooks from "./features/backoffice/notebooks";
 import Text from "./features/backoffice/texts/Text";
 import Flags from "./features/backoffice/flags";
 import ResearchProjects from "./features/backoffice/research";
@@ -46,6 +48,7 @@ function Application() {
       <Route path="/" element={<Landing />} />
       <Route path="/research" element={<Research />} />
       <Route path="/research/:id" element={<ResearchProject />} />
+      <Route path="/datasets" element={<Datasets />} />
       <Route path="/coverage" element={<Coverage />} />
       <Route path="/whitepaper" element={<Whitepaper />} />
       <Route path="/chat" element={<Chat />} />
@@ -69,6 +72,7 @@ function Application() {
           <Route path="pipeline" element={<Pipeline />} />
           <Route path="steering" element={<Steering />} />
           <Route path="bench" element={<Bench />} />
+          <Route path="notebooks" element={<Notebooks />} />
           <Route path="ontology" element={<Ontology />} />
           <Route path="texts/:language/:number/:position" element={<Text />} />
           <Route path="flags" element={<Flags />} />

@@ -15,19 +15,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: cndp-listing
+  - id: cndp_listing
     description: "www.cndp.ma Délibérations listings → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/cndp.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: cndp-archive
+  - id: cndp_archive
     description: "RegulatorDocument (cndp.ma) files not yet in R2 → R2 (regulators/cndp.ma/…)"
     command: bun run sources/cndp.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [cndp-listing]
+    depends: [cndp_listing]
 
-  - id: cndp-texts
+  - id: cndp_texts
     description: "RegulatorDocument (cndp.ma) archived PDFs → text layer and kind"
     command: bun run sources/cndp.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [cndp-archive]
+    depends: [cndp_archive]

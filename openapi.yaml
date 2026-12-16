@@ -24,6 +24,7 @@ tags:
   - name: coverage
   - name: works
   - name: research
+  - name: datasets
   - name: regulators
   - name: organizations
 paths:
@@ -2069,6 +2070,59 @@ paths:
           $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
+  /dataset:
+    get:
+      tags: [datasets]
+      operationId: getDataset
+      summary: The latest corpus dataset manifest
+      description: |
+        The manifest of the latest published version of the corpus dataset: the version, `asOf`
+        (the exclusive cut of the snapshot), each table with its row and byte counts, checksum,
+        public URL and timestamp field, and the changelog from the previous version when one
+        exists. Deliberately plain JSON, not JSON:API: it is a document for research tooling.
+        The files are gzipped NDJSON, one corpus row per line.
+      responses:
+        "200":
+          description: The latest manifest.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetManifest"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /dataset/{version}:
+    get:
+      tags: [datasets]
+      operationId: getDatasetVersion
+      summary: A pinned corpus dataset manifest
+      description: |
+        The manifest of one version. A version is immutable once published: pin it to reproduce
+        a result, and cite it. The changelog, when present, follows timestamps, so it carries
+        inserts and updates but not deletes.
+      parameters:
+        - name: version
+          in: path
+          required: true
+          description: A dataset version, as the manifest names it.
+          schema:
+            type: string
+            pattern: '^v\d{8}T\d{6}Z(-\d+)?$'
+            example: v20261211T014500Z
+      responses:
+        "200":
+          description: That version's manifest.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetManifest"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
 components:
   securitySchemes:
     bearerAuth:
@@ -3078,6 +3132,77 @@ components:
         labels:
           type: object
           description: The name's labels — `ar`, `fr`, `en` — and its type.
+    DatasetManifest:
+      type: object
+      description: One immutable version of the corpus dataset (services/datasets).
+      required: [version, createdAt, asOf, format, tables, totalRows, totalBytes]
+      properties:
+        version:
+          type: string
+          example: v20261211T014500Z
+        createdAt:
+          type: string
+          format: date-time
+          description: When the version was published.
+        asOf:
+          type: string
+          format: date-time
+          description: The exclusive cut of the snapshot; a row is in it when stamped before this.
+        format:
+          type: string
+          enum: [ndjson.gz]
+        tables:
+          type: array
+          items:
+            type: object
+            required: [name, file, url, rows, bytes, sha256, key, timestamp]
+            properties:
+              name:
+                type: string
+              file:
+                type: string
+              url:
+                type: string
+                description: Where the file is served from (public when the bucket is).
+              rows:
+                type: integer
+              bytes:
+                type: integer
+              sha256:
+                type: string
+              key:
+                type: array
+                description: The table's primary key, in schema order.
+                items:
+                  type: string
+              timestamp:
+                type: [string, "null"]
+                description: The field a changelog follows, null when the table carries no time.
+        totalRows:
+          type: integer
+        totalBytes:
+          type: integer
+        changes:
+          type: [object, "null"]
+          description: The delta from the previous version, when there was one.
+          properties:
+            from:
+              type: string
+            to:
+              type: string
+            file:
+              type: string
+            url:
+              type: string
+            rows:
+              type: integer
+            bytes:
+              type: integer
+            sha256:
+              type: string
+            covers:
+              type: string
+              enum: [upserts-only]
         actor:
           type: [string, "null"]
         actorLabels:

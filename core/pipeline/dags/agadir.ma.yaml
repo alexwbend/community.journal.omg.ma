@@ -17,19 +17,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: agadir-listing
+  - id: agadir_listing
     description: "agadir.ma conseil communal acts → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/agadir.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: agadir-archive
+  - id: agadir_archive
     description: "RegulatorDocument (agadir.ma) files not yet in R2 → R2 (regulators/agadir.ma/…)"
     command: bun run sources/agadir.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [agadir-listing]
+    depends: [agadir_listing]
 
-  - id: agadir-texts
+  - id: agadir_texts
     description: "RegulatorDocument (agadir.ma) archived PDFs → text layer and kind"
     command: bun run sources/agadir.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [agadir-archive]
+    depends: [agadir_archive]

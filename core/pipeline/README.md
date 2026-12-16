@@ -106,7 +106,8 @@ piece of data is, and therefore what it's safe to change.
 | [../Dockerfile](../Dockerfile) | The single image: `sources/`, `enrichers/`, `services/` + the Dagu binary (checksum-verified). `secrets/` is never copied in. |
 | [config.yaml](config.yaml) | Dagu settings: port, base_path (the UI under /backoffice/pipeline, so the enclosing application's api can proxy it), login, queues, and the allowlist of variables that reach the stages. |
 | [dags/source.yaml](dags/source.yaml) | The example source, supervised (`restart_policy: always`). |
-| [dags/enrichment.yaml](dags/enrichment.yaml) | The enrichers as a graph, every 15 minutes, in drain mode. |
+| [dags/enrichment.yaml](dags/enrichment.yaml) | The fast enrichers as a graph, every 15 minutes, in drain mode. |
+| [dags/index.yaml](dags/index.yaml) | The index drain on its own schedule: its long run cannot hold the other stages' ticks. |
 
 DAGs and config ship inside the image (`DAGU_HOME=/app/pipeline`), so deploying over a
 remote docker context needs no bind mounts. Run history and logs are in the

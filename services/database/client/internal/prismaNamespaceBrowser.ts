@@ -83,6 +83,7 @@ export const ModelName = {
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
   ModelPause: 'ModelPause',
+  ModelLease: 'ModelLease',
   AknWork: 'AknWork',
   AknExpression: 'AknExpression',
   AknManifestation: 'AknManifestation',
@@ -154,6 +155,10 @@ export const IssueScalarFieldEnum = {
   seenAt: 'seenAt',
   change: 'change',
   changedAt: 'changedAt',
+  archiveState: 'archiveState',
+  archiveAttempts: 'archiveAttempts',
+  archiveError: 'archiveError',
+  archivedAt: 'archivedAt',
   inspectionState: 'inspectionState',
   inspectionAttempts: 'inspectionAttempts',
   inspectionError: 'inspectionError',
@@ -255,6 +260,8 @@ export const TextScalarFieldEnum = {
   state: 'state',
   attempts: 'attempts',
   error: 'error',
+  aknRejectedAt: 'aknRejectedAt',
+  rulesRejectedAt: 'rulesRejectedAt',
   priority: 'priority',
   source: 'source',
   vision: 'vision',
@@ -701,6 +708,15 @@ export const ModelPauseScalarFieldEnum = {
 } as const
 
 export type ModelPauseScalarFieldEnum = (typeof ModelPauseScalarFieldEnum)[keyof typeof ModelPauseScalarFieldEnum]
+
+
+export const ModelLeaseScalarFieldEnum = {
+  name: 'name',
+  holder: 'holder',
+  expiresAt: 'expiresAt'
+} as const
+
+export type ModelLeaseScalarFieldEnum = (typeof ModelLeaseScalarFieldEnum)[keyof typeof ModelLeaseScalarFieldEnum]
 
 
 export const AknWorkScalarFieldEnum = {

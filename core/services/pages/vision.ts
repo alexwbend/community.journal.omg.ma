@@ -96,6 +96,60 @@ export function request(edition: Edition, number: string, index: number, model: 
     }
 }
 
+// One request for several pages: the same rules, each page's answer opening with a marker line.
+// One reasoning pass over a whole index instead of one per page.
+export function batchPrompt(language: Language, pages: number[]): string {
+    return `You transcribe ${pages.length} consecutive pages of Morocco's Bulletin officiel (${EDITIONS[language].name}), scanned images given in order.
+
+${prompt(language)}
+
+For this request the rules above apply to EACH page, and the answer is: for each page, in order, exactly
+=== PDF_PAGE: <n> ===
+PRINTED_PAGE: <the page number printed in the header, digits only, or NONE>
+<the transcription of that page>
+
+The pages in order are ${pages.join(", ")}: the first image is PDF_PAGE ${pages[0]}, the last is PDF_PAGE ${pages[pages.length - 1]}.`
+}
+
+export function batchRequest(edition: Edition, number: string, pages: number[], model: string, images: Map<number, Uint8Array>): ModelRequest {
+    return {
+        purpose: PURPOSE,
+        subject: `${edition}/${number}#p${pages[0]}-${pages[pages.length - 1]}`,
+        model,
+        prompt: batchPrompt(languageOf(edition), pages),
+        images: pages.map((index) => ({ mediaType: "image/png", data: images.get(index)! })),
+        maxTokens: MAX_TOKENS,
+        parameters: parametersFor(model),
+    }
+}
+
+// A batched answer split per page: the section after each page's marker, kept only when it opens
+// with the PRINTED_PAGE line (anything else is not a transcription; that page is read alone).
+export function split(text: string, pages: number[]): Map<number, string> {
+    const body = text
+        .trim()
+        .replace(/^```[a-z]*\n?/, "")
+        .replace(/\n?```$/, "")
+    const sections = new Map<number, string>()
+    let current: number | null = null
+    let lines: string[] = []
+    const flush = () => {
+        if (current === null) return
+        const section = lines.join("\n").trim()
+        if (/^PRINTED_PAGE/.test(section)) sections.set(current, section)
+    }
+    for (const line of body.split("\n")) {
+        const marker = /^=+\s*PDF_PAGE:\s*(\d+)\s*=+$/i.exec(line.trim())
+        if (marker && pages.includes(Number(marker[1]))) {
+            flush()
+            current = Number(marker[1])
+            lines = []
+        } else if (current !== null) lines.push(line)
+    }
+    flush()
+    return sections
+}
+
 // Whether a stored answer (ModelCall.request) is one of digits.solutions's imported transcriptions:
 // the request is not ours — its prompt and its render were digits.solutions' — but it asked the
 // same question of the same page (the seed files each row by its subject). Those pages were paid

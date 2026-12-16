@@ -49,6 +49,17 @@ import { SOURCE as SEED } from "../sources/digits.solutions/map"
 
 const BATCH = Number(process.env.INDEX_BATCH ?? 10)
 const MAX_ATTEMPTS = Number(process.env.INDEX_MAX_ATTEMPTS ?? 3)
+// Issues read side by side. The paid page reads they share are capped by services/pages' own
+// semaphore (PAGES_VISION_CONCURRENCY), so this only decides how many issues are in flight.
+const CONCURRENCY = Number(process.env.INDEX_CONCURRENCY ?? 3)
+// A row that spent its attempts is tried again after this long: whatever exhausted it may be
+// fixed by then, and nothing else would ever bring it back.
+const RECYCLE_MS = Number(process.env.INDEX_RECYCLE_HOURS ?? 168) * 3_600_000
+// Recycled rows get a slice of every batch, so the newest-first order cannot starve them.
+const RECYCLE_BATCH = Number(process.env.INDEX_RECYCLE_BATCH ?? 2)
+// Retryable errors get one too: otherwise a wave of failures at the newest end of the queue
+// keeps the never-tried pending rows out of every batch (measured: 13 h, no pending row picked).
+const RETRY_BATCH = Number(process.env.INDEX_RETRY_BATCH ?? 2)
 const READ_PAGES = 12 // an index never spans more (grammar.ts)
 const GATE_LANE = "categorize" // the decision lane (services/models/lanes.ts): SubQ Snap
 
@@ -111,8 +122,9 @@ export async function indexIssue(language: Edition, number: string, write = true
         where: { language_number: { language, number } },
         select: { pages: true, date: true, hasIndex: true, indexState: true, indexSource: true, printedFirst: true, printedLast: true },
     })
-    const read = (to: number, options: { vision?: boolean } = {}) =>
-        pages.readRange(language, number, 1, Math.min(issue.pages ?? 1, to), options)
+    // The index's pages go to vision as one request: one reasoning pass over the index, not one per page.
+    const read = (to: number, options: { vision?: boolean; batch?: boolean } = {}) =>
+        pages.readRange(language, number, 1, Math.min(issue.pages ?? 1, to), { batch: true, ...options })
     const parse = (readings: Awaited<ReturnType<typeof read>>): Scan =>
         scanIssue(
             languageOf(language),
@@ -350,23 +362,69 @@ async function run(language: Edition, number: string, write = true): Promise<voi
             console.error(`index: ${label}: ${(error as Error).message}`)
             await db.issue.update({
                 where: { language_number: { language, number } },
-                data: { indexState: "error", indexAttempts: { increment: 1 }, indexError: String(error).slice(0, 200) },
+                // indexedAt is the last attempt, not only a success: the report's throughput
+                // leaves error rows out (services/stage/report.ts), and the recycle reads it.
+                data: { indexState: "error", indexAttempts: { increment: 1 }, indexError: String(error).slice(0, 200), indexedAt: new Date() },
             })
         } else console.error(`index: ${label}: ${(error as Error).message}`)
     }
 }
 
+// Runs `task` over `items`, `size` at a time; issues are independent, so they interleave. A
+// failure stops new items but lets the ones in flight finish (a Stop must not kill paid calls).
+async function pool<T>(items: T[], size: number, task: (item: T) => Promise<void>): Promise<void> {
+    let next = 0
+    let failure: unknown
+    const worker = async () => {
+        while (!failure && next < items.length) {
+            const item = items[next++]!
+            try {
+                await task(item)
+            } catch (error) {
+                failure ??= error
+            }
+        }
+    }
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(size, items.length)) }, worker))
+    if (failure) throw failure
+}
+
 async function batch(): Promise<number> {
-    const issues = await db.issue.findMany({
-        where: {
-            inspectionState: "ok",
-            OR: [{ indexState: "pending" }, { indexState: "error", indexAttempts: { lt: MAX_ATTEMPTS } }],
-        },
+    // Attempts spent: brought back after RECYCLE_MS, a slice of every batch so the newest-first
+    // order below cannot starve them.
+    const recycled =
+        RECYCLE_BATCH > 0
+            ? await db.issue.findMany({
+                  where: {
+                      inspectionState: "ok",
+                      indexState: "error",
+                      indexAttempts: { gte: MAX_ATTEMPTS },
+                      OR: [{ indexedAt: null }, { indexedAt: { lt: new Date(Date.now() - RECYCLE_MS) } }],
+                  },
+                  orderBy: { indexedAt: { sort: "asc", nulls: "first" } },
+                  take: RECYCLE_BATCH,
+                  select: { language: true, number: true },
+              })
+            : []
+    const retried =
+        RETRY_BATCH > 0
+            ? await db.issue.findMany({
+                  where: { inspectionState: "ok", indexState: "error", indexAttempts: { lt: MAX_ATTEMPTS } },
+                  orderBy: [{ indexAttempts: "asc" }, { priority: "desc" }, { date: "desc" }],
+                  take: RETRY_BATCH,
+                  select: { language: true, number: true },
+              })
+            : []
+    const fresh = await db.issue.findMany({
+        where: { inspectionState: "ok", indexState: "pending" },
         orderBy: [{ priority: "desc" }, { date: "desc" }],
-        take: BATCH,
+        take: Math.max(0, BATCH - recycled.length - retried.length),
         select: { language: true, number: true },
     })
-    for (const { language, number } of issues) await run(language as Edition, number)
+    const issues = [...recycled, ...retried, ...fresh]
+    if (recycled.length)
+        console.log(`index: recycling ${recycled.map((issue) => `${issue.language}/${issue.number}`).join(", ")} (attempts spent, quiet for ${Math.round(RECYCLE_MS / 3_600_000)} h)`)
+    await pool(issues, CONCURRENCY, ({ language, number }) => run(language as Edition, number))
     return issues.length
 }
 

@@ -1,0 +1,23 @@
+description: |
+  The index drain, on its own schedule. Reading an issue's table of contents is the pipeline's
+  long pole (paid vision pages, one issue at a time until INDEX_CONCURRENCY), so it must not sit
+  in the same overlap domain as the fast stages: while this DAG drains for hours, enrichment keeps
+  ticking every 15 minutes and location follows the entries as they land.
+tags: [enrichment]
+working_dir: /app
+schedule: "*/15 * * * *"
+# A tick that fires while the drain is still running is skipped; after downtime only the latest
+# missed tick runs.
+overlap_policy: latest
+# Six hours: a drain works the whole queue, and a shorter window killed runs mid-drain (and their
+# in-flight paid calls with it).
+timeout_sec: 21600
+hist_retention_days: 14
+
+steps:
+  - id: index
+    description: "Read pages → Entry (the index: one per published text, with the verify flags); vision paid per page on the vision lane (services/models/lanes.ts)"
+    command: bun run enrichers/index.ts
+    env:
+      - INDEX_ONCE: drain
+    signal_on_stop: SIGTERM

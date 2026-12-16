@@ -34,14 +34,15 @@
 // pages are read at once (default 4).
 import defaultDb from "../database"
 import { Prisma, type PrismaClient } from "../database/client/client"
-import defaultModels, { Unavailable, type Models } from "../models"
+import defaultModels, { ModelError, Unavailable, type Models } from "../models"
 import { withDocument } from "../pdf"
 import { key as pdfKey, languageOf, type Edition } from "../../sources/sgg.gov.ma/editions"
 import { layerOf, type Layer } from "./layer"
 import { linesOf, type Line } from "./lines"
 import { readable, unshift } from "./readable"
 import { render } from "./render"
-import { PURPOSE, imported, parse, request, sameQuestion, subject } from "./vision"
+import { pool, semaphore } from "./pool"
+import { PURPOSE, batchRequest, imported, parse, request, sameQuestion, split, subject } from "./vision"
 
 export type { Line } from "./lines"
 
@@ -59,6 +60,7 @@ export interface PageReading {
 
 export interface ReadOptions {
     vision?: boolean // false: never pay for a vision read (a cached one is still returned)
+    batch?: boolean // read all the range's blind pages in one request (index), falling back per page
 }
 
 export interface Pages {
@@ -137,6 +139,10 @@ export function createPages(options: PagesOptions = {}): Pages {
         return choice.model
     }
     const concurrency = options.concurrency ?? Math.max(1, Number(process.env.PAGES_VISION_CONCURRENCY || 4))
+    // One pool of paid reads for the whole instance: issues processed side by side (INDEX_CONCURRENCY)
+    // share the provider's concurrency instead of each opening its own. The cache and the key pool
+    // already tolerate concurrent callers; this is the one place that bounds them.
+    const vision = semaphore(concurrency)
     const keyOf = options.key ?? pdfKey
     const log = options.log ?? ((line: string) => console.log(line))
 
@@ -270,12 +276,40 @@ export function createPages(options: PagesOptions = {}): Pages {
                 return images
             })
             const reader = await payer()
-            await pool(blind, concurrency, async (row) => {
-                const answer = await models.call(request(language, number, row.index, reader, opened.value.get(row.index)!))
-                if (!answer.cached)
-                    log(`pages: ${subject(language, number, row.index)} read by ${reader}, $${answer.costUsd.toFixed(4)}`)
-                readings.set(row.index, visionReading(row, answer.text, answer.stopReason, answer.model))
-            })
+            const readOne = (row: Row) =>
+                vision(async () => {
+                    const answer = await models.call(request(language, number, row.index, reader, opened.value.get(row.index)!))
+                    if (!answer.cached)
+                        log(`pages: ${subject(language, number, row.index)} read by ${reader}, $${answer.costUsd.toFixed(4)}`)
+                    readings.set(row.index, visionReading(row, answer.text, answer.stopReason, answer.model))
+                })
+            // One request for the whole range when asked (index): one reasoning pass over the
+            // pages instead of one per page. A page the answer does not cover is read alone below.
+            if (options.batch && blind.length > 1) {
+                const pages = blind.map((row) => row.index)
+                await vision(async () => {
+                    try {
+                        const answer = await models.call(batchRequest(language, number, pages, reader, opened.value))
+                        if (!answer.cached)
+                            log(
+                                `pages: ${subject(language, number, pages[0])}-${pages[pages.length - 1]} read together by ${reader}, $${answer.costUsd.toFixed(4)}`,
+                            )
+                        const sections = split(answer.text, pages)
+                        for (const row of blind) {
+                            const text = sections.get(row.index)
+                            if (text !== undefined) readings.set(row.index, visionReading(row, text, answer.stopReason, answer.model))
+                        }
+                    } catch (error) {
+                        if (!(error instanceof ModelError)) throw error
+                        log(`pages: ${subject(language, number, pages[0])}-${pages[pages.length - 1]}: the together read failed (${error.message}); reading them one by one`)
+                    }
+                })
+            }
+            await pool(
+                blind.filter((row) => !readings.has(row.index)),
+                concurrency,
+                readOne,
+            )
         }
         return rows.map((row) => readings.get(row.index)!)
     }
@@ -313,14 +347,6 @@ export function createPages(options: PagesOptions = {}): Pages {
             return opened.value
         },
     }
-}
-
-async function pool<T>(items: T[], size: number, task: (item: T) => Promise<void>): Promise<void> {
-    let next = 0
-    const worker = async () => {
-        while (next < items.length) await task(items[next++]!)
-    }
-    await Promise.all(Array.from({ length: Math.min(size, items.length) }, worker))
 }
 
 // The instance the stages use, configured from the environment.

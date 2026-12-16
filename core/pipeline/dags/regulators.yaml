@@ -17,36 +17,36 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: bam-listing
+  - id: bam_listing
     description: "www.bkam.ma reglementation pages → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/bam.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: bam-archive
+  - id: bam_archive
     description: "RegulatorDocument (bam.ma) files not yet in R2 → R2 (regulators/bam.ma/…)"
     command: bun run sources/bam.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [bam-listing]
+    depends: [bam_listing]
 
-  - id: ammc-listing
+  - id: ammc_listing
     description: "www.ammc.ma circulaires and decisions listings → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/ammc.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: ammc-archive
+  - id: ammc_archive
     description: "RegulatorDocument (ammc.ma) files not yet in R2 → R2 (regulators/ammc.ma/…)"
     command: bun run sources/ammc.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [ammc-listing]
+    depends: [ammc_listing]
 
-  - id: bam-texts
+  - id: bam_texts
     description: "RegulatorDocument (bam.ma) archived PDFs → text layer and kind"
     command: bun run sources/bam.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [bam-archive]
+    depends: [bam_archive]
 
-  - id: ammc-texts
+  - id: ammc_texts
     description: "RegulatorDocument (ammc.ma) archived PDFs → text layer and kind"
     command: bun run sources/ammc.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [ammc-archive]
+    depends: [ammc_archive]

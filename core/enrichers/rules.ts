@@ -120,6 +120,14 @@ export async function convertCandidates(acts: Act[], write = true): Promise<Outc
             skipDuplicates: true,
         })
     }
+    // A rejection is terminal for a month: the marker keeps the queue moving (the row comes back
+    // when it expires, so a gate or model that improves is tried again).
+    const rejectedRows = settlement.rows.flatMap((item) => (item.state === "rejected" ? [item.row] : []))
+    if (write && rejectedRows.length)
+        await db.text.updateMany({
+            where: { OR: rejectedRows.map((row) => ({ language: row.language, number: row.number, position: row.position })) },
+            data: { rulesRejectedAt: new Date() },
+        })
     return outcome
 }
 
@@ -131,13 +139,20 @@ function log(label: string, outcome: Outcome, ms: number): void {
 }
 
 // The queue, a window at a time: `skip` counts the acts at its head this run is done with (a
-// converted act leaves the queue, so it does not count); the order is fully determined.
+// converted act leaves the queue, so it does not count; nor does a rejected one, marked for a
+// month). The order is fully determined.
 let skip = 0
+
+// A rejection is terminal for a month, then retried (a better model or gate gets another chance).
+const RECYCLE_MS = Number(process.env.RULES_RECYCLE_DAYS ?? 30) * 24 * 3_600_000
+const rejected = (): Prisma.TextWhereInput => ({
+    OR: [{ rulesRejectedAt: null }, { rulesRejectedAt: { lt: new Date(Date.now() - RECYCLE_MS) } }],
+})
 
 const select = async (): Promise<Act[]> =>
     withXml(
         await db.text.findMany({
-            where: { Manifestation: { isNot: null }, Rules: null },
+            where: { Manifestation: { isNot: null }, Rules: null, AND: [rejected()] },
             select: {
                 language: true,
                 number: true,
@@ -177,7 +192,7 @@ async function batch(): Promise<number> {
         const started = Date.now()
         const outcome = await convertCandidates(acts, !DRY)
         log("batch", outcome, Date.now() - started)
-        skip += DRY ? acts.length : acts.length - outcome.converted
+        skip += DRY ? acts.length : acts.length - outcome.converted - outcome.rejected
         return acts.length
     } catch (error) {
         if (!(error instanceof Stop)) throw error

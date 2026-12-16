@@ -28,61 +28,142 @@ interface Computed {
     relations: Edge[]
 }
 
+// Rows read per page: a whole-table sweep folds each page into what it keeps (a map, an edge
+// list) and drops the raw rows, instead of holding every table in memory at once.
+const PAGE = Number(process.env.HUB_PAGE ?? 5000)
+
+async function eachPage<T>(read: (skip: number, take: number) => Promise<T[]>, each: (rows: T[]) => void): Promise<void> {
+    for (let skip = 0; ; skip += PAGE) {
+        const rows = await read(skip, PAGE)
+        each(rows)
+        if (rows.length < PAGE) return
+    }
+}
+
 async function compute(): Promise<Computed> {
     // The gazette's identified acts: the pool, and the subjects of the citation edges.
-    const acts: (Published & { kind: string })[] = (
-        await db.sourceDocument.findMany({
-            where: { kind: "entry", status: "identified", type: "act", work: { not: null } },
-            select: { key: true, work: true, name: true, actor: true, number: true, date: true, version: true, title: true },
-            orderBy: { key: "asc" },
-        })
-    ).map((row) => ({ ...row, kind: "entry", work: row.work! }))
+    const entries = new Map<string, Published & { kind: string }>()
+    await eachPage(
+        (skip, take) =>
+            db.sourceDocument.findMany({
+                where: { kind: "entry", status: "identified", type: "act", work: { not: null } },
+                select: { key: true, work: true, name: true, actor: true, number: true, date: true, version: true, title: true },
+                orderBy: { key: "asc" },
+                skip,
+                take,
+            }),
+        (rows) => {
+            for (const row of rows) entries.set(row.key, { ...row, kind: "entry", work: row.work! })
+        },
+    )
+    const acts = [...entries.values()]
     const pool = poolOf(acts)
-    const entries = new Map(acts.map((act) => [act.key, act]))
 
     // 1. Reposts → their work. Adala's pairing first (CrossCheck: version path → our texts).
     const paired = new Map<string, string[]>()
-    for (const check of await db.crossCheck.findMany({ select: { language: true, number: true, position: true, path: true } })) {
-        const work = entries.get(`${check.language}/${check.number}/${check.position}`)?.work
-        if (work) paired.set(check.path, [...(paired.get(check.path) ?? []), work])
-    }
-    const published = new Map(
-        (await db.adalaText.findMany({ where: { date: { not: null } }, select: { path: true, date: true } })).map((text) => [text.path, text.date]),
+    await eachPage(
+        (skip, take) =>
+            db.crossCheck.findMany({
+                select: { language: true, number: true, position: true, path: true },
+                orderBy: [{ language: "asc" }, { number: "asc" }, { position: "asc" }],
+                skip,
+                take,
+            }),
+        (checks) => {
+            for (const check of checks) {
+                const work = entries.get(`${check.language}/${check.number}/${check.position}`)?.work
+                if (work) paired.set(check.path, [...(paired.get(check.path) ?? []), work])
+            }
+        },
     )
-    const reposts = await db.sourceDocument.findMany({
-        where: { kind: { in: REPOSTS }, type: "act", actor: null, status: "identity-pending", pending: { contains: "work" } },
-        select: { kind: true, key: true, name: true, number: true, language: true, version: true },
-        orderBy: [{ kind: "asc" }, { key: "asc" }],
-    })
-    const resolutions = reposts.map((row) =>
-        resolveRepost({ ...row, published: row.kind === "adala" ? (published.get(row.key) ?? null) : null }, row.kind === "adala" ? (paired.get(row.key) ?? []) : [], pool),
+    const published = new Map<string, Date>()
+    await eachPage(
+        (skip, take) =>
+            db.adalaText.findMany({ where: { date: { not: null } }, select: { path: true, date: true }, orderBy: { path: "asc" }, skip, take }),
+        (texts) => {
+            for (const text of texts) published.set(text.path, text.date!)
+        },
+    )
+    const resolutions: Resolution[] = []
+    await eachPage(
+        (skip, take) =>
+            db.sourceDocument.findMany({
+                where: { kind: { in: REPOSTS }, type: "act", actor: null, status: "identity-pending", pending: { contains: "work" } },
+                select: { kind: true, key: true, name: true, number: true, language: true, version: true },
+                orderBy: [{ kind: "asc" }, { key: "asc" }],
+                skip,
+                take,
+            }),
+        (rows) => {
+            for (const row of rows)
+                resolutions.push(
+                    resolveRepost({ ...row, published: row.kind === "adala" ? (published.get(row.key) ?? null) : null }, row.kind === "adala" ? (paired.get(row.key) ?? []) : [], pool),
+                )
+        },
     )
 
     // 2. Relations between works.
     const edges: (Edge | null)[] = acts.map(attachmentEdge)
 
-    const bills = await db.sourceDocument.findMany({
-        where: { type: "bill", status: "identified", work: { not: null } },
-        select: { kind: true, key: true, work: true, name: true, number: true, date: true },
-    })
-    for (const bill of bills) edges.push(enactedEdge({ ...bill, work: bill.work! }, pool))
-
-    const decisions = new Map(
-        (await db.sourceDocument.findMany({ where: { kind: "decision", status: "identified", work: { not: null } }, select: { key: true, work: true } })).map(
-            (row) => [row.key, row.work!],
-        ),
+    await eachPage(
+        (skip, take) =>
+            db.sourceDocument.findMany({
+                where: { type: "bill", status: "identified", work: { not: null } },
+                select: { kind: true, key: true, work: true, name: true, number: true, date: true },
+                orderBy: [{ kind: "asc" }, { key: "asc" }],
+                skip,
+                take,
+            }),
+        (bills) => {
+            for (const bill of bills) edges.push(enactedEdge({ ...bill, work: bill.work! }, pool))
+        },
     )
-    for (const act of await db.decisionAct.findMany({ select: { sourceId: true, kind: true, number: true } })) {
-        const work = decisions.get(String(act.sourceId))
-        if (work) edges.push(judgedEdge({ kind: "decision", key: String(act.sourceId), work }, act, pool))
-    }
 
-    for (const ref of await db.ref.findMany({
-        select: { language: true, number: true, position: true, href: true, targetDoctype: true, targetNumber: true, targetDate: true },
-    })) {
-        const act = entries.get(`${ref.language}/${ref.number}/${ref.position}`)
-        if (act) edges.push(citedEdge({ kind: "entry", key: act.key, work: act.work, attachment: attachmentOf(act)?.work ?? null }, ref, pool))
-    }
+    const decisions = new Map<string, string>()
+    await eachPage(
+        (skip, take) =>
+            db.sourceDocument.findMany({
+                where: { kind: "decision", status: "identified", work: { not: null } },
+                select: { key: true, work: true },
+                orderBy: { key: "asc" },
+                skip,
+                take,
+            }),
+        (rows) => {
+            for (const row of rows) decisions.set(row.key, row.work!)
+        },
+    )
+    await eachPage(
+        (skip, take) =>
+            db.decisionAct.findMany({
+                select: { sourceId: true, kind: true, number: true },
+                orderBy: [{ sourceId: "asc" }, { number: "asc" }],
+                skip,
+                take,
+            }),
+        (rows) => {
+            for (const act of rows) {
+                const work = decisions.get(String(act.sourceId))
+                if (work) edges.push(judgedEdge({ kind: "decision", key: String(act.sourceId), work }, act, pool))
+            }
+        },
+    )
+
+    await eachPage(
+        (skip, take) =>
+            db.ref.findMany({
+                select: { language: true, number: true, position: true, href: true, targetDoctype: true, targetNumber: true, targetDate: true },
+                orderBy: { id: "asc" },
+                skip,
+                take,
+            }),
+        (refs) => {
+            for (const ref of refs) {
+                const act = entries.get(`${ref.language}/${ref.number}/${ref.position}`)
+                if (act) edges.push(citedEdge({ kind: "entry", key: act.key, work: act.work, attachment: attachmentOf(act)?.work ?? null }, ref, pool))
+            }
+        },
+    )
 
     return { resolutions, relations: merge(edges) }
 }
@@ -128,8 +209,13 @@ async function sweep(write: boolean): Promise<number> {
             return [`${resolution.kind}${SEP}${resolution.key}`, row]
         }),
     )
-    const storedResolutions = new Map(
-        (await db.workResolution.findMany({ select: { kind: true, key: true, hash: true } })).map((row) => [`${row.kind}${SEP}${row.key}`, row.hash]),
+    const storedResolutions = new Map<string, string>()
+    await eachPage(
+        (skip, take) =>
+            db.workResolution.findMany({ select: { kind: true, key: true, hash: true }, orderBy: [{ kind: "asc" }, { key: "asc" }], skip, take }),
+        (rows) => {
+            for (const row of rows) storedResolutions.set(`${row.kind}${SEP}${row.key}`, row.hash)
+        },
     )
     const resolutionTally = await reconcile(resolutionRows, storedResolutions, write, {
         create: (rows) => db.workResolution.createMany({ data: rows, skipDuplicates: true }),
@@ -147,11 +233,18 @@ async function sweep(write: boolean): Promise<number> {
             return [`${edge.subject}${SEP}${edge.relation}${SEP}${edge.target}`, row]
         }),
     )
-    const storedRelations = new Map(
-        (await db.workRelation.findMany({ select: { subject: true, relation: true, target: true, hash: true } })).map((row) => [
-            `${row.subject}${SEP}${row.relation}${SEP}${row.target}`,
-            row.hash,
-        ]),
+    const storedRelations = new Map<string, string>()
+    await eachPage(
+        (skip, take) =>
+            db.workRelation.findMany({
+                select: { subject: true, relation: true, target: true, hash: true },
+                orderBy: [{ subject: "asc" }, { relation: "asc" }, { target: "asc" }],
+                skip,
+                take,
+            }),
+        (rows) => {
+            for (const row of rows) storedRelations.set(`${row.subject}${SEP}${row.relation}${SEP}${row.target}`, row.hash)
+        },
     )
     const relationTally = await reconcile(relationRows, storedRelations, write, {
         create: (rows) => db.workRelation.createMany({ data: rows, skipDuplicates: true }),

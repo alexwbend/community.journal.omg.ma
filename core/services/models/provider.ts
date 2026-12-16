@@ -1,8 +1,8 @@
 // What a model provider implements (anthropic.ts, openrouter.ts; fake.ts in the tests), the
 // errors it reports, and the HTTP helper both real providers send their requests through.
 //
-// A provider only speaks to its API. Caching, pausing on exhausted credit, the spending limit
-// and batch state are services/models/index.ts's job, the same for every provider.
+// A provider only speaks to its API. Caching, pausing on exhausted credit and batch state are
+// services/models/index.ts's job, the same for every provider.
 import type { Usage } from "./prices"
 
 export interface ModelImage {

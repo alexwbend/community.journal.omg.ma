@@ -38,16 +38,16 @@ steps:
     command: bun run sources/sgg.gov.ma/bills.ts
     signal_on_stop: SIGTERM
 
-  - id: bills-archive
+  - id: bills_archive
     description: Bill PDFs not yet in R2 → R2 (bills/<kind>/…), readingState back to pending
     command: bun run sources/sgg.gov.ma/bills-archive.ts
     signal_on_stop: SIGTERM
     depends: [bills]
 
-  - id: bills-reading
+  - id: bills_reading
     description: Archived bill PDFs → BillPage (words, image, lines in reading order), Bill (pages, layer); free, never pays for vision
     command: bun run sources/sgg.gov.ma/bills-reading.ts
     env:
       - BILLS_READING_ONCE: drain
     signal_on_stop: SIGTERM
-    depends: [bills-archive]
+    depends: [bills_archive]

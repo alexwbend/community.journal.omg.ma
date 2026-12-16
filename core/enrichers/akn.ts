@@ -154,6 +154,14 @@ export async function convertCandidates(rows: Candidate[], write = true): Promis
             { store },
         )
     }
+    // A rejection is terminal for a month: the marker keeps the queue moving (its rows come back
+    // when it expires, so a gate or model that improves is tried again).
+    const rejected = settlement.rows.flatMap((item) => (item.state === "rejected" ? [item.row] : []))
+    if (write && rejected.length)
+        await db.text.updateMany({
+            where: { OR: rejected.map((row) => ({ language: row.language, number: row.number, position: row.position })) },
+            data: { aknRejectedAt: new Date() },
+        })
     return outcome
 }
 
@@ -176,8 +184,14 @@ export async function convertIssue(language: Language, number: string, write = t
 }
 
 // A text is converted once its act exists in the lake, whatever its verdict: an invalid act stays
-// for review, never re-sent. A linked manifestation without its stored object still waits.
-const unconverted: Prisma.TextWhereInput = { OR: [{ Manifestation: null }, { Manifestation: { key: null } }] }
+// for review, never re-sent. A linked manifestation without its stored object still waits. A text
+// the gate rejected leaves the queue for a month (the marker), then comes back: a better model or
+// gate gets another chance.
+const RECYCLE_MS = Number(process.env.AKN_RECYCLE_DAYS ?? 30) * 24 * 3_600_000
+const unconverted: Prisma.TextWhereInput = {
+    OR: [{ Manifestation: null }, { Manifestation: { key: null } }],
+    AND: [{ OR: [{ aknRejectedAt: null }, { aknRejectedAt: { lt: new Date(Date.now() - RECYCLE_MS) } }] }],
+}
 
 // The queue: parsed texts with a body that fits one answer and no act, newest issues first (the
 // order fully determined, so a window's offset is stable). `skip` counts the texts at the head of
@@ -197,7 +211,7 @@ async function batch(): Promise<number> {
         const started = Date.now()
         const outcome = await convertCandidates(rows as unknown as Candidate[], !DRY)
         log(`batch`, outcome, Date.now() - started)
-        skip += DRY ? rows.length : rows.length - outcome.converted
+        skip += DRY ? rows.length : rows.length - outcome.converted - outcome.rejected
         return rows.length
     } catch (error) {
         if (!(error instanceof Stop)) throw error

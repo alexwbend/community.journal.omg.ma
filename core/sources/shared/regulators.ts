@@ -87,13 +87,15 @@ export class Missing extends Error {}
 // the site into it first) with the stored rows of `portal`, with the semantics above. Running
 // it twice from the same listing is harmless.
 export async function reconcile(portal: string, listed: Listed[]): Promise<void> {
+    // Postgres text cannot hold NUL: a portal's HTML occasionally carries one.
+    const clean = (value: string | undefined): string | undefined => value?.replace(/\u0000/g, "")
     const entries = new Map<string, Listed>()
     for (const entry of listed) {
         if (entries.has(entry.id)) {
             console.warn(`regulators ${portal}: ${entry.id} is listed twice; keeping the first entry`)
             continue
         }
-        entries.set(entry.id, entry)
+        entries.set(entry.id, { ...entry, title: clean(entry.title)!, section: clean(entry.section) })
     }
 
     const stored = await db.regulatorDocument.findMany({
@@ -243,8 +245,9 @@ export async function texts(portal: string, key: (document: { id: string }) => s
                 return
             }
             const reading = await readText(target)
+            // Postgres text cannot hold NUL, and a PDF's text layer occasionally yields one.
             const text = reading.pages
-                .map((page) => page.text)
+                .map((page) => page.text.replace(/\u0000/g, ""))
                 .filter(Boolean)
                 .join("\n\n")
             await db.regulatorDocument.update({

@@ -299,9 +299,16 @@ export async function retrieve(question: string, asked: Asked = {}): Promise<Fou
         if (found.size >= PASSAGES) break;
     }
 
+    // What the terms found is ranked by how much of the question each passage carries: the
+    // corpus is large and the prompt budget is small, so the closest passages go in, not
+    // merely the newest ones the SQL happened to return first.
+    const words = [...new Set(question.split(/[\s،,]+/).map((word) => word.replace(/[^\p{L}\p{N}]/gu, "")).filter((word) => word.length >= 3))];
+    const coverage = (text: string) => words.filter((word) => text.includes(word)).length;
+    const ranked = [...found.entries()].sort(([, one], [, other]) => coverage(other.passage.text) - coverage(one.passage.text));
+
     let carried = passages.reduce((sum, passage) => sum + passage.text.length + (passage.title?.length ?? 0), 0);
     let added = 0;
-    for (const [key, { passage, term }] of found) {
+    for (const [key, { passage, term }] of ranked) {
         const standing = (await act(passage, term)) ?? passage;
         const size = standing.text.length + (standing.title?.length ?? 0);
         if (seen.has(key)) continue;

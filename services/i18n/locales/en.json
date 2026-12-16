@@ -6,6 +6,7 @@
     "coverage": "Coverage",
     "whitepaper": "Whitepaper",
     "research": "Research",
+    "datasets": "Datasets",
     "chat": "Chat",
     "apiDocumentation": "API documentation",
     "backoffice": "Backoffice",
@@ -172,6 +173,22 @@
     "back": "Back to research",
     "none": "No research project is active right now.",
     "unavailable": "The research projects could not be loaded."
+  },
+  "datasets": {
+    "heading": "Datasets",
+    "lead": "Versioned snapshots of the corpus, with their manifests, for research that has to be reproducible.",
+    "loading": "Loading the dataset…",
+    "unavailable": "The dataset could not be loaded.",
+    "none": "No dataset has been published yet.",
+    "asOf": "Corpus cut",
+    "published": "Published",
+    "rows": "Rows",
+    "size": "Size",
+    "changes": "Changes since {{from}}: {{rows}} rows.",
+    "table": "Table",
+    "checksum": "SHA-256",
+    "download": "File",
+    "how": "Files are gzipped NDJSON, one corpus row per line. Pin a version with /dataset/{version}; the manifest carries each file's checksum and public URL."
   },
   "chat": {
     "heading": "Ask the corpus",
@@ -632,6 +649,7 @@
       "rules": "Rule companions",
       "pipeline": "Pipeline",
       "bench": "Benchmarks",
+      "notebooks": "Notebooks",
       "overview": "Overview",
       "orchestrator": "Orchestrator (Dagu)",
       "open": "Open the backoffice menu",

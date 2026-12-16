@@ -20,19 +20,19 @@ timeout_sec: 7200
 hist_retention_days: 30
 
 steps:
-  - id: acaps-listing
+  - id: acaps_listing
     description: "www.acaps.ma regulation listings (FR and AR) → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/acaps.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: acaps-archive
+  - id: acaps_archive
     description: "RegulatorDocument (acaps.ma) files not yet in R2 → R2 (regulators/acaps.ma/…)"
     command: bun run sources/acaps.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [acaps-listing]
+    depends: [acaps_listing]
 
-  - id: acaps-texts
+  - id: acaps_texts
     description: "RegulatorDocument (acaps.ma) archived PDFs → text layer and kind"
     command: bun run sources/acaps.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [acaps-archive]
+    depends: [acaps_archive]

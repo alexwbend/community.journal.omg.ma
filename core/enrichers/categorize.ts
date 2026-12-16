@@ -129,12 +129,16 @@ const pool = async <T>(items: T[], size: number, work: (item: T) => Promise<void
 // Keys this run already spent an attempt on and failed: left for the next run, so a drain never
 // spins on them.
 const failed = new Set<string>()
+// Entries at the head of the queue this run is done with (failed, or linked): the window moves
+// past them, so a bad head cannot hold the rest of the queue back for the whole run.
+let skip = 0
 
 async function batch(): Promise<number> {
     const started = Date.now()
     const entries = (await db.entry.findMany({
         where: { categoryKey: null },
         orderBy: [{ Issue: { priority: "desc" } }, { Issue: { date: "desc" } }, { language: "asc" }, { number: "asc" }, { position: "asc" }],
+        skip,
         take: BATCH,
         select: {
             language: true,
@@ -158,16 +162,23 @@ async function batch(): Promise<number> {
         if (failed.has(key)) continue
         byKey.set(key, [...(byKey.get(key) ?? []), entry])
     }
-    if (!byKey.size) return 0
+    if (!byKey.size) {
+        skip += entries.length
+        return entries.length
+    }
 
     // Rows an earlier run already decided (a partial write leaves the entry unlinked): link
     // them without paying again.
     const known = new Set(
         (await db.entryCategory.findMany({ where: { key: { in: [...byKey.keys()] } }, select: { key: true } })).map((row) => row.key),
     )
+    let settled = 0 // entries that left the queue (linked, or decided): the window may pass them
     for (const [key, rows] of byKey) {
         if (!known.has(key)) continue
-        for (const row of rows) await link(row, key)
+        for (const row of rows) {
+            await link(row, key)
+            settled++
+        }
     }
 
     const missing = [...byKey.entries()].filter(([key]) => !known.has(key))
@@ -189,7 +200,10 @@ async function batch(): Promise<number> {
                 await db.entryCategory.create({
                     data: { key, title: entry.title, answers: JSON.parse(answer.text), model: choice.model!, version: VERSION },
                 })
-                for (const row of rows) await link(row, key)
+                for (const row of rows) {
+                    await link(row, key)
+                    settled++
+                }
                 decided++
             } catch (error) {
                 if (!(error instanceof ModelError)) throw error
@@ -198,6 +212,7 @@ async function batch(): Promise<number> {
             }
         })
     }
+    skip += entries.length - settled
     console.log(
         `categorize: batch: ${entries.length} entr(ies), ${byKey.size} distinct, ${known.size} cached, ${decided} decided, ${failed.size} failed; ${Date.now() - started} ms`,
     )

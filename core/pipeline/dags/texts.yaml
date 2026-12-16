@@ -1,0 +1,19 @@
+description: |
+  The body-extraction drain, on its own schedule. With TEXTS_VISION on it pays the vision lane
+  per unreadable page, so it is a long drain like index: it must not sit in the same overlap
+  domain as the fast stages.
+tags: [enrichment]
+working_dir: /app
+schedule: "*/15 * * * *"
+overlap_policy: latest
+# Six hours: a drain works the whole queue; a shorter window kills it mid-drain.
+timeout_sec: 21600
+hist_retention_days: 14
+
+steps:
+  - id: texts
+    description: "Read pages → Text bodies cut to their entry's range, with the opening/closing checks; unreadable pages leave needs-vision unless TEXTS_VISION pays for them"
+    command: bun run enrichers/texts.ts
+    env:
+      - TEXTS_ONCE: drain
+    signal_on_stop: SIGTERM

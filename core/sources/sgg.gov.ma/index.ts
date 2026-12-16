@@ -69,7 +69,10 @@ async function requestListing(language: Edition): Promise<Entry[]> {
             accept: "application/json, text/javascript, */*; q=0.01",
             "accept-language": "en,fr;q=0.9,en-US;q=0.8,la;q=0.7,ar;q=0.6",
             moduleid: edition.moduleid,
-            requestverificationtoken: "XxpWHkypacNqrm9ZeGAHWhyNTJCSZaYr81VcQ0uuU8ThDDtI5d2QYVT0Jqq0MZfOSKh7Qw2",
+            // The site's antiforgery token, as its own page ships it; SGG_REQUEST_TOKEN overrides
+            // it when the site rotates the value.
+            requestverificationtoken:
+                process.env.SGG_REQUEST_TOKEN ?? "XxpWHkypacNqrm9ZeGAHWhyNTJCSZaYr81VcQ0uuU8ThDDtI5d2QYVT0Jqq0MZfOSKh7Qw2",
             tabid: edition.tabid,
             "x-requested-with": "XMLHttpRequest",
             referer: `${SITE}${edition.path}/BulletinOfficiel.aspx`,

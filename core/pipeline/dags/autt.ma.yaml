@@ -20,19 +20,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: autt-listing
+  - id: autt_listing
     description: "www.autt.ma documents d'urbanisme homologués → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/autt.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: autt-archive
+  - id: autt_archive
     description: "RegulatorDocument (autt.ma) files not yet in R2 → R2 (regulators/autt.ma/…)"
     command: bun run sources/autt.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [autt-listing]
+    depends: [autt_listing]
 
-  - id: autt-texts
+  - id: autt_texts
     description: "RegulatorDocument (autt.ma) archived PDFs → text layer and kind"
     command: bun run sources/autt.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [autt-archive]
+    depends: [autt_archive]

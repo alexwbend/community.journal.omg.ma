@@ -18,7 +18,7 @@ Le coût retombe sur tous ceux qui doivent répondre à une question juridique :
 
 ## Ce que nous construisons : quatre primitives
 
-**Le corpus et ses identifiants.** Le Bulletin officiel depuis ses premières éditions (1912 en français, 1913 en arabe), son édition des conventions internationales, et les documents des institutions qui publient du droit : suivi des projets de loi du SGG, parlement, marchés publics, Cour constitutionnelle, régulateurs, douanes, tribunaux, bulletins locaux, statut des traités. Chaque document est un acte Akoma Ntoso structuré au niveau de l'article, relié entre sources par un carrefour d'œuvres : une œuvre, ses expressions, ses manifestations.
+**Le corpus et ses identifiants.** Le Bulletin officiel depuis ses premières éditions (1912 en français, 1913 en arabe), ses éditions des conventions internationales, et les documents des institutions qui publient du droit : suivi des projets de loi du SGG, parlement, marchés publics, adala du ministère de la Justice, Cour constitutionnelle, régulateurs, douanes, tribunaux, bulletins locaux, statut des traités. Chaque document est un acte Akoma Ntoso structuré au niveau de l'article, relié entre sources par un carrefour d'œuvres : une œuvre, ses expressions, ses manifestations.
 
 **Le graphe.** Quel texte cite, modifie, met en œuvre ou délègue à quel autre. Une arête est un fait ancré dans les deux textes, pas une supposition.
 
@@ -26,7 +26,7 @@ Le coût retombe sur tous ceux qui doivent répondre à une question juridique :
 
 **Le temps.** Le droit en vigueur à toute date, et les projets de loi qui le changeraient. Un corpus à point dans le temps, c'est ce qui fait d'une bibliothèque un registre de référence.
 
-**Une œuvre, plusieurs documents.** Une loi n'est pas un fichier. Les éditions arabe et française sont deux expressions d'une même œuvre, et chaque reprise (la copie d'un régulateur, une version consolidée) n'est rattachée à cette œuvre que lorsqu'un seul candidat répond ; une ambiguïté est consignée avec ses candidats, jamais tranchée au hasard.
+Une œuvre, plusieurs documents : une loi n'est pas un fichier. Les éditions arabe et française sont deux expressions d'une même œuvre, et chaque reprise (la copie d'un régulateur, une version consolidée) n'est rattachée à cette œuvre que lorsqu'un seul candidat répond ; une ambiguïté est consignée avec ses candidats, jamais tranchée au hasard.
 
 ```
                        Œuvre  (une loi, un IRI)
@@ -41,7 +41,7 @@ Le coût retombe sur tous ceux qui doivent répondre à une question juridique :
 
 ## Comment ça marche
 
-Le pipeline acquiert chaque source selon son calendrier, conserve le document officiel en stockage objet, et le fait passer par des étapes qui ne s'appellent jamais entre elles : inspection, lecture, index, localisation, extraction, conversion, companions, citations, revue. Chaque étape lit la base de données et y écrit, et y tient sa propre progression : une étape peut donc planter, redémarrer ou être réécrite sans perdre de travail. Les files sont l'ordre.
+Le pipeline acquiert chaque source selon son calendrier, conserve le document officiel en stockage objet, et le fait passer par des étapes qui ne s'appellent jamais entre elles : inspection, lecture, index, localisation, extraction, conversion, companions, citations, catégorisation, revue. Chaque étape lit la base de données et y écrit, et y tient sa propre progression : une étape peut donc planter, redémarrer ou être réécrite sans perdre de travail. Les files sont l'ordre.
 
 ```
   sgg.gov.ma · parlement · régulateurs · tribunaux · ...
@@ -53,10 +53,10 @@ Le pipeline acquiert chaque source selon son calendrier, conserve le document of
     inspect ─► read ─► index ─► locate ─► extract
                   │
                   ▼
-    convert (Akoma Ntoso 3.0) ─► companions ─► citations
+    convert (Akoma Ntoso 3.0, schéma + fidélité) ─► companions ─► citations ─► catégorisation
                   │
                   ▼
-    review (schéma + fidélité) ─► api (JSON:API) ─► explorateur · chat · partenaires
+    revue (décisions humaines sur les drapeaux) ─► api (JSON:API) ─► explorateur · chat · partenaires
 ```
 
 À côté de l'enrichissement, deux collecteurs tournent à leur propre horloge sur toutes les tables de sources : le registre, qui type chaque ligne comme Akoma Ntoso type un document et frappe une fois ses IRI d'œuvre et d'expression, et le carrefour d'œuvres, qui relie les reprises et les arêtes typées entre œuvres.
@@ -75,11 +75,11 @@ Les sources acquises ou cadrées, et où chacune en est. Un flux qui existe mais
 | Suivi des projets de loi (sgg.gov.ma) | projets, études d'impact, ordres du jour du Conseil de gouvernement | en marche (couche texte) |
 | Parlement | projets et textes des deux chambres, et parlement.ma | en marche |
 | Cour constitutionnelle | décisions | en marche |
-| Marchés publics (marchespublics.gov.ma) | avis et leurs documents | en marche |
+| Marchés publics (marchespublics.gov.ma) | cahiers des charges et instruments normatifs | en marche |
 | Adala (ministère de la Justice) | textes publiés et versions consolidées | en marche |
 | Régulateurs | circulaires et décisions de BAM et AMMC | en marche |
 | Tribunaux | mahakim.ma, courdecassation.ma, cspj.ma | ébauché ; les fronts F5 et les hôtes injoignables diffèrent le passage |
-| Autres régulateurs et autorités | ACAPS, ANRT, CNDP, HACA, Office des Changes, DGI, AUTT, CESE, Conseil de la concurrence, Cour des comptes, Douane | ébauché, portail par portail |
+| Autres régulateurs et autorités | ACAPS, ANRT, CNDP, HACA, Office des Changes, DGI, AUTT, CESE, Conseil de la concurrence, Cour des comptes, Douane | ébauché, portail par portail ; les fronts F5 diffèrent ce qu'ils bloquent (la liste des douanes, la zone WCM de la DGI) |
 | Bulletins locaux | Bulletin officiel des collectivités territoriales, annonces légales, documents d'urbanisme, actes communaux | ébauché |
 | Traités | le statut revu des conventions ratifiées | magasin de statut, vérifié chaque nuit |
 | Journaux historiques | archive.org pour les journaux antérieurs à 1912 et coloniaux | ébauché, différé tant que rien n'est listé |
@@ -87,7 +87,7 @@ Les sources acquises ou cadrées, et où chacune en est. Un flux qui existe mais
 
 ## La couche produit
 
-Le corpus est une chose ; ce qui le lit en est une autre. Une seule API sert l'explorateur public (numéros, entrées, textes, recherche), la surface JSON:API et OpenAPI pour les machines, le chat sur le corpus pour les comptes connectés, la page de recherche, et le backoffice où les opérateurs revoient le corpus, le registre et le pipeline.
+Le corpus est une chose ; ce qui le lit en est une autre. Une seule API sert l'explorateur public (numéros, entrées, textes, recherche), la surface JSON:API et OpenAPI pour les machines, la surface de jeux de données pour la recherche (des instantanés immuables des tables du corpus, avec manifeste, sommes de contrôle et journal des changements, pour qu'un résultat cite la version qu'il a épinglée), le chat sur le corpus pour les comptes connectés, la page de recherche, et le backoffice où les opérateurs revoient le corpus, le registre et le pipeline.
 
 La veille réglementaire est le premier produit qui n'est pas le corpus lui-même : une organisation surveille des portails, ses membres lisent et trient ce qui arrive, et un digest rend compte de la fenêtre. L'identité est celle du compte ; le rôle dans l'organisation est celui de l'API, si bien qu'un appelant qui n'est pas membre n'apprend rien.
 
@@ -139,10 +139,10 @@ La veille réglementaire est le premier produit qui n'est pas le corpus lui-mêm
 
 ## Où cela va
 
-Le corpus est déjà servi : l'explorateur lit chaque numéro, l'API sert les numéros, les entrées et les textes en JSON:API, le chat répond sur le corpus, et la page de couverture rend compte du registre comme de la feuille de route.
+Le corpus est déjà servi : l'explorateur lit chaque numéro, l'API sert les numéros, les entrées et les textes en JSON:API, le chat répond sur le corpus (l'évaluateur y tranche un cas au regard des règles compagnes d'un acte), et la page de couverture rend compte du registre comme de la feuille de route.
 
 L'acquisition s'est élargie de la gazette aux institutions qui l'entourent : régulateurs, tribunaux, douanes, bulletins locaux, traités. La plupart de ces flux sont ébauchés et tournent portail par portail à mesure que chacun s'ouvre ; un front F5 ou un hôte injoignable est consigné et différé, pas contourné.
 
-La couche suivante est celle qui rend le droit calculable : les companions de règles sur tout le corpus, l'évaluateur, la consolidation, et le simulateur législatif qui confronte un projet de loi à l'ordre juridique avant le vote. Chacune est une étape sur le même corpus, et chacune est utile en soi.
+La couche suivante est celle qui rend le droit calculable : les companions de règles sur tout le corpus, la consolidation, et le simulateur législatif qui confronte un projet de loi à l'ordre juridique avant le vote. Chacune est une étape sur le même corpus, et chacune est utile en soi.
 
 Le corpus grandit en public. Lisez la couverture, interrogez l'API, ou ouvrez le code.

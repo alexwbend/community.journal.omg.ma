@@ -25,6 +25,7 @@ function useExperiences(): Experience[] {
         { to: "/coverage", label: t("common.coverage") },
         { to: "/whitepaper", label: t("common.whitepaper") },
         { to: "/research", label: t("common.research") },
+        { to: "/datasets", label: t("common.datasets") },
         ...(signedIn ? [{ to: "/chat", label: t("common.chat") }] : []),
         ...(backoffice ? [{ to: "/backoffice", label: t("common.backoffice") }] : []),
         // The api's Swagger UI (its /docs page); the raw /openapi.yaml stays for machines.

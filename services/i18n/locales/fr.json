@@ -6,6 +6,7 @@
     "coverage": "Couverture",
     "whitepaper": "Livre blanc",
     "research": "Recherche",
+    "datasets": "Jeux de données",
     "chat": "Conversation",
     "apiDocumentation": "Documentation de l'API",
     "backoffice": "Back-office",
@@ -172,6 +173,22 @@
     "back": "Retour à la recherche",
     "none": "Aucun projet de recherche n'est actif pour le moment.",
     "unavailable": "Impossible de charger les projets de recherche."
+  },
+  "datasets": {
+    "heading": "Jeux de données",
+    "lead": "Des instantanés versionnés du corpus, avec leurs manifestes, pour une recherche reproductible.",
+    "loading": "Chargement du jeu de données…",
+    "unavailable": "Impossible de charger le jeu de données.",
+    "none": "Aucun jeu de données n'est encore publié.",
+    "asOf": "État du corpus",
+    "published": "Publié",
+    "rows": "Lignes",
+    "size": "Taille",
+    "changes": "Changements depuis {{from}} : {{rows}} lignes.",
+    "table": "Table",
+    "checksum": "SHA-256",
+    "download": "Fichier",
+    "how": "Les fichiers sont du NDJSON compressé, une ligne du corpus par ligne. Épinglez une version avec /dataset/{version} ; le manifeste porte l'empreinte et l'URL publique de chaque fichier."
   },
   "chat": {
     "heading": "Interrogez le corpus",
@@ -632,6 +649,7 @@
       "rules": "Compagnons de règles",
       "pipeline": "Pipeline",
       "bench": "Benchmarks",
+      "notebooks": "Carnets",
       "overview": "Vue d’ensemble",
       "orchestrator": "Orchestrateur (Dagu)",
       "open": "Ouvrir le menu du backoffice",

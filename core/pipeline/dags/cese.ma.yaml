@@ -18,19 +18,19 @@ timeout_sec: 14400
 hist_retention_days: 30
 
 steps:
-  - id: cese-listing
+  - id: cese_listing
     description: "www.cese.ma documentation listings → RegulatorDocument (new, unchanged, changed)"
     command: bun run sources/cese.ma/index.ts
     signal_on_stop: SIGTERM
 
-  - id: cese-archive
+  - id: cese_archive
     description: "RegulatorDocument (cese.ma) files not yet in R2 → R2 (regulators/cese.ma/…)"
     command: bun run sources/cese.ma/archive.ts
     signal_on_stop: SIGTERM
-    depends: [cese-listing]
+    depends: [cese_listing]
 
-  - id: cese-texts
+  - id: cese_texts
     description: "RegulatorDocument (cese.ma) archived PDFs → text layer and kind"
     command: bun run sources/cese.ma/texts.ts
     signal_on_stop: SIGTERM
-    depends: [cese-archive]
+    depends: [cese_archive]

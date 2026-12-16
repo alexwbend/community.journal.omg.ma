@@ -429,6 +429,7 @@ export const ModelName = {
   ModelBatch: 'ModelBatch',
   ModelBatchItem: 'ModelBatchItem',
   ModelPause: 'ModelPause',
+  ModelLease: 'ModelLease',
   AknWork: 'AknWork',
   AknExpression: 'AknExpression',
   AknManifestation: 'AknManifestation',
@@ -455,7 +456,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "entryCategory" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatDossier" | "chatDossierSource" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "aknWork" | "aknExpression" | "aknManifestation" | "sourceDocument" | "workResolution" | "workRelation" | "organization" | "membership" | "watchlist" | "regulatorTriage" | "regulatorNote"
+    modelProps: "cursor" | "regulatorDocument" | "issue" | "page" | "entry" | "entryCategory" | "text" | "work" | "version" | "flag" | "flagDecision" | "decision" | "decisionAct" | "bill" | "billPage" | "document" | "historical" | "ref" | "ruleDocument" | "procurementDocument" | "adalaText" | "adalaRelease" | "crossCheck" | "researchProject" | "chatConversation" | "chatDossier" | "chatDossierSource" | "chatMessage" | "modelCall" | "modelBatch" | "modelBatchItem" | "modelPause" | "modelLease" | "aknWork" | "aknExpression" | "aknManifestation" | "sourceDocument" | "workResolution" | "workRelation" | "organization" | "membership" | "watchlist" | "regulatorTriage" | "regulatorNote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2827,6 +2828,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ModelLease: {
+      payload: Prisma.$ModelLeasePayload<ExtArgs>
+      fields: Prisma.ModelLeaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModelLeaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModelLeaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>
+        }
+        findFirst: {
+          args: Prisma.ModelLeaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModelLeaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>
+        }
+        findMany: {
+          args: Prisma.ModelLeaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>[]
+        }
+        create: {
+          args: Prisma.ModelLeaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>
+        }
+        createMany: {
+          args: Prisma.ModelLeaseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ModelLeaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>[]
+        }
+        delete: {
+          args: Prisma.ModelLeaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>
+        }
+        update: {
+          args: Prisma.ModelLeaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>
+        }
+        deleteMany: {
+          args: Prisma.ModelLeaseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModelLeaseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ModelLeaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>[]
+        }
+        upsert: {
+          args: Prisma.ModelLeaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelLeasePayload>
+        }
+        aggregate: {
+          args: Prisma.ModelLeaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModelLease>
+        }
+        groupBy: {
+          args: Prisma.ModelLeaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelLeaseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModelLeaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelLeaseCountAggregateOutputType> | number
+        }
+      }
+    }
     AknWork: {
       payload: Prisma.$AknWorkPayload<ExtArgs>
       fields: Prisma.AknWorkFieldRefs
@@ -3722,6 +3797,10 @@ export const IssueScalarFieldEnum = {
   seenAt: 'seenAt',
   change: 'change',
   changedAt: 'changedAt',
+  archiveState: 'archiveState',
+  archiveAttempts: 'archiveAttempts',
+  archiveError: 'archiveError',
+  archivedAt: 'archivedAt',
   inspectionState: 'inspectionState',
   inspectionAttempts: 'inspectionAttempts',
   inspectionError: 'inspectionError',
@@ -3823,6 +3902,8 @@ export const TextScalarFieldEnum = {
   state: 'state',
   attempts: 'attempts',
   error: 'error',
+  aknRejectedAt: 'aknRejectedAt',
+  rulesRejectedAt: 'rulesRejectedAt',
   priority: 'priority',
   source: 'source',
   vision: 'vision',
@@ -4269,6 +4350,15 @@ export const ModelPauseScalarFieldEnum = {
 } as const
 
 export type ModelPauseScalarFieldEnum = (typeof ModelPauseScalarFieldEnum)[keyof typeof ModelPauseScalarFieldEnum]
+
+
+export const ModelLeaseScalarFieldEnum = {
+  name: 'name',
+  holder: 'holder',
+  expiresAt: 'expiresAt'
+} as const
+
+export type ModelLeaseScalarFieldEnum = (typeof ModelLeaseScalarFieldEnum)[keyof typeof ModelLeaseScalarFieldEnum]
 
 
 export const AknWorkScalarFieldEnum = {
@@ -4773,6 +4863,7 @@ export type GlobalOmitConfig = {
   modelBatch?: Prisma.ModelBatchOmit
   modelBatchItem?: Prisma.ModelBatchItemOmit
   modelPause?: Prisma.ModelPauseOmit
+  modelLease?: Prisma.ModelLeaseOmit
   aknWork?: Prisma.AknWorkOmit
   aknExpression?: Prisma.AknExpressionOmit
   aknManifestation?: Prisma.AknManifestationOmit

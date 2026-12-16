@@ -26,6 +26,8 @@ import { SOURCE as SEED } from "../sources/digits.solutions/map"
 
 const BATCH = Number(process.env.TEXTS_BATCH ?? 20)
 const VISION = process.env.TEXTS_VISION === "true"
+// Texts of one issue cut side by side; their paid page reads share PAGES_VISION_CONCURRENCY.
+const CONCURRENCY = Number(process.env.TEXTS_CONCURRENCY ?? 4)
 const DRY = process.argv.includes("--dry")
 
 // The starts location confirmed: number, title or rank (services/location).
@@ -61,6 +63,15 @@ interface Body {
     attempts: number
 }
 
+// Runs `task` over `items`, `size` at a time.
+async function pool<T>(items: T[], size: number, task: (item: T) => Promise<void>): Promise<void> {
+    let next = 0
+    const worker = async () => {
+        while (next < items.length) await task(items[next++]!)
+    }
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(size, items.length)) }, worker))
+}
+
 // Cuts one issue's located texts; writes the bodies unless `write` is false.
 export async function extractIssue(language: Edition, number: string, write = true): Promise<Outcome> {
     const outcome = empty()
@@ -77,26 +88,30 @@ export async function extractIssue(language: Edition, number: string, write = tr
     const writes: ((tx: TransactionClient) => unknown)[] = []
     const at = new Map(locations.map((location) => [location.position, location]))
 
-    for (const location of locations) {
+    // One text's body. Texts of an issue are independent rows, so they run side by side; the paid
+    // page reads they share are capped by services/pages' own semaphore.
+    const extract = async (location: (typeof locations)[number]): Promise<void> => {
         const body = byPosition.get(location.position)
         const detail = location as { located: string | null; pdfStart: number | null; pdfEnd: number | null; startLine: number | null }
         if (detail.pdfStart === null || detail.pdfEnd === null || !CONFIRMED.has(detail.located ?? "")) {
             if (body && body.state === "pending") outcome.waiting++
-            continue
+            return
         }
         const next = at.get(location.position + 1) as { pdfStart: number | null; startLine: number | null; located: string | null } | undefined
         const range = await pages.readRange(language, number, detail.pdfStart!, detail.pdfEnd!, { vision: VISION })
         const unreadable = range.find((page) => page.source === "none")
         if (unreadable) {
-            if (!body) continue
-            if (write && body.state !== "needs-vision" && body.source !== SEED) {
+            if (!body) return
+            // A paid pass that still could not read the page spends one of its attempts; the free
+            // pass just parks the text (no attempt is counted against it).
+            if (write && body.source !== SEED && (body.state !== "needs-vision" || VISION)) {
                 writes.push((tx) => tx.text.update({
                     where: { language_number_position: { language, number, position: location.position } },
-                    data: { state: "needs-vision", error: null, attempts: 0 },
+                    data: { state: "needs-vision", error: null, attempts: VISION ? { increment: 1 } : 0 },
                 }))
             }
             outcome.needsVision++
-            continue
+            return
         }
         outcome.read++
         const extraction = extractText({
@@ -110,15 +125,15 @@ export async function extractIssue(language: Edition, number: string, write = tr
         if (extraction.state === "ok") outcome.ok++
         else outcome.review++
         for (const code of extraction.checks) outcome.checks[code] = (outcome.checks[code] ?? 0) + 1
-        if (!body) continue
+        if (!body) return
         if (body.source === SEED) {
             if (body.vision) {
                 outcome.kept++
-                continue
+                return
             }
             const theirs = (body.chars ?? 0)
             outcome.digits.push({ position: location.position, ours: extraction.chars, theirs })
-            if (extraction.state !== "ok") continue // ours wins once it passes the checks (decided)
+            if (extraction.state !== "ok") return // ours wins once it passes the checks (decided)
             outcome.won++
         }
         const data = {
@@ -141,7 +156,7 @@ export async function extractIssue(language: Edition, number: string, write = tr
         // Unchanged once the row is this reading (its source says the text layer read it).
         if (same && body.source === "text") {
             outcome.unchanged++
-            continue
+            return
         }
         if (write) {
             writes.push((tx) => tx.text.update({
@@ -151,13 +166,24 @@ export async function extractIssue(language: Edition, number: string, write = tr
         }
         outcome.written++
     }
-
-    if (write) {
+    // A page of texts is flushed as it finishes: an interrupted run keeps what it wrote, instead
+    // of losing a whole issue's work to one transaction at the end.
+    const flush = async (): Promise<void> => {
+        const pageWrites = writes.splice(0)
+        const pageSubjects = subjects.splice(0)
+        const pageFound = found.splice(0)
+        if (!write || (!pageWrites.length && !pageSubjects.length)) return
         await db.$transaction(async (tx) => {
-            for (const execute of writes) await execute(tx)
-            for (const flagWrite of record(tx, "texts", subjects, found)) await flagWrite
+            for (const execute of pageWrites) await execute(tx)
+            for (const flagWrite of record(tx, "texts", pageSubjects, pageFound)) await flagWrite
         }, { timeout: 60_000, maxWait: 10_000 })
     }
+    const PAGE = Number(process.env.TEXTS_PAGE ?? 25)
+    for (let at = 0; at < locations.length; at += PAGE) {
+        await pool(locations.slice(at, at + PAGE), CONCURRENCY, extract)
+        await flush()
+    }
+    await flush()
     return outcome
 }
 
@@ -184,18 +210,29 @@ async function run(language: Edition, number: string): Promise<void> {
     }
 }
 
-// The queue: issues whose located texts wait for their bodies (state pending), newest first.
+// The queue: issues whose located texts wait for their bodies, newest first. With vision on, the
+// parked ones come back too, until their paid attempts are spent: a page the free reader could
+// not read is what the paid pass is for, but a paid pass that still cannot read it is not retried
+// forever.
+const MAX_VISION_ATTEMPTS = 3
+
 async function batch(): Promise<number> {
     const issues = await db.$queryRawUnsafe<{ language: string; number: string }[]>(
         `SELECT t.language, t.number, count(*)::int AS pending FROM "Text" t
          JOIN "Issue" i ON i.language = t.language AND i.number = t.number
-         WHERE t.state = 'pending' AND t."pdfStart" IS NOT NULL
+         WHERE t."pdfStart" IS NOT NULL AND ${
+             VISION ? `t.state IN ('pending', 'needs-vision') AND (t.state = 'pending' OR t.attempts < ${MAX_VISION_ATTEMPTS})` : `t.state = 'pending'`
+         }
          GROUP BY t.language, t.number, i.priority, i.date
          ORDER BY i.priority DESC, i.date DESC
          LIMIT ${Number(BATCH)}`,
     )
-    for (const { language, number } of issues) await run(language as Edition, number)
-    return issues.length
+    let started = 0
+    for (const { language, number } of issues) {
+        await run(language as Edition, number)
+        started++
+    }
+    return started
 }
 
 if (import.meta.main) {

@@ -47,7 +47,7 @@ test("the rules cover the codes the stages raise", () => {
 test("one stage, one subject, one severity per code", () => {
     expect(new Set(CODES).size).toBe(RULES.length)
     for (const rule of RULES as readonly Rule[]) {
-        expect(rule.stage).toBeOneOf(["index", "texts", "location"])
+        expect(rule.stage).toBeOneOf(["index", "texts", "location", "crosscheck"])
         expect(rule.subject).toBeOneOf(["entry", "text"])
         expect(rule.severity).toBeOneOf(["serious", "warning", "note"])
         expect(rule.meaning).not.toBe("")

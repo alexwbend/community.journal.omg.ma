@@ -108,6 +108,14 @@ model Issue {
   change    Json?
   changedAt DateTime?
 
+  // The archive pass (sources/sgg.gov.ma/archive.ts): whether the PDF is in R2, so a stored one
+  // is not checked again every day. pending (never tried) → stored | missing (the site has none)
+  // | error (attempts, retried). Inspection sets it back to pending when it finds no PDF.
+  archiveState    String    @default("pending")
+  archiveAttempts Int       @default(0)
+  archiveError    String?
+  archivedAt      DateTime? // the last archive attempt
+
   // The inspection enricher (enrichers/inspection.ts): pending → ok | error, or waiting while
   // the PDF is not in R2 (the archive pass sets it back to pending once it is).
   inspectionState    String    @default("pending")
@@ -297,6 +305,11 @@ model Text {
   state    String  @default("pending")
   attempts Int     @default(0)
   error    String?
+
+  // A conversion the gate rejected (enrichers/akn.ts, rules.ts): terminal for a month, so the
+  // queue moves past it and the report counts it as failed instead of forever "remaining".
+  aknRejectedAt   DateTime?
+  rulesRejectedAt DateTime?
 
   // Steering: the operator's priority over this text's own queues (akn, rules), as Issue's
   // is over the issue-level ones. 0 is the ordinary corpus.
@@ -1096,6 +1109,17 @@ model ModelPause {
   since       DateTime @default(now())
   lastProbeAt DateTime @default(now())
   probes      Int      @default(0)
+}
+
+// A lease shared by every stage process through the database (services/models/lease.ts):
+//   slot:<n>         the model-call budget's slots, holder null while free
+//   call:<customId>  a request being paid for: a second caller waits for its answer
+// A holder renews `expiresAt` while it works; a crashed holder stops renewing and the lease is
+// free again afterwards. Nothing is held in a transaction, so a slow model call pins none.
+model ModelLease {
+  name      String    @id
+  holder    String?
+  expiresAt DateTime?
 }
 
 // The FRBR spine of the lake (the normalization workload): the corpus' documents as Akoma

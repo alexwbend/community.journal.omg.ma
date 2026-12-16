@@ -71,6 +71,8 @@ function adapter(id: string, task: Task): ModelAdapter {
     if (id === "pipeline") return pipeline(piped)
     if (id === "pipeline+savant") return pipeline({ ...piped, answer: "savant" })
     if (id === "pipeline+snap") return pipeline({ ...piped, answer: "snap" })
+    // No model call: retrieval's own ceiling (does the context carry the gold answer).
+    if (id === "pipeline+retrieval") return pipeline({ ...piped, answer: "retrieval" })
     if (id === "http") {
         const [baseUrl, apiKey, model] = [process.env.BENCH_BASE_URL, process.env.BENCH_API_KEY, process.env.BENCH_MODEL]
         if (!baseUrl || !apiKey || !model) throw new Error("--model http needs BENCH_BASE_URL, BENCH_API_KEY and BENCH_MODEL")

@@ -1,8 +1,8 @@
 # The host this stack runs on.
 x-context: omayma
 
-# journal.omg.ma is served at journal.openmoroccangovernment.site (omg.ma itself holds the domain's
-# root; its zone is openmoroccangovernment.site on Cloudflare): SPA (nginx) and API (Node), plus core
+# journal.omg.ma is served at journal.omg.ma and journal.openmoroccangovernment.site (the omg.ma
+# zone and openmoroccangovernment.site are both on Cloudflare): SPA (nginx) and API (Node), plus core
 # (core/docker-compose.yml: Postgres and the pipeline), which owns the corpus database the api reads.
 # secrets/*.env and core/secrets/*.env are encrypted with git-crypt, so run `git-crypt unlock` after
 # cloning. The build fetches the private identity package over SSH, so load a key with GitHub access
@@ -34,7 +34,7 @@ services:
       # TLS and the HTTP→HTTPS redirect are set on the websecure entrypoint of the proxy stack.
       traefik.enable: "true"
       traefik.docker.network: proxy.mathematikoi.co
-      traefik.http.routers.journal-omg-ma.rule: Host(`journal.openmoroccangovernment.site`)
+      traefik.http.routers.journal-omg-ma.rule: Host(`journal.openmoroccangovernment.site`) || Host(`journal.omg.ma`)
       traefik.http.routers.journal-omg-ma.entrypoints: websecure
       traefik.http.routers.journal-omg-ma.tls.certresolver: letsencrypt
       traefik.http.services.journal-omg-ma.loadbalancer.server.port: "80"
@@ -70,7 +70,7 @@ services:
       otel.service.name: journal-omg-ma-api
       traefik.enable: "true"
       traefik.docker.network: proxy.mathematikoi.co
-      traefik.http.routers.journal-omg-ma-api.rule: Host(`api.journal.openmoroccangovernment.site`)
+      traefik.http.routers.journal-omg-ma-api.rule: Host(`api.journal.openmoroccangovernment.site`) || Host(`api.journal.omg.ma`)
       traefik.http.routers.journal-omg-ma-api.entrypoints: websecure
       traefik.http.routers.journal-omg-ma-api.tls.certresolver: letsencrypt
       # A stopgap until there is a usage policy: a cap per client IP on everything the api serves,
@@ -83,7 +83,7 @@ services:
       traefik.http.middlewares.journal-omg-ma-api-limit.ratelimit.burst: "60"
       traefik.http.routers.journal-omg-ma-api.service: journal-omg-ma-api
       # Each router counts on its own. The chat calls a model on every question: a tighter cap.
-      traefik.http.routers.journal-omg-ma-api-chat.rule: Host(`api.journal.openmoroccangovernment.site`) && PathPrefix(`/chat`)
+      traefik.http.routers.journal-omg-ma-api-chat.rule: (Host(`api.journal.openmoroccangovernment.site`) || Host(`api.journal.omg.ma`)) && PathPrefix(`/chat`)
       traefik.http.routers.journal-omg-ma-api-chat.entrypoints: websecure
       traefik.http.routers.journal-omg-ma-api-chat.tls.certresolver: letsencrypt
       traefik.http.routers.journal-omg-ma-api-chat.service: journal-omg-ma-api
@@ -93,7 +93,7 @@ services:
       traefik.http.middlewares.journal-omg-ma-api-chat-limit.ratelimit.burst: "15"
       # Dagu's UI (resources/pipeline-ui.ts) polls on its own and sits behind basic auth: a looser
       # cap of its own, still enough to slow a guess at its password.
-      traefik.http.routers.journal-omg-ma-api-dagu.rule: Host(`api.journal.openmoroccangovernment.site`) && PathPrefix(`/backoffice/pipeline`)
+      traefik.http.routers.journal-omg-ma-api-dagu.rule: (Host(`api.journal.openmoroccangovernment.site`) || Host(`api.journal.omg.ma`)) && PathPrefix(`/backoffice/pipeline`)
       traefik.http.routers.journal-omg-ma-api-dagu.entrypoints: websecure
       traefik.http.routers.journal-omg-ma-api-dagu.tls.certresolver: letsencrypt
       traefik.http.routers.journal-omg-ma-api-dagu.service: journal-omg-ma-api

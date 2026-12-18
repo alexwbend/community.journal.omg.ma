@@ -35,6 +35,23 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
   every write. Added from `pipeline.boilerplates.mathematikoi.agency` as a git subtree (remote `pipeline-starter`);
   see `core/README.md`. `services/database/client` is generated from core's schema: `cd core && bunx prisma generate`.
 
+## Built with SubQ Savant
+
+The pipeline's model work runs on Subquadratic's SubQ models (`core/services/models/subquadratic.ts`, the
+OpenAI-compatible chat API at api.subq.ai), chosen per lane in `core/services/models/lanes.ts`:
+
+- **SubQ Savant 1.4** answers first in every text lane: `vision` (a scanned page read into lines, the index's
+  tables of contents and the texts' scanned bodies, a whole range of pages in one request when the index reads
+  them together), `akn` and `akn-retry` (each parsed text converted to Akoma Ntoso, then retried with the
+  gate's findings), and `rules` and `rules-retry` (each stored act's LegalRuleML companion).
+- **SubQ Snap 1.3** is the decision model of `categorize`: it scores every option of an index entry's
+  classification (kind, section, EuroVoc domains, significance) in one call, cached by the entry's normalized
+  text, so the same text is decided once.
+
+Long context is the point: a Bulletin issue runs to hundreds of pages, and Savant reads an issue's pages in
+one request instead of summarized chunks. Every lane is a fallback list: when SubQ is paused for credit or a
+key is missing, the next provider's model answers instead (`MODELS_<LANE>` overrides a lane's list).
+
 ## Gazette archive
 
 core acquires the Bulletin officiel from sgg.gov.ma (`core/sources/sgg.gov.ma`, DAG `sgg.gov.ma`) once a day,

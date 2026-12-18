@@ -13,7 +13,7 @@
     "signIn": "Se connecter",
     "signOut": "Se déconnecter",
     "loading": "Chargement…",
-    "omg": "Fait partie d'Open Moroccan Government (omg.ma)",
+    "omg": "Fait partie d'Open Moroccan Governance (omg.ma)",
     "editions": {
       "ar": "العربية",
       "fr": "Français"
@@ -44,7 +44,8 @@
   "landing": {
     "hero": {
       "title": "Le droit officiel marocain, en documents structurés",
-      "text": "Tous les textes juridiques officiels marocains, en arabe et en français, sous forme de documents Akoma Ntoso structurés, dotés d'identifiants et de provenance. Ils sont ouverts à tous par une API."
+      "text": "Tous les textes juridiques officiels marocains, en arabe et en français, sous forme de documents Akoma Ntoso structurés, dotés d'identifiants et de provenance. Ils sont ouverts à tous par une API.",
+      "release": "sortie officielle le 01/01/2027"
     },
     "counts": {
       "title": "Le corpus en chiffres",
@@ -1166,6 +1167,7 @@
     }
   },
   "shell": {
+    "join": "rejoindre",
     "experiences": "Espaces",
     "menu": "Menu",
     "tagline": "Le droit marocain, lu à ses sources."

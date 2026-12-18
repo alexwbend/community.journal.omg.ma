@@ -9,7 +9,7 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
     return (
         <div className="min-h-screen flex flex-col">
             <TopBar />
-            <main className={`grow w-full ${wide ? "max-w-7xl" : "max-w-5xl"} mx-auto px-4 md:px-6 py-10 flex flex-col gap-10`}>{children}</main>
+            <main className={`grow w-full ${wide ? "max-w-7xl" : "max-w-[1120px]"} mx-auto px-6 py-12 flex flex-col gap-10`}>{children}</main>
             <Footer />
         </div>
     );
@@ -18,9 +18,9 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
 export function Footer() {
     const { t } = useTranslation();
     return (
-        <footer className="border-t border-[var(--line)] bg-[var(--surface)]">
-            <div className="max-w-5xl mx-auto px-4 md:px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--muted)]">
-                <a href="https://omg.ma" className="inline-flex items-center gap-2 !text-[var(--muted)] hover:!text-[var(--ink)]">
+        <footer className="border-t border-[var(--line)]">
+            <div className="max-w-[1120px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 label">
+                <a href="https://omg.ma" className="inline-flex items-center gap-2 !text-[var(--muted)] hover:!text-[var(--ink)] no-underline">
                     <Mark size={18} />
                     {t("common.omg")}
                 </a>

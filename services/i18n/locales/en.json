@@ -13,7 +13,7 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "loading": "Loading…",
-    "omg": "Part of Open Moroccan Government (omg.ma)",
+    "omg": "Part of Open Moroccan Governance (omg.ma)",
     "editions": {
       "ar": "العربية",
       "fr": "Français"
@@ -44,7 +44,8 @@
   "landing": {
     "hero": {
       "title": "Morocco's official law, as structured documents",
-      "text": "Every official Moroccan legal text, in Arabic and French, as structured Akoma Ntoso documents with identifiers and provenance. Open to everyone through an API."
+      "text": "Every official Moroccan legal text, in Arabic and French, as structured Akoma Ntoso documents with identifiers and provenance. Open to everyone through an API.",
+      "release": "official release 01/01/2027"
     },
     "counts": {
       "title": "The corpus in numbers",
@@ -1166,6 +1167,7 @@
     }
   },
   "shell": {
+    "join": "join",
     "experiences": "Experiences",
     "menu": "Menu",
     "tagline": "Moroccan law, read from its sources."

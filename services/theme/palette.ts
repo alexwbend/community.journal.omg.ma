@@ -1,13 +1,14 @@
 import { theme, type ThemeConfig } from "antd";
 
 export const PALETTE = {
-  light: { bg: "#f6f3ec", surface: "#fffdf8", sunken: "#efebe2", ink: "#1b1916", muted: "#5f564c", line: "#d9d2c5",
-           accent: "#0b5f78", accentSoft: "#e1eef2", valid: "#25663a", warn: "#855200", fail: "#a7261b" },
-  dark:  { bg: "#181614", surface: "#211e1b", sunken: "#13110f", ink: "#ece7dd", muted: "#a69c8e", line: "#3a352f",
-           accent: "#6cc3dc", accentSoft: "#1d3239", valid: "#74c58a", warn: "#e0a84a", fail: "#ff8a7a" },
+  light: { bg: "#fbfbf8", surface: "#fdfdfb", sunken: "#f3f3ee", ink: "#111110", muted: "#63635b", line: "#dcdcd3",
+           accent: "#006233", accentSoft: "#e6f0ea", valid: "#3f6f12", warn: "#855200", fail: "#a7261b" },
+  dark:  { bg: "#131312", surface: "#1a1a19", sunken: "#0e0e0d", ink: "#ecece6", muted: "#a3a39a", line: "#33332f",
+           accent: "#4fb883", accentSoft: "#17281f", valid: "#a3cf63", warn: "#e0a84a", fail: "#ff8a7a" },
 } as const;
 
 export const FONT = {
+  serif: `"Source Serif 4", "Noto Serif", Georgia, serif`,
   ui: `"IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif`,
   lawFr: `"Source Serif 4", "Noto Serif", Georgia, serif`,
   lawAr: `"Noto Naskh Arabic", Amiri, "Source Serif 4", serif`,
@@ -25,8 +26,8 @@ export function journalTheme(mode: "light" | "dark"): ThemeConfig {
       colorBgBase: p.bg, colorBgLayout: p.bg, colorBgContainer: p.surface, colorBgElevated: p.surface,
       colorTextBase: p.ink, colorTextSecondary: p.muted, colorBorder: p.line, colorBorderSecondary: p.line,
       fontFamily: FONT.ui, fontFamilyCode: FONT.mono, fontSize: 14, lineHeight: 1.6,
-      borderRadius: 4, borderRadiusSM: 3, borderRadiusLG: 6, controlHeight: 32,
-      wireframe: false, boxShadow: "none", boxShadowSecondary: "0 4px 16px rgba(0,0,0,.12)",
+      borderRadius: 6, borderRadiusSM: 4, borderRadiusLG: 8, controlHeight: 32,
+      wireframe: false, boxShadow: "none", boxShadowSecondary: mode === "dark" ? "0 4px 16px rgba(0,0,0,.4)" : "none",
     },
     components: {
       Table: { headerBg: p.sunken, headerColor: p.muted, rowHoverBg: p.sunken, cellPaddingBlockSM: 6, fontSize: 13 },

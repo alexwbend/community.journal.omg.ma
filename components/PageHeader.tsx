@@ -21,9 +21,9 @@ export default function PageHeader({
     size?: "page" | "hero";
 }) {
     return (
-        <header className="flex flex-col gap-2">
+        <header className="flex flex-col gap-3">
             {back && (
-                <Link to={back.to} className="inline-flex items-center gap-1.5 text-sm !text-[var(--muted)] hover:!text-[var(--ink)] self-start">
+                <Link to={back.to} className="inline-flex items-center gap-1.5 label !text-[var(--muted)] hover:!text-[var(--ink)] self-start no-underline">
                     <ArrowLeftOutlined className="text-xs rtl:rotate-180" />
                     {back.label}
                 </Link>
@@ -32,7 +32,7 @@ export default function PageHeader({
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0">
                     <h1
                         dir="auto"
-                        className={size === "hero" ? "m-0 text-3xl md:text-4xl font-semibold leading-tight" : "m-0 text-2xl font-semibold leading-snug"}
+                        className={size === "hero" ? "m-0 text-[28px] md:text-[40px] leading-[1.25] italic font-medium tracking-[-0.01em]" : "m-0 text-2xl font-medium leading-snug"}
                     >
                         {title}
                     </h1>
@@ -41,7 +41,7 @@ export default function PageHeader({
                 {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
             </div>
             {description && (
-                <p className={`m-0 text-[var(--muted)] max-w-3xl ${size === "hero" ? "text-lg leading-relaxed" : ""}`}>{description}</p>
+                <p className={`m-0 text-[var(--muted)] max-w-3xl ${size === "hero" ? "text-[19px] md:text-[21px] leading-[1.6]" : ""}`}>{description}</p>
             )}
         </header>
     );

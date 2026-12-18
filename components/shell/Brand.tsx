@@ -26,13 +26,11 @@ export function Mark({ size = 28 }: { size?: number }) {
 // (the backoffice says so, the public site does not).
 export default function Brand({ label }: { label?: string }) {
     return (
-        <Link to="/" className="flex items-center gap-2.5 !text-[var(--ink)] no-underline shrink-0">
-            <Mark />
+        <Link to="/" className="flex items-center gap-3 !text-[var(--ink)] no-underline shrink-0">
+            <Mark size={32} />
             <span className="flex flex-col leading-tight">
-                <span className="font-semibold tracking-tight" style={{ fontFamily: "var(--font-mono)" }}>
-                    journal<span className="text-[var(--muted)]">.omg.ma</span>
-                </span>
-                {label && <span className="text-xs text-[var(--muted)]">{label}</span>}
+                <span className="text-[15px] tracking-tight lowercase" style={{ fontFamily: "var(--font-mono)" }}>journal.omg.ma</span>
+                {label && <span className="label">{label}</span>}
             </span>
         </Link>
     );

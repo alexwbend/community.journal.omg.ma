@@ -7,7 +7,7 @@ import { API } from "../../services/api";
 import { locale } from "../../services/i18n";
 import { useFormat } from "../../services/i18n/format";
 import Layout from "../site/Layout";
-import PageHeader from "../../components/PageHeader";
+import { Mark } from "../../components/shell/Brand";
 
 // The Akoma Ntoso document types the registry counts, in the order they are shown.
 const TYPES = ["act", "judgment", "bill", "debate", "debateReport", "statement", "doc", "officialGazette"] as const;
@@ -42,16 +42,16 @@ async function counts(): Promise<Counts> {
 function Figure(properties: { label: string; value: string; large?: boolean }) {
     return (
         <div className="flex flex-col gap-1">
-            <span className={`tabular-nums font-semibold leading-none ${properties.large ? "text-5xl" : "text-2xl"}`}>{properties.value}</span>
-            <span style={{ color: "var(--muted)" }}>{properties.label}</span>
+            <span className={`tabular-nums font-medium leading-none ${properties.large ? "text-5xl" : "text-2xl"}`}>{properties.value}</span>
+            <span className="label">{properties.label}</span>
         </div>
     );
 }
 
 function Section(properties: { title: string; children: ReactNode }) {
     return (
-        <section className="flex flex-col gap-4">
-            <h2 className="text-xl font-semibold">{properties.title}</h2>
+        <section className="flex flex-col gap-5 border-t border-[var(--line)] pt-8">
+            <h2 className="label m-0">{properties.title}</h2>
             {properties.children}
         </section>
     );
@@ -94,7 +94,7 @@ function CountsStrip() {
                     })}
                 </p>
                 <div className="flex flex-col gap-2">
-                    <h3 className="font-semibold">{t("landing.counts.types")}</h3>
+                    <h3 className="label m-0">{t("landing.counts.types")}</h3>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5">
                         {TYPES.map((type) => (
                             <Figure key={type} label={t(`landing.counts.type.${type}`)} value={format.number(data.types[type] ?? 0)} />
@@ -103,7 +103,7 @@ function CountsStrip() {
                     </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                    <h3 className="font-semibold">{t("landing.counts.sources")}</h3>
+                    <h3 className="label m-0">{t("landing.counts.sources")}</h3>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5">
                         {sources.map(([source, count]) => (
                             <Figure key={source} label={source} value={format.number(count)} />
@@ -152,7 +152,14 @@ export default function Landing() {
 
     return (
         <Layout>
-            <PageHeader size="hero" title={t("landing.hero.title")} description={t("landing.hero.text")} />
+            <section className="pt-10 md:pt-16 pb-6 flex flex-col items-center text-center">
+                <Mark size={72} />
+                <h1 dir="auto" className="mt-8 mb-0 max-w-[720px] text-[28px] leading-[1.25] md:text-[40px] md:leading-[1.2] italic font-medium tracking-[-0.01em]">
+                    {t("landing.hero.title")}
+                </h1>
+                <p className="mt-6 mb-0 max-w-[560px] text-[19px] md:text-[21px] leading-[1.6] text-[var(--muted)]">{t("landing.hero.text")}</p>
+                <p className="hero-release mt-8 mb-0">{t("landing.hero.release")}</p>
+            </section>
             <CountsStrip />
             <Example />
             <Section title={t("landing.method.title")}>

@@ -25,7 +25,7 @@ export default function Account() {
 
     if (!signedIn) {
         return (
-            <Button type="primary" icon={<UserOutlined />} onClick={() => client.login({ redirectUri: window.location.href })}>
+            <Button type="text" className="lowercase" icon={<UserOutlined />} onClick={() => client.login({ redirectUri: window.location.href })}>
                 {t("common.signIn")}
             </Button>
         );

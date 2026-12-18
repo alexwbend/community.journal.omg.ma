@@ -43,9 +43,9 @@
   },
   "landing": {
     "hero": {
-      "title": "Le droit officiel marocain, en documents structurés",
+      "title": "le droit officiel marocain, en documents structurés",
       "text": "Tous les textes juridiques officiels marocains, en arabe et en français, sous forme de documents Akoma Ntoso structurés, dotés d'identifiants et de provenance. Ils sont ouverts à tous par une API.",
-      "release": "sortie officielle le 01/01/2027"
+      "release": "lancement officiel le 01/01/2027"
     },
     "counts": {
       "title": "Le corpus en chiffres",

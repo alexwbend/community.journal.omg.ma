@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button, Result, Segmented, Space, Spin, Tag } from "antd";
+import { Button, Segmented, Space, Spin, Tag } from "antd";
+import Unavailable from "../../components/Unavailable";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router";
 import Act from "../../components/Act";
@@ -42,8 +43,8 @@ export default function Text() {
     }
     if (text.isError) {
         return (
-            <Result
-                status="404"
+            <Unavailable
+                label="404"
                 title={t("explorer.textNotAvailable")}
                 extra={<Link to={issuePath(language, number)}>{t("explorer.issueNumber", { number })}</Link>}
             />

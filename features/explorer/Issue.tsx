@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Alert, Button, Result, Spin } from "antd";
+import { Alert, Button, Spin } from "antd";
 import { useState } from "react";
+import Unavailable from "../../components/Unavailable";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
 import Center from "../../components/Center";
@@ -43,7 +44,7 @@ export default function Issue() {
         );
     }
     if (issue.isError) {
-        return <Result status="404" title={t("explorer.issueNumber", { number })} subTitle={t("explorer.issueNotFound")} extra={<Link to="/explorer">{t("explorer.back")}</Link>} />;
+        return <Unavailable label="404" title={t("explorer.issueNumber", { number })} text={t("explorer.issueNotFound")} extra={<Link to="/explorer">{t("explorer.back")}</Link>} />;
     }
 
     const { attributes } = issue.data.data;

@@ -43,7 +43,7 @@
   },
   "landing": {
     "hero": {
-      "title": "Morocco's official law, as structured documents",
+      "title": "morocco's official law, as structured documents",
       "text": "Every official Moroccan legal text, in Arabic and French, as structured Akoma Ntoso documents with identifiers and provenance. Open to everyone through an API.",
       "release": "official release 01/01/2027"
     },

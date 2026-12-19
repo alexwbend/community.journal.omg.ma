@@ -1,0 +1,161 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2023
+
+=== Message 2023-11-02-01 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 02/11/2023 15:15
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 16/11/2023. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI
+
+=== Message 2023-11-10-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 10/11/2023 09:53
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 28/11/2023 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2023-11-10-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 10/11/2023 13:47
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 26/11/2023. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 14/11/2023.
+
+Mourad ELKHATTABI
+
+=== Message 2023-11-13-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 13/11/2023 13:32
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2023-11-16-05 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : jeudi 16/11/2023 16:36
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 25/11/2023 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2023-11-20-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 20/11/2023 07:35
+Objet : Rapport hebdo quai — semaine 47
+
+Bonjour,
+
+Semaine 47 : 395 palettes entrées, 679 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 83 %. Point d'attention : quai 3, joint de quai usé.
+
+Abdelilah
+
+=== Message 2023-11-20-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 20/11/2023 09:42
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2023-11-20-08 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 20/11/2023 12:17
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 25/11/2023 à 11h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2023-11-20-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 20/11/2023 14:16
+Objet : Chiffres d'activité octobre
+
+Bonjour à tous,
+
+Activité du mois : 3349 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2023-11-21-10 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 21/11/2023 10:37
+Objet : Arrivage Sahara Électro — 76 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 4 (76 palettes, BL 67942). Prévoir deux caristes et la zone de stockage D9. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2023-11-23-11 ===
+De : Ghita LAZRAK <g.lazrak@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 23/11/2023 13:21
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 07/01/2024. Pouvez-vous valider ?
+
+Merci,
+Ghita LAZRAK
+
+=== Message 2023-11-25-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ghita LAZRAK
+Date : samedi 25/11/2023 12:59
+Objet : Re: Demande de congé
+
+Ghita,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-11-27-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 27/11/2023 17:39
+Objet : Re: Réclamation Comptoir Chaouia
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Meryem EL IDRISSI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 3821-E-46). Je prépare la déclaration au transporteur.
+
+Abdelilah

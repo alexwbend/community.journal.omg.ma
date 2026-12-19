@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2024
+
+=== Message 2024-04-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 02/04/2024 18:25
+Objet : Rapport hebdo quai — semaine 14
+
+Bonjour,
+
+Semaine 14 : 461 palettes entrées, 907 sorties, 0 incident(s) de manutention sans blessure. Taux d'occupation 87 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah
+
+=== Message 2024-04-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Zakaria RADI
+Date : jeudi 04/04/2024 11:31
+Objet : Consignes quai
+
+Zakaria,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2024-04-06-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 06/04/2024 18:21
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2024-04-10-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : mercredi 10/04/2024 09:58
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2024-04-10-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 10/04/2024 10:22
+Objet : Chariot n°2 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2024-04-12-06 ===
+De : Meryem EL IDRISSI <m.idrissi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 12/04/2024 07:55
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 09/06/2024. Pouvez-vous valider ?
+
+Merci,
+Meryem EL IDRISSI
+
+=== Message 2024-04-15-07 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 15/04/2024 10:55
+Objet : Retard camion 8116-A-76
+
+Le camion 8116-A-76 aura 1h de retard sur le chargement Cap Bleu Alimentaire. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2024-04-15-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 15/04/2024 12:45
+Objet : Rapport hebdo quai — semaine 16
+
+Bonjour,
+
+Semaine 16 : 900 palettes entrées, 875 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 93 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2024-04-17-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 17/04/2024 09:38
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 04/05/2024 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2024-04-17-10 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 17/04/2024 16:17
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 21/04/2024 à 15h en salle de réunion, ordre du jour : volumes Textiles Oum Rabii, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2024-04-19-11 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 19/04/2024 14:09
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2024-04-20-12 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 20/04/2024 10:18
+Objet : Chiffres d'activité mars
+
+Bonjour à tous,
+
+Activité du mois : 4444 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-04-22-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 22/04/2024 14:44
+Objet : Écart de comptage BL 30455
+
+Bonjour,
+
+À la réception du BL 30455 (Maison Nadia Distribution), nous avons compté 64 palettes pour 65 annoncées. Réserve portée sur le bordereau du transporteur (camion 11893-D-64). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah

@@ -1,0 +1,69 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2012
+
+=== Message 2012-11-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 02/11/2012 18:25
+Objet : Rapport hebdo quai — semaine 44
+
+Bonjour,
+
+Semaine 44 : 409 palettes entrées, 280 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 73 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2012-11-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 05/11/2012 09:35
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 5 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2012-11-05-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 05/11/2012 13:19
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2012-11-09-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 09/11/2012 16:56
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2012-11-12-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 12/11/2012 14:05
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2012-11-15-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 15/11/2012 08:31
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 02/12/2012 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement

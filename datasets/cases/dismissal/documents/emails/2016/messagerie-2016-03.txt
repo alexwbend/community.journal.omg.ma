@@ -1,0 +1,117 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2016
+
+=== Message 2016-03-01-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 01/03/2016 15:46
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 05/03/2016 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2016-03-01-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 01/03/2016 17:02
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2016-03-05-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 05/03/2016 15:22
+Objet : Re: Réclamation Pharma Dayet
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHERKAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 73614-D-34). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2016-03-12-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 12/03/2016 11:00
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 19/03/2016 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2016-03-14-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 14/03/2016 15:51
+Objet : Arrivage Comptoir Chaouia — 49 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 6 (49 palettes, BL 22542). Prévoir deux caristes et la zone de stockage C9. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2016-03-14-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 14/03/2016 17:21
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°8 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2016-03-15-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : mardi 15/03/2016 10:49
+Objet : Re: Demande de congé
+
+Omar,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2016-03-18-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 18/03/2016 10:52
+Objet : Retard camion 51541-D-23
+
+Le camion 51541-D-23 aura 3h de retard sur le chargement Papeteries Bouznika. Je préviens le client. Peux-tu décaler le créneau du quai 3 ?
+
+Fouad RHAZI
+
+=== Message 2016-03-26-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 26/03/2016 17:55
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2016-03-28-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 28/03/2016 08:16
+Objet : Rapport hebdo quai — semaine 13
+
+Bonjour,
+
+Semaine 13 : 936 palettes entrées, 382 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 73 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah

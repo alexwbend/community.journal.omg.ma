@@ -1,0 +1,155 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2020
+
+=== Message 2020-09-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 03/09/2020 15:26
+Objet : Rapport hebdo quai — semaine 36
+
+Bonjour,
+
+Semaine 36 : 450 palettes entrées, 784 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 74 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2020-09-04-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 04/09/2020 13:33
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 23/09/2020 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2020-09-04-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 04/09/2020 17:47
+Objet : Retard camion 13226-D-37
+
+Le camion 13226-D-37 aura 1h de retard sur le chargement Cosmétiques Lalla Asmaa. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2020-09-10-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 10/09/2020 11:40
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 29/09/2020 (14h-17h). Liste des 8 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2020-09-12-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 12/09/2020 09:12
+Objet : Écart de comptage BL 27854
+
+Bonjour,
+
+À la réception du BL 27854 (Bricolage Zerktouni), nous avons compté 89 palettes pour 91 annoncées. Réserve portée sur le bordereau du transporteur (camion 12668-B-76). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2020-09-14-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 14/09/2020 15:44
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 26/09/2020 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2020-09-15-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Naima OUAZZANI
+Date : mardi 15/09/2020 07:49
+Objet : Consignes quai
+
+Naima,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2020-09-15-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 15/09/2020 17:49
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 23/09/2020 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2020-09-21-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 21/09/2020 10:09
+Objet : Rapport hebdo quai — semaine 39
+
+Bonjour,
+
+Semaine 39 : 963 palettes entrées, 714 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 93 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2020-09-23-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 23/09/2020 10:00
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-09-23-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 23/09/2020 14:42
+Objet : Besoin camion mercredi — Papeteries Bouznika
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Papeteries Bouznika (85 palettes) ? Chargement au quai 3 à 14h00. Dis-moi si le 1250-B-76 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2020-09-25-12 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 25/09/2020 08:44
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Meubles Tamesna réalisera un audit du site le 13/10/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 30/09/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-09-28-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 28/09/2020 14:20
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 15h. Pas de souci.
+
+Abdelilah

@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2026
+
+=== Message 2026-03-03-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 03/03/2026 15:30
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 08/03/2026 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2026-03-06-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 06/03/2026 09:12
+Objet : Chariot n°7 en panne
+
+Abdelilah,
+
+Le chariot n°1 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2026-03-09-03 ===
+De : Latifa CHRAIBI <l.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/03/2026 09:50
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 11/04/2026. Pouvez-vous valider ?
+
+Merci,
+Latifa CHRAIBI
+
+=== Message 2026-03-09-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : lundi 09/03/2026 14:02
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2026-03-10-05 ===
+De : Ayoub CHRAIBI <a.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 10/03/2026 08:21
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 22/04/2026. Pouvez-vous valider ?
+
+Merci,
+Ayoub CHRAIBI
+
+=== Message 2026-03-11-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 11/03/2026 08:21
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2026-03-16-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 16/03/2026 09:53
+Objet : Re: Réclamation Papeteries Bouznika
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Hajar ALAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 22302-H-31). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2026-03-17-08 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 17/03/2026 16:58
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 05/04/2026 (14h-17h). Liste des 6 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2026-03-18-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 18/03/2026 16:33
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 01/04/2026 (14h-17h). Liste des 8 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2026-03-19-10 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 19/03/2026 13:40
+Objet : Chiffres d'activité février
+
+Bonjour à tous,
+
+Activité du mois : 8586 palettes sorties, taux de service 93 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2026-03-19-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 19/03/2026 15:46
+Objet : Réclamation Bricolage Zerktouni — colis endommagés
+
+Abdelilah,
+
+Bricolage Zerktouni signale 8 cartons endommagés sur la livraison 52790. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2026-03-23-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/03/2026 13:24
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Pharma Dayet réalisera un audit du site le 01/04/2026. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 28/03/2026.
+
+Mourad ELKHATTABI
+
+=== Message 2026-03-26-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 26/03/2026 17:09
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 17h. Pas de souci.
+
+Abdelilah

@@ -1,0 +1,123 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2016
+
+=== Message 2016-09-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 03/09/2016 08:44
+Objet : Rapport hebdo quai — semaine 35
+
+Bonjour,
+
+Semaine 35 : 715 palettes entrées, 958 sorties, 0 incident(s) de manutention sans blessure. Taux d'occupation 85 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah
+
+=== Message 2016-09-06-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 06/09/2016 14:54
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Agrumes du Souss Export réalisera un audit du site le 15/09/2016. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 10/09/2016.
+
+Youssef BENHADDOU
+
+=== Message 2016-09-09-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 09/09/2016 17:40
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 20/09/2016. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 14/09/2016.
+
+Youssef BENHADDOU
+
+=== Message 2016-09-12-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/09/2016 12:07
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2016-09-15-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 15/09/2016 08:50
+Objet : Chiffres d'activité août
+
+Bonjour à tous,
+
+Activité du mois : 3842 palettes sorties, taux de service 93 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2016-09-16-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 16/09/2016 13:44
+Objet : Réclamation Meubles Tamesna — colis endommagés
+
+Abdelilah,
+
+Meubles Tamesna signale 7 cartons endommagés sur la livraison 95272. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2016-09-16-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : vendredi 16/09/2016 17:50
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 21/09/2016 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2016-09-19-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : lundi 19/09/2016 13:17
+Objet : Re: Demande de congé
+
+Omar,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2016-09-19-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 19/09/2016 15:33
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Bricolage Zerktouni réalisera un audit du site le 02/10/2016. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 22/09/2016.
+
+Youssef BENHADDOU
+
+=== Message 2016-09-27-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 27/09/2016 15:49
+Objet : Re: Réclamation Boissons Rif Atlantique
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Mehdi HADDAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 74654-H-49). Je prépare la déclaration au transporteur.
+
+Abdelilah

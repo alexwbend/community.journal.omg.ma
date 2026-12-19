@@ -1,0 +1,122 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juillet 2014
+
+=== Message 2014-07-03-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 03/07/2014 13:36
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 16/07/2014 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2014-07-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 04/07/2014 09:37
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2014-07-05-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 05/07/2014 13:43
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Pharma Dayet), il me faut 2 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2014-07-07-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 07/07/2014 17:52
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 22/07/2014 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2014-07-07-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 07/07/2014 17:54
+Objet : Re: Réclamation Cosmétiques Lalla Asmaa
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Othmane SEBTI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 18652-E-3). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2014-07-09-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 09/07/2014 13:03
+Objet : Réclamation Agrumes du Souss Export — colis endommagés
+
+Abdelilah,
+
+Agrumes du Souss Export signale 2 cartons endommagés sur la livraison 70591. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2014-07-14-07 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 14/07/2014 09:49
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 22/07/2014 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2014-07-14-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 14/07/2014 11:49
+Objet : Arrivage Cap Bleu Alimentaire — 59 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 4 (59 palettes, BL 58640). Prévoir deux caristes et la zone de stockage A5. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2014-07-19-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 19/07/2014 09:07
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2014-07-28-10 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : lundi 28/07/2014 14:29
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 06/08/2014 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU

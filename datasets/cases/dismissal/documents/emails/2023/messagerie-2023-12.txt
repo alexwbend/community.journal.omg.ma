@@ -1,0 +1,160 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2023
+
+=== Message 2023-12-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : vendredi 01/12/2023 17:32
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2023-12-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 05/12/2023 17:41
+Objet : Besoin camion jeudi — Cosmétiques Lalla Asmaa
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Cosmétiques Lalla Asmaa (14 palettes) ? Chargement au quai 5 à 7h00. Dis-moi si le 93822-A-14 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2023-12-05-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 05/12/2023 17:44
+Objet : Réclamation Sahara Électro — colis endommagés
+
+Abdelilah,
+
+Sahara Électro signale 3 cartons endommagés sur la livraison 79796. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2023-12-07-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ghita LAZRAK
+Date : jeudi 07/12/2023 13:09
+Objet : Consignes quai
+
+Ghita,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2023-12-11-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 11/12/2023 13:14
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 05/01/2024 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2023-12-12-06 ===
+De : Zakaria RADI <z.radi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 12/12/2023 13:16
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 06/02/2024. Pouvez-vous valider ?
+
+Merci,
+Zakaria RADI
+
+=== Message 2023-12-15-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi DAOUDI
+Date : vendredi 15/12/2023 08:55
+Objet : Re: Demande de congé
+
+Mehdi,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-12-16-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 16/12/2023 12:54
+Objet : Chariot n°2 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2023-12-18-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ghita LAZRAK
+Date : lundi 18/12/2023 17:45
+Objet : Consignes quai
+
+Ghita,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2023-12-19-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 19/12/2023 08:44
+Objet : Re: Réclamation Textiles Oum Rabii
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Ghita LAZRAK, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 27150-E-41). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2023-12-23-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 23/12/2023 07:46
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2023-12-26-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 26/12/2023 14:46
+Objet : Rapport hebdo quai — semaine 52
+
+Bonjour,
+
+Semaine 52 : 670 palettes entrées, 418 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 92 %. Point d'attention : quai 3, joint de quai usé.
+
+Abdelilah
+
+=== Message 2023-12-27-13 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 27/12/2023 08:10
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Pharma Dayet réalisera un audit du site le 04/01/2024. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 30/12/2023.
+
+Mourad ELKHATTABI

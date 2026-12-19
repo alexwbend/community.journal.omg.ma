@@ -1,0 +1,157 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2021
+
+=== Message 2021-08-04-01 ===
+De : Fatima-Zahra BENJELLOUN-TOUIMI <f.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 04/08/2021 15:29
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 19/08/2021. Pouvez-vous valider ?
+
+Merci,
+Fatima-Zahra BENJELLOUN-TOUIMI
+
+=== Message 2021-08-06-02 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : vendredi 06/08/2021 13:59
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 14/08/2021 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2021-08-07-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 07/08/2021 18:02
+Objet : Réclamation Comptoir Chaouia — colis endommagés
+
+Abdelilah,
+
+Comptoir Chaouia signale 3 cartons endommagés sur la livraison 84225. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2021-08-09-04 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/08/2021 08:48
+Objet : Retard camion 6435-A-72
+
+Le camion 6435-A-72 aura 3h de retard sur le chargement Comptoir Chaouia. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2021-08-12-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : jeudi 12/08/2021 08:06
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2021-08-16-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 16/08/2021 10:04
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Ghita LAZRAK, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 13593-B-52). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2021-08-16-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : lundi 16/08/2021 14:24
+Objet : Re: Demande de congé
+
+Anas,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2021-08-18-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 18/08/2021 13:54
+Objet : Écart de comptage BL 46352
+
+Bonjour,
+
+À la réception du BL 46352 (Meubles Tamesna), nous avons compté 31 palettes pour 32 annoncées. Réserve portée sur le bordereau du transporteur (camion 57791-H-42). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2021-08-18-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 18/08/2021 18:22
+Objet : Retard camion 49039-E-16
+
+Le camion 49039-E-16 aura 3h de retard sur le chargement Cap Bleu Alimentaire. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2021-08-23-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/08/2021 08:03
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2021-08-23-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 23/08/2021 08:16
+Objet : Écart de comptage BL 29894
+
+Bonjour,
+
+À la réception du BL 29894 (Agrumes du Souss Export), nous avons compté 95 palettes pour 96 annoncées. Réserve portée sur le bordereau du transporteur (camion 64358-A-28). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2021-08-23-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/08/2021 12:57
+Objet : Arrivage Cosmétiques Lalla Asmaa — 89 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 2 (89 palettes, BL 74430). Prévoir deux caristes et la zone de stockage C7. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2021-08-23-13 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/08/2021 16:11
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 01/09/2021. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 27/08/2021.
+
+Mourad ELKHATTABI

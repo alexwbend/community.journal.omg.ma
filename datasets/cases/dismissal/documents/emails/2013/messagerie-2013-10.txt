@@ -1,0 +1,74 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2013
+
+=== Message 2013-10-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 02/10/2013 08:17
+Objet : Besoin camion lundi — Maison Nadia Distribution
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Maison Nadia Distribution (29 palettes) ? Chargement au quai 5 à 9h00. Dis-moi si le 6824-D-40 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2013-10-17-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 17/10/2013 16:16
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Agrumes du Souss Export réalisera un audit du site le 30/10/2013. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 22/10/2013.
+
+Youssef BENHADDOU
+
+=== Message 2013-10-18-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 18/10/2013 16:33
+Objet : Retard camion 9147-H-22
+
+Le camion 9147-H-22 aura 1h de retard sur le chargement Boissons Rif Atlantique. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2013-10-19-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 19/10/2013 16:55
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 24/10/2013 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2013-10-28-05 ===
+De : Kenza CHRAIBI <k.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 28/10/2013 12:38
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 18/12/2013. Pouvez-vous valider ?
+
+Merci,
+Kenza CHRAIBI
+
+=== Message 2013-10-28-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 28/10/2013 18:00
+Objet : Réclamation Cosmétiques Lalla Asmaa — colis endommagés
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa signale 4 cartons endommagés sur la livraison 49242. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU

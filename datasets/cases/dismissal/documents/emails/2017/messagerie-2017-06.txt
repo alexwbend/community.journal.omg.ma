@@ -1,0 +1,122 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juin 2017
+
+=== Message 2017-06-09-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 09/06/2017 09:28
+Objet : Écart de comptage BL 85999
+
+Bonjour,
+
+À la réception du BL 85999 (Maison Nadia Distribution), nous avons compté 88 palettes pour 90 annoncées. Réserve portée sur le bordereau du transporteur (camion 69564-D-1). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2017-06-13-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 13/06/2017 11:06
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 01/07/2017 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2017-06-13-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 13/06/2017 12:39
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 21/06/2017 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2017-06-15-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 15/06/2017 11:03
+Objet : Besoin camion jeudi — Cosmétiques Lalla Asmaa
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Cosmétiques Lalla Asmaa (34 palettes) ? Chargement au quai 3 à 6h00. Dis-moi si le 56132-A-41 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2017-06-19-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 19/06/2017 11:39
+Objet : Chiffres d'activité mai
+
+Bonjour à tous,
+
+Activité du mois : 4350 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2017-06-20-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Meryem EL IDRISSI
+Date : mardi 20/06/2017 09:20
+Objet : Re: Demande de congé
+
+Meryem,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2017-06-20-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 20/06/2017 15:16
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 06/07/2017 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2017-06-21-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 21/06/2017 15:00
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 29/06/2017 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2017-06-22-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 22/06/2017 15:22
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2017-06-26-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 26/06/2017 13:03
+Objet : Besoin camion mercredi — Meubles Tamesna
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Meubles Tamesna (49 palettes) ? Chargement au quai 5 à 12h00. Dis-moi si le 12689-H-15 est disponible.
+
+Merci,
+Abdelilah

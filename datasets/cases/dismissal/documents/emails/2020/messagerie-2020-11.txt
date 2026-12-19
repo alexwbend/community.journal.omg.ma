@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2020
+
+=== Message 2020-11-02-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 02/11/2020 07:35
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 08/11/2020 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2020-11-02-02 ===
+De : Naima OUAZZANI <n.ouazzani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 02/11/2020 12:46
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 17/11/2020. Pouvez-vous valider ?
+
+Merci,
+Naima OUAZZANI
+
+=== Message 2020-11-03-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 03/11/2020 11:25
+Objet : Re: Réclamation Boissons Rif Atlantique
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Ayoub CHRAIBI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 55054-H-42). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2020-11-05-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 05/11/2020 14:04
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2020-11-09-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/11/2020 07:37
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Cap Bleu Alimentaire réalisera un audit du site le 23/11/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 14/11/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-11-09-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 09/11/2020 12:50
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-11-14-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 14/11/2020 07:34
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Agrumes du Souss Export), il me faut 4 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2020-11-17-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 17/11/2020 09:12
+Objet : Chiffres d'activité octobre
+
+Bonjour à tous,
+
+Activité du mois : 8408 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2020-11-19-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 19/11/2020 11:32
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-11-19-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 19/11/2020 13:35
+Objet : Besoin camion lundi — Cap Bleu Alimentaire
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Cap Bleu Alimentaire (60 palettes) ? Chargement au quai 3 à 7h00. Dis-moi si le 6028-B-70 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2020-11-21-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 21/11/2020 16:32
+Objet : Rapport hebdo quai — semaine 47
+
+Bonjour,
+
+Semaine 47 : 519 palettes entrées, 668 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 71 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2020-11-23-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 23/11/2020 16:09
+Objet : Écart de comptage BL 18853
+
+Bonjour,
+
+À la réception du BL 18853 (Cap Bleu Alimentaire), nous avons compté 35 palettes pour 36 annoncées. Réserve portée sur le bordereau du transporteur (camion 14735-B-56). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2020-11-24-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mardi 24/11/2020 17:35
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur

@@ -1,0 +1,123 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2015
+
+=== Message 2015-04-01-01 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 01/04/2015 16:27
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 16/04/2015 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2015-04-02-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 02/04/2015 12:19
+Objet : Chiffres d'activité mars
+
+Bonjour à tous,
+
+Activité du mois : 2857 palettes sorties, taux de service 98 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2015-04-06-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/04/2015 07:37
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2015-04-08-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 08/04/2015 10:07
+Objet : Arrivage Meubles Tamesna — 83 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 3 (83 palettes, BL 10201). Prévoir deux caristes et la zone de stockage A2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2015-04-14-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 14/04/2015 07:49
+Objet : Retard camion 75155-E-33
+
+Le camion 75155-E-33 aura 1h de retard sur le chargement Agrumes du Souss Export. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2015-04-14-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mardi 14/04/2015 12:14
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2015-04-14-07 ===
+De : Kenza CHRAIBI <k.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 14/04/2015 14:19
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 15/05/2015. Pouvez-vous valider ?
+
+Merci,
+Kenza CHRAIBI
+
+=== Message 2015-04-17-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 17/04/2015 17:30
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 01/05/2015 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2015-04-20-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 20/04/2015 08:27
+Objet : Réclamation Bricolage Zerktouni — colis endommagés
+
+Abdelilah,
+
+Bricolage Zerktouni signale 8 cartons endommagés sur la livraison 84897. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2015-04-23-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Kenza CHRAIBI
+Date : jeudi 23/04/2015 18:09
+Objet : Consignes quai
+
+Kenza,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah

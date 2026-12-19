@@ -1,0 +1,175 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2023
+
+=== Message 2023-01-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 02/01/2023 13:18
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Bricolage Zerktouni), il me faut 2 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2023-01-03-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 03/01/2023 07:43
+Objet : Besoin camion lundi — Comptoir Chaouia
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Comptoir Chaouia (34 palettes) ? Chargement au quai 3 à 9h00. Dis-moi si le 1675-E-38 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2023-01-04-03 ===
+De : Ayoub CHRAIBI <a.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 04/01/2023 13:37
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 09/02/2023. Pouvez-vous valider ?
+
+Merci,
+Ayoub CHRAIBI
+
+=== Message 2023-01-04-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 04/01/2023 15:19
+Objet : Re: Réclamation Papeteries Bouznika
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHRAIBI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 57085-B-65). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2023-01-04-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 04/01/2023 17:11
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Ayoub CHRAIBI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 19857-H-15). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2023-01-06-06 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 06/01/2023 18:01
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Sahara Électro réalisera un audit du site le 14/01/2023. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 11/01/2023.
+
+Mourad ELKHATTABI
+
+=== Message 2023-01-09-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 09/01/2023 14:34
+Objet : Besoin camion jeudi — Comptoir Chaouia
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Comptoir Chaouia (35 palettes) ? Chargement au quai 6 à 6h30. Dis-moi si le 59281-E-51 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2023-01-18-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 18/01/2023 07:48
+Objet : Re: Réclamation Sahara Électro
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHRAIBI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 57485-H-73). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2023-01-20-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fatima-Zahra JABRI
+Date : vendredi 20/01/2023 16:23
+Objet : Re: Demande de congé
+
+Fatima-Zahra,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-01-23-10 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/01/2023 10:43
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 24/01/2023 à 10h en salle de réunion, ordre du jour : volumes Sahara Électro, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2023-01-24-11 ===
+De : Ayoub CHRAIBI <a.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 24/01/2023 13:55
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 20/02/2023. Pouvez-vous valider ?
+
+Merci,
+Ayoub CHRAIBI
+
+=== Message 2023-01-26-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : jeudi 26/01/2023 08:27
+Objet : Écart de comptage BL 76275
+
+Bonjour,
+
+À la réception du BL 76275 (Cap Bleu Alimentaire), nous avons compté 16 palettes pour 18 annoncées. Réserve portée sur le bordereau du transporteur (camion 52565-A-58). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2023-01-26-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Cc : Hicham LAMRANI
+Date : jeudi 26/01/2023 11:20
+Objet : Avenant — nouvelle fonction
+
+Bonjour Abdelilah,
+
+Suite à notre entretien : à compter du 01/04/2023 vous êtes nommé Responsable d'exploitation entrepôt, avec un salaire de base mensuel de 8 300 MAD (contre 7 200 MAD aujourd'hui). L'avenant sera à signer à mon bureau. Félicitations.
+
+Salma Ghannam
+
+=== Message 2023-01-26-14 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 26/01/2023 16:09
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 01/02/2023 à 14h en salle de réunion, ordre du jour : volumes Pharma Dayet, renforts intérim, maintenance des quais.
+
+Cordialement

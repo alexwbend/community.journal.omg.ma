@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2025
+
+=== Message 2025-03-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 01/03/2025 08:34
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2025-03-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 04/03/2025 14:32
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 5 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2025-03-05-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 05/03/2025 08:52
+Objet : Rapport hebdo quai — semaine 10
+
+Bonjour,
+
+Semaine 10 : 838 palettes entrées, 517 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 72 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2025-03-06-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : jeudi 06/03/2025 17:12
+Objet : Écart de comptage BL 44886
+
+Bonjour,
+
+À la réception du BL 44886 (Meubles Tamesna), nous avons compté 66 palettes pour 69 annoncées. Réserve portée sur le bordereau du transporteur (camion 85996-H-20). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2025-03-08-05 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 08/03/2025 14:38
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 24/03/2025 (14h-17h). Liste des 4 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2025-03-14-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 14/03/2025 15:09
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Papeteries Bouznika), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2025-03-17-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 17/03/2025 09:31
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2025-03-17-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 17/03/2025 10:49
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2025-03-20-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 20/03/2025 08:18
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2025-03-22-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 22/03/2025 08:24
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 07/04/2025 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2025-03-24-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 24/03/2025 17:50
+Objet : Rapport hebdo quai — semaine 13
+
+Bonjour,
+
+Semaine 13 : 832 palettes entrées, 753 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 79 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah
+
+=== Message 2025-03-26-12 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 26/03/2025 13:35
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 12/04/2025 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2025-03-28-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 28/03/2025 10:44
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM

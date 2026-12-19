@@ -1,0 +1,9 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+REGISTRE DES HEURES SUPPLÉMENTAIRES — exploitation Casablanca — décembre 2021
+Tenu par la direction d'exploitation ; une ligne par salarié ayant dépassé l'horaire collectif (8h-17h, samedi 8h-12h).
+matricule;nom;heures_demandees;heures_validees;validateur;statut_paiement
+M0312;Abdelilah BENNACEUR;10,00;10,00;Mourad ELKHATTABI;payé (paie du mois 12/2021)
+M0097;Naima OUAZZANI;12,00;12,00;Mourad ELKHATTABI;payé (paie du mois 12/2021)
+M0231;Imane TAHIRI;2,00;2,00;Mourad ELKHATTABI;payé (paie du mois 12/2021)
+M0587;Abdelillah BENACER;4,00;4,00;Mourad ELKHATTABI;payé (paie du mois 12/2021)
+M0646;Siham QADIRI;14,00;14,00;Mourad ELKHATTABI;payé (paie du mois 12/2021)

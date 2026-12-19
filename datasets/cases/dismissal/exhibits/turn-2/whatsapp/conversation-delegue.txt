@@ -1,0 +1,9 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+# Export WhatsApp — conversation Abdelilah Bennaceur / Naima Ouazzani (déléguée des salariés) — 01/06/2026 → 30/06/2026
+[01/06/2026, 10:05:00] Naima: Abdelilah, j'ai appris pour ta dispense. Je suis en congé jusqu'au 10 juin, appelle-moi quand tu as une convocation.
+[06/06/2026, 09:30:00] Abdelilah: Naima, j'ai reçu la convocation pour le 18 à 10h. Faut-il qu'un délégué vienne avec moi ?
+[06/06/2026, 09:45:00] Naima: Oui tu peux demander un délégué. Personne de la DRH ne m'a rien dit ni demandé. Je suis là le 18.
+[18/06/2026, 11:20:00] Naima: Personne ne m'a prévenue pour ton entretien, j'étais au bureau toute la matinée !
+[18/06/2026, 11:25:00] Abdelilah: Ils étaient seuls, Salma et le DG. Ils ont écrit le PV sans que je le relise, j'ai signé sous réserves.
+[30/06/2026, 17:40:00] Abdelilah: Toujours pas de lettre à ce jour.
+[02/07/2026, 10:40:00] Abdelilah: Lettre reçue ce matin. Elle est datée du 25 mais le cachet de la poste est du 30.

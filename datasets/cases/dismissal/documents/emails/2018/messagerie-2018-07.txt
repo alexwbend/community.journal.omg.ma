@@ -1,0 +1,124 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juillet 2018
+
+=== Message 2018-07-04-01 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mercredi 04/07/2018 14:19
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2018-07-05-02 ===
+De : Mehdi HADDAOUI <m.haddaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 05/07/2018 08:21
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 07/08/2018. Pouvez-vous valider ?
+
+Merci,
+Mehdi HADDAOUI
+
+=== Message 2018-07-06-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 06/07/2018 16:17
+Objet : Réclamation Cap Bleu Alimentaire — colis endommagés
+
+Abdelilah,
+
+Cap Bleu Alimentaire signale 5 cartons endommagés sur la livraison 16040. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2018-07-09-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/07/2018 08:19
+Objet : Arrivage Maison Nadia Distribution — 30 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 2 (30 palettes, BL 36868). Prévoir deux caristes et la zone de stockage C7. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2018-07-09-05 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/07/2018 11:51
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 11/07/2018 à 10h en salle de réunion, ordre du jour : volumes Meubles Tamesna, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2018-07-09-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 09/07/2018 16:27
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2018-07-16-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 16/07/2018 13:38
+Objet : Écart de comptage BL 87682
+
+Bonjour,
+
+À la réception du BL 87682 (Cosmétiques Lalla Asmaa), nous avons compté 61 palettes pour 64 annoncées. Réserve portée sur le bordereau du transporteur (camion 26289-D-12). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2018-07-17-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 17/07/2018 13:27
+Objet : Rapport hebdo quai — semaine 29
+
+Bonjour,
+
+Semaine 29 : 810 palettes entrées, 864 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 71 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah
+
+=== Message 2018-07-18-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 18/07/2018 16:43
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Comptoir Chaouia), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2018-07-28-10 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 28/07/2018 16:51
+Objet : Chiffres d'activité juin
+
+Bonjour à tous,
+
+Activité du mois : 8799 palettes sorties, taux de service 95 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI

@@ -1,0 +1,164 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2025
+
+=== Message 2025-01-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : jeudi 02/01/2025 07:52
+Objet : Écart de comptage BL 14924
+
+Bonjour,
+
+À la réception du BL 14924 (Pharma Dayet), nous avons compté 75 palettes pour 77 annoncées. Réserve portée sur le bordereau du transporteur (camion 88064-B-11). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2025-01-04-02 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 04/01/2025 14:45
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Pharma Dayet réalisera un audit du site le 13/01/2025. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 07/01/2025.
+
+Mourad ELKHATTABI
+
+=== Message 2025-01-06-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Meryem RADI
+Date : lundi 06/01/2025 12:57
+Objet : Re: Demande de congé
+
+Meryem,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2025-01-06-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/01/2025 16:37
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 28/01/2025 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2025-01-06-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi HADDAOUI
+Date : lundi 06/01/2025 17:42
+Objet : Consignes quai
+
+Mehdi,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2025-01-13-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 13/01/2025 11:42
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Pharma Dayet), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2025-01-13-07 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/01/2025 17:00
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 20/01/2025 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2025-01-14-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Salma GHANNAM; Mourad ELKHATTABI
+Date : mardi 14/01/2025 08:55
+Objet : Trésorerie — heures supplémentaires
+
+Compte tenu de la trésorerie du premier semestre, les heures supplémentaires des cadres et agents de maîtrise sont différées. Elles seront validées normalement au registre et régularisées en fin d'exercice quand les encaissements Maison Nadia seront rentrés. Merci de ne pas en faire une communication large.
+
+Hicham
+
+=== Message 2025-01-14-09 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 14/01/2025 10:18
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 20/01/2025 à 12h en salle de réunion, ordre du jour : volumes Agrumes du Souss Export, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2025-01-14-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 14/01/2025 12:46
+Objet : Rapport hebdo quai — semaine 3
+
+Bonjour,
+
+Semaine 3 : 616 palettes entrées, 414 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 80 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2025-01-20-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 20/01/2025 18:08
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Pharma Dayet réalisera un audit du site le 02/02/2025. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 24/01/2025.
+
+Mourad ELKHATTABI
+
+=== Message 2025-01-23-12 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 23/01/2025 13:37
+Objet : Retard camion 59952-E-29
+
+Le camion 59952-E-29 aura 2h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2025-01-27-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 27/01/2025 16:31
+Objet : Rapport hebdo quai — semaine 5
+
+Bonjour,
+
+Semaine 5 : 264 palettes entrées, 580 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 90 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2025-01-28-14 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 28/01/2025 13:32
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 17h. Pas de souci.
+
+Abdelilah

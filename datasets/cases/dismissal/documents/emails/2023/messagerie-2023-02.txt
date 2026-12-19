@@ -1,0 +1,160 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2023
+
+=== Message 2023-02-04-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 04/02/2023 15:56
+Objet : Arrivage Meubles Tamesna — 35 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 1 (35 palettes, BL 32966). Prévoir deux caristes et la zone de stockage D2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2023-02-08-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 08/02/2023 14:09
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2023-02-10-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 10/02/2023 15:52
+Objet : Chariot n°3 en panne
+
+Abdelilah,
+
+Le chariot n°1 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2023-02-11-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 11/02/2023 09:58
+Objet : Rapport hebdo quai — semaine 6
+
+Bonjour,
+
+Semaine 6 : 502 palettes entrées, 879 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 87 %. Point d'attention : quai 3, joint de quai usé.
+
+Abdelilah
+
+=== Message 2023-02-13-05 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/02/2023 12:25
+Objet : Arrivage Cosmétiques Lalla Asmaa — 53 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 2 (53 palettes, BL 75105). Prévoir deux caristes et la zone de stockage D7. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2023-02-13-06 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/02/2023 16:35
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 19/02/2023 à 13h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2023-02-13-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 13/02/2023 17:28
+Objet : Besoin camion mercredi — Agrumes du Souss Export
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Agrumes du Souss Export (45 palettes) ? Chargement au quai 3 à 15h00. Dis-moi si le 32631-B-52 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2023-02-16-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : jeudi 16/02/2023 18:27
+Objet : Re: Demande de congé
+
+Latifa,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-02-20-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ayoub CHRAIBI
+Date : lundi 20/02/2023 13:35
+Objet : Re: Demande de congé
+
+Ayoub,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-02-21-10 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 21/02/2023 12:04
+Objet : Réclamation Agrumes du Souss Export — colis endommagés
+
+Abdelilah,
+
+Agrumes du Souss Export signale 8 cartons endommagés sur la livraison 93018. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2023-02-24-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 24/02/2023 10:18
+Objet : Arrivage Bricolage Zerktouni — 38 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 6 (38 palettes, BL 16237). Prévoir deux caristes et la zone de stockage D2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2023-02-25-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Siham QADIRI
+Date : samedi 25/02/2023 15:16
+Objet : Re: Demande de congé
+
+Siham,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-02-27-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 27/02/2023 09:17
+Objet : Re: Réclamation Cap Bleu Alimentaire
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHRAIBI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 63762-D-58). Je prépare la déclaration au transporteur.
+
+Abdelilah

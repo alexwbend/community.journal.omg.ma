@@ -1,0 +1,161 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2025
+
+=== Message 2025-02-03-01 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 03/02/2025 11:23
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2025-02-03-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 03/02/2025 14:45
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Cosmétiques Lalla Asmaa), il me faut 4 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2025-02-10-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 10/02/2025 08:55
+Objet : Arrivage Boissons Rif Atlantique — 35 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 3 (35 palettes, BL 58146). Prévoir deux caristes et la zone de stockage A2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2025-02-10-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 10/02/2025 16:09
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Agrumes du Souss Export), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2025-02-15-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : samedi 15/02/2025 08:07
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2025-02-17-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 17/02/2025 11:07
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 03/03/2025 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2025-02-17-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 17/02/2025 17:51
+Objet : Besoin camion lundi — Maison Nadia Distribution
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Maison Nadia Distribution (27 palettes) ? Chargement au quai 5 à 12h30. Dis-moi si le 46468-H-30 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2025-02-18-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fatima-Zahra BENJELLOUN-TOUIMI
+Date : mardi 18/02/2025 07:32
+Objet : Consignes quai
+
+Fatima-Zahra,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2025-02-18-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mardi 18/02/2025 12:22
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2025-02-26-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 26/02/2025 08:38
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2025-02-27-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 27/02/2025 11:58
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2025-02-27-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 27/02/2025 15:01
+Objet : Arrivage Meubles Tamesna — 94 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 1 (94 palettes, BL 51856). Prévoir deux caristes et la zone de stockage C5. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2025-02-28-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 28/02/2025 15:28
+Objet : Besoin camion lundi — Maison Nadia Distribution
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Maison Nadia Distribution (18 palettes) ? Chargement au quai 3 à 13h00. Dis-moi si le 34519-D-21 est disponible.
+
+Merci,
+Abdelilah

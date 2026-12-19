@@ -1,0 +1,153 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2023
+
+=== Message 2023-09-04-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 04/09/2023 12:42
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 5 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2023-09-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 04/09/2023 16:04
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Anas QADIRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 54135-A-66). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2023-09-07-03 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 07/09/2023 15:20
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 12/09/2023 à 14h en salle de réunion, ordre du jour : volumes Maison Nadia Distribution, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2023-09-08-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 08/09/2023 08:23
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2023-09-09-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 09/09/2023 09:06
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2023-09-09-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : samedi 09/09/2023 10:14
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2023-09-11-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 11/09/2023 08:27
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 22/09/2023 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2023-09-12-08 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 12/09/2023 09:28
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Boissons Rif Atlantique réalisera un audit du site le 30/09/2023. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 17/09/2023.
+
+Mourad ELKHATTABI
+
+=== Message 2023-09-20-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 20/09/2023 13:25
+Objet : Chariot n°6 en panne
+
+Abdelilah,
+
+Le chariot n°3 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2023-09-21-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Zakaria RADI
+Date : jeudi 21/09/2023 08:31
+Objet : Re: Demande de congé
+
+Zakaria,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-09-22-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 22/09/2023 11:52
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Papeteries Bouznika), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2023-09-23-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 23/09/2023 15:11
+Objet : Rapport hebdo quai — semaine 38
+
+Bonjour,
+
+Semaine 38 : 662 palettes entrées, 407 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 77 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2023-09-27-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 27/09/2023 10:51
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 15h. Pas de souci.
+
+Abdelilah

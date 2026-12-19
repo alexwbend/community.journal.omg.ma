@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2019
+
+=== Message 2019-11-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 02/11/2019 16:53
+Objet : Rapport hebdo quai — semaine 44
+
+Bonjour,
+
+Semaine 44 : 953 palettes entrées, 378 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 78 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2019-11-02-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 02/11/2019 17:45
+Objet : Re: Réclamation Cap Bleu Alimentaire
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHERKAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 65288-B-8). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-11-04-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : lundi 04/11/2019 11:46
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2019-11-04-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 04/11/2019 16:23
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2019-11-07-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 07/11/2019 14:45
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 19/11/2019 (14h-17h). Liste des 4 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2019-11-11-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi DAOUDI
+Date : lundi 11/11/2019 11:02
+Objet : Consignes quai
+
+Mehdi,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2019-11-11-07 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 11/11/2019 15:11
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 13/11/2019 à 12h en salle de réunion, ordre du jour : volumes Papeteries Bouznika, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2019-11-12-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 12/11/2019 14:44
+Objet : Re: Réclamation Cosmétiques Lalla Asmaa
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Imane TAHIRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 49831-D-6). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-11-14-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 14/11/2019 07:47
+Objet : Rapport hebdo quai — semaine 46
+
+Bonjour,
+
+Semaine 46 : 363 palettes entrées, 256 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 82 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah
+
+=== Message 2019-11-19-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 19/11/2019 09:25
+Objet : Re: Réclamation Cap Bleu Alimentaire
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Omar BENJELLOUN-TOUIMI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 31081-D-14). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-11-19-11 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 19/11/2019 15:33
+Objet : Réclamation Agrumes du Souss Export — colis endommagés
+
+Abdelilah,
+
+Agrumes du Souss Export signale 2 cartons endommagés sur la livraison 35949. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2019-11-21-12 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 21/11/2019 08:36
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 26/11/2019 à 12h en salle de réunion, ordre du jour : volumes Boissons Rif Atlantique, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2019-11-27-13 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mercredi 27/11/2019 13:36
+Objet : Chiffres d'activité octobre
+
+Bonjour à tous,
+
+Activité du mois : 7540 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI

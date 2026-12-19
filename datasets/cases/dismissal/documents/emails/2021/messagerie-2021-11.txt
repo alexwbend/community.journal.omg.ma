@@ -1,0 +1,173 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2021
+
+=== Message 2021-11-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 03/11/2021 08:38
+Objet : Écart de comptage BL 31783
+
+Bonjour,
+
+À la réception du BL 31783 (Comptoir Chaouia), nous avons compté 24 palettes pour 27 annoncées. Réserve portée sur le bordereau du transporteur (camion 62189-D-55). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2021-11-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 04/11/2021 17:23
+Objet : Besoin camion mercredi — Papeteries Bouznika
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Papeteries Bouznika (29 palettes) ? Chargement au quai 6 à 12h00. Dis-moi si le 98665-H-60 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2021-11-05-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 05/11/2021 17:04
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2021-11-08-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 08/11/2021 15:39
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-11-08-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : lundi 08/11/2021 18:02
+Objet : Consignes quai
+
+Anas,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2021-11-09-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 09/11/2021 13:12
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 18/11/2021 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2021-11-12-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 12/11/2021 10:05
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Mehdi DAOUDI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 41878-E-68). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2021-11-17-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 17/11/2021 09:00
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Meubles Tamesna), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2021-11-18-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Mourad ELKHATTABI; Abdelilah BENNACEUR; Fouad RHAZI
+Date : jeudi 18/11/2021 17:05
+Objet : Transferts urgents entre sites
+
+Bonjour,
+
+Rappel de pratique : pour les urgences inter-sites on ne bloque pas un camion au portail pour une signature. Le chargement part sur instruction orale d'un membre de la direction ou du responsable d'exploitation, et le bon est régularisé le lendemain au plus tard. Les clients attendent, nous ne pouvons pas nous permettre des retards d'un jour.
+
+Hicham
+
+=== Message 2021-11-19-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 19/11/2021 12:08
+Objet : Chariot n°1 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-11-22-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 22/11/2021 17:33
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Boissons Rif Atlantique), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2021-11-23-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fatima-Zahra JABRI
+Date : mardi 23/11/2021 12:04
+Objet : Re: Demande de congé
+
+Fatima-Zahra,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2021-11-23-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 23/11/2021 14:55
+Objet : Besoin camion lundi — Comptoir Chaouia
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Comptoir Chaouia (87 palettes) ? Chargement au quai 5 à 7h00. Dis-moi si le 92566-H-34 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2021-11-29-14 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 29/11/2021 07:52
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 30/11/2021 à 9h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement

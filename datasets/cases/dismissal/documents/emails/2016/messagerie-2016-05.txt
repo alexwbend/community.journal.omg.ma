@@ -1,0 +1,123 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mai 2016
+
+=== Message 2016-05-02-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 02/05/2016 12:47
+Objet : Chiffres d'activité avril
+
+Bonjour à tous,
+
+Activité du mois : 6427 palettes sorties, taux de service 93 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2016-05-05-02 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 05/05/2016 15:37
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 28/05/2016. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI
+
+=== Message 2016-05-07-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : samedi 07/05/2016 18:08
+Objet : Consignes quai
+
+Omar,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2016-05-14-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 14/05/2016 09:19
+Objet : Réclamation Meubles Tamesna — colis endommagés
+
+Abdelilah,
+
+Meubles Tamesna signale 3 cartons endommagés sur la livraison 93188. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2016-05-14-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 14/05/2016 15:37
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2016-05-18-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : mercredi 18/05/2016 12:16
+Objet : Consignes quai
+
+Omar,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2016-05-23-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 23/05/2016 14:42
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Omar BENJELLOUN-TOUIMI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 28472-E-26). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2016-05-24-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 24/05/2016 15:56
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Sahara Électro réalisera un audit du site le 10/06/2016. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 28/05/2016.
+
+Youssef BENHADDOU
+
+=== Message 2016-05-25-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : mercredi 25/05/2016 10:51
+Objet : Consignes quai
+
+Omar,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2016-05-26-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 26/05/2016 12:01
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur

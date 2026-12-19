@@ -1,0 +1,161 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juin 2022
+
+=== Message 2022-06-06-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/06/2022 12:36
+Objet : Arrivage Sahara Électro — 83 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 6 (83 palettes, BL 52689). Prévoir deux caristes et la zone de stockage C6. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2022-06-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Siham QADIRI
+Date : lundi 06/06/2022 15:37
+Objet : Re: Demande de congé
+
+Siham,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2022-06-07-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 07/06/2022 08:46
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Cosmétiques Lalla Asmaa), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2022-06-07-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 07/06/2022 10:17
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 12/06/2022 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2022-06-08-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 08/06/2022 16:32
+Objet : Écart de comptage BL 34189
+
+Bonjour,
+
+À la réception du BL 34189 (Textiles Oum Rabii), nous avons compté 69 palettes pour 72 annoncées. Réserve portée sur le bordereau du transporteur (camion 19887-E-10). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2022-06-09-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 09/06/2022 12:21
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°1 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2022-06-13-07 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/06/2022 07:56
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Sahara Électro réalisera un audit du site le 19/06/2022. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 17/06/2022.
+
+Mourad ELKHATTABI
+
+=== Message 2022-06-15-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi DAOUDI
+Date : mercredi 15/06/2022 17:32
+Objet : Re: Demande de congé
+
+Mehdi,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2022-06-17-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 17/06/2022 08:24
+Objet : Chariot n°3 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2022-06-17-10 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 17/06/2022 16:50
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 14/08/2022. Pouvez-vous valider ?
+
+Merci,
+Imane TAHIRI
+
+=== Message 2022-06-18-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 18/06/2022 18:22
+Objet : Écart de comptage BL 61400
+
+Bonjour,
+
+À la réception du BL 61400 (Boissons Rif Atlantique), nous avons compté 59 palettes pour 62 annoncées. Réserve portée sur le bordereau du transporteur (camion 5725-D-40). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2022-06-25-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 25/06/2022 09:47
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 03/07/2022 (14h-17h). Liste des 8 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2022-06-25-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 25/06/2022 17:19
+Objet : Besoin camion jeudi — Meubles Tamesna
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Meubles Tamesna (30 palettes) ? Chargement au quai 6 à 12h30. Dis-moi si le 52595-D-8 est disponible.
+
+Merci,
+Abdelilah

@@ -1,0 +1,75 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2013
+
+=== Message 2013-08-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Hicham LAMRANI
+Date : vendredi 02/08/2013 08:09
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2013-08-03-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 03/08/2013 12:31
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 14/08/2013 (14h-17h). Liste des 6 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2013-08-12-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Othmane SEBTI
+Date : lundi 12/08/2013 08:00
+Objet : Re: Demande de congé
+
+Othmane,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2013-08-13-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 13/08/2013 18:17
+Objet : Re: Réclamation Maison Nadia Distribution
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Kenza CHRAIBI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 56947-A-25). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2013-08-15-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous
+Date : jeudi 15/08/2013 15:20
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Hicham LAMRANI
+
+=== Message 2013-08-22-06 ===
+De : Latifa CHERKAOUI <l.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 22/08/2013 12:11
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 22/09/2013. Pouvez-vous valider ?
+
+Merci,
+Latifa CHERKAOUI

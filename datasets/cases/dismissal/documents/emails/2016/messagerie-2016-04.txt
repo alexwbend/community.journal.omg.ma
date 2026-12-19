@@ -1,0 +1,117 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2016
+
+=== Message 2016-04-02-01 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 02/04/2016 09:20
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2016-04-09-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 09/04/2016 11:16
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 15/04/2016 à 11h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2016-04-09-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 09/04/2016 11:19
+Objet : Chariot n°6 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2016-04-12-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : mardi 12/04/2016 17:54
+Objet : Re: Demande de congé
+
+Latifa,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2016-04-13-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 13/04/2016 17:15
+Objet : Retard camion 94297-B-74
+
+Le camion 94297-B-74 aura 1h de retard sur le chargement Agrumes du Souss Export. Je préviens le client. Peux-tu décaler le créneau du quai 2 ?
+
+Fouad RHAZI
+
+=== Message 2016-04-16-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 16/04/2016 16:26
+Objet : Retard camion 8635-A-18
+
+Le camion 8635-A-18 aura 1h de retard sur le chargement Papeteries Bouznika. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2016-04-18-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 18/04/2016 11:45
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Papeteries Bouznika), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2016-04-19-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 19/04/2016 14:43
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa réalisera un audit du site le 26/04/2016. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 23/04/2016.
+
+Youssef BENHADDOU
+
+=== Message 2016-04-22-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 22/04/2016 14:16
+Objet : Chiffres d'activité mars
+
+Bonjour à tous,
+
+Activité du mois : 9584 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2016-04-25-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 25/04/2016 14:52
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 15h. Pas de souci.
+
+Abdelilah

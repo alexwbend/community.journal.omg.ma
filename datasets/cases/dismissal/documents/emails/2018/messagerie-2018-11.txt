@@ -1,0 +1,121 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2018
+
+=== Message 2018-11-05-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 05/11/2018 15:01
+Objet : Rapport hebdo quai — semaine 45
+
+Bonjour,
+
+Semaine 45 : 918 palettes entrées, 822 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 90 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah
+
+=== Message 2018-11-07-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 07/11/2018 14:59
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2018-11-13-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 13/11/2018 16:24
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 26/11/2018 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2018-11-14-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mercredi 14/11/2018 07:36
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2018-11-14-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 14/11/2018 11:22
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2018-11-17-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 17/11/2018 13:34
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 01/12/2018 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2018-11-19-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 19/11/2018 14:59
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Pharma Dayet réalisera un audit du site le 25/11/2018. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 24/11/2018.
+
+Youssef BENHADDOU
+
+=== Message 2018-11-21-08 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 21/11/2018 14:51
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 26/11/2018 à 15h en salle de réunion, ordre du jour : volumes Textiles Oum Rabii, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2018-11-22-09 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 22/11/2018 14:43
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 23/11/2018 à 15h en salle de réunion, ordre du jour : volumes Maison Nadia Distribution, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2018-11-26-10 ===
+De : Anas QADIRI <a.qadiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 26/11/2018 13:41
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 07/01/2019. Pouvez-vous valider ?
+
+Merci,
+Anas QADIRI

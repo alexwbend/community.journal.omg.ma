@@ -1,0 +1,70 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2012
+
+=== Message 2012-09-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 03/09/2012 17:20
+Objet : Écart de comptage BL 32363
+
+Bonjour,
+
+À la réception du BL 32363 (Comptoir Chaouia), nous avons compté 20 palettes pour 21 annoncées. Réserve portée sur le bordereau du transporteur (camion 19909-D-72). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2012-09-08-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 08/09/2012 11:10
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2012-09-10-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 10/09/2012 15:36
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2012-09-12-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mercredi 12/09/2012 12:48
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 20/09/2012 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2012-09-14-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : vendredi 14/09/2012 10:00
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 19/09/2012 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2012-09-18-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous
+Date : mardi 18/09/2012 08:59
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Hicham LAMRANI

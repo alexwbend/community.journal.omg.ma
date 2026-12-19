@@ -1,0 +1,155 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2022
+
+=== Message 2022-10-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 01/10/2022 15:52
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2022-10-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 05/10/2022 14:17
+Objet : Écart de comptage BL 39801
+
+Bonjour,
+
+À la réception du BL 39801 (Bricolage Zerktouni), nous avons compté 58 palettes pour 61 annoncées. Réserve portée sur le bordereau du transporteur (camion 40878-D-23). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2022-10-07-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 07/10/2022 08:49
+Objet : Retard camion 46112-A-6
+
+Le camion 46112-A-6 aura 2h de retard sur le chargement Cap Bleu Alimentaire. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2022-10-08-04 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 08/10/2022 09:36
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 11/10/2022 à 9h en salle de réunion, ordre du jour : volumes Textiles Oum Rabii, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2022-10-10-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi HADDAOUI
+Date : lundi 10/10/2022 15:37
+Objet : Consignes quai
+
+Mehdi,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2022-10-17-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 17/10/2022 07:51
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2022-10-17-07 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 17/10/2022 09:42
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Meubles Tamesna réalisera un audit du site le 24/10/2022. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 21/10/2022.
+
+Mourad ELKHATTABI
+
+=== Message 2022-10-19-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mercredi 19/10/2022 15:45
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 5843 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2022-10-24-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 24/10/2022 18:04
+Objet : Réclamation Bricolage Zerktouni — colis endommagés
+
+Abdelilah,
+
+Bricolage Zerktouni signale 9 cartons endommagés sur la livraison 19196. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2022-10-24-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 24/10/2022 18:18
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2022-10-25-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 25/10/2022 09:15
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 31/10/2022 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2022-10-26-12 ===
+De : Mehdi HADDAOUI <m.haddaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 26/10/2022 11:01
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 11/12/2022. Pouvez-vous valider ?
+
+Merci,
+Mehdi HADDAOUI
+
+=== Message 2022-10-28-13 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 28/10/2022 13:06
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 4871 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI

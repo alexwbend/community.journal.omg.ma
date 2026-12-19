@@ -1,0 +1,124 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2016
+
+=== Message 2016-11-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 01/11/2016 09:08
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Sahara Électro), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2016-11-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 05/11/2016 07:40
+Objet : Besoin camion vendredi — Meubles Tamesna
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Meubles Tamesna (35 palettes) ? Chargement au quai 6 à 14h00. Dis-moi si le 13332-E-19 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2016-11-07-03 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 07/11/2016 10:26
+Objet : Chiffres d'activité octobre
+
+Bonjour à tous,
+
+Activité du mois : 4789 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2016-11-08-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 08/11/2016 10:37
+Objet : Re: Réclamation Boissons Rif Atlantique
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Younes GUENNOUN, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 20849-A-69). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2016-11-14-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 14/11/2016 08:27
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2016-11-21-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Naima OUAZZANI
+Date : lundi 21/11/2016 08:30
+Objet : Consignes quai
+
+Naima,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2016-11-21-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi DAOUDI
+Date : lundi 21/11/2016 10:15
+Objet : Re: Demande de congé
+
+Mehdi,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2016-11-23-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mercredi 23/11/2016 08:19
+Objet : Chiffres d'activité octobre
+
+Bonjour à tous,
+
+Activité du mois : 7506 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2016-11-24-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Younes GUENNOUN
+Date : jeudi 24/11/2016 07:40
+Objet : Consignes quai
+
+Younes,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2016-11-26-10 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 26/11/2016 07:33
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 30/12/2016. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI

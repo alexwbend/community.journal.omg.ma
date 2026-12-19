@@ -1,0 +1,157 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2020
+
+=== Message 2020-08-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 03/08/2020 16:30
+Objet : Rapport hebdo quai — semaine 32
+
+Bonjour,
+
+Semaine 32 : 754 palettes entrées, 583 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 79 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2020-08-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 05/08/2020 09:12
+Objet : Besoin camion jeudi — Sahara Électro
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Sahara Électro (39 palettes) ? Chargement au quai 5 à 12h00. Dis-moi si le 41271-E-67 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2020-08-07-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 07/08/2020 09:48
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°1 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2020-08-11-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 11/08/2020 18:27
+Objet : Re: Réclamation Cap Bleu Alimentaire
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Naima OUAZZANI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 98077-B-2). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2020-08-12-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi HADDAOUI
+Date : mercredi 12/08/2020 07:33
+Objet : Re: Demande de congé
+
+Mehdi,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2020-08-12-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 12/08/2020 14:14
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2020-08-13-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 13/08/2020 08:24
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2020-08-19-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 19/08/2020 10:46
+Objet : Arrivage Cosmétiques Lalla Asmaa — 54 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 4 (54 palettes, BL 83309). Prévoir deux caristes et la zone de stockage A8. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2020-08-19-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 19/08/2020 13:58
+Objet : Chariot n°5 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2020-08-22-10 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 22/08/2020 15:04
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 26/08/2020 à 14h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2020-08-25-11 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 25/08/2020 08:12
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 31/08/2020 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2020-08-28-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 28/08/2020 09:31
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2020-08-28-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : vendredi 28/08/2020 15:51
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM

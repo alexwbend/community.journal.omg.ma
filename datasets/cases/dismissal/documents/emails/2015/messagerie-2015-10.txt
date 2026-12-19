@@ -1,0 +1,119 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2015
+
+=== Message 2015-10-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 02/10/2015 09:04
+Objet : Rapport hebdo quai — semaine 40
+
+Bonjour,
+
+Semaine 40 : 886 palettes entrées, 536 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 77 %. Point d'attention : quai 3, joint de quai usé.
+
+Abdelilah
+
+=== Message 2015-10-03-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 03/10/2015 15:15
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 07/10/2015 à 9h en salle de réunion, ordre du jour : volumes Sahara Électro, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2015-10-06-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 06/10/2015 17:47
+Objet : Arrivage Maison Nadia Distribution — 45 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 2 (45 palettes, BL 48267). Prévoir deux caristes et la zone de stockage A7. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2015-10-10-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 10/10/2015 08:45
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 13/10/2015 à 12h en salle de réunion, ordre du jour : volumes Sahara Électro, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2015-10-13-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 13/10/2015 11:06
+Objet : Réclamation Papeteries Bouznika — colis endommagés
+
+Abdelilah,
+
+Papeteries Bouznika signale 3 cartons endommagés sur la livraison 69379. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2015-10-19-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 19/10/2015 09:26
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°6 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2015-10-20-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 20/10/2015 07:49
+Objet : Réclamation Meubles Tamesna — colis endommagés
+
+Abdelilah,
+
+Meubles Tamesna signale 8 cartons endommagés sur la livraison 69020. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2015-10-23-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 23/10/2015 16:13
+Objet : Retard camion 77373-A-66
+
+Le camion 77373-A-66 aura 1h de retard sur le chargement Cosmétiques Lalla Asmaa. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2015-10-27-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 27/10/2015 07:32
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Meubles Tamesna réalisera un audit du site le 11/11/2015. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 01/11/2015.
+
+Youssef BENHADDOU
+
+=== Message 2015-10-28-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 28/10/2015 07:51
+Objet : Retard camion 96337-H-71
+
+Le camion 96337-H-71 aura 3h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI

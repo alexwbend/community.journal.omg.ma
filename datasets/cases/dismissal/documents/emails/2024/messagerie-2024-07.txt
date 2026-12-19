@@ -1,0 +1,156 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juillet 2024
+
+=== Message 2024-07-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 03/07/2024 08:23
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Comptoir Chaouia), il me faut 4 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2024-07-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : jeudi 04/07/2024 08:15
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2024-07-08-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 08/07/2024 15:13
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2024-07-09-04 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 09/07/2024 11:29
+Objet : Retard camion 66749-D-17
+
+Le camion 66749-D-17 aura 3h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2024-07-09-05 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 09/07/2024 17:18
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 15/07/2024 à 10h en salle de réunion, ordre du jour : volumes Cap Bleu Alimentaire, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2024-07-12-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 12/07/2024 12:10
+Objet : Re: Réclamation Sahara Électro
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Mehdi DAOUDI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 72375-H-7). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2024-07-16-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 16/07/2024 15:10
+Objet : Écart de comptage BL 93958
+
+Bonjour,
+
+À la réception du BL 93958 (Meubles Tamesna), nous avons compté 6 palettes pour 8 annoncées. Réserve portée sur le bordereau du transporteur (camion 75247-A-61). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2024-07-17-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 17/07/2024 10:22
+Objet : Chariot n°6 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2024-07-18-09 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 18/07/2024 14:59
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 22/07/2024 à 12h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2024-07-20-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Siham QADIRI
+Date : samedi 20/07/2024 07:42
+Objet : Consignes quai
+
+Siham,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2024-07-25-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 25/07/2024 13:09
+Objet : Besoin camion jeudi — Pharma Dayet
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Pharma Dayet (73 palettes) ? Chargement au quai 1 à 10h30. Dis-moi si le 20332-D-5 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2024-07-27-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 27/07/2024 09:08
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2024-07-29-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : lundi 29/07/2024 16:18
+Objet : Consignes quai
+
+Anas,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah

@@ -1,0 +1,125 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2015
+
+=== Message 2015-08-01-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 01/08/2015 14:14
+Objet : Arrivage Maison Nadia Distribution — 15 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 2 (15 palettes, BL 69596). Prévoir deux caristes et la zone de stockage C4. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2015-08-07-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 07/08/2015 14:40
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 18/08/2015 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2015-08-10-03 ===
+De : Latifa CHERKAOUI <l.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 10/08/2015 09:11
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 19/09/2015. Pouvez-vous valider ?
+
+Merci,
+Latifa CHERKAOUI
+
+=== Message 2015-08-15-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 15/08/2015 16:10
+Objet : Écart de comptage BL 37070
+
+Bonjour,
+
+À la réception du BL 37070 (Cosmétiques Lalla Asmaa), nous avons compté 20 palettes pour 21 annoncées. Réserve portée sur le bordereau du transporteur (camion 54500-H-53). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2015-08-17-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 17/08/2015 12:19
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Pharma Dayet), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2015-08-17-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : lundi 17/08/2015 17:56
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2015-08-22-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Naima OUAZZANI
+Date : samedi 22/08/2015 11:49
+Objet : Consignes quai
+
+Naima,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2015-08-22-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 22/08/2015 17:16
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 26/08/2015 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2015-08-25-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 25/08/2015 11:50
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 03/09/2015 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2015-08-25-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 25/08/2015 13:20
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM

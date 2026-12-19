@@ -1,0 +1,211 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mai 2026
+
+=== Message 2026-05-04-01 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 04/05/2026 12:29
+Objet : Chariot n°2 en panne
+
+Abdelilah,
+
+Le chariot n°2 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2026-05-04-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 04/05/2026 12:55
+Objet : Retard camion 55163-H-48
+
+Le camion 55163-H-48 aura 3h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2026-05-09-03 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 09/05/2026 13:34
+Objet : Chiffres d'activité avril
+
+Bonjour à tous,
+
+Activité du mois : 5270 palettes sorties, taux de service 95 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2026-05-09-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 09/05/2026 15:17
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 26/05/2026 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2026-05-11-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 11/05/2026 09:40
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 19/05/2026 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2026-05-14-06 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Hicham LAMRANI
+Date : jeudi 14/05/2026 20:15
+Objet : Palette Maison Nadia — Nouaceur
+
+Bonsoir Hicham,
+
+Palette PAL-2026-051433 : reçue à Nouaceur à 17h34 (scan réception OK), le camion 8745-B-6 est rentré à 18h21. Côté Casablanca la sortie WMS n'a pas été validée (le transfert avait été saisi par Imane sur ton instruction). Je valide demain matin. Abdelilah était parti à 13h pour son rendez-vous médical, c'est F. Rhazi qui a supervisé le chargement avec moi.
+
+Mourad
+
+=== Message 2026-05-15-07 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : vendredi 15/05/2026 09:12
+Objet : Bennaceur — palette Maison Nadia
+
+Salma,
+
+Mourad m'a signalé hier soir que la palette Maison Nadia partie jeudi après-midi n'était pas régularisée dans le WMS. Abdelilah est le responsable du quai et du stock, il doit en répondre. J'estime que c'est une faute grave (sortie de marchandise hors procédure). Voyez avec le cabinet comment procéder.
+
+Hicham
+
+=== Message 2026-05-15-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Hicham LAMRANI
+Date : vendredi 15/05/2026 10:03
+Objet : Re: Bennaceur — palette Maison Nadia
+
+Bien reçu. Je prépare le dossier disciplinaire et vous propose de le convoquer la semaine prochaine.
+
+Salma
+
+=== Message 2026-05-15-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 15/05/2026 15:02
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 07/06/2026 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2026-05-16-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 16/05/2026 13:46
+Objet : Chariot n°3 en panne
+
+Abdelilah,
+
+Le chariot n°3 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2026-05-17-11 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : dimanche 17/05/2026 18:20
+Objet : Dispense d'activité
+
+Bonjour Monsieur Bennaceur,
+
+À compter du lundi 18/05/2026 et jusqu'à nouvel ordre, vous êtes dispensé d'activité avec maintien de votre rémunération. Vous n'avez plus accès au site ni au WMS. Une convocation vous parviendra.
+
+Salma Ghannam
+
+=== Message 2026-05-19-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 19/05/2026 16:34
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2026-05-19-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Siham QADIRI
+Date : mardi 19/05/2026 17:05
+Objet : Consignes quai
+
+Siham,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2026-05-20-14 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : mercredi 20/05/2026 13:44
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 22/05/2026 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2026-05-22-15 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : vendredi 22/05/2026 08:49
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2026-05-25-16 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 25/05/2026 15:59
+Objet : Retard camion 40846-E-34
+
+Le camion 40846-E-34 aura 3h de retard sur le chargement Cap Bleu Alimentaire. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2026-05-26-17 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 26/05/2026 10:37
+Objet : Besoin camion mercredi — Agrumes du Souss Export
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Agrumes du Souss Export (90 palettes) ? Chargement au quai 2 à 11h30. Dis-moi si le 19647-E-60 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2026-05-27-18 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Hicham LAMRANI
+Date : mercredi 27/05/2026 15:40
+Objet : Bennaceur — convocation
+
+Hicham,
+
+La convocation n'est pas encore partie : le cabinet n'a pas rendu sa note et le délégué du personnel est en congé jusqu'au 10/06. Je peux envoyer la convocation sans lui si vous le souhaitez.
+
+Salma

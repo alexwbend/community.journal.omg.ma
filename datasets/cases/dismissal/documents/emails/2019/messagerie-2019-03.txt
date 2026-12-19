@@ -1,0 +1,169 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2019
+
+=== Message 2019-03-01-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 01/03/2019 07:31
+Objet : Arrivage Agrumes du Souss Export — 66 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 1 (66 palettes, BL 80716). Prévoir deux caristes et la zone de stockage B2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2019-03-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : lundi 04/03/2019 13:08
+Objet : Re: Demande de congé
+
+Omar,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2019-03-07-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Cc : Fouad RHAZI
+Date : jeudi 07/03/2019 08:52
+Objet : Dépannage Nouaceur — chariot et palettes
+
+Abdelilah,
+
+Comme convenu au téléphone : Nouaceur est en rupture de moyens cette semaine. Tu peux prêter le chariot n°3 à l'équipe de Nouaceur jusqu'à vendredi, et déplacer les palettes entre les deux sites avec le camion de service sans attendre le bon de sortie, c'est moi qui valide. Je régularise les bons après coup avec le gardien.
+Tiens-moi au courant en fin de journée.
+
+Youssef
+
+=== Message 2019-03-11-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 11/03/2019 15:07
+Objet : Arrivage Agrumes du Souss Export — 17 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 1 (17 palettes, BL 11773). Prévoir deux caristes et la zone de stockage D8. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2019-03-12-05 ===
+De : Anas QADIRI <a.qadiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 12/03/2019 17:36
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 29/04/2019. Pouvez-vous valider ?
+
+Merci,
+Anas QADIRI
+
+=== Message 2019-03-15-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi DAOUDI
+Date : vendredi 15/03/2019 12:45
+Objet : Re: Demande de congé
+
+Mehdi,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2019-03-15-07 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 15/03/2019 15:34
+Objet : Retard camion 74985-H-52
+
+Le camion 74985-H-52 aura 1h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2019-03-18-08 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 18/03/2019 09:46
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 19/03/2019 à 11h en salle de réunion, ordre du jour : volumes Maison Nadia Distribution, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2019-03-18-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 18/03/2019 12:11
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 11/04/2019 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2019-03-19-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 19/03/2019 17:35
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2019-03-20-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 20/03/2019 17:36
+Objet : Rapport hebdo quai — semaine 12
+
+Bonjour,
+
+Semaine 12 : 579 palettes entrées, 483 sorties, 0 incident(s) de manutention sans blessure. Taux d'occupation 88 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah
+
+=== Message 2019-03-21-12 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 21/03/2019 17:09
+Objet : Réclamation Cosmétiques Lalla Asmaa — colis endommagés
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa signale 5 cartons endommagés sur la livraison 45798. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2019-03-23-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 23/03/2019 17:04
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 04/04/2019 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2019-03-28-14 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 28/03/2019 12:41
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 16h. Pas de souci.
+
+Abdelilah

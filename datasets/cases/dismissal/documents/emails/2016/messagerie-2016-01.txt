@@ -1,0 +1,126 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2016
+
+=== Message 2016-01-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Younes GUENNOUN
+Date : samedi 02/01/2016 15:31
+Objet : Re: Demande de congé
+
+Younes,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2016-01-04-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : lundi 04/01/2016 08:17
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2016-01-13-03 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 13/01/2016 16:03
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 05/03/2016. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI
+
+=== Message 2016-01-15-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 15/01/2016 09:08
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Bricolage Zerktouni), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2016-01-18-05 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 18/01/2016 08:14
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 26/02/2016. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI
+
+=== Message 2016-01-25-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 25/01/2016 11:01
+Objet : Besoin camion lundi — Papeteries Bouznika
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Papeteries Bouznika (86 palettes) ? Chargement au quai 1 à 14h00. Dis-moi si le 1862-E-59 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2016-01-25-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 25/01/2016 11:20
+Objet : Écart de comptage BL 10323
+
+Bonjour,
+
+À la réception du BL 10323 (Cap Bleu Alimentaire), nous avons compté 75 palettes pour 77 annoncées. Réserve portée sur le bordereau du transporteur (camion 19456-D-43). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2016-01-26-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 26/01/2016 13:02
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 19/02/2016 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2016-01-27-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 27/01/2016 10:40
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Sahara Électro), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2016-01-28-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 28/01/2016 12:37
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM

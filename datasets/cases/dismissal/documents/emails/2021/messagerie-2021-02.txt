@@ -1,0 +1,155 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2021
+
+=== Message 2021-02-01-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 01/02/2021 11:52
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 21/02/2021 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2021-02-02-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 02/02/2021 17:32
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 20/02/2021. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 05/02/2021.
+
+Youssef BENHADDOU
+
+=== Message 2021-02-04-03 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 04/02/2021 09:14
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 06/02/2021 à 12h en salle de réunion, ordre du jour : volumes Papeteries Bouznika, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2021-02-05-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 05/02/2021 07:36
+Objet : Arrivage Comptoir Chaouia — 86 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 5 (86 palettes, BL 31885). Prévoir deux caristes et la zone de stockage B4. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2021-02-06-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 06/02/2021 17:24
+Objet : Chariot n°6 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-02-08-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 08/02/2021 14:59
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-02-12-07 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 12/02/2021 09:21
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 13/02/2021 à 15h en salle de réunion, ordre du jour : volumes Maison Nadia Distribution, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2021-02-13-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 13/02/2021 10:22
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Papeteries Bouznika), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2021-02-15-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 15/02/2021 14:10
+Objet : Retard camion 82684-H-68
+
+Le camion 82684-H-68 aura 3h de retard sur le chargement Agrumes du Souss Export. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2021-02-19-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 19/02/2021 10:37
+Objet : Re: Réclamation Bricolage Zerktouni
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Meryem EL IDRISSI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 94005-D-73). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2021-02-22-11 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 22/02/2021 12:33
+Objet : Réclamation Boissons Rif Atlantique — colis endommagés
+
+Abdelilah,
+
+Boissons Rif Atlantique signale 5 cartons endommagés sur la livraison 28205. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2021-02-26-12 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 26/02/2021 10:56
+Objet : Chariot n°8 en panne
+
+Abdelilah,
+
+Le chariot n°6 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-02-27-13 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 27/02/2021 17:52
+Objet : Retard camion 42018-D-21
+
+Le camion 42018-D-21 aura 2h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI

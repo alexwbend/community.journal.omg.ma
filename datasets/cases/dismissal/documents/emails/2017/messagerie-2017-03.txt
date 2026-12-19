@@ -1,0 +1,122 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2017
+
+=== Message 2017-03-04-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 04/03/2017 08:05
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 15/03/2017 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2017-03-13-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/03/2017 14:27
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 04/04/2017 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2017-03-13-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/03/2017 17:54
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 31/03/2017. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 16/03/2017.
+
+Youssef BENHADDOU
+
+=== Message 2017-03-14-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 14/03/2017 10:55
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 23/03/2017 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2017-03-18-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 18/03/2017 17:54
+Objet : Réclamation Cap Bleu Alimentaire — colis endommagés
+
+Abdelilah,
+
+Cap Bleu Alimentaire signale 3 cartons endommagés sur la livraison 25987. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2017-03-20-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 20/03/2017 08:34
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 24/03/2017 à 11h en salle de réunion, ordre du jour : volumes Sahara Électro, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2017-03-21-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 21/03/2017 16:14
+Objet : Re: Réclamation Papeteries Bouznika
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Mehdi HADDAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 4069-H-67). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2017-03-23-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Younes GUENNOUN
+Date : jeudi 23/03/2017 11:05
+Objet : Consignes quai
+
+Younes,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2017-03-25-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 25/03/2017 12:51
+Objet : Re: Réclamation Cap Bleu Alimentaire
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Mehdi DAOUDI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 16310-H-75). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2017-03-25-10 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 25/03/2017 16:34
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Agrumes du Souss Export réalisera un audit du site le 10/04/2017. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 29/03/2017.
+
+Youssef BENHADDOU

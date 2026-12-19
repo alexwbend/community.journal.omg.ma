@@ -1,0 +1,15 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+PLANNING HEBDOMADAIRE — quai Casablanca — semaine du 16/01/2023 au 21/01/2023
+Établi par Mourad ELKHATTABI (directeur de site), visé par Abdelilah BENNACEUR (responsable d'exploitation entrepôt). Codes : A 07h-15h, B 08h-17h, C 09h-18h, R repos, CP congé.
+agent;lun;mar;mer;jeu;ven;sam
+Abdelilah BENNACEUR;B;B;B;B;B;B(8h-12h)
+Naima OUAZZANI;A;R;A;A;B;R
+Siham QADIRI;A;A;A;A;B;R
+Fatima-Zahra BENJELLOUN-TOUIMI;B;C;B;R;B;A(8h-12h)
+Ayoub CHRAIBI;R;A;C;B;A;R
+Mehdi HADDAOUI;C;A;A;C;A;R
+Mehdi DAOUDI;A;C;R;C;B;A(8h-12h)
+Meryem RADI;C;C;A;R;B;R
+Ghita LAZRAK;A;C;B;R;R;R
+Othmane SEBTI;A;C;B;B;A;A(8h-12h)
+Observations : Renfort intérim possible mardi et jeudi.

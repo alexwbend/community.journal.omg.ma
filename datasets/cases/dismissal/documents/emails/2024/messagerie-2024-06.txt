@@ -1,0 +1,157 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juin 2024
+
+=== Message 2024-06-04-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mardi 04/06/2024 08:47
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2024-06-04-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 04/06/2024 18:10
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2024-06-08-03 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 08/06/2024 17:34
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 12/06/2024 à 10h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2024-06-11-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 11/06/2024 13:21
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 21/06/2024 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2024-06-13-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 13/06/2024 12:42
+Objet : Chiffres d'activité mai
+
+Bonjour à tous,
+
+Activité du mois : 9651 palettes sorties, taux de service 95 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-06-13-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : jeudi 13/06/2024 13:14
+Objet : Re: Réclamation Comptoir Chaouia
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Siham QADIRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 67405-B-55). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2024-06-17-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 17/06/2024 12:05
+Objet : Besoin camion jeudi — Bricolage Zerktouni
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Bricolage Zerktouni (47 palettes) ? Chargement au quai 1 à 11h00. Dis-moi si le 99007-H-71 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2024-06-22-08 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 22/06/2024 18:15
+Objet : Réclamation Bricolage Zerktouni — colis endommagés
+
+Abdelilah,
+
+Bricolage Zerktouni signale 5 cartons endommagés sur la livraison 52692. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2024-06-24-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 24/06/2024 09:09
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2024-06-25-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 25/06/2024 17:52
+Objet : Écart de comptage BL 78061
+
+Bonjour,
+
+À la réception du BL 78061 (Cosmétiques Lalla Asmaa), nous avons compté 27 palettes pour 30 annoncées. Réserve portée sur le bordereau du transporteur (camion 59891-H-9). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2024-06-26-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 26/06/2024 09:56
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2024-06-27-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 27/06/2024 07:40
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2024-06-28-13 ===
+De : Meryem EL IDRISSI <m.idrissi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 28/06/2024 11:05
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 27/08/2024. Pouvez-vous valider ?
+
+Merci,
+Meryem EL IDRISSI

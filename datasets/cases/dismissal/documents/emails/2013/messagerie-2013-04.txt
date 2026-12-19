@@ -1,0 +1,75 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2013
+
+=== Message 2013-04-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 01/04/2013 07:39
+Objet : Rapport hebdo quai — semaine 14
+
+Bonjour,
+
+Semaine 14 : 447 palettes entrées, 978 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 79 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2013-04-04-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 04/04/2013 14:09
+Objet : Réclamation Cosmétiques Lalla Asmaa — colis endommagés
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa signale 7 cartons endommagés sur la livraison 72925. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2013-04-13-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 13/04/2013 14:09
+Objet : Besoin camion mercredi — Comptoir Chaouia
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Comptoir Chaouia (23 palettes) ? Chargement au quai 5 à 14h30. Dis-moi si le 32497-A-73 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2013-04-15-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 15/04/2013 15:42
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 29/04/2013 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2013-04-22-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 22/04/2013 12:54
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 28/04/2013 à 9h en salle de réunion, ordre du jour : volumes Boissons Rif Atlantique, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2013-04-24-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Hicham LAMRANI
+Date : mercredi 24/04/2013 16:28
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur

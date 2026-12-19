@@ -1,0 +1,120 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2017
+
+=== Message 2017-02-02-01 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 02/02/2017 17:10
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°6 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2017-02-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 06/02/2017 18:15
+Objet : Écart de comptage BL 84744
+
+Bonjour,
+
+À la réception du BL 84744 (Papeteries Bouznika), nous avons compté 87 palettes pour 90 annoncées. Réserve portée sur le bordereau du transporteur (camion 87984-D-72). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2017-02-11-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Younes GUENNOUN
+Date : samedi 11/02/2017 15:47
+Objet : Re: Demande de congé
+
+Younes,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2017-02-11-04 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 11/02/2017 17:36
+Objet : Retard camion 20167-H-29
+
+Le camion 20167-H-29 aura 1h de retard sur le chargement Maison Nadia Distribution. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2017-02-17-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 17/02/2017 09:32
+Objet : Rapport hebdo quai — semaine 7
+
+Bonjour,
+
+Semaine 7 : 264 palettes entrées, 555 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 79 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2017-02-17-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 17/02/2017 15:02
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2017-02-18-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 18/02/2017 10:14
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 14/03/2017 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2017-02-25-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 25/02/2017 17:22
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2017-02-27-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 27/02/2017 14:51
+Objet : Écart de comptage BL 37580
+
+Bonjour,
+
+À la réception du BL 37580 (Papeteries Bouznika), nous avons compté 35 palettes pour 38 annoncées. Réserve portée sur le bordereau du transporteur (camion 31090-D-67). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2017-02-27-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 27/02/2017 16:28
+Objet : Besoin camion lundi — Textiles Oum Rabii
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Textiles Oum Rabii (94 palettes) ? Chargement au quai 5 à 11h30. Dis-moi si le 32996-D-4 est disponible.
+
+Merci,
+Abdelilah

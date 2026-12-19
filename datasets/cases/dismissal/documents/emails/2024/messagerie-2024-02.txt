@@ -1,0 +1,155 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2024
+
+=== Message 2024-02-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fatima-Zahra BENJELLOUN-TOUIMI
+Date : jeudi 01/02/2024 09:43
+Objet : Re: Demande de congé
+
+Fatima-Zahra,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2024-02-02-02 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 02/02/2024 14:11
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Pharma Dayet réalisera un audit du site le 18/02/2024. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 05/02/2024.
+
+Mourad ELKHATTABI
+
+=== Message 2024-02-02-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 02/02/2024 16:18
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2024-02-03-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 03/02/2024 13:08
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2024-02-05-05 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : lundi 05/02/2024 18:11
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 09/02/2024 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2024-02-08-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 08/02/2024 08:31
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 27/02/2024 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2024-02-08-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : jeudi 08/02/2024 17:52
+Objet : Re: Réclamation Maison Nadia Distribution
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Anas QADIRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 19754-A-69). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2024-02-15-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : jeudi 15/02/2024 12:12
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2024-02-15-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 15/02/2024 15:32
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Papeteries Bouznika réalisera un audit du site le 21/02/2024. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 19/02/2024.
+
+Mourad ELKHATTABI
+
+=== Message 2024-02-20-10 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 20/02/2024 14:23
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 26/02/2024 à 13h en salle de réunion, ordre du jour : volumes Papeteries Bouznika, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2024-02-24-11 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 24/02/2024 17:19
+Objet : Retard camion 43446-A-53
+
+Le camion 43446-A-53 aura 1h de retard sur le chargement Textiles Oum Rabii. Je préviens le client. Peux-tu décaler le créneau du quai 2 ?
+
+Fouad RHAZI
+
+=== Message 2024-02-26-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 26/02/2024 08:54
+Objet : Besoin camion vendredi — Papeteries Bouznika
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Papeteries Bouznika (17 palettes) ? Chargement au quai 2 à 7h00. Dis-moi si le 2837-E-35 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2024-02-27-13 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 27/02/2024 13:43
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 10/03/2024 (14h-17h). Liste des 6 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI

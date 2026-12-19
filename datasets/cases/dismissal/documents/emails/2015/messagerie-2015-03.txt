@@ -1,0 +1,120 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2015
+
+=== Message 2015-03-02-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 02/03/2015 08:24
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 10/03/2015 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2015-03-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 05/03/2015 13:00
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2015-03-06-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : vendredi 06/03/2015 18:25
+Objet : Re: Demande de congé
+
+Latifa,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2015-03-07-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Naima OUAZZANI
+Date : samedi 07/03/2015 08:09
+Objet : Re: Demande de congé
+
+Naima,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2015-03-09-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Naima OUAZZANI
+Date : lundi 09/03/2015 08:55
+Objet : Re: Demande de congé
+
+Naima,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2015-03-10-06 ===
+De : Othmane SEBTI <o.sebti@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 10/03/2015 08:07
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 17/04/2015. Pouvez-vous valider ?
+
+Merci,
+Othmane SEBTI
+
+=== Message 2015-03-10-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 10/03/2015 12:20
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 15/03/2015 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2015-03-14-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 14/03/2015 15:52
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2015-03-19-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 19/03/2015 16:56
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 01/04/2015 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2015-03-26-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 26/03/2015 10:12
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 16h. Pas de souci.
+
+Abdelilah

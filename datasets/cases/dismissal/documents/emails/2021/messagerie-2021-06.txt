@@ -1,0 +1,153 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juin 2021
+
+=== Message 2021-06-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 02/06/2021 12:32
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Pharma Dayet), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2021-06-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 05/06/2021 15:11
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-06-05-03 ===
+De : Fatima-Zahra JABRI <f.jabri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 05/06/2021 15:56
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 13/07/2021. Pouvez-vous valider ?
+
+Merci,
+Fatima-Zahra JABRI
+
+=== Message 2021-06-07-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 07/06/2021 16:48
+Objet : Chiffres d'activité mai
+
+Bonjour à tous,
+
+Activité du mois : 2584 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2021-06-08-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 08/06/2021 17:51
+Objet : Chariot n°5 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-06-10-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 10/06/2021 11:36
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-06-12-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 12/06/2021 09:33
+Objet : Rapport hebdo quai — semaine 23
+
+Bonjour,
+
+Semaine 23 : 632 palettes entrées, 388 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 87 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2021-06-16-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 16/06/2021 13:58
+Objet : Retard camion 38260-B-17
+
+Le camion 38260-B-17 aura 3h de retard sur le chargement Cap Bleu Alimentaire. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2021-06-19-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : samedi 19/06/2021 10:29
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2021-06-21-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 21/06/2021 17:02
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2021-06-22-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 22/06/2021 10:14
+Objet : Re: Réclamation Comptoir Chaouia
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Anas QADIRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 60218-A-80). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2021-06-23-12 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 23/06/2021 08:31
+Objet : Retard camion 98423-H-11
+
+Le camion 98423-H-11 aura 3h de retard sur le chargement Boissons Rif Atlantique. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2021-06-24-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 24/06/2021 17:44
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur

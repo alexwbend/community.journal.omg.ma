@@ -1,0 +1,152 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2025
+
+=== Message 2025-12-02-01 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 02/12/2025 15:48
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 07/12/2025 à 16h en salle de réunion, ordre du jour : volumes Cap Bleu Alimentaire, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2025-12-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 05/12/2025 16:39
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2025-12-08-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 08/12/2025 16:43
+Objet : Réclamation Cosmétiques Lalla Asmaa — colis endommagés
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa signale 4 cartons endommagés sur la livraison 53439. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2025-12-11-04 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 11/12/2025 11:31
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 17/12/2025 à 11h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2025-12-11-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : jeudi 11/12/2025 16:03
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2025-12-12-06 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 12/12/2025 11:38
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Agrumes du Souss Export réalisera un audit du site le 22/12/2025. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 17/12/2025.
+
+Mourad ELKHATTABI
+
+=== Message 2025-12-19-07 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 19/12/2025 08:47
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 23/12/2025 à 14h en salle de réunion, ordre du jour : volumes Maison Nadia Distribution, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2025-12-22-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 22/12/2025 12:41
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2025-12-23-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 23/12/2025 14:31
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Cap Bleu Alimentaire réalisera un audit du site le 03/01/2026. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 28/12/2025.
+
+Mourad ELKHATTABI
+
+=== Message 2025-12-24-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 24/12/2025 15:40
+Objet : Chariot n°8 en panne
+
+Abdelilah,
+
+Le chariot n°6 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2025-12-27-11 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 27/12/2025 10:14
+Objet : Retard camion 81170-D-69
+
+Le camion 81170-D-69 aura 2h de retard sur le chargement Papeteries Bouznika. Je préviens le client. Peux-tu décaler le créneau du quai 2 ?
+
+Fouad RHAZI
+
+=== Message 2025-12-27-12 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 27/12/2025 16:43
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 06/01/2026 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2025-12-29-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ayoub CHRAIBI
+Date : lundi 29/12/2025 10:06
+Objet : Re: Demande de congé
+
+Ayoub,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah

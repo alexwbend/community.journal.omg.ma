@@ -1,0 +1,75 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2012
+
+=== Message 2012-12-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : lundi 03/12/2012 14:57
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2012-12-10-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 10/12/2012 13:48
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 18/12/2012 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2012-12-10-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 10/12/2012 13:55
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 30/12/2012 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2012-12-12-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 12/12/2012 12:28
+Objet : Rapport hebdo quai — semaine 50
+
+Bonjour,
+
+Semaine 50 : 395 palettes entrées, 436 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 69 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2012-12-26-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 26/12/2012 15:49
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 07/01/2013 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2012-12-27-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 27/12/2012 16:26
+Objet : Besoin camion lundi — Cosmétiques Lalla Asmaa
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Cosmétiques Lalla Asmaa (73 palettes) ? Chargement au quai 2 à 15h00. Dis-moi si le 45891-B-24 est disponible.
+
+Merci,
+Abdelilah

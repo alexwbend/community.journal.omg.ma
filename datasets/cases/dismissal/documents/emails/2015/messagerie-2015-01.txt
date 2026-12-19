@@ -1,0 +1,123 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2015
+
+=== Message 2015-01-02-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 02/01/2015 08:11
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 14/01/2015 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2015-01-05-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 05/01/2015 08:32
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 29/01/2015 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2015-01-05-03 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 05/01/2015 17:26
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 07/01/2015 à 16h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2015-01-12-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 12/01/2015 07:42
+Objet : Chiffres d'activité décembre
+
+Bonjour à tous,
+
+Activité du mois : 3854 palettes sorties, taux de service 98 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2015-01-14-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 14/01/2015 14:34
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 19/01/2015 à 11h en salle de réunion, ordre du jour : volumes Maison Nadia Distribution, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2015-01-16-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 16/01/2015 07:39
+Objet : Écart de comptage BL 52418
+
+Bonjour,
+
+À la réception du BL 52418 (Sahara Électro), nous avons compté 76 palettes pour 77 annoncées. Réserve portée sur le bordereau du transporteur (camion 55378-E-50). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2015-01-16-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 16/01/2015 12:11
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2015-01-19-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 19/01/2015 11:08
+Objet : Re: Réclamation Bricolage Zerktouni
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHERKAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 78243-A-36). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2015-01-19-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : lundi 19/01/2015 11:51
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2015-01-19-10 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 19/01/2015 18:28
+Objet : Réclamation Comptoir Chaouia — colis endommagés
+
+Abdelilah,
+
+Comptoir Chaouia signale 3 cartons endommagés sur la livraison 59546. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU

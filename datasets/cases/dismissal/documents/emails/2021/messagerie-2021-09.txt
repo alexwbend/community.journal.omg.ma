@@ -1,0 +1,157 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2021
+
+=== Message 2021-09-03-01 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 03/09/2021 07:46
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 23/09/2021 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2021-09-07-02 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 07/09/2021 08:05
+Objet : Réclamation Cap Bleu Alimentaire — colis endommagés
+
+Abdelilah,
+
+Cap Bleu Alimentaire signale 5 cartons endommagés sur la livraison 58210. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2021-09-07-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 07/09/2021 14:16
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2021-09-08-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 08/09/2021 08:32
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2021-09-10-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : vendredi 10/09/2021 09:03
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-09-10-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 10/09/2021 09:54
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 03/10/2021 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2021-09-11-07 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 11/09/2021 10:02
+Objet : Chiffres d'activité août
+
+Bonjour à tous,
+
+Activité du mois : 2725 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2021-09-11-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : samedi 11/09/2021 13:57
+Objet : Re: Demande de congé
+
+Anas,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2021-09-15-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 15/09/2021 17:09
+Objet : Rapport hebdo quai — semaine 37
+
+Bonjour,
+
+Semaine 37 : 332 palettes entrées, 548 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 74 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2021-09-20-10 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 20/09/2021 11:52
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa réalisera un audit du site le 27/09/2021. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 25/09/2021.
+
+Mourad ELKHATTABI
+
+=== Message 2021-09-22-11 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 22/09/2021 09:56
+Objet : Chariot n°6 en panne
+
+Abdelilah,
+
+Le chariot n°3 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-09-22-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 22/09/2021 13:10
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-09-27-13 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 27/09/2021 16:18
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 28/09/2021 à 16h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement

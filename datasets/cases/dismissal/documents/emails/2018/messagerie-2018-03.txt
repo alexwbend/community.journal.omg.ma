@@ -1,0 +1,126 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2018
+
+=== Message 2018-03-05-01 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 05/03/2018 07:49
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 06/03/2018 à 11h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2018-03-08-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Younes GUENNOUN
+Date : jeudi 08/03/2018 11:52
+Objet : Consignes quai
+
+Younes,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2018-03-09-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 09/03/2018 17:41
+Objet : Besoin camion vendredi — Maison Nadia Distribution
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Maison Nadia Distribution (96 palettes) ? Chargement au quai 4 à 15h00. Dis-moi si le 72765-E-62 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2018-03-13-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 13/03/2018 18:25
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 30/03/2018 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2018-03-15-05 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 15/03/2018 17:34
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 29/03/2018. Pouvez-vous valider ?
+
+Merci,
+Imane TAHIRI
+
+=== Message 2018-03-19-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 19/03/2018 13:04
+Objet : Rapport hebdo quai — semaine 12
+
+Bonjour,
+
+Semaine 12 : 975 palettes entrées, 805 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 80 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2018-03-20-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 20/03/2018 07:57
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2018-03-21-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 21/03/2018 14:42
+Objet : Arrivage Pharma Dayet — 12 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 1 (12 palettes, BL 79681). Prévoir deux caristes et la zone de stockage A6. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2018-03-23-09 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 23/03/2018 11:45
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 29/03/2018 à 10h en salle de réunion, ordre du jour : volumes Cap Bleu Alimentaire, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2018-03-26-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 26/03/2018 18:25
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°1 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI

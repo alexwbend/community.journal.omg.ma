@@ -1,0 +1,118 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2014
+
+=== Message 2014-02-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 03/02/2014 13:51
+Objet : Rapport hebdo quai — semaine 6
+
+Bonjour,
+
+Semaine 6 : 710 palettes entrées, 949 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 78 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2014-02-10-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 10/02/2014 10:15
+Objet : Chariot n°1 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2014-02-17-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 17/02/2014 13:53
+Objet : Chariot n°7 en panne
+
+Abdelilah,
+
+Le chariot n°4 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2014-02-18-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 18/02/2014 10:57
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Naima OUAZZANI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 49736-D-64). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2014-02-21-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 21/02/2014 07:37
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2014-02-22-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 22/02/2014 07:51
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 27/02/2014 à 14h en salle de réunion, ordre du jour : volumes Papeteries Bouznika, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2014-02-24-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Kenza CHRAIBI
+Date : lundi 24/02/2014 07:52
+Objet : Re: Demande de congé
+
+Kenza,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2014-02-24-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 24/02/2014 09:19
+Objet : Re: Réclamation Pharma Dayet
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHERKAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 81320-H-39). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2014-02-25-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 25/02/2014 14:20
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 05/03/2014 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2014-02-26-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 26/02/2014 09:56
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 17h. Pas de souci.
+
+Abdelilah

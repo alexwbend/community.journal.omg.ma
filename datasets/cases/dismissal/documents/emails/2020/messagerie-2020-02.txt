@@ -1,0 +1,152 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2020
+
+=== Message 2020-02-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 03/02/2020 10:43
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2020-02-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 05/02/2020 08:49
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2020-02-07-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : vendredi 07/02/2020 08:41
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-02-10-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : lundi 10/02/2020 08:02
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2020-02-15-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 15/02/2020 10:45
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Comptoir Chaouia), il me faut 2 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2020-02-17-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : lundi 17/02/2020 07:53
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2020-02-18-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 18/02/2020 08:13
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 04/03/2020 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2020-02-19-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 19/02/2020 07:59
+Objet : Re: Réclamation Pharma Dayet
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Omar BENJELLOUN-TOUIMI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 29443-B-48). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2020-02-22-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 22/02/2020 18:17
+Objet : Rapport hebdo quai — semaine 8
+
+Bonjour,
+
+Semaine 8 : 843 palettes entrées, 910 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 89 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah
+
+=== Message 2020-02-24-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 24/02/2020 10:12
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-02-24-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 24/02/2020 16:02
+Objet : Re: Réclamation Bricolage Zerktouni
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Fatima-Zahra JABRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 34376-E-51). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2020-02-24-12 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 24/02/2020 17:31
+Objet : Retard camion 74258-H-9
+
+Le camion 74258-H-9 aura 1h de retard sur le chargement Cosmétiques Lalla Asmaa. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2020-02-26-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mercredi 26/02/2020 09:02
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM

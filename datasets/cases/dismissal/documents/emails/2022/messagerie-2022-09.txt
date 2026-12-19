@@ -1,0 +1,155 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2022
+
+=== Message 2022-09-03-01 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 03/09/2022 07:39
+Objet : Retard camion 80256-H-48
+
+Le camion 80256-H-48 aura 3h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2022-09-03-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : samedi 03/09/2022 08:13
+Objet : Consignes quai
+
+Omar,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2022-09-05-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 05/09/2022 12:22
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2022-09-06-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 06/09/2022 16:17
+Objet : Arrivage Cap Bleu Alimentaire — 89 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 2 (89 palettes, BL 94723). Prévoir deux caristes et la zone de stockage C3. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2022-09-07-05 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 07/09/2022 15:03
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 16/09/2022. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 11/09/2022.
+
+Mourad ELKHATTABI
+
+=== Message 2022-09-08-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : jeudi 08/09/2022 12:47
+Objet : Consignes quai
+
+Anas,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2022-09-10-07 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 10/09/2022 12:25
+Objet : Retard camion 46540-H-23
+
+Le camion 46540-H-23 aura 2h de retard sur le chargement Cap Bleu Alimentaire. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2022-09-12-08 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/09/2022 17:05
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 02/10/2022 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2022-09-12-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/09/2022 17:14
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 07/10/2022 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2022-09-22-10 ===
+De : Mehdi HADDAOUI <m.haddaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 22/09/2022 13:10
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 09/11/2022. Pouvez-vous valider ?
+
+Merci,
+Mehdi HADDAOUI
+
+=== Message 2022-09-22-11 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 22/09/2022 16:26
+Objet : Chiffres d'activité août
+
+Bonjour à tous,
+
+Activité du mois : 2942 palettes sorties, taux de service 97 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2022-09-26-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 26/09/2022 09:01
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 02/10/2022. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 30/09/2022.
+
+Mourad ELKHATTABI
+
+=== Message 2022-09-28-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 28/09/2022 07:59
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 17h. Pas de souci.
+
+Abdelilah

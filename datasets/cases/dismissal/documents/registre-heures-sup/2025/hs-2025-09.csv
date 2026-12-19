@@ -1,0 +1,8 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+REGISTRE DES HEURES SUPPLÉMENTAIRES — exploitation Casablanca — septembre 2025
+Tenu par la direction d'exploitation ; une ligne par salarié ayant dépassé l'horaire collectif (8h-17h, samedi 8h-12h).
+matricule;nom;heures_demandees;heures_validees;validateur;statut_paiement
+M0312;Abdelilah BENNACEUR;14,00;14,00;Mourad ELKHATTABI;valide — paiement différé (décision DG)
+M0587;Abdelillah BENACER;6,00;6,00;Mourad ELKHATTABI;payé (paie du mois 09/2025)
+M0646;Siham QADIRI;4,00;4,00;Mourad ELKHATTABI;payé (paie du mois 09/2025)
+M0313;Fatima-Zahra BENJELLOUN-TOUIMI;6,00;6,00;Mourad ELKHATTABI;payé (paie du mois 09/2025)

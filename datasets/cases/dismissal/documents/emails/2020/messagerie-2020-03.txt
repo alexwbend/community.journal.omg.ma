@@ -1,0 +1,160 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2020
+
+=== Message 2020-03-02-01 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 02/03/2020 08:00
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 07/03/2020 à 14h en salle de réunion, ordre du jour : volumes Cap Bleu Alimentaire, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2020-03-02-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 02/03/2020 14:45
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 12/03/2020 (14h-17h). Liste des 4 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2020-03-03-03 ===
+De : Naima OUAZZANI <n.ouazzani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 03/03/2020 11:09
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 27/03/2020. Pouvez-vous valider ?
+
+Merci,
+Naima OUAZZANI
+
+=== Message 2020-03-03-04 ===
+De : Ayoub CHRAIBI <a.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 03/03/2020 11:59
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 05/04/2020. Pouvez-vous valider ?
+
+Merci,
+Ayoub CHRAIBI
+
+=== Message 2020-03-03-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 03/03/2020 12:04
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 09/03/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 07/03/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-03-09-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 09/03/2020 11:32
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-03-09-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/03/2020 16:44
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa réalisera un audit du site le 19/03/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 13/03/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-03-16-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 16/03/2020 07:44
+Objet : Écart de comptage BL 43882
+
+Bonjour,
+
+À la réception du BL 43882 (Boissons Rif Atlantique), nous avons compté 7 palettes pour 10 annoncées. Réserve portée sur le bordereau du transporteur (camion 44703-E-74). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2020-03-16-09 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 16/03/2020 07:58
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 20/03/2020 à 16h en salle de réunion, ordre du jour : volumes Papeteries Bouznika, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2020-03-16-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 16/03/2020 13:58
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 29/03/2020 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2020-03-16-11 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 16/03/2020 18:28
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Bricolage Zerktouni réalisera un audit du site le 22/03/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 21/03/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-03-23-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fatima-Zahra JABRI
+Date : lundi 23/03/2020 12:49
+Objet : Re: Demande de congé
+
+Fatima-Zahra,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2020-03-25-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 25/03/2020 13:20
+Objet : Écart de comptage BL 35853
+
+Bonjour,
+
+À la réception du BL 35853 (Cap Bleu Alimentaire), nous avons compté 84 palettes pour 85 annoncées. Réserve portée sur le bordereau du transporteur (camion 9567-D-21). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah

@@ -1,0 +1,495 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+# Registre des mouvements de véhicules — portail P2 (logistique) — 10/2024 — saisie gardien + lecture badge conducteur
+date;heure;mouvement;immatriculation;type;conducteur_ou_visiteur;badge;bon_sortie;visa_bon;destination_ou_origine
+01/10/2024;07:01:44;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2009;ME;El Jadida
+01/10/2024;07:48:18;SORTIE;14456-H-6;camion PL;Latifa QADIRI;0076;BS-24-2010;AB;Rabat
+01/10/2024;08:07:27;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2011;ME;Marrakech
+01/10/2024;08:31:27;SORTIE;6609-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2012;ME;Marrakech
+01/10/2024;08:42:26;SORTIE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2013;ME;Tanger Med
+01/10/2024;09:09:51;SORTIE;21934-A-6;camion PL;Younes AMRANI;0363;BS-24-2014;AB;Meknès
+01/10/2024;12:39:05;ENTREE;70104-E-30;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+01/10/2024;12:43:00;ENTREE;41931-A-54;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+01/10/2024;13:21:33;SORTIE;70104-E-30;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+01/10/2024;13:33:45;SORTIE;41931-A-54;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+01/10/2024;14:58:24;ENTREE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;;;Tanger Med
+01/10/2024;15:11:22;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Marrakech
+01/10/2024;15:34:29;SORTIE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2015;ME;Marrakech
+01/10/2024;16:01:44;ENTREE;14456-H-6;camion PL;Latifa QADIRI;0076;;;Rabat
+01/10/2024;16:16:29;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2016;ME;Kénitra
+01/10/2024;16:19:59;ENTREE;21934-A-6;camion PL;Younes AMRANI;0363;;;Meknès
+01/10/2024;17:35:17;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;El Jadida
+01/10/2024;18:07:14;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+01/10/2024;18:33:41;ENTREE;6609-A-6;camion PL;Adil EL IDRISSI;0097;;;Marrakech
+01/10/2024;18:50:09;ENTREE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;;;Marrakech
+01/10/2024;19:18:39;SORTIE;6609-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2017;ME;Tanger Med
+01/10/2024;21:38:44;ENTREE;6609-A-6;camion PL;Adil EL IDRISSI;0097;;;Tanger Med
+02/10/2024;06:25:12;SORTIE;90122-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2018;ME;Rabat
+02/10/2024;06:50:11;SORTIE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2019;ME;El Jadida
+02/10/2024;07:46:35;SORTIE;6609-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2020;ME;El Jadida
+02/10/2024;08:00:52;SORTIE;5518-D-6;camion PL;Latifa QADIRI;0076;BS-24-2021;ME;Tanger Med
+02/10/2024;09:06:58;SORTIE;8745-B-6;camion PL;Younes AMRANI;0363;BS-24-2022;ME;Site Nouaceur
+02/10/2024;09:16:46;SORTIE;21934-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2023;AB;Kénitra
+02/10/2024;10:06:50;ENTREE;90200-A-1;camion fournisseur;fournisseur Agrumes du Souss E;;;;réception
+02/10/2024;11:00:03;SORTIE;90200-A-1;camion fournisseur;fournisseur Agrumes du Souss E;;;;réception
+02/10/2024;12:14:21;ENTREE;29435-H-47;camion fournisseur;fournisseur Maison Nadia Distr;;;;réception
+02/10/2024;13:20:33;SORTIE;29435-H-47;camion fournisseur;fournisseur Maison Nadia Distr;;;;réception
+02/10/2024;16:04:51;ENTREE;8745-B-6;camion PL;Younes AMRANI;0363;;;Site Nouaceur
+02/10/2024;16:24:37;ENTREE;5518-D-6;camion PL;Latifa QADIRI;0076;;;Tanger Med
+02/10/2024;16:24:41;ENTREE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;;;El Jadida
+02/10/2024;16:51:01;SORTIE;5518-D-6;camion PL;Latifa QADIRI;0076;BS-24-2024;AB;Marrakech
+02/10/2024;17:00:23;SORTIE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2025;ME;Kénitra
+02/10/2024;17:51:18;ENTREE;21934-A-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+02/10/2024;18:13:17;ENTREE;6609-A-6;camion PL;Abdelillah BENACER;0463;;;El Jadida
+02/10/2024;18:31:13;ENTREE;90122-A-6;camion PL;Adil EL IDRISSI;0097;;;Rabat
+02/10/2024;18:31:15;SORTIE;21934-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2026;ME;Site Nouaceur
+02/10/2024;18:48:16;ENTREE;5518-D-6;camion PL;Latifa QADIRI;0076;;;Marrakech
+02/10/2024;18:56:29;ENTREE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;;;Kénitra
+02/10/2024;20:48:48;ENTREE;21934-A-6;camion PL;Abdelillah BENACER;0463;;;Site Nouaceur
+03/10/2024;08:03:25;SORTIE;21934-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2027;ME;Kénitra
+03/10/2024;08:08:53;SORTIE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2028;ME;Marrakech
+03/10/2024;08:40:06;SORTIE;14456-H-6;camion PL;Younes AMRANI;0363;BS-24-2029;ME;Fès
+03/10/2024;08:41:42;ENTREE;43552-D-12;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+03/10/2024;08:53:32;SORTIE;8745-B-6;camion PL;Latifa QADIRI;0076;BS-24-2030;ME;Tanger Med
+03/10/2024;09:50:22;SORTIE;43552-D-12;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+03/10/2024;11:42:06;ENTREE;5665-D-46;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+03/10/2024;12:47:19;ENTREE;60563-H-39;camion fournisseur;fournisseur Cap Bleu Alimentai;;;;réception
+03/10/2024;13:19:12;SORTIE;5665-D-46;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+03/10/2024;14:45:41;SORTIE;60563-H-39;camion fournisseur;fournisseur Cap Bleu Alimentai;;;;réception
+03/10/2024;14:49:52;ENTREE;8745-B-6;camion PL;Latifa QADIRI;0076;;;Tanger Med
+03/10/2024;15:30:50;SORTIE;8745-B-6;camion PL;Latifa QADIRI;0076;BS-24-2031;ME;Agadir
+03/10/2024;15:49:00;ENTREE;21934-A-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+03/10/2024;17:33:22;ENTREE;8745-B-6;camion PL;Latifa QADIRI;0076;;;Agadir
+03/10/2024;18:24:12;ENTREE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;;;Marrakech
+03/10/2024;18:38:32;ENTREE;14456-H-6;camion PL;Younes AMRANI;0363;;;Fès
+03/10/2024;19:29:45;SORTIE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2032;AB;Kénitra
+03/10/2024;22:07:28;ENTREE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;;;Kénitra
+04/10/2024;06:15:41;SORTIE;90122-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2033;ME;Meknès
+04/10/2024;07:11:53;SORTIE;14456-H-6;camion PL;Younes AMRANI;0363;BS-24-2034;ME;Rabat
+04/10/2024;07:13:07;SORTIE;30777-B-6;camion PL;Latifa QADIRI;0076;BS-24-2035;ME;Mohammedia
+04/10/2024;07:21:27;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2036;ME;El Jadida
+04/10/2024;07:29:11;ENTREE;30315-D-70;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+04/10/2024;07:30:05;SORTIE;6609-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2037;ME;Fès
+04/10/2024;08:37:54;SORTIE;30315-D-70;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+04/10/2024;08:39:29;ENTREE;91791-H-16;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+04/10/2024;08:59:31;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2038;AB;El Jadida
+04/10/2024;09:32:49;SORTIE;91791-H-16;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+04/10/2024;12:33:58;ENTREE;45157-H-25;camion fournisseur;fournisseur Cosmétiques Lalla ;;;;réception
+04/10/2024;13:19:10;SORTIE;45157-H-25;camion fournisseur;fournisseur Cosmétiques Lalla ;;;;réception
+04/10/2024;14:43:37;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;El Jadida
+04/10/2024;14:51:37;ENTREE;6609-A-6;camion PL;Ghita OUDGHIRI;0365;;;Fès
+04/10/2024;15:28:00;ENTREE;14456-H-6;camion PL;Younes AMRANI;0363;;;Rabat
+04/10/2024;15:42:05;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2039;ME;Kénitra
+04/10/2024;15:47:21;ENTREE;30777-B-6;camion PL;Latifa QADIRI;0076;;;Mohammedia
+04/10/2024;15:47:53;ENTREE;90122-A-6;camion PL;Adil EL IDRISSI;0097;;;Meknès
+04/10/2024;17:49:06;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+04/10/2024;18:25:56;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;El Jadida
+04/10/2024;19:31:05;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2040;ME;Agadir
+04/10/2024;22:15:07;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Agadir
+05/10/2024;06:25:08;SORTIE;5518-D-6;camion PL;Adil EL IDRISSI;0097;BS-24-2041;ME;Rabat
+05/10/2024;06:43:43;SORTIE;6609-A-6;camion PL;Younes AMRANI;0363;BS-24-2042;ME;Marrakech
+05/10/2024;08:31:27;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2043;ME;Meknès
+05/10/2024;08:39:53;ENTREE;4596-H-14;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+05/10/2024;09:18:33;SORTIE;21934-A-6;camion PL;Latifa QADIRI;0076;BS-24-2044;ME;El Jadida
+05/10/2024;09:27:54;SORTIE;77231-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2045;ME;Mohammedia
+05/10/2024;09:53:41;ENTREE;47905-B-79;camion fournisseur;fournisseur Maison Nadia Distr;;;;réception
+05/10/2024;10:01:37;SORTIE;4596-H-14;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+05/10/2024;10:48:08;SORTIE;47905-B-79;camion fournisseur;fournisseur Maison Nadia Distr;;;;réception
+05/10/2024;11:54:49;ENTREE;89432-H-7;camion fournisseur;fournisseur Cap Bleu Alimentai;;;;réception
+05/10/2024;12:53:28;SORTIE;89432-H-7;camion fournisseur;fournisseur Cap Bleu Alimentai;;;;réception
+05/10/2024;15:16:38;ENTREE;21934-A-6;camion PL;Latifa QADIRI;0076;;;El Jadida
+05/10/2024;15:18:51;ENTREE;5518-D-6;camion PL;Adil EL IDRISSI;0097;;;Rabat
+05/10/2024;15:46:31;ENTREE;77231-B-6;camion PL;Ghita OUDGHIRI;0365;;;Mohammedia
+05/10/2024;15:53:43;SORTIE;5518-D-6;camion PL;Adil EL IDRISSI;0097;BS-24-2046;ME;Site Nouaceur
+05/10/2024;16:30:45;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Meknès
+05/10/2024;16:39:53;ENTREE;6609-A-6;camion PL;Younes AMRANI;0363;;;Marrakech
+05/10/2024;16:55:06;SORTIE;77231-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2047;AB;Tanger Med
+05/10/2024;18:30:42;ENTREE;5518-D-6;camion PL;Adil EL IDRISSI;0097;;;Site Nouaceur
+05/10/2024;18:49:12;ENTREE;77231-B-6;camion PL;Ghita OUDGHIRI;0365;;;Tanger Med
+07/10/2024;07:24:45;SORTIE;8745-B-6;camion PL;Adil EL IDRISSI;0097;BS-24-2048;ME;Tanger Med
+07/10/2024;08:28:55;SORTIE;14456-H-6;camion PL;Latifa QADIRI;0076;BS-24-2049;ME;Fès
+07/10/2024;08:50:20;SORTIE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2050;ME;Agadir
+07/10/2024;08:55:48;ENTREE;63828-E-77;camion fournisseur;fournisseur Bricolage Zerktoun;;;;réception
+07/10/2024;09:04:56;SORTIE;6609-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2051;ME;Kénitra
+07/10/2024;09:07:05;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2052;ME;Meknès
+07/10/2024;09:19:07;ENTREE;68097-A-52;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+07/10/2024;10:18:08;SORTIE;68097-A-52;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+07/10/2024;10:22:28;SORTIE;63828-E-77;camion fournisseur;fournisseur Bricolage Zerktoun;;;;réception
+07/10/2024;14:30:21;ENTREE;46363-H-5;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+07/10/2024;15:58:50;ENTREE;14456-H-6;camion PL;Latifa QADIRI;0076;;;Fès
+07/10/2024;16:23:01;SORTIE;46363-H-5;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+07/10/2024;17:36:44;ENTREE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;;;Agadir
+07/10/2024;17:47:19;ENTREE;8745-B-6;camion PL;Adil EL IDRISSI;0097;;;Tanger Med
+07/10/2024;18:19:36;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Meknès
+07/10/2024;18:33:54;ENTREE;6609-A-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+07/10/2024;18:51:04;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2053;AB;Kénitra
+07/10/2024;21:43:13;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+08/10/2024;07:06:17;SORTIE;6609-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2054;ME;Settat
+08/10/2024;07:11:03;SORTIE;14456-H-6;camion PL;Adil EL IDRISSI;0097;BS-24-2055;ME;Rabat
+08/10/2024;07:14:26;SORTIE;8745-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2056;ME;Meknès
+08/10/2024;07:25:21;SORTIE;21934-A-6;camion PL;Younes AMRANI;0363;BS-24-2057;ME;Kénitra
+08/10/2024;07:35:53;SORTIE;5518-D-6;camion PL;Abdelillah BENACER;0463;BS-24-2058;ME;El Jadida
+08/10/2024;07:57:53;ENTREE;12747-D-4;camion fournisseur;fournisseur Comptoir Chaouia;;;;réception
+08/10/2024;08:47:23;SORTIE;12747-D-4;camion fournisseur;fournisseur Comptoir Chaouia;;;;réception
+08/10/2024;09:15:13;SORTIE;77231-B-6;camion PL;Latifa QADIRI;0076;BS-24-2059;ME;Fès
+08/10/2024;14:50:04;ENTREE;98480-B-44;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+08/10/2024;14:50:54;ENTREE;5518-D-6;camion PL;Abdelillah BENACER;0463;;;El Jadida
+08/10/2024;15:40:25;ENTREE;77231-B-6;camion PL;Latifa QADIRI;0076;;;Fès
+08/10/2024;15:51:44;SORTIE;98480-B-44;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+08/10/2024;15:57:20;SORTIE;5518-D-6;camion PL;Abdelillah BENACER;0463;BS-24-2060;ME;Fès
+08/10/2024;16:05:48;ENTREE;6609-A-6;camion PL;Abdelillah BENACER;0463;;;Settat
+08/10/2024;17:02:12;SORTIE;6609-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2061;IT;Kénitra
+08/10/2024;17:11:57;ENTREE;8745-B-6;camion PL;Ghita OUDGHIRI;0365;;;Meknès
+08/10/2024;17:40:29;SORTIE;8745-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2062;AB;Agadir
+08/10/2024;18:05:07;ENTREE;21934-A-6;camion PL;Younes AMRANI;0363;;;Kénitra
+08/10/2024;18:22:11;ENTREE;14456-H-6;camion PL;Adil EL IDRISSI;0097;;;Rabat
+08/10/2024;18:35:10;ENTREE;5518-D-6;camion PL;Abdelillah BENACER;0463;;;Fès
+08/10/2024;18:52:58;SORTIE;21934-A-6;camion PL;Younes AMRANI;0363;BS-24-2063;AB;Kénitra
+08/10/2024;19:12:30;ENTREE;6609-A-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+08/10/2024;19:32:57;ENTREE;8745-B-6;camion PL;Ghita OUDGHIRI;0365;;;Agadir
+08/10/2024;21:27:03;ENTREE;21934-A-6;camion PL;Younes AMRANI;0363;;;Kénitra
+09/10/2024;07:05:43;SORTIE;21934-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2064;ME;Fès
+09/10/2024;08:26:02;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2065;ME;Site Nouaceur
+09/10/2024;08:38:31;SORTIE;5518-D-6;camion PL;Latifa QADIRI;0076;BS-24-2066;ME;Rabat
+09/10/2024;09:15:27;SORTIE;14456-H-6;camion PL;Younes AMRANI;0363;BS-24-2067;ME;Settat
+09/10/2024;11:12:52;ENTREE;7284-H-71;camion fournisseur;fournisseur Sahara Électro;;;;réception
+09/10/2024;12:15:37;ENTREE;22318-H-53;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+09/10/2024;12:56:46;SORTIE;7284-H-71;camion fournisseur;fournisseur Sahara Électro;;;;réception
+09/10/2024;13:21:12;SORTIE;22318-H-53;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+09/10/2024;15:02:58;ENTREE;5518-D-6;camion PL;Latifa QADIRI;0076;;;Rabat
+09/10/2024;16:45:20;ENTREE;21934-A-6;camion PL;Adil EL IDRISSI;0097;;;Fès
+09/10/2024;17:44:15;SORTIE;21934-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2068;ME;Fès
+09/10/2024;18:06:04;ENTREE;14456-H-6;camion PL;Younes AMRANI;0363;;;Settat
+09/10/2024;18:22:18;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Site Nouaceur
+09/10/2024;21:04:00;ENTREE;21934-A-6;camion PL;Adil EL IDRISSI;0097;;;Fès
+10/10/2024;06:26:52;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2069;ME;Fès
+10/10/2024;07:36:46;SORTIE;30777-B-6;camion PL;Latifa QADIRI;0076;BS-24-2070;AB;Marrakech
+10/10/2024;08:06:18;ENTREE;80002-D-9;camion fournisseur;fournisseur Cap Bleu Alimentai;;;;réception
+10/10/2024;08:16:42;SORTIE;6609-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2071;ME;Mohammedia
+10/10/2024;09:16:04;SORTIE;80002-D-9;camion fournisseur;fournisseur Cap Bleu Alimentai;;;;réception
+10/10/2024;09:32:05;SORTIE;77231-B-6;camion PL;Younes AMRANI;0363;BS-24-2072;ME;Meknès
+10/10/2024;12:55:36;ENTREE;42239-E-43;camion fournisseur;fournisseur Sahara Électro;;;;réception
+10/10/2024;14:01:09;SORTIE;42239-E-43;camion fournisseur;fournisseur Sahara Électro;;;;réception
+10/10/2024;16:52:05;ENTREE;30777-B-6;camion PL;Latifa QADIRI;0076;;;Marrakech
+10/10/2024;17:32:05;ENTREE;77231-B-6;camion PL;Younes AMRANI;0363;;;Meknès
+10/10/2024;17:44:06;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Fès
+10/10/2024;17:44:39;ENTREE;6609-A-6;camion PL;Adil EL IDRISSI;0097;;;Mohammedia
+10/10/2024;18:20:40;SORTIE;6609-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2073;FR;Marrakech
+10/10/2024;18:39:42;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2074;AB;Kénitra
+10/10/2024;21:30:54;ENTREE;6609-A-6;camion PL;Adil EL IDRISSI;0097;;;Marrakech
+10/10/2024;21:40:33;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+11/10/2024;06:38:10;SORTIE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2075;ME;Tanger Med
+11/10/2024;08:04:32;SORTIE;8745-B-6;camion PL;Latifa QADIRI;0076;BS-24-2076;ME;Agadir
+11/10/2024;08:30:00;SORTIE;14456-H-6;camion PL;Abdelillah BENACER;0463;BS-24-2077;ME;Site Nouaceur
+11/10/2024;08:31:51;SORTIE;77231-B-6;camion PL;Younes AMRANI;0363;BS-24-2078;ME;El Jadida
+11/10/2024;08:54:56;SORTIE;5518-D-6;camion PL;Adil EL IDRISSI;0097;BS-24-2079;ME;Settat
+11/10/2024;09:31:07;SORTIE;6609-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2080;ME;Site Nouaceur
+11/10/2024;14:08:13;ENTREE;5251-A-43;camion fournisseur;fournisseur Cap Bleu Alimentai;;;;réception
+11/10/2024;14:36:32;ENTREE;45707-A-46;camion fournisseur;fournisseur Sahara Électro;;;;réception
+11/10/2024;14:50:55;ENTREE;6609-A-6;camion PL;Abdelillah BENACER;0463;;;Site Nouaceur
+11/10/2024;15:17:23;SORTIE;5251-A-43;camion fournisseur;fournisseur Cap Bleu Alimentai;;;;réception
+11/10/2024;15:25:19;ENTREE;5518-D-6;camion PL;Adil EL IDRISSI;0097;;;Settat
+11/10/2024;15:29:14;ENTREE;8745-B-6;camion PL;Latifa QADIRI;0076;;;Agadir
+11/10/2024;16:09:34;SORTIE;5518-D-6;camion PL;Adil EL IDRISSI;0097;BS-24-2081;ME;Tanger Med
+11/10/2024;16:16:21;SORTIE;45707-A-46;camion fournisseur;fournisseur Sahara Électro;;;;réception
+11/10/2024;16:28:48;ENTREE;14456-H-6;camion PL;Abdelillah BENACER;0463;;;Site Nouaceur
+11/10/2024;16:59:19;ENTREE;77231-B-6;camion PL;Younes AMRANI;0363;;;El Jadida
+11/10/2024;17:12:09;ENTREE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;;;Tanger Med
+11/10/2024;18:55:30;ENTREE;5518-D-6;camion PL;Adil EL IDRISSI;0097;;;Tanger Med
+12/10/2024;06:16:41;SORTIE;21934-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2082;ME;Marrakech
+12/10/2024;06:20:32;SORTIE;30777-B-6;camion PL;Younes AMRANI;0363;BS-24-2083;ME;Settat
+12/10/2024;06:31:42;SORTIE;14456-H-6;camion PL;Adil EL IDRISSI;0097;BS-24-2084;ME;El Jadida
+12/10/2024;06:52:19;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2085;ME;Settat
+12/10/2024;09:35:44;ENTREE;33556-D-57;camion fournisseur;fournisseur Comptoir Chaouia;;;;réception
+12/10/2024;10:38:20;ENTREE;77097-A-18;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+12/10/2024;10:44:53;SORTIE;33556-D-57;camion fournisseur;fournisseur Comptoir Chaouia;;;;réception
+12/10/2024;11:39:58;SORTIE;77097-A-18;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+12/10/2024;15:15:37;ENTREE;14456-H-6;camion PL;Adil EL IDRISSI;0097;;;El Jadida
+12/10/2024;17:04:05;ENTREE;21934-A-6;camion PL;Abdelillah BENACER;0463;;;Marrakech
+12/10/2024;18:05:43;ENTREE;30777-B-6;camion PL;Younes AMRANI;0363;;;Settat
+12/10/2024;18:07:26;SORTIE;21934-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2086;AB;Kénitra
+12/10/2024;18:15:36;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Settat
+12/10/2024;18:48:43;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2087;AB;Kénitra
+12/10/2024;20:18:20;ENTREE;21934-A-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+12/10/2024;21:25:13;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+14/10/2024;07:39:11;SORTIE;30777-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2088;ME;Fès
+14/10/2024;07:42:23;SORTIE;5518-D-6;camion PL;Younes AMRANI;0363;BS-24-2089;ME;Tanger Med
+14/10/2024;07:45:39;ENTREE;98546-H-4;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+14/10/2024;09:13:16;SORTIE;14456-H-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2090;ME;Rabat
+14/10/2024;09:18:50;SORTIE;21934-A-6;camion PL;Latifa QADIRI;0076;BS-24-2091;FR;Settat
+14/10/2024;09:26:15;SORTIE;90122-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2092;ME;El Jadida
+14/10/2024;09:28:51;SORTIE;98546-H-4;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+14/10/2024;09:29:48;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2093;ME;Tanger Med
+14/10/2024;14:45:53;ENTREE;90122-A-6;camion PL;Adil EL IDRISSI;0097;;;El Jadida
+14/10/2024;15:44:41;ENTREE;21934-A-6;camion PL;Latifa QADIRI;0076;;;Settat
+14/10/2024;16:01:19;ENTREE;30777-B-6;camion PL;Abdelillah BENACER;0463;;;Fès
+14/10/2024;16:19:45;ENTREE;14456-H-6;camion PL;Ghita OUDGHIRI;0365;;;Rabat
+14/10/2024;17:06:11;ENTREE;5518-D-6;camion PL;Younes AMRANI;0363;;;Tanger Med
+14/10/2024;17:17:17;SORTIE;14456-H-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2094;AB;Tanger Med
+14/10/2024;18:34:28;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Tanger Med
+14/10/2024;20:28:32;ENTREE;14456-H-6;camion PL;Ghita OUDGHIRI;0365;;;Tanger Med
+15/10/2024;06:31:05;SORTIE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2095;ME;Marrakech
+15/10/2024;08:34:45;SORTIE;14456-H-6;camion PL;Abdelillah BENACER;0463;BS-24-2096;ME;Marrakech
+15/10/2024;09:08:03;SORTIE;21934-A-6;camion PL;Younes AMRANI;0363;BS-24-2097;ME;Fès
+15/10/2024;09:09:06;ENTREE;38210-D-56;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+15/10/2024;09:14:10;SORTIE;5518-D-6;camion PL;Adil EL IDRISSI;0097;BS-24-2098;ME;Marrakech
+15/10/2024;09:24:03;SORTIE;6609-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2099;ME;Fès
+15/10/2024;09:33:06;SORTIE;30777-B-6;camion PL;Latifa QADIRI;0076;BS-24-2100;ME;El Jadida
+15/10/2024;10:37:21;SORTIE;38210-D-56;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+15/10/2024;11:13:56;ENTREE;49937-D-25;camion fournisseur;fournisseur Comptoir Chaouia;;;;réception
+15/10/2024;12:07:01;ENTREE;21411-D-15;camion fournisseur;fournisseur Papeteries Bouznik;;;;réception
+15/10/2024;12:59:47;SORTIE;49937-D-25;camion fournisseur;fournisseur Comptoir Chaouia;;;;réception
+15/10/2024;13:44:08;SORTIE;21411-D-15;camion fournisseur;fournisseur Papeteries Bouznik;;;;réception
+15/10/2024;15:01:35;ENTREE;5518-D-6;camion PL;Adil EL IDRISSI;0097;;;Marrakech
+15/10/2024;17:37:16;ENTREE;14456-H-6;camion PL;Abdelillah BENACER;0463;;;Marrakech
+15/10/2024;17:47:00;ENTREE;21934-A-6;camion PL;Younes AMRANI;0363;;;Fès
+15/10/2024;18:07:00;ENTREE;30777-B-6;camion PL;Latifa QADIRI;0076;;;El Jadida
+15/10/2024;18:26:02;ENTREE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;;;Marrakech
+15/10/2024;18:31:35;ENTREE;6609-A-6;camion PL;Abdelillah BENACER;0463;;;Fès
+15/10/2024;18:39:15;SORTIE;14456-H-6;camion PL;Abdelillah BENACER;0463;BS-24-2101;ME;Tanger Med
+15/10/2024;19:32:30;SORTIE;6609-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2102;AB;Agadir
+15/10/2024;21:57:08;ENTREE;14456-H-6;camion PL;Abdelillah BENACER;0463;;;Tanger Med
+15/10/2024;22:43:59;ENTREE;6609-A-6;camion PL;Abdelillah BENACER;0463;;;Agadir
+16/10/2024;06:45:10;SORTIE;14456-H-6;camion PL;Younes AMRANI;0363;BS-24-2103;ME;Tanger Med
+16/10/2024;07:36:20;SORTIE;90122-A-6;camion PL;Latifa QADIRI;0076;BS-24-2104;ME;Site Nouaceur
+16/10/2024;07:42:15;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2105;AB;Tanger Med
+16/10/2024;08:02:04;SORTIE;21934-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2106;ME;Rabat
+16/10/2024;08:35:58;SORTIE;8745-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2107;ME;Site Nouaceur
+16/10/2024;08:40:09;ENTREE;47798-D-6;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+16/10/2024;09:56:06;SORTIE;47798-D-6;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+16/10/2024;10:19:00;ENTREE;29390-E-37;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+16/10/2024;11:08:35;SORTIE;29390-E-37;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+16/10/2024;15:30:42;ENTREE;8745-B-6;camion PL;Ghita OUDGHIRI;0365;;;Site Nouaceur
+16/10/2024;16:19:01;ENTREE;21934-A-6;camion PL;Abdelillah BENACER;0463;;;Rabat
+16/10/2024;16:21:35;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Tanger Med
+16/10/2024;17:09:57;SORTIE;21934-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2108;ME;Tanger Med
+16/10/2024;17:12:14;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2109;AB;Site Nouaceur
+16/10/2024;17:30:26;ENTREE;90122-A-6;camion PL;Latifa QADIRI;0076;;;Site Nouaceur
+16/10/2024;18:15:02;ENTREE;14456-H-6;camion PL;Younes AMRANI;0363;;;Tanger Med
+16/10/2024;18:32:12;SORTIE;90122-A-6;camion PL;Latifa QADIRI;0076;BS-24-2110;ME;Site Nouaceur
+16/10/2024;18:59:00;SORTIE;14456-H-6;camion PL;Younes AMRANI;0363;BS-24-2111;ME;Marrakech
+16/10/2024;18:59:38;ENTREE;21934-A-6;camion PL;Abdelillah BENACER;0463;;;Tanger Med
+16/10/2024;19:38:52;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Site Nouaceur
+16/10/2024;20:50:51;ENTREE;90122-A-6;camion PL;Latifa QADIRI;0076;;;Site Nouaceur
+16/10/2024;22:15:12;ENTREE;14456-H-6;camion PL;Younes AMRANI;0363;;;Marrakech
+17/10/2024;07:09:40;SORTIE;30777-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2112;ME;Mohammedia
+17/10/2024;07:34:56;SORTIE;90122-A-6;camion PL;Younes AMRANI;0363;BS-24-2113;IT;Kénitra
+17/10/2024;08:12:14;SORTIE;14456-H-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2114;AB;Marrakech
+17/10/2024;08:29:23;ENTREE;63719-H-53;camion fournisseur;fournisseur Bricolage Zerktoun;;;;réception
+17/10/2024;08:49:27;SORTIE;8745-B-6;camion PL;Adil EL IDRISSI;0097;BS-24-2115;AB;Fès
+17/10/2024;09:05:12;SORTIE;6609-A-6;camion PL;Latifa QADIRI;0076;BS-24-2116;ME;Tanger Med
+17/10/2024;09:24:19;SORTIE;63719-H-53;camion fournisseur;fournisseur Bricolage Zerktoun;;;;réception
+17/10/2024;12:05:28;ENTREE;81916-D-23;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+17/10/2024;13:13:12;ENTREE;66139-B-15;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+17/10/2024;13:29:49;SORTIE;81916-D-23;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+17/10/2024;14:42:05;SORTIE;66139-B-15;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+17/10/2024;15:13:59;ENTREE;6609-A-6;camion PL;Latifa QADIRI;0076;;;Tanger Med
+17/10/2024;15:45:52;SORTIE;6609-A-6;camion PL;Latifa QADIRI;0076;BS-24-2117;AB;Kénitra
+17/10/2024;16:57:15;ENTREE;14456-H-6;camion PL;Ghita OUDGHIRI;0365;;;Marrakech
+17/10/2024;17:43:09;ENTREE;6609-A-6;camion PL;Latifa QADIRI;0076;;;Kénitra
+17/10/2024;18:15:56;ENTREE;90122-A-6;camion PL;Younes AMRANI;0363;;;Kénitra
+17/10/2024;18:26:35;ENTREE;30777-B-6;camion PL;Abdelillah BENACER;0463;;;Mohammedia
+17/10/2024;18:28:15;ENTREE;8745-B-6;camion PL;Adil EL IDRISSI;0097;;;Fès
+17/10/2024;18:53:46;SORTIE;8745-B-6;camion PL;Adil EL IDRISSI;0097;BS-24-2118;ME;Site Nouaceur
+17/10/2024;19:12:28;SORTIE;30777-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2119;ME;Tanger Med
+17/10/2024;21:14:24;ENTREE;8745-B-6;camion PL;Adil EL IDRISSI;0097;;;Site Nouaceur
+17/10/2024;22:09:19;ENTREE;30777-B-6;camion PL;Abdelillah BENACER;0463;;;Tanger Med
+18/10/2024;06:48:44;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2120;ME;Kénitra
+18/10/2024;08:04:32;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2121;ME;Marrakech
+18/10/2024;08:17:00;SORTIE;90122-A-6;camion PL;Latifa QADIRI;0076;BS-24-2122;ME;Fès
+18/10/2024;09:30:06;SORTIE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2123;ME;Meknès
+18/10/2024;11:21:27;ENTREE;53212-B-62;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+18/10/2024;12:45:58;SORTIE;53212-B-62;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+18/10/2024;13:34:09;ENTREE;11960-H-62;camion fournisseur;fournisseur Agrumes du Souss E;;;;réception
+18/10/2024;14:37:14;SORTIE;11960-H-62;camion fournisseur;fournisseur Agrumes du Souss E;;;;réception
+18/10/2024;14:56:24;ENTREE;90122-A-6;camion PL;Latifa QADIRI;0076;;;Fès
+18/10/2024;14:57:39;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Marrakech
+18/10/2024;17:41:28;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+18/10/2024;18:02:07;ENTREE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;;;Meknès
+19/10/2024;06:53:59;SORTIE;77231-B-6;camion PL;Latifa QADIRI;0076;BS-24-2124;ME;Tanger Med
+19/10/2024;06:59:18;SORTIE;6609-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2125;ME;El Jadida
+19/10/2024;07:14:31;SORTIE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2126;ME;Site Nouaceur
+19/10/2024;07:21:07;ENTREE;85271-A-30;camion fournisseur;fournisseur Sahara Électro;;;;réception
+19/10/2024;07:53:20;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2127;ME;Fès
+19/10/2024;08:44:03;SORTIE;85271-A-30;camion fournisseur;fournisseur Sahara Électro;;;;réception
+19/10/2024;08:44:30;ENTREE;15010-A-65;camion fournisseur;fournisseur Cosmétiques Lalla ;;;;réception
+19/10/2024;08:45:24;SORTIE;5518-D-6;camion PL;Younes AMRANI;0363;BS-24-2128;ME;Fès
+19/10/2024;09:34:28;SORTIE;14456-H-6;camion PL;Abdelillah BENACER;0463;BS-24-2129;AB;Kénitra
+19/10/2024;10:09:15;ENTREE;61077-E-8;camion fournisseur;fournisseur Maison Nadia Distr;;;;réception
+19/10/2024;10:37:07;SORTIE;15010-A-65;camion fournisseur;fournisseur Cosmétiques Lalla ;;;;réception
+19/10/2024;11:39:40;SORTIE;61077-E-8;camion fournisseur;fournisseur Maison Nadia Distr;;;;réception
+19/10/2024;15:03:39;ENTREE;14456-H-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+19/10/2024;15:31:12;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Fès
+19/10/2024;15:50:27;SORTIE;14456-H-6;camion PL;Abdelillah BENACER;0463;BS-24-2130;AB;Marrakech
+19/10/2024;16:20:01;ENTREE;77231-B-6;camion PL;Latifa QADIRI;0076;;;Tanger Med
+19/10/2024;16:25:27;ENTREE;6609-A-6;camion PL;Adil EL IDRISSI;0097;;;El Jadida
+19/10/2024;16:49:16;ENTREE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;;;Site Nouaceur
+19/10/2024;17:04:12;SORTIE;77231-B-6;camion PL;Latifa QADIRI;0076;BS-24-2131;ME;Agadir
+19/10/2024;18:02:57;ENTREE;5518-D-6;camion PL;Younes AMRANI;0363;;;Fès
+19/10/2024;18:32:32;ENTREE;14456-H-6;camion PL;Abdelillah BENACER;0463;;;Marrakech
+19/10/2024;19:39:22;ENTREE;77231-B-6;camion PL;Latifa QADIRI;0076;;;Agadir
+21/10/2024;06:19:19;SORTIE;14456-H-6;camion PL;Latifa QADIRI;0076;BS-24-2132;ME;Tanger Med
+21/10/2024;07:58:34;ENTREE;65417-A-14;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+21/10/2024;08:29:46;SORTIE;30777-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2133;FR;Rabat
+21/10/2024;08:38:52;SORTIE;65417-A-14;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+21/10/2024;08:41:25;SORTIE;8745-B-6;camion PL;Adil EL IDRISSI;0097;BS-24-2134;ME;Mohammedia
+21/10/2024;08:53:20;SORTIE;21934-A-6;camion PL;Younes AMRANI;0363;BS-24-2135;AB;Rabat
+21/10/2024;11:59:28;ENTREE;48306-D-11;camion fournisseur;fournisseur Papeteries Bouznik;;;;réception
+21/10/2024;13:45:58;SORTIE;48306-D-11;camion fournisseur;fournisseur Papeteries Bouznik;;;;réception
+21/10/2024;15:33:01;ENTREE;30777-B-6;camion PL;Abdelillah BENACER;0463;;;Rabat
+21/10/2024;16:19:25;SORTIE;30777-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2136;ME;Kénitra
+21/10/2024;16:26:12;ENTREE;8745-B-6;camion PL;Adil EL IDRISSI;0097;;;Mohammedia
+21/10/2024;17:55:26;ENTREE;21934-A-6;camion PL;Younes AMRANI;0363;;;Rabat
+21/10/2024;18:31:46;ENTREE;14456-H-6;camion PL;Latifa QADIRI;0076;;;Tanger Med
+21/10/2024;18:56:05;SORTIE;21934-A-6;camion PL;Younes AMRANI;0363;BS-24-2137;AB;Kénitra
+21/10/2024;19:34:18;ENTREE;30777-B-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+21/10/2024;21:07:29;ENTREE;21934-A-6;camion PL;Younes AMRANI;0363;;;Kénitra
+22/10/2024;07:27:14;SORTIE;8745-B-6;camion PL;Adil EL IDRISSI;0097;BS-24-2138;ME;Kénitra
+22/10/2024;07:35:51;SORTIE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2139;AB;Meknès
+22/10/2024;08:44:22;ENTREE;84006-H-61;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+22/10/2024;08:59:55;SORTIE;14456-H-6;camion PL;Abdelillah BENACER;0463;BS-24-2140;ME;El Jadida
+22/10/2024;09:08:12;ENTREE;71215-H-70;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+22/10/2024;09:12:35;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2141;AB;Agadir
+22/10/2024;09:39:19;SORTIE;84006-H-61;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+22/10/2024;10:26:29;SORTIE;71215-H-70;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+22/10/2024;14:16:58;ENTREE;26841-E-47;camion fournisseur;fournisseur Cosmétiques Lalla ;;;;réception
+22/10/2024;14:59:13;SORTIE;26841-E-47;camion fournisseur;fournisseur Cosmétiques Lalla ;;;;réception
+22/10/2024;15:22:07;ENTREE;8745-B-6;camion PL;Adil EL IDRISSI;0097;;;Kénitra
+22/10/2024;15:28:14;ENTREE;14456-H-6;camion PL;Abdelillah BENACER;0463;;;El Jadida
+22/10/2024;15:57:02;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Agadir
+22/10/2024;16:10:46;SORTIE;8745-B-6;camion PL;Adil EL IDRISSI;0097;BS-24-2142;ME;Marrakech
+22/10/2024;16:13:33;ENTREE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;;;Meknès
+22/10/2024;16:57:59;SORTIE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2143;AB;Fès
+22/10/2024;17:00:53;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2144;AB;Kénitra
+22/10/2024;18:46:37;ENTREE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;;;Fès
+22/10/2024;18:47:54;ENTREE;8745-B-6;camion PL;Adil EL IDRISSI;0097;;;Marrakech
+22/10/2024;19:16:52;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+23/10/2024;06:50:02;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2145;AB;Tanger Med
+23/10/2024;07:04:24;SORTIE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2146;AB;Mohammedia
+23/10/2024;08:43:42;SORTIE;5518-D-6;camion PL;Latifa QADIRI;0076;BS-24-2147;ME;Rabat
+23/10/2024;09:05:06;SORTIE;21934-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2148;ME;Fès
+23/10/2024;13:55:45;ENTREE;8056-H-29;camion fournisseur;fournisseur Sahara Électro;;;;réception
+23/10/2024;14:44:23;ENTREE;21934-A-6;camion PL;Abdelillah BENACER;0463;;;Fès
+23/10/2024;14:58:19;SORTIE;8056-H-29;camion fournisseur;fournisseur Sahara Électro;;;;réception
+23/10/2024;17:32:51;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Tanger Med
+23/10/2024;17:42:54;ENTREE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;;;Mohammedia
+23/10/2024;18:30:50;ENTREE;5518-D-6;camion PL;Latifa QADIRI;0076;;;Rabat
+23/10/2024;19:33:14;SORTIE;5518-D-6;camion PL;Latifa QADIRI;0076;BS-24-2149;ME;Fès
+23/10/2024;22:01:11;ENTREE;5518-D-6;camion PL;Latifa QADIRI;0076;;;Fès
+24/10/2024;06:17:37;SORTIE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2150;ME;Agadir
+24/10/2024;07:39:59;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2151;AB;Kénitra
+24/10/2024;08:07:23;SORTIE;5518-D-6;camion PL;Latifa QADIRI;0076;BS-24-2152;AB;Tanger Med
+24/10/2024;08:47:31;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2153;FR;Settat
+24/10/2024;09:04:40;SORTIE;30777-B-6;camion PL;Younes AMRANI;0363;BS-24-2154;ME;Meknès
+24/10/2024;09:15:28;SORTIE;21934-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2155;ME;Rabat
+24/10/2024;12:08:05;ENTREE;2012-A-3;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+24/10/2024;13:09:51;SORTIE;2012-A-3;camion fournisseur;fournisseur Textiles Oum Rabii;;;;réception
+24/10/2024;14:21:07;ENTREE;64963-B-65;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+24/10/2024;15:06:30;SORTIE;64963-B-65;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+24/10/2024;15:14:42;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Settat
+24/10/2024;16:17:33;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2156;ME;Tanger Med
+24/10/2024;16:20:59;ENTREE;5518-D-6;camion PL;Latifa QADIRI;0076;;;Tanger Med
+24/10/2024;17:18:53;ENTREE;30777-B-6;camion PL;Younes AMRANI;0363;;;Meknès
+24/10/2024;17:19:51;ENTREE;21934-A-6;camion PL;Adil EL IDRISSI;0097;;;Rabat
+24/10/2024;17:21:44;SORTIE;5518-D-6;camion PL;Latifa QADIRI;0076;BS-24-2157;AB;Site Nouaceur
+24/10/2024;17:49:20;SORTIE;30777-B-6;camion PL;Younes AMRANI;0363;BS-24-2158;ME;Tanger Med
+24/10/2024;17:53:40;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Tanger Med
+24/10/2024;17:56:24;ENTREE;90122-A-6;camion PL;Ghita OUDGHIRI;0365;;;Agadir
+24/10/2024;18:08:32;SORTIE;21934-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2159;ME;Marrakech
+24/10/2024;18:27:43;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Kénitra
+24/10/2024;20:07:37;ENTREE;5518-D-6;camion PL;Latifa QADIRI;0076;;;Site Nouaceur
+24/10/2024;20:15:04;ENTREE;30777-B-6;camion PL;Younes AMRANI;0363;;;Tanger Med
+24/10/2024;20:41:19;ENTREE;21934-A-6;camion PL;Adil EL IDRISSI;0097;;;Marrakech
+25/10/2024;06:19:48;SORTIE;90122-A-6;camion PL;Latifa QADIRI;0076;BS-24-2160;ME;Settat
+25/10/2024;07:17:32;SORTIE;14456-H-6;camion PL;Adil EL IDRISSI;0097;BS-24-2161;ME;Agadir
+25/10/2024;07:45:42;SORTIE;6609-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2162;ME;Tanger Med
+25/10/2024;08:15:24;SORTIE;77231-B-6;camion PL;Younes AMRANI;0363;BS-24-2163;ME;Marrakech
+25/10/2024;08:50:59;SORTIE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2164;ME;El Jadida
+25/10/2024;09:27:29;SORTIE;30777-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2165;AB;Meknès
+25/10/2024;10:41:47;ENTREE;23445-B-44;camion fournisseur;fournisseur Maison Nadia Distr;;;;réception
+25/10/2024;12:14:53;ENTREE;41055-A-42;camion fournisseur;fournisseur Cosmétiques Lalla ;;;;réception
+25/10/2024;12:40:02;SORTIE;23445-B-44;camion fournisseur;fournisseur Maison Nadia Distr;;;;réception
+25/10/2024;13:27:23;SORTIE;41055-A-42;camion fournisseur;fournisseur Cosmétiques Lalla ;;;;réception
+25/10/2024;14:57:14;ENTREE;6609-A-6;camion PL;Abdelillah BENACER;0463;;;Tanger Med
+25/10/2024;15:37:58;ENTREE;30777-B-6;camion PL;Abdelillah BENACER;0463;;;Meknès
+25/10/2024;16:06:52;SORTIE;30777-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2166;ME;Agadir
+25/10/2024;16:43:22;ENTREE;77231-B-6;camion PL;Younes AMRANI;0363;;;Marrakech
+25/10/2024;17:01:16;ENTREE;14456-H-6;camion PL;Adil EL IDRISSI;0097;;;Agadir
+25/10/2024;17:29:25;ENTREE;90122-A-6;camion PL;Latifa QADIRI;0076;;;Settat
+25/10/2024;18:02:01;SORTIE;14456-H-6;camion PL;Adil EL IDRISSI;0097;BS-24-2167;ME;Site Nouaceur
+25/10/2024;18:04:58;ENTREE;30777-B-6;camion PL;Abdelillah BENACER;0463;;;Agadir
+25/10/2024;18:39:56;ENTREE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;;;El Jadida
+25/10/2024;19:54:09;ENTREE;14456-H-6;camion PL;Adil EL IDRISSI;0097;;;Site Nouaceur
+26/10/2024;06:45:44;SORTIE;30777-B-6;camion PL;Latifa QADIRI;0076;BS-24-2168;ME;Kénitra
+26/10/2024;07:16:14;SORTIE;21934-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2169;ME;Fès
+26/10/2024;08:02:56;SORTIE;8745-B-6;camion PL;Younes AMRANI;0363;BS-24-2170;ME;Marrakech
+26/10/2024;09:06:30;SORTIE;6609-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2171;ME;Site Nouaceur
+26/10/2024;09:09:20;SORTIE;5518-D-6;camion PL;Abdelillah BENACER;0463;BS-24-2172;ME;Agadir
+26/10/2024;09:10:56;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2173;AB;Marrakech
+26/10/2024;12:47:04;ENTREE;14671-A-4;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+26/10/2024;13:28:05;SORTIE;14671-A-4;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+26/10/2024;14:59:30;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Marrakech
+26/10/2024;15:03:00;ENTREE;5518-D-6;camion PL;Abdelillah BENACER;0463;;;Agadir
+26/10/2024;16:39:59;ENTREE;8745-B-6;camion PL;Younes AMRANI;0363;;;Marrakech
+26/10/2024;16:49:15;ENTREE;21934-A-6;camion PL;Ghita OUDGHIRI;0365;;;Fès
+26/10/2024;17:28:07;SORTIE;21934-A-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2174;AB;Kénitra
+26/10/2024;18:24:05;ENTREE;30777-B-6;camion PL;Latifa QADIRI;0076;;;Kénitra
+26/10/2024;18:32:03;ENTREE;6609-A-6;camion PL;Adil EL IDRISSI;0097;;;Site Nouaceur
+26/10/2024;19:08:18;SORTIE;6609-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2175;ME;Tanger Med
+26/10/2024;19:15:24;ENTREE;21934-A-6;camion PL;Ghita OUDGHIRI;0365;;;Kénitra
+26/10/2024;21:46:02;ENTREE;6609-A-6;camion PL;Adil EL IDRISSI;0097;;;Tanger Med
+28/10/2024;08:09:01;SORTIE;6609-A-6;camion PL;Latifa QADIRI;0076;BS-24-2176;ME;Tanger Med
+28/10/2024;08:27:56;ENTREE;71114-B-6;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+28/10/2024;08:50:35;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2177;ME;Marrakech
+28/10/2024;08:57:42;SORTIE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2178;AB;Tanger Med
+28/10/2024;09:26:37;SORTIE;5518-D-6;camion PL;Adil EL IDRISSI;0097;BS-24-2179;ME;Tanger Med
+28/10/2024;09:50:38;SORTIE;71114-B-6;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+28/10/2024;13:40:14;ENTREE;96629-D-26;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+28/10/2024;14:21:01;SORTIE;96629-D-26;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+28/10/2024;15:00:29;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Marrakech
+28/10/2024;16:26:26;ENTREE;5518-D-6;camion PL;Adil EL IDRISSI;0097;;;Tanger Med
+28/10/2024;18:15:18;ENTREE;6609-A-6;camion PL;Latifa QADIRI;0076;;;Tanger Med
+28/10/2024;18:37:50;ENTREE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;;;Tanger Med
+28/10/2024;19:08:53;SORTIE;6609-A-6;camion PL;Latifa QADIRI;0076;BS-24-2180;AB;Kénitra
+28/10/2024;19:29:27;SORTIE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2181;ME;Agadir
+28/10/2024;21:04:48;ENTREE;30777-B-6;camion PL;Ghita OUDGHIRI;0365;;;Agadir
+28/10/2024;21:52:32;ENTREE;6609-A-6;camion PL;Latifa QADIRI;0076;;;Kénitra
+29/10/2024;06:48:01;SORTIE;77231-B-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2182;ME;Marrakech
+29/10/2024;07:01:48;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2183;ME;Marrakech
+29/10/2024;07:49:05;SORTIE;90122-A-6;camion PL;Latifa QADIRI;0076;BS-24-2184;ME;Agadir
+29/10/2024;08:08:12;ENTREE;13609-H-63;camion fournisseur;fournisseur Papeteries Bouznik;;;;réception
+29/10/2024;09:30:41;SORTIE;30777-B-6;camion PL;Adil EL IDRISSI;0097;BS-24-2185;AB;Settat
+29/10/2024;09:40:30;SORTIE;13609-H-63;camion fournisseur;fournisseur Papeteries Bouznik;;;;réception
+29/10/2024;09:53:52;ENTREE;30521-B-61;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+29/10/2024;10:40:44;SORTIE;30521-B-61;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+29/10/2024;14:42:19;ENTREE;77231-B-6;camion PL;Ghita OUDGHIRI;0365;;;Marrakech
+29/10/2024;15:04:27;ENTREE;90122-A-6;camion PL;Latifa QADIRI;0076;;;Agadir
+29/10/2024;15:10:11;ENTREE;30777-B-6;camion PL;Adil EL IDRISSI;0097;;;Settat
+29/10/2024;15:34:30;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Marrakech
+30/10/2024;07:02:05;SORTIE;6609-A-6;camion PL;Younes AMRANI;0363;BS-24-2186;ME;Rabat
+30/10/2024;07:52:58;SORTIE;90122-A-6;camion PL;Abdelillah BENACER;0463;BS-24-2187;ME;Settat
+30/10/2024;08:11:28;SORTIE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2188;ME;Marrakech
+30/10/2024;08:14:43;SORTIE;14456-H-6;camion PL;Latifa QADIRI;0076;BS-24-2189;ME;Mohammedia
+30/10/2024;08:31:57;ENTREE;2145-D-79;camion fournisseur;fournisseur Comptoir Chaouia;;;;réception
+30/10/2024;09:52:28;ENTREE;67796-D-79;camion fournisseur;fournisseur Papeteries Bouznik;;;;réception
+30/10/2024;10:19:00;SORTIE;2145-D-79;camion fournisseur;fournisseur Comptoir Chaouia;;;;réception
+30/10/2024;10:35:13;SORTIE;67796-D-79;camion fournisseur;fournisseur Papeteries Bouznik;;;;réception
+30/10/2024;11:04:12;ENTREE;85918-B-8;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+30/10/2024;12:49:36;SORTIE;85918-B-8;camion fournisseur;fournisseur Pharma Dayet;;;;réception
+30/10/2024;14:44:10;ENTREE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;;;Marrakech
+30/10/2024;15:24:52;ENTREE;90122-A-6;camion PL;Abdelillah BENACER;0463;;;Settat
+30/10/2024;15:36:10;ENTREE;14456-H-6;camion PL;Latifa QADIRI;0076;;;Mohammedia
+30/10/2024;17:57:21;ENTREE;6609-A-6;camion PL;Younes AMRANI;0363;;;Rabat
+31/10/2024;06:16:51;SORTIE;77231-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2190;ME;Rabat
+31/10/2024;07:26:10;SORTIE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;BS-24-2191;AB;Marrakech
+31/10/2024;07:33:17;ENTREE;16996-H-29;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+31/10/2024;08:50:31;SORTIE;30777-B-6;camion PL;Abdelillah BENACER;0463;BS-24-2192;ME;El Jadida
+31/10/2024;08:52:43;SORTIE;90122-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2193;ME;Kénitra
+31/10/2024;09:09:43;SORTIE;16996-H-29;camion fournisseur;fournisseur Boissons Rif Atlan;;;;réception
+31/10/2024;11:44:23;ENTREE;6020-E-58;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+31/10/2024;13:13:26;SORTIE;6020-E-58;camion fournisseur;fournisseur Meubles Tamesna;;;;réception
+31/10/2024;14:41:27;ENTREE;77231-B-6;camion PL;Abdelillah BENACER;0463;;;Rabat
+31/10/2024;15:23:07;ENTREE;5518-D-6;camion PL;Ghita OUDGHIRI;0365;;;Marrakech
+31/10/2024;15:35:29;ENTREE;30777-B-6;camion PL;Abdelillah BENACER;0463;;;El Jadida
+31/10/2024;16:31:32;ENTREE;90122-A-6;camion PL;Adil EL IDRISSI;0097;;;Kénitra
+31/10/2024;17:07:58;SORTIE;90122-A-6;camion PL;Adil EL IDRISSI;0097;BS-24-2194;ME;Fès
+31/10/2024;20:13:23;ENTREE;90122-A-6;camion PL;Adil EL IDRISSI;0097;;;Fès

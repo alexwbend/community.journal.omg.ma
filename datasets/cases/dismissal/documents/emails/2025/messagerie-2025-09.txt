@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2025
+
+=== Message 2025-09-01-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 01/09/2025 09:04
+Objet : Arrivage Pharma Dayet — 21 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 5 (21 palettes, BL 34293). Prévoir deux caristes et la zone de stockage B3. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2025-09-02-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 02/09/2025 09:31
+Objet : Chariot n°3 en panne
+
+Abdelilah,
+
+Le chariot n°6 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2025-09-02-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 02/09/2025 16:16
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 05/09/2025 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2025-09-02-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 02/09/2025 17:10
+Objet : Arrivage Cap Bleu Alimentaire — 91 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 5 (91 palettes, BL 83255). Prévoir deux caristes et la zone de stockage C5. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2025-09-04-05 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 04/09/2025 15:30
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 07/09/2025 à 13h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2025-09-11-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 11/09/2025 17:23
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2025-09-19-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 19/09/2025 13:49
+Objet : Rapport hebdo quai — semaine 38
+
+Bonjour,
+
+Semaine 38 : 357 palettes entrées, 618 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 76 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2025-09-20-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 20/09/2025 07:49
+Objet : Retard camion 52424-B-67
+
+Le camion 52424-B-67 aura 3h de retard sur le chargement Maison Nadia Distribution. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2025-09-20-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 20/09/2025 14:38
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Hajar ALAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 35162-A-35). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2025-09-23-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 23/09/2025 15:11
+Objet : Re: Réclamation Textiles Oum Rabii
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Mehdi DAOUDI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 22716-E-5). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2025-09-25-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : jeudi 25/09/2025 12:40
+Objet : Re: Réclamation Cosmétiques Lalla Asmaa
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Naima OUAZZANI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 75707-A-16). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2025-09-26-12 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 26/09/2025 08:55
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 02/10/2025 à 9h en salle de réunion, ordre du jour : volumes Cap Bleu Alimentaire, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2025-09-27-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 27/09/2025 17:11
+Objet : Rapport hebdo quai — semaine 39
+
+Bonjour,
+
+Semaine 39 : 946 palettes entrées, 463 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 93 %. Point d'attention : quai 3, joint de quai usé.
+
+Abdelilah

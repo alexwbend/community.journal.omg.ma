@@ -1,0 +1,26 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+BULLETIN DE PAIE — Octobre 2012
+Employeur : Logiservices Anfa SA — ICE 001234567000089 — RC Casablanca 287451 — N° CNSS employeur 4521378
+Adresse : Route de Médiouna, km 9, Casablanca
+Salarié : Abdelilah BENNACEUR — Matricule M0312 — CIN BE482915 — N° CNSS 108745236
+Emploi : Chef d'équipe magasin — Catégorie : Agent de maîtrise — Date d'entrée : 03/09/2012 — Ancienneté : 0 an(s) 1 mois
+Période : du 01/10/2012 au 31/10/2012 — Jours payés : 26 — Base horaire : 191 h/mois — Taux horaire de référence : 21,9895
+Situation familiale : marié — 3 enfants à charge
+------------------------------------------------------------------------------
+GAINS                                                   Base         Montant
+Salaire de base                                           26        4 200,00
+Heures supplémentaires majorées 25 %                  5,50 h          151,18
+Indemnité de transport (exonérée)                                     250,00
+SALAIRE BRUT                                                        4 601,18
+Brut soumis à cotisations                                           4 351,18
+RETENUES                                          
+CNSS part salariale (4,48 % plafonné à 6 000)                         194,93
+AMO part salariale (2,26 %)                                            98,34
+Frais professionnels (déduits pour l’IR)                            1 522,91
+Net imposable                                                       2 535,00
+Impôt sur le revenu (IR) après charges de famille                       0,00
+NET À PAYER                                                         4 307,91
+------------------------------------------------------------------------------
+Congés payés : acquis ce mois 1,50 j — pris ce mois 0,00 j — cumul acquis 1,50 j — cumul pris 0,00 j — SOLDE 1,50 j
+Paiement par virement le 31/10/2012 — compte MA64 011 780 0000123456789012 34
+Ce bulletin doit être conservé sans limitation de durée. Logiciel de paie PaieMaroc Pro 7.

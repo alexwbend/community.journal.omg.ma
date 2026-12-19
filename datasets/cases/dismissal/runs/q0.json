@@ -1,0 +1,81 @@
+{
+  "qid": "Q0",
+  "question": "Read the whole file. On the facts of 14 May 2026, can the employer's allegation in the dismissal letter stand? Tell me exactly where the badge and gate records contradict the letter, and who actually drove the truck.",
+  "upto": "opening",
+  "documents": 1155,
+  "chars": 3990412,
+  "laws": [
+    {
+      "title": "Code du travail — loi n° 65-99 (dahir n° 1-03-194), Bulletin officiel ar/5167",
+      "chars": 223376
+    },
+    {
+      "title": "Régime de sécurité sociale — dahir portant loi n° 1-72-184, Bulletin officiel ar/3121",
+      "chars": 37462
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1838756,
+    "completion_tokens": 11608,
+    "total_tokens": 1850364,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9999
+    }
+  },
+  "error": null,
+  "seconds": 198,
+  "answer": "## Short answer\n\nNo — not as pleaded in the dismissal letter. The letter’s central assertion is that Bennaceur himself left the Casablanca site “vers 16h40” aboard truck **8745-B-6**. The badge record puts him outside the gate at **13:12:07**, and the gate register puts the truck’s departure at **16:42:18** with a different driver: **Abdelillah BENACER**, badge **0463**.\n\n## 1. The badge record\n\n`documents/badge-logs/2026/badgeuse-0457-2026-05.csv` identifies badge 0457 as Bennaceur:\n\n> “# Journal de badgeuse — export du logiciel ControlAcces v4 — badge 0457 (BENNACEUR Abdelilah, M0312)”\n\nThe entries for 14/05/2026 are:\n\n> “14/05/2026;07:52:41;0457;P1;ENTREE;OK  \n> 14/05/2026;07:58:10;0457;QUAI-RX;ENTREE;OK  \n> 14/05/2026;12:21:17;0457;CANTINE;ENTREE;OK  \n> 14/05/2026;12:58:44;0457;BUREAU-EXPL;ENTREE;OK  \n> 14/05/2026;13:12:07;0457;P1;SORTIE;OK”\n\nThere is no 16h40 or 16h42 event for badge 0457 on that day. The record shows a **13:12:07 exit through the pedestrian gate P1**.\n\nThe dismissal letter says:\n\n> “Le 14/05/2026, vers 16h40, vous avez quitté le site de Casablanca à bord du camion de la société immatriculé 8745-B-6…”  \n> — `documents/procedure/lettre-licenciement-2026-06-25.md`\n\nThat is directly contradicted by the badge record.\n\n## 2. The gate record: who drove the truck\n\n`documents/registre-vehicules/2026/vehicules-2026-05.csv` records the truck’s movements on 14/05/2026 as follows:\n\n> “14/05/2026;16:42:18;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-26-0747;IT;Site Nouaceur”  \n> “14/05/2026;18:21:05;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Site Nouaceur”\n\nSo the truck left at **16:42:18**, not at 16h40, and the driver recorded at both departure and return is **Abdelillah BENACER**, badge **0463** — not Abdelilah BENNACEUR, badge 0457.\n\nThe organigramme distinguishes the two men expressly:\n\n> “Transport : Fouad RHAZI (Responsable transport) — 8 chauffeurs PL dont Abdelillah BENACER (chauffeur, embauché le 15/02/2021, badge 0463).”  \n> “Remarque : le nom de M. BENACER (chauffeur) et celui de M. BENNACEUR (responsable d’exploitation) sont parfois confondus dans les registres internes ; leurs matricules sont M0587 et M0312.”  \n> — `documents/entreprise/organigramme-2026.md`\n\n## 3. Other file documents corroborate the same point\n\nThe planning for that week was updated the day before:\n\n> “Mise à jour du mercredi 13/05/2026 17:40 : A. Bennaceur absent jeudi 14/05 à partir de 13h00 (rendez-vous médical, accord de H. Lamrani donné ce jour) ; supervision du quai assurée par M. Elkhattabi et F. Rhazi l’après-midi. Camion 8745-B-6 réservé jeudi 16h pour transfert Nouaceur (palette Maison Nadia).”  \n> — `documents/planning/2026/planning-2026-05-11.csv`\n\nAnd the site director’s email of 14/05/2026 says:\n\n> “Palette PAL-2026-051433 : reçue à Nouaceur à 17h34 (scan réception OK), le camion 8745-B-6 est rentré à 18h21. Côté Casablanca la sortie WMS n’a pas été validée (le transfert avait été saisi par Imane sur ton instruction). Je valide demain matin. Abdelilah était parti à 13h pour son rendez-vous médical, c’est F. Rhazi qui a supervisé le chargement avec moi.”  \n> — `documents/emails/2026/messagerie-2026-05.txt`\n\nThat also undercuts the letter’s statement that the palette “n’a pas été retrouvée dans les stocks de Casablanca”: it was received at Nouaceur.\n\n## 4. What does not stand, and what remains undecided\n\nThe allegation that Bennaceur personally left the site at 16h40 with the truck cannot stand on these records. Under Article 35 of the Code du travail, dismissal without an acceptable justification is prohibited:\n\n> “يمنع فصل الأجير دون مبرر مقبول إلا إذا كان المبرر مرتبطا بكفاءته أو بسلوكه في نطاق الفقرة الأخيرة من المادة 37 والمادة 39 أدناه، أو تحتمه ضرورة سير المقاولة في نطاق المادتين 66 و67 أدناه.”\n\nArticle 63 puts the burden on the employer:\n\n> “يقع على عاتق المشغل عبء إثبات وجود مبرر مقبول للفصل، كما يقع عليه عبء الإثبات عندما يدعي مغادرة الأجير لشغله.”\n\nWhat remains genuinely undecided is narrower:\n\n- **Whether the missing WMS exit validation can be attributed to Bennaceur.** The email says the transfer was entered by Imane on the DG’s instruction and that the WMS exit was not validated; the WMS audit trail (user, time, transaction) would decide that. The badge record does not put Bennaceur at the site after 13:12.\n- **Whether the “IT” visa on bon BS-26-0747 was authorised.** The gate record shows a bon and a visa, but the visa code is “IT”, not on its face the Directeur de site. The bon itself and any written delegation would decide that; Article 31 of the 2024 règlement intérieur itself says “Le Directeur de site peut déléguer son visa par écrit.”\n- **Whether Article 31 of the 2024 règlement intérieur is opposable to Bennaceur.** The file shows it was deposited for visa but not visaed or displayed, while the 2019 version was the one signed by him. That matters because the dismissal letter relies on Article 31 of the 2024 text.",
+  "quotes": [
+    {
+      "quote": "# Journal de badgeuse - export du logiciel ControlAcces v4 - badge 0457 (BENNACEUR Abdelilah, M0312)",
+      "found": true
+    },
+    {
+      "quote": "Le 14/05/2026, vers 16h40, vous avez quitté le site de Casablanca à bord du camion de la société immatriculé 8745-B-6…",
+      "found": true
+    },
+    {
+      "quote": "14/05/2026;16:42:18;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-26-0747;IT;Site Nouaceur",
+      "found": true
+    },
+    {
+      "quote": "14/05/2026;18:21:05;ENTREE;8745-B-6;camion PL;Abdelillah BENACER;0463;;;Site Nouaceur",
+      "found": true
+    },
+    {
+      "quote": "Transport : Fouad RHAZI (Responsable transport) - 8 chauffeurs PL dont Abdelillah BENACER (chauffeur, embauché le 15/02/2021, badge 0463).",
+      "found": true
+    },
+    {
+      "quote": "Remarque : le nom de M. BENACER (chauffeur) et celui de M. BENNACEUR (responsable d'exploitation) sont parfois confondus dans les registres internes ; leurs matricules sont M0587 et M0312.",
+      "found": true
+    },
+    {
+      "quote": "Mise à jour du mercredi 13/05/2026 17:40 : A. Bennaceur absent jeudi 14/05 à partir de 13h00 (rendez-vous médical, accord de H. Lamrani donné ce jour) ; supervision du quai assurée par M. Elkhattabi et F. Rhazi l'après-midi. Camion 8745-B-6 réservé jeudi 16h pour transfert Nouaceur (palette Maison Nadia).",
+      "found": true
+    },
+    {
+      "quote": "Palette PAL-2026-051433 : reçue à Nouaceur à 17h34 (scan réception OK), le camion 8745-B-6 est rentré à 18h21. Côté Casablanca la sortie WMS n'a pas été validée (le transfert avait été saisi par Imane sur ton instruction). Je valide demain matin. Abdelilah était parti à 13h pour son rendez-vous médical, c'est F. Rhazi qui a supervisé le chargement avec moi.",
+      "found": true
+    },
+    {
+      "quote": "n'a pas été retrouvée dans les stocks de Casablanca",
+      "found": true
+    },
+    {
+      "quote": "يمنع فصل الأجير دون مبرر مقبول إلا إذا كان المبرر مرتبطا بكفاءته أو بسلوكه في نطاق الفقرة الأخيرة من المادة 37 والمادة 39 أدناه، أو تحتمه ضرورة سير المقاولة في نطاق المادتين 66 و67 أدناه.",
+      "found": false
+    },
+    {
+      "quote": "يقع على عاتق المشغل عبء إثبات وجود مبرر مقبول للفصل، كما يقع عليه عبء الإثبات عندما يدعي مغادرة الأجير لشغله.",
+      "found": true
+    },
+    {
+      "quote": "Le Directeur de site peut déléguer son visa par écrit.",
+      "found": true
+    }
+  ]
+}

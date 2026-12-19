@@ -1,0 +1,73 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2013
+
+=== Message 2013-02-06-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 06/02/2013 11:26
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 23/02/2013 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2013-02-15-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 15/02/2013 10:34
+Objet : Retard camion 46151-D-68
+
+Le camion 46151-D-68 aura 2h de retard sur le chargement Cosmétiques Lalla Asmaa. Je préviens le client. Peux-tu décaler le créneau du quai 2 ?
+
+Fouad RHAZI
+
+=== Message 2013-02-23-03 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 23/02/2013 13:32
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2013-02-25-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 25/02/2013 10:04
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 05/03/2013 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2013-02-28-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 28/02/2013 09:49
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 09/03/2013. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 05/03/2013.
+
+Youssef BENHADDOU
+
+=== Message 2013-02-28-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 28/02/2013 14:06
+Objet : Rapport hebdo quai — semaine 9
+
+Bonjour,
+
+Semaine 9 : 425 palettes entrées, 496 sorties, 0 incident(s) de manutention sans blessure. Taux d'occupation 88 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah

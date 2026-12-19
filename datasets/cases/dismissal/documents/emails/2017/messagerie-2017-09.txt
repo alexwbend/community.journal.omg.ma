@@ -1,0 +1,125 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2017
+
+=== Message 2017-09-01-01 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 01/09/2017 08:20
+Objet : Chariot n°6 en panne
+
+Abdelilah,
+
+Le chariot n°4 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2017-09-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 05/09/2017 11:10
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Textiles Oum Rabii), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2017-09-06-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Younes GUENNOUN
+Date : mercredi 06/09/2017 08:30
+Objet : Consignes quai
+
+Younes,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2017-09-07-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 07/09/2017 18:08
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 23/09/2017 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2017-09-19-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 19/09/2017 12:16
+Objet : Chariot n°5 en panne
+
+Abdelilah,
+
+Le chariot n°6 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2017-09-23-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 23/09/2017 11:45
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Agrumes du Souss Export), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2017-09-23-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : samedi 23/09/2017 17:05
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2017-09-26-08 ===
+De : Anas QADIRI <a.qadiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 26/09/2017 08:47
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 17/11/2017. Pouvez-vous valider ?
+
+Merci,
+Anas QADIRI
+
+=== Message 2017-09-28-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 28/09/2017 09:28
+Objet : Arrivage Cosmétiques Lalla Asmaa — 86 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 6 (86 palettes, BL 98238). Prévoir deux caristes et la zone de stockage A8. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2017-09-28-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 28/09/2017 11:04
+Objet : Besoin camion jeudi — Boissons Rif Atlantique
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Boissons Rif Atlantique (96 palettes) ? Chargement au quai 2 à 8h30. Dis-moi si le 29523-D-17 est disponible.
+
+Merci,
+Abdelilah

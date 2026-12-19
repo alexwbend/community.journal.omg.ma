@@ -1,0 +1,161 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2024
+
+=== Message 2024-03-01-01 ===
+De : Latifa CHERKAOUI <l.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 01/03/2024 11:11
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 15/04/2024. Pouvez-vous valider ?
+
+Merci,
+Latifa CHERKAOUI
+
+=== Message 2024-03-02-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 02/03/2024 12:45
+Objet : Chiffres d'activité février
+
+Bonjour à tous,
+
+Activité du mois : 6543 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-03-04-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 04/03/2024 08:33
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2024-03-05-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 05/03/2024 13:23
+Objet : Re: Réclamation Maison Nadia Distribution
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Zakaria RADI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 38194-H-54). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2024-03-06-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 06/03/2024 11:06
+Objet : Chariot n°7 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2024-03-07-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 07/03/2024 14:10
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 18/03/2024 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2024-03-09-07 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 09/03/2024 14:58
+Objet : Réclamation Maison Nadia Distribution — colis endommagés
+
+Abdelilah,
+
+Maison Nadia Distribution signale 4 cartons endommagés sur la livraison 36322. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2024-03-11-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 11/03/2024 09:19
+Objet : Écart de comptage BL 74251
+
+Bonjour,
+
+À la réception du BL 74251 (Agrumes du Souss Export), nous avons compté 45 palettes pour 48 annoncées. Réserve portée sur le bordereau du transporteur (camion 85373-A-62). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2024-03-12-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 12/03/2024 13:05
+Objet : Réclamation Bricolage Zerktouni — colis endommagés
+
+Abdelilah,
+
+Bricolage Zerktouni signale 3 cartons endommagés sur la livraison 80573. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2024-03-20-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 20/03/2024 11:54
+Objet : Rapport hebdo quai — semaine 12
+
+Bonjour,
+
+Semaine 12 : 443 palettes entrées, 400 sorties, 0 incident(s) de manutention sans blessure. Taux d'occupation 88 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2024-03-20-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 20/03/2024 14:51
+Objet : Besoin camion vendredi — Boissons Rif Atlantique
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Boissons Rif Atlantique (86 palettes) ? Chargement au quai 3 à 10h30. Dis-moi si le 97103-B-30 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2024-03-25-12 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 25/03/2024 07:57
+Objet : Chariot n°8 en panne
+
+Abdelilah,
+
+Le chariot n°8 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2024-03-27-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 27/03/2024 07:44
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur

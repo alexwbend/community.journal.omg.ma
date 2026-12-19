@@ -1,0 +1,160 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2019
+
+=== Message 2019-04-03-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mercredi 03/04/2019 11:32
+Objet : Chiffres d'activité mars
+
+Bonjour à tous,
+
+Activité du mois : 5214 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2019-04-05-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 05/04/2019 10:44
+Objet : Chiffres d'activité mars
+
+Bonjour à tous,
+
+Activité du mois : 5061 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2019-04-06-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : samedi 06/04/2019 10:57
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2019-04-09-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 09/04/2019 10:28
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Sahara Électro), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2019-04-09-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 09/04/2019 14:44
+Objet : Chariot n°3 en panne
+
+Abdelilah,
+
+Le chariot n°1 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2019-04-11-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 11/04/2019 16:52
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2019-04-13-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 13/04/2019 12:27
+Objet : Re: Réclamation Sahara Électro
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Siham QADIRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 20512-A-74). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-04-15-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 15/04/2019 16:18
+Objet : Besoin camion jeudi — Boissons Rif Atlantique
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Boissons Rif Atlantique (90 palettes) ? Chargement au quai 5 à 6h30. Dis-moi si le 11194-B-14 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2019-04-18-09 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 18/04/2019 08:31
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 22/04/2019 à 9h en salle de réunion, ordre du jour : volumes Meubles Tamesna, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2019-04-20-10 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 20/04/2019 07:35
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 02/05/2019 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2019-04-22-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 22/04/2019 08:56
+Objet : Écart de comptage BL 17027
+
+Bonjour,
+
+À la réception du BL 17027 (Sahara Électro), nous avons compté 83 palettes pour 85 annoncées. Réserve portée sur le bordereau du transporteur (camion 57835-E-46). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2019-04-22-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 22/04/2019 12:42
+Objet : Rapport hebdo quai — semaine 17
+
+Bonjour,
+
+Semaine 17 : 674 palettes entrées, 618 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 80 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2019-04-29-13 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 29/04/2019 16:22
+Objet : Arrivage Textiles Oum Rabii — 92 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 5 (92 palettes, BL 10560). Prévoir deux caristes et la zone de stockage A9. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU

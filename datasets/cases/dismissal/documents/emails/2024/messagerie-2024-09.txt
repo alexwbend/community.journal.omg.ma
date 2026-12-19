@@ -1,0 +1,166 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2024
+
+=== Message 2024-09-04-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 04/09/2024 18:21
+Objet : Réclamation Papeteries Bouznika — colis endommagés
+
+Abdelilah,
+
+Papeteries Bouznika signale 4 cartons endommagés sur la livraison 31913. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2024-09-09-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 09/09/2024 17:19
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 5 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2024-09-10-03 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 10/09/2024 09:38
+Objet : Chiffres d'activité août
+
+Bonjour à tous,
+
+Activité du mois : 9169 palettes sorties, taux de service 97 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-09-10-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 10/09/2024 12:56
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Agrumes du Souss Export), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2024-09-10-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Hicham LAMRANI
+Cc : Mourad ELKHATTABI
+Date : mardi 10/09/2024 16:12
+Objet : Règlement intérieur 2024 — dépôt
+
+Monsieur le Directeur,
+
+Le nouveau règlement intérieur (version 2024, avec les articles sur les sorties de marchandises et les véhicules) a été déposé ce jour à l'inspection du travail de Casablanca pour visa. Nous l'afficherons et le remettrons au personnel dès réception du visa.
+
+Salma Ghannam
+
+=== Message 2024-09-10-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mardi 10/09/2024 16:15
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2024-09-10-07 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 10/09/2024 18:12
+Objet : Chiffres d'activité août
+
+Bonjour à tous,
+
+Activité du mois : 3283 palettes sorties, taux de service 95 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-09-13-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 13/09/2024 08:44
+Objet : Retard camion 50731-E-48
+
+Le camion 50731-E-48 aura 3h de retard sur le chargement Cosmétiques Lalla Asmaa. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2024-09-14-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 14/09/2024 17:12
+Objet : Chiffres d'activité août
+
+Bonjour à tous,
+
+Activité du mois : 8628 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-09-16-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 16/09/2024 07:46
+Objet : Écart de comptage BL 47518
+
+Bonjour,
+
+À la réception du BL 47518 (Bricolage Zerktouni), nous avons compté 92 palettes pour 93 annoncées. Réserve portée sur le bordereau du transporteur (camion 72609-E-22). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2024-09-16-11 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 16/09/2024 10:13
+Objet : Retard camion 9194-B-21
+
+Le camion 9194-B-21 aura 2h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2024-09-16-12 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 16/09/2024 11:51
+Objet : Chiffres d'activité août
+
+Bonjour à tous,
+
+Activité du mois : 3895 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-09-16-13 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 16/09/2024 12:48
+Objet : Arrivage Agrumes du Souss Export — 53 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 3 (53 palettes, BL 97933). Prévoir deux caristes et la zone de stockage C1. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2024-09-27-14 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 27/09/2024 13:46
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Boissons Rif Atlantique), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah

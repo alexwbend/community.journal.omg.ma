@@ -1,0 +1,122 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2016
+
+=== Message 2016-08-06-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 06/08/2016 13:08
+Objet : Re: Réclamation Papeteries Bouznika
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Younes GUENNOUN, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 68530-D-19). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2016-08-08-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 08/08/2016 07:44
+Objet : Réclamation Agrumes du Souss Export — colis endommagés
+
+Abdelilah,
+
+Agrumes du Souss Export signale 3 cartons endommagés sur la livraison 83770. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2016-08-08-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 08/08/2016 15:04
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Textiles Oum Rabii), il me faut 2 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2016-08-08-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 08/08/2016 16:56
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2016-08-11-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 11/08/2016 10:41
+Objet : Besoin camion vendredi — Bricolage Zerktouni
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Bricolage Zerktouni (90 palettes) ? Chargement au quai 4 à 7h30. Dis-moi si le 76836-B-12 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2016-08-12-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 12/08/2016 12:35
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Agrumes du Souss Export réalisera un audit du site le 20/08/2016. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 16/08/2016.
+
+Youssef BENHADDOU
+
+=== Message 2016-08-12-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 12/08/2016 15:53
+Objet : Arrivage Papeteries Bouznika — 54 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 4 (54 palettes, BL 40689). Prévoir deux caristes et la zone de stockage A2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2016-08-15-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : lundi 15/08/2016 16:55
+Objet : Re: Demande de congé
+
+Latifa,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2016-08-22-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi HADDAOUI
+Date : lundi 22/08/2016 11:48
+Objet : Consignes quai
+
+Mehdi,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2016-08-27-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 27/08/2016 18:22
+Objet : Rapport hebdo quai — semaine 34
+
+Bonjour,
+
+Semaine 34 : 302 palettes entrées, 850 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 76 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah

@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2024
+
+=== Message 2024-11-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 01/11/2024 15:54
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2024-11-04-02 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 04/11/2024 17:09
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Meubles Tamesna réalisera un audit du site le 19/11/2024. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 08/11/2024.
+
+Mourad ELKHATTABI
+
+=== Message 2024-11-07-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : jeudi 07/11/2024 09:03
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Cosmétiques Lalla Asmaa), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2024-11-08-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 08/11/2024 08:28
+Objet : Besoin camion mercredi — Bricolage Zerktouni
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Bricolage Zerktouni (48 palettes) ? Chargement au quai 4 à 15h30. Dis-moi si le 66971-A-59 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2024-11-11-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 11/11/2024 10:34
+Objet : Retard camion 35170-E-34
+
+Le camion 35170-E-34 aura 2h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2024-11-12-06 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 12/11/2024 16:52
+Objet : Réclamation Bricolage Zerktouni — colis endommagés
+
+Abdelilah,
+
+Bricolage Zerktouni signale 6 cartons endommagés sur la livraison 45579. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2024-11-14-07 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 14/11/2024 15:55
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Bricolage Zerktouni réalisera un audit du site le 20/11/2024. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 17/11/2024.
+
+Mourad ELKHATTABI
+
+=== Message 2024-11-16-08 ===
+De : Hajar ALAOUI <h.alaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 16/11/2024 14:51
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 29/12/2024. Pouvez-vous valider ?
+
+Merci,
+Hajar ALAOUI
+
+=== Message 2024-11-21-09 ===
+De : Fatima-Zahra BENJELLOUN-TOUIMI <f.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 21/11/2024 10:46
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 17/01/2025. Pouvez-vous valider ?
+
+Merci,
+Fatima-Zahra BENJELLOUN-TOUIMI
+
+=== Message 2024-11-22-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 22/11/2024 12:50
+Objet : Re: Réclamation Papeteries Bouznika
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Omar BENJELLOUN-TOUIMI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 52144-B-6). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2024-11-26-11 ===
+De : Ghita LAZRAK <g.lazrak@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 26/11/2024 15:35
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 16/01/2025. Pouvez-vous valider ?
+
+Merci,
+Ghita LAZRAK
+
+=== Message 2024-11-28-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : jeudi 28/11/2024 10:55
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Boissons Rif Atlantique), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2024-11-28-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 28/11/2024 17:34
+Objet : Besoin camion vendredi — Comptoir Chaouia
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Comptoir Chaouia (45 palettes) ? Chargement au quai 3 à 8h30. Dis-moi si le 30622-D-9 est disponible.
+
+Merci,
+Abdelilah

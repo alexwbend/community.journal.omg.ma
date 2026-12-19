@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2021
+
+=== Message 2021-12-02-01 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 02/12/2021 12:14
+Objet : Retard camion 32163-B-5
+
+Le camion 32163-B-5 aura 2h de retard sur le chargement Maison Nadia Distribution. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2021-12-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ghita LAZRAK
+Date : lundi 06/12/2021 11:17
+Objet : Consignes quai
+
+Ghita,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2021-12-07-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 07/12/2021 17:06
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 13/12/2021 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2021-12-08-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 08/12/2021 10:25
+Objet : Arrivage Boissons Rif Atlantique — 75 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 3 (75 palettes, BL 95308). Prévoir deux caristes et la zone de stockage B9. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2021-12-09-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 09/12/2021 12:19
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 17/12/2021 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2021-12-15-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 15/12/2021 18:08
+Objet : Re: Réclamation Bricolage Zerktouni
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Fatima-Zahra BENJELLOUN-TOUIMI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 66703-E-13). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2021-12-18-07 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 18/12/2021 08:33
+Objet : Arrivage Bricolage Zerktouni — 84 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 1 (84 palettes, BL 18493). Prévoir deux caristes et la zone de stockage D4. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2021-12-20-08 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 20/12/2021 11:11
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 26/12/2021 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2021-12-20-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 20/12/2021 14:12
+Objet : Rapport hebdo quai — semaine 51
+
+Bonjour,
+
+Semaine 51 : 422 palettes entrées, 324 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 71 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah
+
+=== Message 2021-12-21-10 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 21/12/2021 13:06
+Objet : Réclamation Textiles Oum Rabii — colis endommagés
+
+Abdelilah,
+
+Textiles Oum Rabii signale 4 cartons endommagés sur la livraison 50142. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2021-12-22-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : mercredi 22/12/2021 17:10
+Objet : Re: Demande de congé
+
+Omar,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2021-12-25-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 25/12/2021 07:36
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 31/12/2021 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2021-12-25-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 25/12/2021 16:42
+Objet : Écart de comptage BL 67041
+
+Bonjour,
+
+À la réception du BL 67041 (Papeteries Bouznika), nous avons compté 56 palettes pour 57 annoncées. Réserve portée sur le bordereau du transporteur (camion 45470-D-19). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah

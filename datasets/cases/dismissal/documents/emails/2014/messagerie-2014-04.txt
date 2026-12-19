@@ -1,0 +1,124 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2014
+
+=== Message 2014-04-03-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous
+Date : jeudi 03/04/2014 15:45
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Hicham LAMRANI
+
+=== Message 2014-04-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Kenza CHRAIBI
+Date : vendredi 04/04/2014 10:28
+Objet : Re: Demande de congé
+
+Kenza,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2014-04-07-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 07/04/2014 17:08
+Objet : Arrivage Pharma Dayet — 33 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 4 (33 palettes, BL 23382). Prévoir deux caristes et la zone de stockage B5. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2014-04-08-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 08/04/2014 12:57
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 20/04/2014 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2014-04-11-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 11/04/2014 14:03
+Objet : Chariot n°7 en panne
+
+Abdelilah,
+
+Le chariot n°8 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2014-04-11-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 11/04/2014 16:28
+Objet : Chariot n°8 en panne
+
+Abdelilah,
+
+Le chariot n°4 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2014-04-12-07 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 12/04/2014 12:01
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2014-04-14-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 14/04/2014 08:56
+Objet : Rapport hebdo quai — semaine 16
+
+Bonjour,
+
+Semaine 16 : 443 palettes entrées, 792 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 86 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah
+
+=== Message 2014-04-15-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Kenza CHRAIBI
+Date : mardi 15/04/2014 10:22
+Objet : Re: Demande de congé
+
+Kenza,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2014-04-26-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 26/04/2014 18:15
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°2 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI

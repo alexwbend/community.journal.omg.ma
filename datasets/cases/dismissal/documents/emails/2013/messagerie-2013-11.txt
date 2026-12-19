@@ -1,0 +1,75 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2013
+
+=== Message 2013-11-01-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 01/11/2013 10:37
+Objet : Chiffres d'activité octobre
+
+Bonjour à tous,
+
+Activité du mois : 6481 palettes sorties, taux de service 93 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2013-11-07-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 07/11/2013 10:14
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Meubles Tamesna), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2013-11-12-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 12/11/2013 08:06
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 18/11/2013. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 17/11/2013.
+
+Youssef BENHADDOU
+
+=== Message 2013-11-15-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 15/11/2013 12:44
+Objet : Écart de comptage BL 81880
+
+Bonjour,
+
+À la réception du BL 81880 (Cosmétiques Lalla Asmaa), nous avons compté 41 palettes pour 44 annoncées. Réserve portée sur le bordereau du transporteur (camion 3285-H-38). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2013-11-19-05 ===
+De : Othmane SEBTI <o.sebti@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 19/11/2013 09:39
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 30/12/2013. Pouvez-vous valider ?
+
+Merci,
+Othmane SEBTI
+
+=== Message 2013-11-22-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : vendredi 22/11/2013 16:05
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 24/11/2013 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU

@@ -1,0 +1,124 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2014
+
+=== Message 2014-08-02-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 02/08/2014 12:30
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 17/08/2014 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2014-08-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Hicham LAMRANI
+Date : lundi 04/08/2014 16:49
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2014-08-08-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 08/08/2014 11:19
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 21/08/2014 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2014-08-11-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 11/08/2014 07:35
+Objet : Besoin camion vendredi — Sahara Électro
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Sahara Électro (72 palettes) ? Chargement au quai 3 à 8h00. Dis-moi si le 1389-D-47 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2014-08-12-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 12/08/2014 15:26
+Objet : Re: Réclamation Cap Bleu Alimentaire
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Naima OUAZZANI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 45238-E-19). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2014-08-13-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 13/08/2014 08:18
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2014-08-13-07 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mercredi 13/08/2014 09:58
+Objet : Chiffres d'activité juillet
+
+Bonjour à tous,
+
+Activité du mois : 7287 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2014-08-18-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 18/08/2014 10:24
+Objet : Réclamation Papeteries Bouznika — colis endommagés
+
+Abdelilah,
+
+Papeteries Bouznika signale 3 cartons endommagés sur la livraison 62161. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2014-08-22-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 22/08/2014 15:57
+Objet : Chiffres d'activité juillet
+
+Bonjour à tous,
+
+Activité du mois : 6522 palettes sorties, taux de service 95 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2014-08-27-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 27/08/2014 12:01
+Objet : Re: Réclamation Maison Nadia Distribution
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Naima OUAZZANI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 44641-E-12). Je prépare la déclaration au transporteur.
+
+Abdelilah

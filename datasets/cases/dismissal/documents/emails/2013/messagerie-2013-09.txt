@@ -1,0 +1,71 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2013
+
+=== Message 2013-09-04-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 04/09/2013 10:30
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2013-09-09-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/09/2013 12:07
+Objet : Retard camion 8213-D-79
+
+Le camion 8213-D-79 aura 3h de retard sur le chargement Pharma Dayet. Je préviens le client. Peux-tu décaler le créneau du quai 2 ?
+
+Fouad RHAZI
+
+=== Message 2013-09-09-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Kenza CHRAIBI
+Date : lundi 09/09/2013 17:56
+Objet : Re: Demande de congé
+
+Kenza,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2013-09-18-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : mercredi 18/09/2013 10:28
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2013-09-18-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 18/09/2013 13:38
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2013-09-21-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 21/09/2013 12:01
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 29/09/2013. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 26/09/2013.
+
+Youssef BENHADDOU

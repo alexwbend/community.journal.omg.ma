@@ -1,0 +1,156 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juin 2019
+
+=== Message 2019-06-01-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 01/06/2019 17:28
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa réalisera un audit du site le 14/06/2019. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 05/06/2019.
+
+Youssef BENHADDOU
+
+=== Message 2019-06-07-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 07/06/2019 16:37
+Objet : Re: Réclamation Cap Bleu Alimentaire
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Omar BENJELLOUN-TOUIMI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 44805-E-20). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-06-08-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 08/06/2019 18:10
+Objet : Rapport hebdo quai — semaine 23
+
+Bonjour,
+
+Semaine 23 : 359 palettes entrées, 785 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 80 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2019-06-10-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 10/06/2019 09:09
+Objet : Chiffres d'activité mai
+
+Bonjour à tous,
+
+Activité du mois : 3999 palettes sorties, taux de service 93 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2019-06-11-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : mardi 11/06/2019 09:17
+Objet : Consignes quai
+
+Anas,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2019-06-11-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 11/06/2019 17:21
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 26/06/2019 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2019-06-13-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 13/06/2019 16:16
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 27/06/2019. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 16/06/2019.
+
+Youssef BENHADDOU
+
+=== Message 2019-06-14-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 14/06/2019 11:24
+Objet : Retard camion 43935-B-70
+
+Le camion 43935-B-70 aura 3h de retard sur le chargement Bricolage Zerktouni. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2019-06-17-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 17/06/2019 11:40
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2019-06-19-10 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 19/06/2019 12:54
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 27/06/2019 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2019-06-20-11 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : jeudi 20/06/2019 16:18
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2019-06-22-12 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 22/06/2019 07:47
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 02/07/2019 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2019-06-27-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 27/06/2019 12:17
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur

@@ -1,0 +1,122 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juillet 2015
+
+=== Message 2015-07-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 02/07/2015 12:15
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2015-07-04-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 04/07/2015 08:43
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 08/07/2015 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2015-07-04-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 04/07/2015 09:27
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 21/07/2015 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2015-07-06-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 06/07/2015 18:14
+Objet : Chiffres d'activité juin
+
+Bonjour à tous,
+
+Activité du mois : 9577 palettes sorties, taux de service 95 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2015-07-06-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/07/2015 18:30
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 11/07/2015 à 16h en salle de réunion, ordre du jour : volumes Papeteries Bouznika, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2015-07-08-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mercredi 08/07/2015 10:11
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2015-07-10-07 ===
+De : Naima OUAZZANI <n.ouazzani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 10/07/2015 15:40
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 24/07/2015. Pouvez-vous valider ?
+
+Merci,
+Naima OUAZZANI
+
+=== Message 2015-07-14-08 ===
+De : Kenza CHRAIBI <k.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 14/07/2015 14:00
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 10/08/2015. Pouvez-vous valider ?
+
+Merci,
+Kenza CHRAIBI
+
+=== Message 2015-07-21-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 21/07/2015 11:57
+Objet : Retard camion 19815-D-64
+
+Le camion 19815-D-64 aura 3h de retard sur le chargement Cosmétiques Lalla Asmaa. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2015-07-28-10 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 28/07/2015 09:22
+Objet : Chiffres d'activité juin
+
+Bonjour à tous,
+
+Activité du mois : 9328 palettes sorties, taux de service 97 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI

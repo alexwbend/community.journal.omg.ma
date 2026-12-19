@@ -1,0 +1,123 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2017
+
+=== Message 2017-01-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Hanane CHERKAOUI
+Date : lundi 02/01/2017 17:22
+Objet : Consignes quai
+
+Hanane,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2017-01-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 06/01/2017 13:49
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2017-01-09-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/01/2017 15:18
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 03/02/2017 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2017-01-13-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 13/01/2017 16:14
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Boissons Rif Atlantique), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2017-01-13-05 ===
+De : Hanane CHERKAOUI <h.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 13/01/2017 17:52
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 12/03/2017. Pouvez-vous valider ?
+
+Merci,
+Hanane CHERKAOUI
+
+=== Message 2017-01-23-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/01/2017 07:58
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Agrumes du Souss Export réalisera un audit du site le 31/01/2017. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 28/01/2017.
+
+Youssef BENHADDOU
+
+=== Message 2017-01-23-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 23/01/2017 14:29
+Objet : Écart de comptage BL 47140
+
+Bonjour,
+
+À la réception du BL 47140 (Bricolage Zerktouni), nous avons compté 54 palettes pour 56 annoncées. Réserve portée sur le bordereau du transporteur (camion 58280-D-80). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2017-01-24-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 24/01/2017 09:02
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 05/02/2017 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2017-01-24-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 24/01/2017 11:09
+Objet : Besoin camion vendredi — Sahara Électro
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Sahara Électro (85 palettes) ? Chargement au quai 1 à 9h00. Dis-moi si le 37096-A-67 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2017-01-24-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 24/01/2017 14:35
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM

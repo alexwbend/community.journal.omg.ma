@@ -1,0 +1,76 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2013
+
+=== Message 2013-12-05-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 05/12/2013 15:29
+Objet : Réclamation Sahara Électro — colis endommagés
+
+Abdelilah,
+
+Sahara Électro signale 8 cartons endommagés sur la livraison 86367. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2013-12-07-02 ===
+De : Kenza CHRAIBI <k.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 07/12/2013 10:15
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 09/01/2014. Pouvez-vous valider ?
+
+Merci,
+Kenza CHRAIBI
+
+=== Message 2013-12-14-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 14/12/2013 17:41
+Objet : Chariot n°1 en panne
+
+Abdelilah,
+
+Le chariot n°8 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2013-12-18-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mercredi 18/12/2013 14:53
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 21/12/2013 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2013-12-23-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 23/12/2013 17:03
+Objet : Chiffres d'activité novembre
+
+Bonjour à tous,
+
+Activité du mois : 9054 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2013-12-27-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 27/12/2013 08:12
+Objet : Arrivage Cosmétiques Lalla Asmaa — 81 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 3 (81 palettes, BL 19347). Prévoir deux caristes et la zone de stockage C4. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU

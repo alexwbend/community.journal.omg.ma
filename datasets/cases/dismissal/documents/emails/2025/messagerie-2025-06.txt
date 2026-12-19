@@ -1,0 +1,156 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juin 2025
+
+=== Message 2025-06-06-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : vendredi 06/06/2025 10:18
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2025-06-07-02 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 07/06/2025 09:40
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Bricolage Zerktouni réalisera un audit du site le 24/06/2025. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 12/06/2025.
+
+Mourad ELKHATTABI
+
+=== Message 2025-06-09-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/06/2025 12:09
+Objet : Réclamation Meubles Tamesna — colis endommagés
+
+Abdelilah,
+
+Meubles Tamesna signale 3 cartons endommagés sur la livraison 53372. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2025-06-09-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 09/06/2025 12:48
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2025-06-11-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 11/06/2025 14:53
+Objet : Écart de comptage BL 16362
+
+Bonjour,
+
+À la réception du BL 16362 (Comptoir Chaouia), nous avons compté 56 palettes pour 58 annoncées. Réserve portée sur le bordereau du transporteur (camion 29232-B-13). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2025-06-14-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 14/06/2025 14:39
+Objet : Chiffres d'activité mai
+
+Bonjour à tous,
+
+Activité du mois : 8506 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2025-06-19-07 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 19/06/2025 18:18
+Objet : Arrivage Textiles Oum Rabii — 48 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 3 (48 palettes, BL 87902). Prévoir deux caristes et la zone de stockage B5. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2025-06-20-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 20/06/2025 10:51
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2025-06-21-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Zakaria RADI
+Date : samedi 21/06/2025 08:59
+Objet : Re: Demande de congé
+
+Zakaria,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2025-06-23-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/06/2025 15:04
+Objet : Retard camion 86435-D-42
+
+Le camion 86435-D-42 aura 2h de retard sur le chargement Comptoir Chaouia. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2025-06-24-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 24/06/2025 14:03
+Objet : Besoin camion vendredi — Bricolage Zerktouni
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Bricolage Zerktouni (95 palettes) ? Chargement au quai 3 à 11h00. Dis-moi si le 50119-A-70 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2025-06-24-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 24/06/2025 16:28
+Objet : Réclamation Comptoir Chaouia — colis endommagés
+
+Abdelilah,
+
+Comptoir Chaouia signale 6 cartons endommagés sur la livraison 30257. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2025-06-27-13 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 27/06/2025 08:00
+Objet : Réclamation Sahara Électro — colis endommagés
+
+Abdelilah,
+
+Sahara Électro signale 6 cartons endommagés sur la livraison 61337. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI

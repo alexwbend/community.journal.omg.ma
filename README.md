@@ -31,6 +31,31 @@ Long context is the point: a Bulletin issue runs to hundreds of pages, and Savan
 one request instead of summarized chunks. Every lane is a fallback list: when SubQ is paused for credit or a
 key is missing, the next provider's model answers instead (`MODELS_<LANE>` overrides a lane's list).
 
+## A case session on Savant: one request, the whole file
+
+`datasets/cases/dismissal/` is a lawyer's discovery file for a contested dismissal: 1,321 documents (14 years
+of badge logs, payslips, bank statements, CNSS declarations, an email archive, contracts, letters, minutes).
+The file is **fictional** and says so on the first line of every document; the laws it is read against are
+real, read from the scanned Bulletin officiel by this pipeline: the Code du travail (loi n° 65-99, Bulletin
+n° 5167, 168 scanned pages read by Savant vision) and the social security dahir (n° 1-72-184).
+
+`datasets/cases/run.ts` sends the case file and both laws, whole, to SubQ Savant 1.4 in one request with one
+question, and checks every quote in the answer by code against the context. The opening run
+(`datasets/cases/dismissal/runs/q0.json`, 2026-12-19):
+
+| | |
+| --- | --- |
+| Tokens in the request (SubQ's count) | 1,838,756 |
+| Documents in context | 1,155, plus the two laws |
+| Question | whether the dismissal letter's account of 14 May 2026 stands against the badge and gate records |
+| Answer | it finds the one badge line that decides it (`14/05/2026;13:12:07;0457;P1;SORTIE`, one line in 166 monthly logs) and the truck's real driver, a near-namesake, in the gate register |
+| Quotes found verbatim in the context | 11 of 12 (the twelfth, an Arabic article, is not verbatim) |
+| Time, cost | 198 s; about $0.18 of input at Savant's price |
+
+The answer key (`facts.md`) was written before the run. What this is not: the run goes straight to the Savant
+API, not yet through the product's chat; there is no retrieval baseline on the same model; the file's legal
+references are placeholders, and the answer cites articles only from the law texts in its context.
+
 ## Architecture
 
 SPA and API, started from `application.boilerplates.mathematikoi.agency` (git remote `starter`).

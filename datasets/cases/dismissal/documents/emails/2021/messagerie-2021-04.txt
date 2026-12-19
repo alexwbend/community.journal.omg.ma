@@ -1,0 +1,156 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2021
+
+=== Message 2021-04-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ghita LAZRAK
+Date : samedi 03/04/2021 16:58
+Objet : Consignes quai
+
+Ghita,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2021-04-06-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 06/04/2021 12:10
+Objet : Chariot n°8 en panne
+
+Abdelilah,
+
+Le chariot n°3 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-04-06-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 06/04/2021 15:03
+Objet : Retard camion 89852-D-23
+
+Le camion 89852-D-23 aura 2h de retard sur le chargement Comptoir Chaouia. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2021-04-07-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 07/04/2021 17:25
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2021-04-08-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 08/04/2021 18:11
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2021-04-10-06 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 10/04/2021 16:09
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 15/04/2021 à 9h en salle de réunion, ordre du jour : volumes Textiles Oum Rabii, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2021-04-12-07 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/04/2021 12:11
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 14/04/2021 à 13h en salle de réunion, ordre du jour : volumes Boissons Rif Atlantique, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2021-04-12-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : lundi 12/04/2021 14:21
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 14/04/2021 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2021-04-22-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 22/04/2021 14:49
+Objet : Besoin camion jeudi — Textiles Oum Rabii
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Textiles Oum Rabii (27 palettes) ? Chargement au quai 1 à 6h00. Dis-moi si le 47865-B-68 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2021-04-24-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 24/04/2021 11:32
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-04-26-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 26/04/2021 14:21
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-04-27-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ghita LAZRAK
+Date : mardi 27/04/2021 15:47
+Objet : Consignes quai
+
+Ghita,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2021-04-28-13 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 28/04/2021 15:34
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 29/04/2021 à 14h en salle de réunion, ordre du jour : volumes Pharma Dayet, renforts intérim, maintenance des quais.
+
+Cordialement

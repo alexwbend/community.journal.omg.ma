@@ -1,0 +1,119 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2016
+
+=== Message 2016-10-03-01 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 03/10/2016 09:10
+Objet : Chariot n°7 en panne
+
+Abdelilah,
+
+Le chariot n°6 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2016-10-03-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 03/10/2016 14:12
+Objet : Besoin camion lundi — Meubles Tamesna
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Meubles Tamesna (49 palettes) ? Chargement au quai 4 à 13h00. Dis-moi si le 19180-A-17 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2016-10-05-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 05/10/2016 15:20
+Objet : Réclamation Textiles Oum Rabii — colis endommagés
+
+Abdelilah,
+
+Textiles Oum Rabii signale 6 cartons endommagés sur la livraison 41225. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2016-10-07-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 07/10/2016 14:42
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2016-10-13-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 13/10/2016 15:54
+Objet : Re: Réclamation Pharma Dayet
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Omar BENJELLOUN-TOUIMI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 72190-H-18). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2016-10-15-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 15/10/2016 16:12
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2016-10-17-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 17/10/2016 12:55
+Objet : Rapport hebdo quai — semaine 42
+
+Bonjour,
+
+Semaine 42 : 559 palettes entrées, 898 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 86 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2016-10-24-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 24/10/2016 09:54
+Objet : Chariot n°5 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2016-10-27-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 27/10/2016 15:42
+Objet : Retard camion 89948-E-25
+
+Le camion 89948-E-25 aura 2h de retard sur le chargement Cap Bleu Alimentaire. Je préviens le client. Peux-tu décaler le créneau du quai 3 ?
+
+Fouad RHAZI
+
+=== Message 2016-10-28-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 28/10/2016 13:41
+Objet : Chariot n°2 en panne
+
+Abdelilah,
+
+Le chariot n°6 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI

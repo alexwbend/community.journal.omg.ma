@@ -1,0 +1,161 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2024
+
+=== Message 2024-10-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 01/10/2024 14:01
+Objet : Rapport hebdo quai — semaine 40
+
+Bonjour,
+
+Semaine 40 : 432 palettes entrées, 534 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 91 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2024-10-01-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mardi 01/10/2024 15:38
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2024-10-04-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 04/10/2024 13:27
+Objet : Réclamation Pharma Dayet — colis endommagés
+
+Abdelilah,
+
+Pharma Dayet signale 7 cartons endommagés sur la livraison 80871. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2024-10-09-04 ===
+De : Zakaria RADI <z.radi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 09/10/2024 09:32
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 10/11/2024. Pouvez-vous valider ?
+
+Merci,
+Zakaria RADI
+
+=== Message 2024-10-11-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 11/10/2024 12:26
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 7487 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-10-11-06 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 11/10/2024 16:35
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 17/10/2024 à 11h en salle de réunion, ordre du jour : volumes Textiles Oum Rabii, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2024-10-11-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 11/10/2024 17:53
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 27/10/2024 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2024-10-12-08 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 12/10/2024 09:26
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 25/11/2024. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI
+
+=== Message 2024-10-14-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 14/10/2024 08:31
+Objet : Rapport hebdo quai — semaine 42
+
+Bonjour,
+
+Semaine 42 : 467 palettes entrées, 887 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 92 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2024-10-14-10 ===
+De : Meryem EL IDRISSI <m.idrissi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 14/10/2024 15:08
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 29/10/2024. Pouvez-vous valider ?
+
+Merci,
+Meryem EL IDRISSI
+
+=== Message 2024-10-15-11 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 15/10/2024 12:17
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 3561 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-10-16-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 16/10/2024 09:35
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Bricolage Zerktouni), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2024-10-22-13 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 22/10/2024 12:05
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 6665 palettes sorties, taux de service 98 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI

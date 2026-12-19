@@ -1,0 +1,118 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mai 2017
+
+=== Message 2017-05-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mardi 02/05/2017 14:51
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2017-05-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 04/05/2017 18:29
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2017-05-06-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 06/05/2017 10:57
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 20/05/2017 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2017-05-17-04 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 17/05/2017 08:26
+Objet : Retard camion 8466-D-38
+
+Le camion 8466-D-38 aura 3h de retard sur le chargement Boissons Rif Atlantique. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2017-05-17-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 17/05/2017 17:12
+Objet : Écart de comptage BL 91105
+
+Bonjour,
+
+À la réception du BL 91105 (Comptoir Chaouia), nous avons compté 31 palettes pour 32 annoncées. Réserve portée sur le bordereau du transporteur (camion 54761-B-43). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2017-05-17-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mercredi 17/05/2017 17:17
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2017-05-18-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 18/05/2017 17:35
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Meubles Tamesna), il me faut 4 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2017-05-24-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 24/05/2017 13:02
+Objet : Écart de comptage BL 97624
+
+Bonjour,
+
+À la réception du BL 97624 (Maison Nadia Distribution), nous avons compté 51 palettes pour 53 annoncées. Réserve portée sur le bordereau du transporteur (camion 40329-B-65). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2017-05-26-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 26/05/2017 13:32
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 31/05/2017 à 11h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2017-05-29-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 29/05/2017 16:57
+Objet : Retard camion 85609-A-68
+
+Le camion 85609-A-68 aura 3h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI

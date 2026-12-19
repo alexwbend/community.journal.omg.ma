@@ -1,0 +1,155 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2022
+
+=== Message 2022-02-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 01/02/2022 14:27
+Objet : Besoin camion jeudi — Maison Nadia Distribution
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Maison Nadia Distribution (23 palettes) ? Chargement au quai 4 à 12h30. Dis-moi si le 57273-D-48 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2022-02-05-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 05/02/2022 07:42
+Objet : Chiffres d'activité janvier
+
+Bonjour à tous,
+
+Activité du mois : 7869 palettes sorties, taux de service 97 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2022-02-07-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 07/02/2022 16:42
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2022-02-09-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mercredi 09/02/2022 11:47
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2022-02-11-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : vendredi 11/02/2022 08:25
+Objet : Re: Demande de congé
+
+Omar,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2022-02-12-06 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 12/02/2022 13:36
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 19/02/2022 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2022-02-14-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 14/02/2022 16:22
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2022-02-17-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 17/02/2022 10:18
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2022-02-18-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 18/02/2022 16:39
+Objet : Besoin camion vendredi — Pharma Dayet
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Pharma Dayet (92 palettes) ? Chargement au quai 2 à 14h30. Dis-moi si le 2798-D-50 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2022-02-19-10 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 19/02/2022 14:19
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 20/02/2022 à 13h en salle de réunion, ordre du jour : volumes Sahara Électro, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2022-02-21-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 21/02/2022 10:36
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2022-02-25-12 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 25/02/2022 10:56
+Objet : Chiffres d'activité janvier
+
+Bonjour à tous,
+
+Activité du mois : 2412 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2022-02-28-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 28/02/2022 08:15
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM

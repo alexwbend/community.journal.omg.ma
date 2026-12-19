@@ -1,0 +1,9 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+REGISTRE DES HEURES SUPPLÉMENTAIRES — exploitation Casablanca — août 2019
+Tenu par la direction d'exploitation ; une ligne par salarié ayant dépassé l'horaire collectif (8h-17h, samedi 8h-12h).
+matricule;nom;heures_demandees;heures_validees;validateur;statut_paiement
+M0312;Abdelilah BENNACEUR;1,25;1,25;Youssef BENHADDOU;payé (paie du mois 08/2019)
+M0097;Naima OUAZZANI;8,00;8,00;Youssef BENHADDOU;payé (paie du mois 08/2019)
+M0231;Imane TAHIRI;8,00;8,00;Youssef BENHADDOU;payé (paie du mois 08/2019)
+M0587;Abdelillah BENACER;14,00;14,00;Youssef BENHADDOU;payé (paie du mois 08/2019)
+M0646;Siham QADIRI;6,00;6,00;Youssef BENHADDOU;payé (paie du mois 08/2019)

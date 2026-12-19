@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2020
+
+=== Message 2020-10-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 01/10/2020 12:26
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-10-03-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 03/10/2020 09:00
+Objet : Réclamation Sahara Électro — colis endommagés
+
+Abdelilah,
+
+Sahara Électro signale 5 cartons endommagés sur la livraison 47453. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2020-10-05-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 05/10/2020 13:18
+Objet : Écart de comptage BL 19712
+
+Bonjour,
+
+À la réception du BL 19712 (Maison Nadia Distribution), nous avons compté 65 palettes pour 68 annoncées. Réserve portée sur le bordereau du transporteur (camion 31284-D-41). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2020-10-05-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 05/10/2020 16:18
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 24/10/2020 (14h-17h). Liste des 8 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2020-10-10-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 10/10/2020 07:35
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Comptoir Chaouia), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2020-10-10-06 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 10/10/2020 17:40
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 10/11/2020. Pouvez-vous valider ?
+
+Merci,
+Imane TAHIRI
+
+=== Message 2020-10-10-07 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 10/10/2020 17:46
+Objet : Chariot n°5 en panne
+
+Abdelilah,
+
+Le chariot n°2 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2020-10-12-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/10/2020 16:58
+Objet : Réclamation Pharma Dayet — colis endommagés
+
+Abdelilah,
+
+Pharma Dayet signale 6 cartons endommagés sur la livraison 22127. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2020-10-19-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 19/10/2020 13:16
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Textiles Oum Rabii), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2020-10-20-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 20/10/2020 12:26
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2020-10-20-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mardi 20/10/2020 14:56
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-10-26-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 26/10/2020 08:34
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2020-10-26-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 26/10/2020 14:54
+Objet : Rapport hebdo quai — semaine 44
+
+Bonjour,
+
+Semaine 44 : 576 palettes entrées, 250 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 89 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah

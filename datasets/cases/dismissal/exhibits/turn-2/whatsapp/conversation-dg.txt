@@ -1,0 +1,12 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+# Export WhatsApp — conversation individuelle Abdelilah Bennaceur / Hicham Lamrani (DG) — 02/02/2022 → 14/05/2026
+[03/02/2022, 18:12:00] Hicham Lamrani (DG): Abdelilah pour Nouaceur ce soir envoie le camion, je régularise le bon demain.
+[03/02/2022, 18:15:00] Abdelilah: Reçu M. Lamrani, je fais partir.
+[03/04/2023, 09:02:00] Hicham Lamrani (DG): Bienvenue dans la fonction, je compte sur toi pour Nouaceur aussi.
+[21/05/2024, 19:30:00] Hicham Lamrani (DG): Merci d'être resté tard hier, les heures seront payées normalement.
+[15/01/2025, 09:01:00] Hicham Lamrani (DG): On décale les HS cette année, ne t'inquiète pas, tu seras réglé en fin d'exercice.
+[27/11/2025, 20:05:00] Abdelilah: M. Lamrani, toujours aucune HS payée depuis janvier. Pouvez-vous me donner une date ?
+[28/11/2025, 08:40:00] Hicham Lamrani (DG): Je regarde ça avec Salma en décembre.
+[14/05/2026, 12:44:00] Abdelilah: Bonjour M. Lamrani, je dois m'absenter à partir de 13h aujourd'hui, rdv cardio à 14h. Mourad est au courant.
+[14/05/2026, 12:47:00] Hicham Lamrani (DG): OK pas de souci. Pensez juste à dire à Fouad que la palette Maison Nadia pour Nouaceur part ce soir, Imane a fait le transfert.
+[14/05/2026, 12:48:00] Abdelilah: Bien reçu, je préviens Fouad.

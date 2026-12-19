@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2021
+
+=== Message 2021-10-02-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 02/10/2021 12:30
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Pharma Dayet réalisera un audit du site le 19/10/2021. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 05/10/2021.
+
+Mourad ELKHATTABI
+
+=== Message 2021-10-05-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 05/10/2021 15:10
+Objet : Retard camion 88269-D-33
+
+Le camion 88269-D-33 aura 2h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2021-10-09-03 ===
+De : Fatima-Zahra JABRI <f.jabri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 09/10/2021 15:44
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 02/12/2021. Pouvez-vous valider ?
+
+Merci,
+Fatima-Zahra JABRI
+
+=== Message 2021-10-11-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 11/10/2021 16:32
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 30/10/2021 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2021-10-11-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 11/10/2021 16:47
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Cosmétiques Lalla Asmaa), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2021-10-11-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 11/10/2021 17:33
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-10-12-07 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 12/10/2021 14:21
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 2995 palettes sorties, taux de service 97 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2021-10-13-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Omar BENJELLOUN-TOUIMI
+Date : mercredi 13/10/2021 11:42
+Objet : Consignes quai
+
+Omar,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2021-10-14-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : jeudi 14/10/2021 11:55
+Objet : Consignes quai
+
+Latifa,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2021-10-20-10 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 20/10/2021 17:24
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 24/10/2021 à 15h en salle de réunion, ordre du jour : volumes Agrumes du Souss Export, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2021-10-25-11 ===
+De : Siham QADIRI <s.qadiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 25/10/2021 08:03
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 21/12/2021. Pouvez-vous valider ?
+
+Merci,
+Siham QADIRI
+
+=== Message 2021-10-25-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 25/10/2021 14:30
+Objet : Rapport hebdo quai — semaine 43
+
+Bonjour,
+
+Semaine 43 : 272 palettes entrées, 648 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 79 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2021-10-28-13 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 28/10/2021 14:44
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 7732 palettes sorties, taux de service 95 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI

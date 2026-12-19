@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2021
+
+=== Message 2021-01-02-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 02/01/2021 09:18
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 11/01/2021 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2021-01-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 06/01/2021 17:14
+Objet : Rapport hebdo quai — semaine 1
+
+Bonjour,
+
+Semaine 1 : 334 palettes entrées, 950 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 94 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2021-01-08-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 08/01/2021 15:25
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2021-01-12-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 12/01/2021 11:59
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 24/01/2021 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2021-01-18-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 18/01/2021 09:03
+Objet : Écart de comptage BL 27643
+
+Bonjour,
+
+À la réception du BL 27643 (Boissons Rif Atlantique), nous avons compté 33 palettes pour 35 annoncées. Réserve portée sur le bordereau du transporteur (camion 24977-E-1). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2021-01-19-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 19/01/2021 15:02
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 27/01/2021 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2021-01-21-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : jeudi 21/01/2021 16:00
+Objet : Consignes quai
+
+Anas,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2021-01-22-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : vendredi 22/01/2021 11:52
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 29/01/2021 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2021-01-22-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 22/01/2021 16:45
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 27/01/2021 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2021-01-25-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 25/01/2021 08:47
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 07/02/2021 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2021-01-25-11 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 25/01/2021 11:22
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 02/02/2021 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2021-01-26-12 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 26/01/2021 14:49
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-01-27-13 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 27/01/2021 12:23
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Boissons Rif Atlantique réalisera un audit du site le 07/02/2021. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 31/01/2021.
+
+Youssef BENHADDOU

@@ -1,0 +1,22 @@
+{
+  "avg_brut12": 11054.81,
+  "avg_soumis12": 10704.81,
+  "avg_brut12_sans13": 10259.39,
+  "avg_base_anc": 9545.0,
+  "daily": 367.12,
+  "hourly": 49.9738,
+  "ot_hours_2025": 233.25,
+  "ot_amount_2025": 14570.49,
+  "leave_balance": 47.5,
+  "leave_value": 17438.2,
+  "cnss2022_days_decl": 216,
+  "cnss2022_days_real": 312,
+  "cnss2022_sal_real": 109814.85,
+  "cnss2022_sal_decl": 76025.66,
+  "cnss2022_shortfall": 33789.19,
+  "seniority_real": "13 ans, 9 mois, 22 jours (03/09/2012 → 25/06/2026)",
+  "seniority_employer": "12 ans, 9 mois, 22 jours (03/09/2013 → 25/06/2026)",
+  "seniority_years_real": 13.81,
+  "seniority_years_emp": 12.81,
+  "bon_sortie_incident": "BS-26-0747"
+}

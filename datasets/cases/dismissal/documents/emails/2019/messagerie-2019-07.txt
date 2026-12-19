@@ -1,0 +1,160 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juillet 2019
+
+=== Message 2019-07-04-01 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 04/07/2019 14:34
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 07/07/2019 à 10h en salle de réunion, ordre du jour : volumes Meubles Tamesna, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2019-07-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 06/07/2019 17:09
+Objet : Besoin camion lundi — Cosmétiques Lalla Asmaa
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Cosmétiques Lalla Asmaa (50 palettes) ? Chargement au quai 4 à 8h30. Dis-moi si le 99659-E-30 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2019-07-08-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 08/07/2019 08:14
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Meubles Tamesna), il me faut 4 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2019-07-09-04 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mardi 09/07/2019 08:15
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2019-07-09-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 09/07/2019 10:12
+Objet : Re: Réclamation Maison Nadia Distribution
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Anas QADIRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 60514-B-64). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-07-10-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mercredi 10/07/2019 16:00
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 18/07/2019 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2019-07-11-07 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 11/07/2019 17:28
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2019-07-15-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 15/07/2019 11:32
+Objet : Re: Réclamation Pharma Dayet
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Ayoub CHRAIBI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 45028-E-39). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-07-18-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 18/07/2019 15:57
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2019-07-19-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 19/07/2019 15:59
+Objet : Re: Réclamation Comptoir Chaouia
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Fatima-Zahra JABRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 36312-B-13). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-07-25-11 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 25/07/2019 09:54
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 18/08/2019 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2019-07-26-12 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 26/07/2019 13:20
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 12/08/2019 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2019-07-29-13 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 29/07/2019 08:20
+Objet : Chariot n°2 en panne
+
+Abdelilah,
+
+Le chariot n°1 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI

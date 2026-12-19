@@ -1,0 +1,165 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2022
+
+=== Message 2022-01-03-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 03/01/2022 13:34
+Objet : Arrivage Maison Nadia Distribution — 69 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 1 (69 palettes, BL 15002). Prévoir deux caristes et la zone de stockage B3. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2022-01-04-02 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 04/01/2022 10:33
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 03/03/2022. Pouvez-vous valider ?
+
+Merci,
+Imane TAHIRI
+
+=== Message 2022-01-04-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 04/01/2022 11:35
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 22/01/2022 (14h-17h). Liste des 8 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2022-01-05-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 05/01/2022 08:46
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2022-01-07-05 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 07/01/2022 08:43
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 21/01/2022 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2022-01-10-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 10/01/2022 08:16
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 25/01/2022 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2022-01-12-07 ===
+De : Mehdi DAOUDI <m.daoudi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 12/01/2022 13:20
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 16/02/2022. Pouvez-vous valider ?
+
+Merci,
+Mehdi DAOUDI
+
+=== Message 2022-01-12-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 12/01/2022 18:27
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2022-01-17-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 17/01/2022 09:07
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 06/02/2022 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2022-01-24-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 24/01/2022 11:18
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2022-01-25-11 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 25/01/2022 10:15
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 06/03/2022. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI
+
+=== Message 2022-01-25-12 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mardi 25/01/2022 11:20
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2022-01-28-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 28/01/2022 17:41
+Objet : Besoin camion mercredi — Bricolage Zerktouni
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Bricolage Zerktouni (29 palettes) ? Chargement au quai 3 à 6h30. Dis-moi si le 90052-D-14 est disponible.
+
+Merci,
+Abdelilah

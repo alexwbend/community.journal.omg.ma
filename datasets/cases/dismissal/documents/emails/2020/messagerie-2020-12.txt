@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2020
+
+=== Message 2020-12-02-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mercredi 02/12/2020 11:20
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 09/12/2020 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2020-12-02-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 02/12/2020 15:27
+Objet : Écart de comptage BL 24538
+
+Bonjour,
+
+À la réception du BL 24538 (Meubles Tamesna), nous avons compté 90 palettes pour 93 annoncées. Réserve portée sur le bordereau du transporteur (camion 75458-A-16). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2020-12-07-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 07/12/2020 08:57
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 16/12/2020 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2020-12-08-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Latifa CHERKAOUI
+Date : mardi 08/12/2020 15:18
+Objet : Re: Demande de congé
+
+Latifa,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2020-12-14-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 14/12/2020 08:04
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2020-12-14-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Siham QADIRI
+Date : lundi 14/12/2020 13:50
+Objet : Consignes quai
+
+Siham,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2020-12-15-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 15/12/2020 15:47
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Sahara Électro réalisera un audit du site le 23/12/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 19/12/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-12-17-08 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 17/12/2020 11:13
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 08/02/2021. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI
+
+=== Message 2020-12-18-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 18/12/2020 09:20
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 30/12/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 21/12/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-12-21-10 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 21/12/2020 15:01
+Objet : Réclamation Cosmétiques Lalla Asmaa — colis endommagés
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa signale 2 cartons endommagés sur la livraison 89939. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2020-12-23-11 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 23/12/2020 14:07
+Objet : Retard camion 1319-H-18
+
+Le camion 1319-H-18 aura 3h de retard sur le chargement Maison Nadia Distribution. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2020-12-24-12 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 24/12/2020 12:39
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Maison Nadia Distribution réalisera un audit du site le 02/01/2021. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 28/12/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-12-28-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 28/12/2020 14:22
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 06/01/2021 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement

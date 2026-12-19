@@ -1,0 +1,123 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mai 2014
+
+=== Message 2014-05-05-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 05/05/2014 13:10
+Objet : Chiffres d'activité avril
+
+Bonjour à tous,
+
+Activité du mois : 3408 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2014-05-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Kenza CHRAIBI
+Date : mardi 06/05/2014 15:03
+Objet : Re: Demande de congé
+
+Kenza,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2014-05-08-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 08/05/2014 07:34
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 26/05/2014 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2014-05-08-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 08/05/2014 13:12
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 16/05/2014 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2014-05-10-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 10/05/2014 11:09
+Objet : Retard camion 47660-B-4
+
+Le camion 47660-B-4 aura 2h de retard sur le chargement Cosmétiques Lalla Asmaa. Je préviens le client. Peux-tu décaler le créneau du quai 3 ?
+
+Fouad RHAZI
+
+=== Message 2014-05-12-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/05/2014 09:17
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2014-05-12-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/05/2014 18:29
+Objet : Réclamation Pharma Dayet — colis endommagés
+
+Abdelilah,
+
+Pharma Dayet signale 7 cartons endommagés sur la livraison 72558. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2014-05-24-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 24/05/2014 08:01
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 07/06/2014 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2014-05-24-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 24/05/2014 08:45
+Objet : Arrivage Maison Nadia Distribution — 58 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 2 (58 palettes, BL 73885). Prévoir deux caristes et la zone de stockage D3. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2014-05-26-10 ===
+De : Latifa CHERKAOUI <l.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 26/05/2014 07:35
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 16/07/2014. Pouvez-vous valider ?
+
+Merci,
+Latifa CHERKAOUI

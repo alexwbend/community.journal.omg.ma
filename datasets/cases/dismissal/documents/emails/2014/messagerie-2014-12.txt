@@ -1,0 +1,122 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2014
+
+=== Message 2014-12-08-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 08/12/2014 12:22
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Cosmétiques Lalla Asmaa), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2014-12-10-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Kenza CHRAIBI
+Date : mercredi 10/12/2014 07:49
+Objet : Consignes quai
+
+Kenza,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2014-12-12-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 12/12/2014 15:00
+Objet : Chariot n°7 en panne
+
+Abdelilah,
+
+Le chariot n°4 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2014-12-18-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Othmane SEBTI
+Date : jeudi 18/12/2014 14:24
+Objet : Consignes quai
+
+Othmane,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2014-12-19-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 19/12/2014 11:49
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 23/12/2014 à 13h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2014-12-22-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 22/12/2014 10:59
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 23/12/2014 à 16h en salle de réunion, ordre du jour : volumes Sahara Électro, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2014-12-22-07 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 22/12/2014 16:32
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 25/12/2014 à 11h en salle de réunion, ordre du jour : volumes Maison Nadia Distribution, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2014-12-24-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous
+Date : mercredi 24/12/2014 15:35
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Hicham LAMRANI
+
+=== Message 2014-12-25-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 25/12/2014 12:49
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2014-12-27-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Kenza CHRAIBI
+Date : samedi 27/12/2014 08:08
+Objet : Re: Demande de congé
+
+Kenza,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah

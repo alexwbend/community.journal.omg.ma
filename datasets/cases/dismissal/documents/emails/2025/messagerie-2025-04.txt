@@ -1,0 +1,181 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2025
+
+=== Message 2025-04-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 03/04/2025 17:20
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2025-04-05-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 05/04/2025 16:52
+Objet : Retard camion 17688-H-6
+
+Le camion 17688-H-6 aura 1h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 4 ?
+
+Fouad RHAZI
+
+=== Message 2025-04-07-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 07/04/2025 14:31
+Objet : Réclamation Cosmétiques Lalla Asmaa — colis endommagés
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa signale 5 cartons endommagés sur la livraison 26531. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2025-04-07-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 07/04/2025 14:55
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Boissons Rif Atlantique), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2025-04-07-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 07/04/2025 16:52
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2025-04-08-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mardi 08/04/2025 18:02
+Objet : Heures supplémentaires 2025 non payées
+
+Bonjour Madame,
+
+Les bulletins de janvier à mars 2025 ne font apparaître aucune heure supplémentaire alors que le registre valide mes heures. Pourriez-vous m'indiquer quand elles seront payées ?
+
+Abdelilah Bennaceur
+
+=== Message 2025-04-09-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 09/04/2025 09:30
+Objet : Re: Heures supplémentaires 2025 non payées
+
+Bonjour Abdelilah,
+
+Le sujet est entre les mains de la direction générale, vos heures sont bien enregistrées. Régularisation prévue en fin d'exercice.
+
+Salma Ghannam
+
+=== Message 2025-04-09-08 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 09/04/2025 10:06
+Objet : Réclamation Comptoir Chaouia — colis endommagés
+
+Abdelilah,
+
+Comptoir Chaouia signale 5 cartons endommagés sur la livraison 29401. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2025-04-12-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 12/04/2025 10:02
+Objet : Besoin camion lundi — Textiles Oum Rabii
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Textiles Oum Rabii (90 palettes) ? Chargement au quai 2 à 14h30. Dis-moi si le 93028-D-68 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2025-04-12-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fatima-Zahra BENJELLOUN-TOUIMI
+Date : samedi 12/04/2025 10:14
+Objet : Consignes quai
+
+Fatima-Zahra,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2025-04-12-11 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 12/04/2025 11:55
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 15/04/2025 à 12h en salle de réunion, ordre du jour : volumes Maison Nadia Distribution, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2025-04-16-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 16/04/2025 16:38
+Objet : Réclamation Papeteries Bouznika — colis endommagés
+
+Abdelilah,
+
+Papeteries Bouznika signale 6 cartons endommagés sur la livraison 41680. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2025-04-23-13 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mercredi 23/04/2025 18:13
+Objet : Chiffres d'activité mars
+
+Bonjour à tous,
+
+Activité du mois : 6607 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2025-04-25-14 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 25/04/2025 10:30
+Objet : Écart de comptage BL 28182
+
+Bonjour,
+
+À la réception du BL 28182 (Agrumes du Souss Export), nous avons compté 84 palettes pour 87 annoncées. Réserve portée sur le bordereau du transporteur (camion 85489-B-19). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2025-04-28-15 ===
+De : Zakaria RADI <z.radi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 28/04/2025 12:31
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 09/06/2025. Pouvez-vous valider ?
+
+Merci,
+Zakaria RADI

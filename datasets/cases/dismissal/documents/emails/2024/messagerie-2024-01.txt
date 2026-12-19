@@ -1,0 +1,156 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2024
+
+=== Message 2024-01-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi HADDAOUI
+Date : mardi 02/01/2024 10:56
+Objet : Re: Demande de congé
+
+Mehdi,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2024-01-05-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 05/01/2024 11:58
+Objet : Chiffres d'activité décembre
+
+Bonjour à tous,
+
+Activité du mois : 8344 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-01-06-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 06/01/2024 11:02
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Sahara Électro), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2024-01-13-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 13/01/2024 17:03
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 21/01/2024 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2024-01-15-05 ===
+De : Latifa CHERKAOUI <l.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 15/01/2024 09:26
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 17/02/2024. Pouvez-vous valider ?
+
+Merci,
+Latifa CHERKAOUI
+
+=== Message 2024-01-15-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 15/01/2024 10:21
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2024-01-15-07 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 15/01/2024 15:45
+Objet : Retard camion 12260-D-2
+
+Le camion 12260-D-2 aura 1h de retard sur le chargement Boissons Rif Atlantique. Je préviens le client. Peux-tu décaler le créneau du quai 3 ?
+
+Fouad RHAZI
+
+=== Message 2024-01-15-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 15/01/2024 16:47
+Objet : Chiffres d'activité décembre
+
+Bonjour à tous,
+
+Activité du mois : 5942 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-01-20-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 20/01/2024 18:18
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2024-01-23-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 23/01/2024 18:12
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 07/02/2024 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2024-01-24-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi DAOUDI
+Date : mercredi 24/01/2024 12:28
+Objet : Consignes quai
+
+Mehdi,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2024-01-24-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 24/01/2024 17:31
+Objet : Écart de comptage BL 27347
+
+Bonjour,
+
+À la réception du BL 27347 (Sahara Électro), nous avons compté 40 palettes pour 43 annoncées. Réserve portée sur le bordereau du transporteur (camion 76695-H-14). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2024-01-27-13 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 27/01/2024 11:05
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 30/01/2024 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI

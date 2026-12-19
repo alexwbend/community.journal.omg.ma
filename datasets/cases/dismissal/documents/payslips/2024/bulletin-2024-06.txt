@@ -1,0 +1,28 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+BULLETIN DE PAIE — Juin 2024
+Employeur : Logiservices Anfa SA — ICE 001234567000089 — RC Casablanca 287451 — N° CNSS employeur 4521378
+Adresse : Route de Médiouna, km 9, Casablanca
+Salarié : Abdelilah BENNACEUR — Matricule M0312 — CIN BE482915 — N° CNSS 108745236
+Emploi : Responsable d'exploitation entrepôt — Catégorie : Agent de maîtrise — Date d'entrée : 03/09/2012 — Ancienneté : 11 an(s) 9 mois
+Période : du 01/06/2024 au 30/06/2024 — Jours payés : 26 — Base horaire : 191 h/mois — Taux horaire de référence : 47,8010
+Situation familiale : marié — 3 enfants à charge
+------------------------------------------------------------------------------
+GAINS                                                   Base         Montant
+Salaire de base                                           26        8 300,00
+Prime d’ancienneté (10 % du salaire de base)                          830,00
+Heures supplémentaires majorées 25 %                 14,00 h          836,52
+Indemnité de transport (exonérée)                                     350,00
+SALAIRE BRUT                                                       10 316,52
+Brut soumis à cotisations                                           9 966,52
+RETENUES                                          
+CNSS part salariale (4,48 % plafonné à 6 000)                         268,80
+AMO part salariale (2,26 %)                                           225,24
+Mutuelle complémentaire                                               120,00
+Frais professionnels (déduits pour l’IR)                            2 491,63
+Net imposable                                                       6 860,85
+Impôt sur le revenu (IR) après charges de famille                     779,36
+NET À PAYER                                                         8 923,12
+------------------------------------------------------------------------------
+Congés payés : acquis ce mois 1,50 j — pris ce mois 0,00 j — cumul acquis 211,50 j — cumul pris 177,00 j — SOLDE 34,50 j
+Paiement par virement le 30/06/2024 — compte MA64 011 780 0000123456789012 34
+Ce bulletin doit être conservé sans limitation de durée. Logiciel de paie PaieMaroc Pro 7.

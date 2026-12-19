@@ -1,0 +1,119 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juillet 2017
+
+=== Message 2017-07-03-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 03/07/2017 09:53
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 06/07/2017 à 15h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2017-07-04-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : mardi 04/07/2017 10:39
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2017-07-04-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : mardi 04/07/2017 11:43
+Objet : Re: Demande de congé
+
+Anas,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2017-07-08-04 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 08/07/2017 09:45
+Objet : Retard camion 93708-D-61
+
+Le camion 93708-D-61 aura 2h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2017-07-08-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 08/07/2017 10:20
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2017-07-13-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 13/07/2017 08:09
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 24/07/2017 (14h-17h). Liste des 8 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2017-07-18-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 18/07/2017 09:46
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2017-07-20-08 ===
+De : Hanane CHERKAOUI <h.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 20/07/2017 07:36
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 14/09/2017. Pouvez-vous valider ?
+
+Merci,
+Hanane CHERKAOUI
+
+=== Message 2017-07-22-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi DAOUDI
+Date : samedi 22/07/2017 08:44
+Objet : Consignes quai
+
+Mehdi,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2017-07-26-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 26/07/2017 10:35
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Sahara Électro), il me faut 4 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah

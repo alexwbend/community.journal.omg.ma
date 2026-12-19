@@ -1,0 +1,153 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2019
+
+=== Message 2019-12-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Anas QADIRI
+Date : mardi 03/12/2019 11:02
+Objet : Consignes quai
+
+Anas,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2019-12-05-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 05/12/2019 08:16
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2019-12-12-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 12/12/2019 13:54
+Objet : Arrivage Maison Nadia Distribution — 37 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 5 (37 palettes, BL 27328). Prévoir deux caristes et la zone de stockage C1. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2019-12-12-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 12/12/2019 13:55
+Objet : Chiffres d'activité novembre
+
+Bonjour à tous,
+
+Activité du mois : 9293 palettes sorties, taux de service 93 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2019-12-12-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 12/12/2019 14:52
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 2 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2019-12-12-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 12/12/2019 18:22
+Objet : Retard camion 48726-D-61
+
+Le camion 48726-D-61 aura 2h de retard sur le chargement Meubles Tamesna. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2019-12-13-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 13/12/2019 12:41
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Mehdi HADDAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 23339-A-44). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-12-16-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : lundi 16/12/2019 16:19
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2019-12-19-09 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 19/12/2019 11:15
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2019-12-23-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/12/2019 13:40
+Objet : Retard camion 67941-H-38
+
+Le camion 67941-H-38 aura 1h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2019-12-24-11 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 24/12/2019 09:34
+Objet : Arrivage Boissons Rif Atlantique — 67 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 2 (67 palettes, BL 53805). Prévoir deux caristes et la zone de stockage D6. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2019-12-24-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 24/12/2019 14:47
+Objet : Écart de comptage BL 63085
+
+Bonjour,
+
+À la réception du BL 63085 (Sahara Électro), nous avons compté 44 palettes pour 46 annoncées. Réserve portée sur le bordereau du transporteur (camion 41748-A-3). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2019-12-27-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 27/12/2019 11:31
+Objet : Écart de comptage BL 66811
+
+Bonjour,
+
+À la réception du BL 66811 (Cap Bleu Alimentaire), nous avons compté 93 palettes pour 95 annoncées. Réserve portée sur le bordereau du transporteur (camion 54375-H-20). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah

@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2022
+
+=== Message 2022-08-02-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 02/08/2022 14:40
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 08/08/2022 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2022-08-04-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 04/08/2022 15:58
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 26/08/2022 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2022-08-08-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 08/08/2022 12:32
+Objet : Besoin camion vendredi — Boissons Rif Atlantique
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Boissons Rif Atlantique (70 palettes) ? Chargement au quai 5 à 8h30. Dis-moi si le 18535-B-56 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2022-08-09-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 09/08/2022 12:50
+Objet : Besoin camion lundi — Bricolage Zerktouni
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Bricolage Zerktouni (53 palettes) ? Chargement au quai 2 à 11h30. Dis-moi si le 43494-H-50 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2022-08-09-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 09/08/2022 16:51
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Agrumes du Souss Export), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2022-08-12-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 12/08/2022 14:09
+Objet : Écart de comptage BL 54606
+
+Bonjour,
+
+À la réception du BL 54606 (Agrumes du Souss Export), nous avons compté 65 palettes pour 67 annoncées. Réserve portée sur le bordereau du transporteur (camion 54876-E-69). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2022-08-13-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 13/08/2022 17:28
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Comptoir Chaouia), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2022-08-15-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 15/08/2022 09:07
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 05/09/2022 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2022-08-22-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 22/08/2022 11:08
+Objet : Besoin camion jeudi — Cosmétiques Lalla Asmaa
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Cosmétiques Lalla Asmaa (13 palettes) ? Chargement au quai 6 à 6h00. Dis-moi si le 86379-B-31 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2022-08-22-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 22/08/2022 17:43
+Objet : Retard camion 95690-D-8
+
+Le camion 95690-D-8 aura 1h de retard sur le chargement Maison Nadia Distribution. Je préviens le client. Peux-tu décaler le créneau du quai 2 ?
+
+Fouad RHAZI
+
+=== Message 2022-08-23-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 23/08/2022 07:47
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Textiles Oum Rabii), il me faut 6 intérimaires cariste/préparateur. Je peux conserver 1 de la mission précédente.
+
+Abdelilah
+
+=== Message 2022-08-23-12 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 23/08/2022 11:21
+Objet : Chiffres d'activité juillet
+
+Bonjour à tous,
+
+Activité du mois : 8233 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2022-08-24-13 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 24/08/2022 10:59
+Objet : Réclamation Textiles Oum Rabii — colis endommagés
+
+Abdelilah,
+
+Textiles Oum Rabii signale 2 cartons endommagés sur la livraison 65980. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI

@@ -1,0 +1,160 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2019
+
+=== Message 2019-08-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 01/08/2019 14:04
+Objet : Écart de comptage BL 55750
+
+Bonjour,
+
+À la réception du BL 55750 (Cosmétiques Lalla Asmaa), nous avons compté 84 palettes pour 86 annoncées. Réserve portée sur le bordereau du transporteur (camion 76229-H-51). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2019-08-02-02 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : vendredi 02/08/2019 10:16
+Objet : Chiffres d'activité juillet
+
+Bonjour à tous,
+
+Activité du mois : 3503 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2019-08-05-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 05/08/2019 07:43
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 28/08/2019 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2019-08-06-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 06/08/2019 10:58
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Cap Bleu Alimentaire), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2019-08-07-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 07/08/2019 14:46
+Objet : Écart de comptage BL 31707
+
+Bonjour,
+
+À la réception du BL 31707 (Bricolage Zerktouni), nous avons compté 17 palettes pour 18 annoncées. Réserve portée sur le bordereau du transporteur (camion 6120-B-36). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2019-08-07-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 07/08/2019 18:04
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 17/08/2019 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2019-08-08-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 08/08/2019 17:57
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2019-08-13-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 13/08/2019 07:52
+Objet : Rapport hebdo quai — semaine 33
+
+Bonjour,
+
+Semaine 33 : 544 palettes entrées, 815 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 82 %. Point d'attention : quai 3, joint de quai usé.
+
+Abdelilah
+
+=== Message 2019-08-13-09 ===
+De : Fatima-Zahra JABRI <f.jabri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 13/08/2019 10:30
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 30/08/2019. Pouvez-vous valider ?
+
+Merci,
+Fatima-Zahra JABRI
+
+=== Message 2019-08-16-10 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 16/08/2019 07:43
+Objet : Arrivage Meubles Tamesna — 27 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 5 (27 palettes, BL 66929). Prévoir deux caristes et la zone de stockage A3. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2019-08-16-11 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : vendredi 16/08/2019 09:32
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 19/08/2019 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2019-08-17-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 17/08/2019 13:30
+Objet : Écart de comptage BL 72234
+
+Bonjour,
+
+À la réception du BL 72234 (Cap Bleu Alimentaire), nous avons compté 48 palettes pour 51 annoncées. Réserve portée sur le bordereau du transporteur (camion 87913-H-44). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2019-08-28-13 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mercredi 28/08/2019 12:41
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 05/09/2019 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU

@@ -1,0 +1,160 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2020
+
+=== Message 2020-01-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 02/01/2020 12:19
+Objet : Rapport hebdo quai — semaine 1
+
+Bonjour,
+
+Semaine 1 : 612 palettes entrées, 836 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 75 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2020-01-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 06/01/2020 09:05
+Objet : Rapport hebdo quai — semaine 2
+
+Bonjour,
+
+Semaine 2 : 386 palettes entrées, 366 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 83 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah
+
+=== Message 2020-01-06-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fatima-Zahra JABRI
+Date : lundi 06/01/2020 13:07
+Objet : Re: Demande de congé
+
+Fatima-Zahra,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2020-01-13-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/01/2020 10:23
+Objet : Réclamation Papeteries Bouznika — colis endommagés
+
+Abdelilah,
+
+Papeteries Bouznika signale 4 cartons endommagés sur la livraison 95838. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2020-01-13-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 13/01/2020 15:57
+Objet : Besoin camion vendredi — Sahara Électro
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Sahara Électro (67 palettes) ? Chargement au quai 3 à 6h00. Dis-moi si le 39457-E-38 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2020-01-13-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/01/2020 16:23
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 28/01/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 16/01/2020.
+
+Youssef BENHADDOU
+
+=== Message 2020-01-14-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : mardi 14/01/2020 08:58
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone C le 17/01/2020 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2020-01-22-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 22/01/2020 12:35
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2020-01-23-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 23/01/2020 14:08
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 07/02/2020 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2020-01-24-10 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 24/01/2020 12:47
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 27/01/2020 à 9h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2020-01-24-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 24/01/2020 14:20
+Objet : Besoin camion jeudi — Cosmétiques Lalla Asmaa
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Cosmétiques Lalla Asmaa (17 palettes) ? Chargement au quai 4 à 11h00. Dis-moi si le 16480-B-33 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2020-01-27-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 27/01/2020 09:52
+Objet : Écart de comptage BL 22183
+
+Bonjour,
+
+À la réception du BL 22183 (Boissons Rif Atlantique), nous avons compté 61 palettes pour 63 annoncées. Réserve portée sur le bordereau du transporteur (camion 46639-B-32). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2020-01-27-13 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 27/01/2020 10:19
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 05/02/2020. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 01/02/2020.
+
+Youssef BENHADDOU

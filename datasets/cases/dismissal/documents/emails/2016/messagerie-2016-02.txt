@@ -1,0 +1,124 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — février 2016
+
+=== Message 2016-02-01-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 01/02/2016 15:52
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Comptoir Chaouia), il me faut 2 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2016-02-09-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 09/02/2016 15:19
+Objet : Besoin camion vendredi — Boissons Rif Atlantique
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Boissons Rif Atlantique (87 palettes) ? Chargement au quai 1 à 12h00. Dis-moi si le 16305-D-46 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2016-02-10-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 10/02/2016 16:31
+Objet : Réclamation Comptoir Chaouia — colis endommagés
+
+Abdelilah,
+
+Comptoir Chaouia signale 7 cartons endommagés sur la livraison 53324. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2016-02-13-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 13/02/2016 10:40
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 20/02/2016 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2016-02-15-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 15/02/2016 07:34
+Objet : Arrivage Cosmétiques Lalla Asmaa — 52 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 4 (52 palettes, BL 68490). Prévoir deux caristes et la zone de stockage D9. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2016-02-17-06 ===
+De : Omar BENJELLOUN-TOUIMI <o.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 17/02/2016 13:05
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 16/03/2016. Pouvez-vous valider ?
+
+Merci,
+Omar BENJELLOUN-TOUIMI
+
+=== Message 2016-02-19-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 19/02/2016 13:05
+Objet : Arrivage Papeteries Bouznika — 45 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 5 (45 palettes, BL 98932). Prévoir deux caristes et la zone de stockage B1. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2016-02-19-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 19/02/2016 13:48
+Objet : Réclamation Agrumes du Souss Export — colis endommagés
+
+Abdelilah,
+
+Agrumes du Souss Export signale 4 cartons endommagés sur la livraison 47421. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2016-02-27-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 27/02/2016 10:24
+Objet : Chariot n°6 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2016-02-27-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 27/02/2016 10:57
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 15h. Pas de souci.
+
+Abdelilah

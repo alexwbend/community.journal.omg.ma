@@ -1,0 +1,171 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2023
+
+=== Message 2023-03-01-01 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 01/03/2023 17:38
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2023-03-02-02 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 02/03/2023 09:41
+Objet : Solde de congés
+
+Bonjour Abdelilah,
+
+Pour répondre à votre question : votre solde de congés payés au 28/02/2023 est de 22,5 jours. La direction accepte exceptionnellement le report de ces jours, compte tenu de la charge de l'exploitation ; ils restent acquis et vous pourrez les prendre ou les faire régler.
+
+Salma Ghannam
+
+=== Message 2023-03-04-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 04/03/2023 11:29
+Objet : Écart de comptage BL 22375
+
+Bonjour,
+
+À la réception du BL 22375 (Pharma Dayet), nous avons compté 89 palettes pour 92 annoncées. Réserve portée sur le bordereau du transporteur (camion 24458-E-14). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2023-03-11-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 11/03/2023 14:04
+Objet : Rapport hebdo quai — semaine 10
+
+Bonjour,
+
+Semaine 10 : 858 palettes entrées, 798 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 71 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah
+
+=== Message 2023-03-13-05 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/03/2023 08:10
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 15/03/2023 à 9h en salle de réunion, ordre du jour : volumes Papeteries Bouznika, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2023-03-13-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 13/03/2023 08:31
+Objet : Rapport hebdo quai — semaine 11
+
+Bonjour,
+
+Semaine 11 : 555 palettes entrées, 274 sorties, 1 incident(s) de manutention sans blessure. Taux d'occupation 77 %. Point d'attention : quai 5, joint de quai usé.
+
+Abdelilah
+
+=== Message 2023-03-13-07 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/03/2023 13:31
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 18/03/2023 à 11h en salle de réunion, ordre du jour : volumes Sahara Électro, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2023-03-14-08 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 14/03/2023 08:20
+Objet : Réclamation Cap Bleu Alimentaire — colis endommagés
+
+Abdelilah,
+
+Cap Bleu Alimentaire signale 9 cartons endommagés sur la livraison 88390. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2023-03-16-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 16/03/2023 09:03
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 24/03/2023 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2023-03-20-10 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 20/03/2023 11:12
+Objet : Chiffres d'activité février
+
+Bonjour à tous,
+
+Activité du mois : 2901 palettes sorties, taux de service 99 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2023-03-20-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi DAOUDI
+Date : lundi 20/03/2023 13:21
+Objet : Re: Demande de congé
+
+Mehdi,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-03-22-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 22/03/2023 08:31
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Meubles Tamesna réalisera un audit du site le 02/04/2023. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 25/03/2023.
+
+Mourad ELKHATTABI
+
+=== Message 2023-03-25-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 25/03/2023 11:07
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Comptoir Chaouia), il me faut 2 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2023-03-27-14 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 27/03/2023 16:40
+Objet : Chiffres d'activité février
+
+Bonjour à tous,
+
+Activité du mois : 4734 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI

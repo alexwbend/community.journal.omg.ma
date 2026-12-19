@@ -1,0 +1,123 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2014
+
+=== Message 2014-10-06-01 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/10/2014 17:08
+Objet : Retard camion 53890-D-11
+
+Le camion 53890-D-11 aura 2h de retard sur le chargement Agrumes du Souss Export. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2014-10-13-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : équipe quai
+Date : lundi 13/10/2014 09:55
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone B le 15/10/2014 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Youssef BENHADDOU
+
+=== Message 2014-10-13-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Naima OUAZZANI
+Date : lundi 13/10/2014 14:44
+Objet : Re: Demande de congé
+
+Naima,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone D. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2014-10-13-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/10/2014 15:39
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 07/11/2014 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2014-10-16-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 16/10/2014 16:29
+Objet : Arrivage Papeteries Bouznika — 75 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 3 (75 palettes, BL 54485). Prévoir deux caristes et la zone de stockage A7. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2014-10-16-06 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 16/10/2014 17:05
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2014-10-20-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 20/10/2014 08:38
+Objet : Arrivage Meubles Tamesna — 56 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 1 (56 palettes, BL 98043). Prévoir deux caristes et la zone de stockage C2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2014-10-20-08 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 20/10/2014 18:07
+Objet : Chariot n°8 en panne
+
+Abdelilah,
+
+Le chariot n°4 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2014-10-25-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 25/10/2014 14:36
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 5681 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2014-10-25-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 25/10/2014 16:02
+Objet : Écart de comptage BL 55247
+
+Bonjour,
+
+À la réception du BL 55247 (Maison Nadia Distribution), nous avons compté 60 palettes pour 62 annoncées. Réserve portée sur le bordereau du transporteur (camion 7451-D-16). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah

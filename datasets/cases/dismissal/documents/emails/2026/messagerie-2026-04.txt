@@ -1,0 +1,161 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2026
+
+=== Message 2026-04-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 03/04/2026 13:25
+Objet : Écart de comptage BL 78220
+
+Bonjour,
+
+À la réception du BL 78220 (Cap Bleu Alimentaire), nous avons compté 87 palettes pour 89 annoncées. Réserve portée sur le bordereau du transporteur (camion 24993-E-51). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2026-04-03-02 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 03/04/2026 15:47
+Objet : Réclamation Pharma Dayet — colis endommagés
+
+Abdelilah,
+
+Pharma Dayet signale 2 cartons endommagés sur la livraison 13611. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2026-04-06-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : lundi 06/04/2026 14:16
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 09/04/2026 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2026-04-07-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 07/04/2026 14:23
+Objet : Arrivage Maison Nadia Distribution — 69 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 4 (69 palettes, BL 52242). Prévoir deux caristes et la zone de stockage B8. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2026-04-11-05 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 11/04/2026 11:49
+Objet : Arrivage Sahara Électro — 65 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 4 (65 palettes, BL 77587). Prévoir deux caristes et la zone de stockage D2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2026-04-13-06 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/04/2026 09:40
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 17/04/2026 à 15h en salle de réunion, ordre du jour : volumes Textiles Oum Rabii, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2026-04-14-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 14/04/2026 13:53
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 06/05/2026 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2026-04-18-08 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 18/04/2026 08:39
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 03/05/2026 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2026-04-25-09 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 25/04/2026 08:57
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 28/04/2026 à 16h en salle de réunion, ordre du jour : volumes Agrumes du Souss Export, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2026-04-27-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 27/04/2026 07:54
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°2 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2026-04-27-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 27/04/2026 10:37
+Objet : Arrivage Maison Nadia Distribution — 91 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 5 (91 palettes, BL 52650). Prévoir deux caristes et la zone de stockage D9. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2026-04-27-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 27/04/2026 13:22
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 17/05/2026 (14h-17h). Liste des 9 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2026-04-27-13 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 27/04/2026 18:17
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 30/04/2026 à 10h en salle de réunion, ordre du jour : volumes Meubles Tamesna, renforts intérim, maintenance des quais.
+
+Cordialement

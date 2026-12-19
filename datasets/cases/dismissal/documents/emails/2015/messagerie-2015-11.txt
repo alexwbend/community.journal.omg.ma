@@ -1,0 +1,123 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — novembre 2015
+
+=== Message 2015-11-03-01 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 03/11/2015 17:07
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2015-11-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 04/11/2015 08:52
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 5 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2015-11-07-03 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 07/11/2015 07:44
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 19/11/2015 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2015-11-07-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 07/11/2015 14:33
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Agrumes du Souss Export réalisera un audit du site le 25/11/2015. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 12/11/2015.
+
+Youssef BENHADDOU
+
+=== Message 2015-11-07-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 07/11/2015 17:02
+Objet : Arrivage Maison Nadia Distribution — 31 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 1 (31 palettes, BL 45389). Prévoir deux caristes et la zone de stockage D9. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2015-11-09-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 09/11/2015 11:55
+Objet : Rapport hebdo quai — semaine 46
+
+Bonjour,
+
+Semaine 46 : 847 palettes entrées, 650 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 87 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah
+
+=== Message 2015-11-19-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 19/11/2015 08:45
+Objet : Arrivage Boissons Rif Atlantique — 26 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 3 (26 palettes, BL 31427). Prévoir deux caristes et la zone de stockage D8. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2015-11-20-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 20/11/2015 12:07
+Objet : Écart de comptage BL 11458
+
+Bonjour,
+
+À la réception du BL 11458 (Bricolage Zerktouni), nous avons compté 65 palettes pour 67 annoncées. Réserve portée sur le bordereau du transporteur (camion 47554-H-5). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2015-11-24-09 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 24/11/2015 08:41
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Agrumes du Souss Export réalisera un audit du site le 07/12/2015. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 28/11/2015.
+
+Youssef BENHADDOU
+
+=== Message 2015-11-28-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 28/11/2015 18:19
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur

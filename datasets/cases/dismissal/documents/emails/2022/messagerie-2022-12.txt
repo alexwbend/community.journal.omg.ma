@@ -1,0 +1,157 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — décembre 2022
+
+=== Message 2022-12-05-01 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 05/12/2022 13:12
+Objet : Retard camion 57115-D-58
+
+Le camion 57115-D-58 aura 1h de retard sur le chargement Boissons Rif Atlantique. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2022-12-07-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mercredi 07/12/2022 14:15
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2022-12-08-03 ===
+De : Naima OUAZZANI <n.ouazzani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 08/12/2022 09:48
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 27/01/2023. Pouvez-vous valider ?
+
+Merci,
+Naima OUAZZANI
+
+=== Message 2022-12-10-04 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 10/12/2022 12:03
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 16/12/2022 (14h-17h). Liste des 4 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2022-12-12-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/12/2022 13:24
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 29/12/2022 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2022-12-16-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 16/12/2022 11:03
+Objet : Rapport hebdo quai — semaine 50
+
+Bonjour,
+
+Semaine 50 : 944 palettes entrées, 602 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 94 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah
+
+=== Message 2022-12-19-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 19/12/2022 14:56
+Objet : Besoin camion lundi — Sahara Électro
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Sahara Électro (53 palettes) ? Chargement au quai 6 à 15h00. Dis-moi si le 4689-H-15 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2022-12-20-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 20/12/2022 15:38
+Objet : Besoin camion lundi — Sahara Électro
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Sahara Électro (33 palettes) ? Chargement au quai 1 à 10h00. Dis-moi si le 1047-A-39 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2022-12-21-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 21/12/2022 17:49
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 6 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2022-12-22-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 22/12/2022 07:30
+Objet : Retard camion 65243-B-39
+
+Le camion 65243-B-39 aura 1h de retard sur le chargement Comptoir Chaouia. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2022-12-24-11 ===
+De : Mehdi DAOUDI <m.daoudi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 24/12/2022 08:19
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 03/02/2023. Pouvez-vous valider ?
+
+Merci,
+Mehdi DAOUDI
+
+=== Message 2022-12-26-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 26/12/2022 11:17
+Objet : Rapport hebdo quai — semaine 52
+
+Bonjour,
+
+Semaine 52 : 910 palettes entrées, 759 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 91 %. Point d'attention : quai 2, joint de quai usé.
+
+Abdelilah
+
+=== Message 2022-12-26-13 ===
+De : Latifa CHRAIBI <l.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 26/12/2022 15:09
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 2 jours de congé à partir du 31/01/2023. Pouvez-vous valider ?
+
+Merci,
+Latifa CHRAIBI

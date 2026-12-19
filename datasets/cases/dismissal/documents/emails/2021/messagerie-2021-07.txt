@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juillet 2021
+
+=== Message 2021-07-07-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mercredi 07/07/2021 13:49
+Objet : Chiffres d'activité juin
+
+Bonjour à tous,
+
+Activité du mois : 5575 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2021-07-10-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 10/07/2021 10:13
+Objet : Écart de comptage BL 16167
+
+Bonjour,
+
+À la réception du BL 16167 (Cap Bleu Alimentaire), nous avons compté 21 palettes pour 24 annoncées. Réserve portée sur le bordereau du transporteur (camion 17584-A-33). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2021-07-10-03 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 10/07/2021 15:52
+Objet : Chiffres d'activité juin
+
+Bonjour à tous,
+
+Activité du mois : 8004 palettes sorties, taux de service 97 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2021-07-12-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 12/07/2021 15:19
+Objet : Re: Réclamation Boissons Rif Atlantique
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Fatima-Zahra JABRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 89951-A-6). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2021-07-14-05 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 14/07/2021 17:36
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 15/07/2021 à 13h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2021-07-17-06 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 17/07/2021 13:50
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Maison Nadia Distribution réalisera un audit du site le 29/07/2021. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 21/07/2021.
+
+Mourad ELKHATTABI
+
+=== Message 2021-07-19-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Meryem EL IDRISSI
+Date : lundi 19/07/2021 12:23
+Objet : Consignes quai
+
+Meryem,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ranger les transpalettes après usage. Merci.
+
+Abdelilah
+
+=== Message 2021-07-19-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : lundi 19/07/2021 13:15
+Objet : Chiffres d'activité juin
+
+Bonjour à tous,
+
+Activité du mois : 3161 palettes sorties, taux de service 94 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2021-07-19-09 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 19/07/2021 13:28
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 24/07/2021 à 15h en salle de réunion, ordre du jour : volumes Cap Bleu Alimentaire, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2021-07-19-10 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 19/07/2021 15:24
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 03/08/2021 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2021-07-24-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : samedi 24/07/2021 12:45
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone A le 31/07/2021 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2021-07-24-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 24/07/2021 13:40
+Objet : Besoin camion lundi — Bricolage Zerktouni
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Bricolage Zerktouni (40 palettes) ? Chargement au quai 6 à 14h30. Dis-moi si le 3261-A-60 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2021-07-26-13 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 26/07/2021 11:07
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur

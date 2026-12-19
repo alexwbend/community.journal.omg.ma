@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juin 2023
+
+=== Message 2023-06-02-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 02/06/2023 15:00
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Meubles Tamesna réalisera un audit du site le 20/06/2023. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 06/06/2023.
+
+Mourad ELKHATTABI
+
+=== Message 2023-06-07-02 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 07/06/2023 17:06
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 09/06/2023 à 12h en salle de réunion, ordre du jour : volumes Sahara Électro, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2023-06-10-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Zakaria RADI
+Date : samedi 10/06/2023 14:09
+Objet : Consignes quai
+
+Zakaria,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et ne bloque pas les allées. Merci.
+
+Abdelilah
+
+=== Message 2023-06-14-04 ===
+De : Fatima-Zahra BENJELLOUN-TOUIMI <f.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 14/06/2023 13:11
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 06/07/2023. Pouvez-vous valider ?
+
+Merci,
+Fatima-Zahra BENJELLOUN-TOUIMI
+
+=== Message 2023-06-15-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 15/06/2023 13:17
+Objet : Chiffres d'activité mai
+
+Bonjour à tous,
+
+Activité du mois : 8149 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2023-06-17-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : samedi 17/06/2023 11:40
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2023-06-17-07 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 17/06/2023 14:23
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 04/07/2023 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2023-06-19-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : lundi 19/06/2023 07:40
+Objet : Re: Réclamation Pharma Dayet
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Omar BENJELLOUN-TOUIMI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 36049-D-34). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2023-06-19-09 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : équipe quai
+Date : lundi 19/06/2023 16:25
+Objet : Inventaire tournant
+
+À tous,
+
+Inventaire tournant de la zone D le 25/06/2023 : arrêt des mouvements de 14h à 16h. Les feuilles de comptage sont à rendre à Abdelilah.
+
+Mourad ELKHATTABI
+
+=== Message 2023-06-20-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Siham QADIRI
+Date : mardi 20/06/2023 14:41
+Objet : Re: Demande de congé
+
+Siham,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone A. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2023-06-26-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 26/06/2023 08:32
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Cap Bleu Alimentaire réalisera un audit du site le 07/07/2023. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 30/06/2023.
+
+Mourad ELKHATTABI
+
+=== Message 2023-06-26-12 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 26/06/2023 13:26
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Meubles Tamesna réalisera un audit du site le 09/07/2023. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 30/06/2023.
+
+Mourad ELKHATTABI
+
+=== Message 2023-06-27-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 27/06/2023 12:43
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 22/07/2023 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement

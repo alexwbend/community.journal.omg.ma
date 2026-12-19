@@ -1,0 +1,116 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2017
+
+=== Message 2017-10-09-01 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/10/2017 09:33
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2017-10-09-02 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 09/10/2017 13:02
+Objet : Retard camion 28857-E-68
+
+Le camion 28857-E-68 aura 1h de retard sur le chargement Maison Nadia Distribution. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2017-10-10-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 10/10/2017 13:31
+Objet : Rapport hebdo quai — semaine 41
+
+Bonjour,
+
+Semaine 41 : 263 palettes entrées, 646 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 81 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2017-10-12-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 12/10/2017 09:16
+Objet : Réclamation Agrumes du Souss Export — colis endommagés
+
+Abdelilah,
+
+Agrumes du Souss Export signale 4 cartons endommagés sur la livraison 27622. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2017-10-12-05 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 12/10/2017 12:53
+Objet : Retard camion 6886-B-38
+
+Le camion 6886-B-38 aura 1h de retard sur le chargement Textiles Oum Rabii. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2017-10-23-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 23/10/2017 15:25
+Objet : Rapport hebdo quai — semaine 43
+
+Bonjour,
+
+Semaine 43 : 858 palettes entrées, 785 sorties, 2 incident(s) de manutention sans blessure. Taux d'occupation 83 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah
+
+=== Message 2017-10-23-07 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 23/10/2017 15:32
+Objet : Retard camion 69102-D-29
+
+Le camion 69102-D-29 aura 2h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 3 ?
+
+Fouad RHAZI
+
+=== Message 2017-10-24-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 24/10/2017 14:35
+Objet : Arrivage Comptoir Chaouia — 51 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 4 (51 palettes, BL 36348). Prévoir deux caristes et la zone de stockage C8. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2017-10-26-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 26/10/2017 18:07
+Objet : Retard camion 27860-B-78
+
+Le camion 27860-B-78 aura 3h de retard sur le chargement Papeteries Bouznika. Je préviens le client. Peux-tu décaler le créneau du quai 1 ?
+
+Fouad RHAZI
+
+=== Message 2017-10-27-10 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : vendredi 27/10/2017 16:37
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM

@@ -1,0 +1,125 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2018
+
+=== Message 2018-10-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Younes GUENNOUN
+Date : mardi 02/10/2018 13:06
+Objet : Re: Demande de congé
+
+Younes,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2018-10-02-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 02/10/2018 13:55
+Objet : Arrivage Bricolage Zerktouni — 10 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 5 (10 palettes, BL 39313). Prévoir deux caristes et la zone de stockage A5. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2018-10-05-03 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 05/10/2018 12:58
+Objet : Chariot n°5 en panne
+
+Abdelilah,
+
+Le chariot n°2 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2018-10-11-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi HADDAOUI
+Date : jeudi 11/10/2018 13:28
+Objet : Re: Demande de congé
+
+Mehdi,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone B. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2018-10-13-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 13/10/2018 13:57
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Papeteries Bouznika réalisera un audit du site le 23/10/2018. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 18/10/2018.
+
+Youssef BENHADDOU
+
+=== Message 2018-10-15-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 15/10/2018 07:52
+Objet : Chariot n°3 en panne
+
+Abdelilah,
+
+Le chariot n°7 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2018-10-17-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mercredi 17/10/2018 16:57
+Objet : Re: Réclamation Textiles Oum Rabii
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Naima OUAZZANI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 16215-H-61). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2018-10-18-08 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 18/10/2018 07:44
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Comptoir Chaouia réalisera un audit du site le 03/11/2018. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 22/10/2018.
+
+Youssef BENHADDOU
+
+=== Message 2018-10-18-09 ===
+De : Naima OUAZZANI <n.ouazzani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 18/10/2018 09:43
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 05/11/2018. Pouvez-vous valider ?
+
+Merci,
+Naima OUAZZANI
+
+=== Message 2018-10-27-10 ===
+De : Mehdi DAOUDI <m.daoudi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 27/10/2018 10:02
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 11/11/2018. Pouvez-vous valider ?
+
+Merci,
+Mehdi DAOUDI

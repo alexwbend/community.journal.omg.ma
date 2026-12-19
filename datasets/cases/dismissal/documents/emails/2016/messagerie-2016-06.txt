@@ -1,0 +1,124 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — juin 2016
+
+=== Message 2016-06-04-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 04/06/2016 17:12
+Objet : Rapport hebdo quai — semaine 22
+
+Bonjour,
+
+Semaine 22 : 416 palettes entrées, 311 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 81 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2016-06-06-02 ===
+De : Latifa CHERKAOUI <l.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/06/2016 16:08
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 11/07/2016. Pouvez-vous valider ?
+
+Merci,
+Latifa CHERKAOUI
+
+=== Message 2016-06-06-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/06/2016 18:10
+Objet : Arrivage Papeteries Bouznika — 48 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 9h au quai 5 (48 palettes, BL 98110). Prévoir deux caristes et la zone de stockage B8. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2016-06-11-04 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 11/06/2016 11:18
+Objet : Retard camion 67596-E-70
+
+Le camion 67596-E-70 aura 2h de retard sur le chargement Cap Bleu Alimentaire. Je préviens le client. Peux-tu décaler le créneau du quai 3 ?
+
+Fouad RHAZI
+
+=== Message 2016-06-13-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/06/2016 08:40
+Objet : Arrivage Agrumes du Souss Export — 50 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 10h au quai 6 (50 palettes, BL 95923). Prévoir deux caristes et la zone de stockage B4. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2016-06-13-06 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 13/06/2016 12:39
+Objet : Réclamation Cosmétiques Lalla Asmaa — colis endommagés
+
+Abdelilah,
+
+Cosmétiques Lalla Asmaa signale 9 cartons endommagés sur la livraison 21552. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2016-06-14-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 14/06/2016 10:28
+Objet : Arrivage Boissons Rif Atlantique — 9 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 5 (9 palettes, BL 24835). Prévoir deux caristes et la zone de stockage C2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2016-06-20-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 20/06/2016 17:56
+Objet : Écart de comptage BL 29588
+
+Bonjour,
+
+À la réception du BL 29588 (Agrumes du Souss Export), nous avons compté 84 palettes pour 87 annoncées. Réserve portée sur le bordereau du transporteur (camion 63591-D-55). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2016-06-25-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : samedi 25/06/2016 15:31
+Objet : Re: Réclamation Bricolage Zerktouni
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Naima OUAZZANI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 67005-H-10). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2016-06-27-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 27/06/2016 08:26
+Objet : Écart de comptage BL 58959
+
+Bonjour,
+
+À la réception du BL 58959 (Comptoir Chaouia), nous avons compté 85 palettes pour 87 annoncées. Réserve portée sur le bordereau du transporteur (camion 39356-H-32). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah

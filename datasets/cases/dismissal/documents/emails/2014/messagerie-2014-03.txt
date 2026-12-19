@@ -1,0 +1,121 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2014
+
+=== Message 2014-03-03-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 03/03/2014 09:01
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Pharma Dayet réalisera un audit du site le 20/03/2014. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 06/03/2014.
+
+Youssef BENHADDOU
+
+=== Message 2014-03-06-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 06/03/2014 07:33
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Cap Bleu Alimentaire), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2014-03-11-03 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 11/03/2014 16:24
+Objet : Réclamation Agrumes du Souss Export — colis endommagés
+
+Abdelilah,
+
+Agrumes du Souss Export signale 8 cartons endommagés sur la livraison 18958. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2014-03-17-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 17/03/2014 11:42
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2014-03-17-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 17/03/2014 14:38
+Objet : Arrivage Cap Bleu Alimentaire — 23 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 3 (23 palettes, BL 79380). Prévoir deux caristes et la zone de stockage C2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2014-03-21-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 21/03/2014 15:59
+Objet : Retard camion 9890-B-67
+
+Le camion 9890-B-67 aura 3h de retard sur le chargement Papeteries Bouznika. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2014-03-24-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 24/03/2014 15:17
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Maison Nadia Distribution réalisera un audit du site le 05/04/2014. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 29/03/2014.
+
+Youssef BENHADDOU
+
+=== Message 2014-03-24-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 24/03/2014 18:29
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Hicham LAMRANI
+
+=== Message 2014-03-25-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 25/03/2014 11:04
+Objet : Retard camion 39627-H-75
+
+Le camion 39627-H-75 aura 2h de retard sur le chargement Boissons Rif Atlantique. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2014-03-28-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 28/03/2014 15:31
+Objet : Rapport hebdo quai — semaine 13
+
+Bonjour,
+
+Semaine 13 : 854 palettes entrées, 258 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 86 %. Point d'attention : quai 4, joint de quai usé.
+
+Abdelilah

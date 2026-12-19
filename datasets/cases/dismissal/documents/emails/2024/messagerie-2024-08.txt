@@ -1,0 +1,159 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — août 2024
+
+=== Message 2024-08-02-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 02/08/2024 11:03
+Objet : Réclamation Papeteries Bouznika — colis endommagés
+
+Abdelilah,
+
+Papeteries Bouznika signale 5 cartons endommagés sur la livraison 66588. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2024-08-02-02 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 02/08/2024 17:12
+Objet : Arrivage Cap Bleu Alimentaire — 51 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 11h au quai 5 (51 palettes, BL 99572). Prévoir deux caristes et la zone de stockage C5. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Mourad ELKHATTABI
+
+=== Message 2024-08-03-03 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 03/08/2024 18:07
+Objet : Réclamation Bricolage Zerktouni — colis endommagés
+
+Abdelilah,
+
+Bricolage Zerktouni signale 9 cartons endommagés sur la livraison 73889. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Mourad ELKHATTABI
+
+=== Message 2024-08-05-04 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 05/08/2024 15:13
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 07/08/2024 à 11h en salle de réunion, ordre du jour : volumes Meubles Tamesna, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2024-08-06-05 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 06/08/2024 07:44
+Objet : Chiffres d'activité juillet
+
+Bonjour à tous,
+
+Activité du mois : 5727 palettes sorties, taux de service 97 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2024-08-06-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mardi 06/08/2024 09:19
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2024-08-08-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 08/08/2024 15:18
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2024-08-12-08 ===
+De : Siham QADIRI <s.qadiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 12/08/2024 17:29
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 3 jours de congé à partir du 27/08/2024. Pouvez-vous valider ?
+
+Merci,
+Siham QADIRI
+
+=== Message 2024-08-17-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Siham QADIRI
+Date : samedi 17/08/2024 07:42
+Objet : Consignes quai
+
+Siham,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2024-08-22-10 ===
+De : Latifa CHERKAOUI <l.cherkaoui@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 22/08/2024 11:17
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 19/09/2024. Pouvez-vous valider ?
+
+Merci,
+Latifa CHERKAOUI
+
+=== Message 2024-08-26-11 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 26/08/2024 17:25
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2024-08-27-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mardi 27/08/2024 14:58
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2024-08-28-13 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 28/08/2024 13:56
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Papeteries Bouznika réalisera un audit du site le 15/09/2024. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 31/08/2024.
+
+Mourad ELKHATTABI

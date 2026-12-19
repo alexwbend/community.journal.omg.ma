@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — janvier 2019
+
+=== Message 2019-01-03-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 03/01/2019 16:17
+Objet : Rapport hebdo quai — semaine 1
+
+Bonjour,
+
+Semaine 1 : 706 palettes entrées, 600 sorties, 4 incident(s) de manutention sans blessure. Taux d'occupation 68 %. Point d'attention : quai 6, joint de quai usé.
+
+Abdelilah
+
+=== Message 2019-01-04-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : vendredi 04/01/2019 10:30
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2019-01-07-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Hanane CHERKAOUI
+Date : lundi 07/01/2019 09:56
+Objet : Re: Demande de congé
+
+Hanane,
+
+OK pour ta demande, à condition qu'un collègue te remplace sur la zone C. Je transmets au planning.
+
+Abdelilah
+
+=== Message 2019-01-10-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : jeudi 10/01/2019 15:26
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Papeteries Bouznika), il me faut 3 intérimaires cariste/préparateur. Je peux conserver 3 de la mission précédente.
+
+Abdelilah
+
+=== Message 2019-01-14-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 14/01/2019 10:57
+Objet : Re: Réclamation Pharma Dayet
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Mehdi DAOUDI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 56621-A-24). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-01-14-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 14/01/2019 10:58
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2019-01-15-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mardi 15/01/2019 17:17
+Objet : Besoin camion lundi — Cap Bleu Alimentaire
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Cap Bleu Alimentaire (64 palettes) ? Chargement au quai 2 à 14h00. Dis-moi si le 86320-A-48 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2019-01-16-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 16/01/2019 14:41
+Objet : Besoin camion mercredi — Meubles Tamesna
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Meubles Tamesna (34 palettes) ? Chargement au quai 6 à 11h00. Dis-moi si le 97610-B-79 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2019-01-17-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : jeudi 17/01/2019 09:17
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 3 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2019-01-18-10 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 18/01/2019 14:07
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 26/01/2019. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 21/01/2019.
+
+Youssef BENHADDOU
+
+=== Message 2019-01-23-11 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 23/01/2019 08:08
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 13/02/2019. Pouvez-vous valider ?
+
+Merci,
+Imane TAHIRI
+
+=== Message 2019-01-28-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 28/01/2019 10:43
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 17h. Pas de souci.
+
+Abdelilah
+
+=== Message 2019-01-28-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 28/01/2019 14:25
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM

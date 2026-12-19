@@ -1,0 +1,158 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — avril 2022
+
+=== Message 2022-04-02-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : samedi 02/04/2022 10:48
+Objet : Intérimaires — besoin semaine prochaine
+
+Bonjour,
+
+Pour la semaine prochaine (pic Maison Nadia Distribution), il me faut 5 intérimaires cariste/préparateur. Je peux conserver 2 de la mission précédente.
+
+Abdelilah
+
+=== Message 2022-04-04-02 ===
+De : Meryem EL IDRISSI <m.idrissi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 04/04/2022 10:26
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 5 jours de congé à partir du 01/05/2022. Pouvez-vous valider ?
+
+Merci,
+Meryem EL IDRISSI
+
+=== Message 2022-04-12-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mehdi HADDAOUI
+Date : mardi 12/04/2022 10:54
+Objet : Consignes quai
+
+Mehdi,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2022-04-15-04 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 15/04/2022 07:40
+Objet : Écart de comptage BL 30195
+
+Bonjour,
+
+À la réception du BL 30195 (Comptoir Chaouia), nous avons compté 86 palettes pour 87 annoncées. Réserve portée sur le bordereau du transporteur (camion 55947-B-50). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2022-04-15-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 15/04/2022 12:29
+Objet : Écart de comptage BL 37681
+
+Bonjour,
+
+À la réception du BL 37681 (Sahara Électro), nous avons compté 82 palettes pour 85 annoncées. Réserve portée sur le bordereau du transporteur (camion 5866-D-41). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2022-04-18-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 18/04/2022 14:03
+Objet : Retard camion 64898-A-63
+
+Le camion 64898-A-63 aura 3h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 2 ?
+
+Fouad RHAZI
+
+=== Message 2022-04-19-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mardi 19/04/2022 12:40
+Objet : Re: Réclamation Agrumes du Souss Export
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Siham QADIRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 36724-E-41). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2022-04-19-08 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : mardi 19/04/2022 18:23
+Objet : Chiffres d'activité mars
+
+Bonjour à tous,
+
+Activité du mois : 4817 palettes sorties, taux de service 96 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2022-04-21-09 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : jeudi 21/04/2022 11:48
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2022-04-25-10 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 25/04/2022 13:40
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Papeteries Bouznika réalisera un audit du site le 04/05/2022. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 29/04/2022.
+
+Mourad ELKHATTABI
+
+=== Message 2022-04-25-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 25/04/2022 13:42
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 13/05/2022 (14h-17h). Liste des 7 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2022-04-27-12 ===
+De : Ayoub CHRAIBI <a.chraibi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 27/04/2022 17:15
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 1 jours de congé à partir du 15/06/2022. Pouvez-vous valider ?
+
+Merci,
+Ayoub CHRAIBI
+
+=== Message 2022-04-28-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 28/04/2022 13:00
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 12/05/2022 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement

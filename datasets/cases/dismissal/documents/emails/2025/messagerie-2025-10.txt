@@ -1,0 +1,168 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — octobre 2025
+
+=== Message 2025-10-01-01 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 01/10/2025 11:03
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Maison Nadia Distribution réalisera un audit du site le 10/10/2025. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 04/10/2025.
+
+Mourad ELKHATTABI
+
+=== Message 2025-10-01-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : mercredi 01/10/2025 12:03
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 4 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2025-10-01-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Ayoub CHRAIBI
+Date : mercredi 01/10/2025 15:55
+Objet : Consignes quai
+
+Ayoub,
+
+Rappel : palette filmée et étiquetée avant sortie de zone, scan WMS à chaque mouvement, et signaler tout colis abîmé. Merci.
+
+Abdelilah
+
+=== Message 2025-10-02-04 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : jeudi 02/10/2025 10:05
+Objet : Chiffres d'activité septembre
+
+Bonjour à tous,
+
+Activité du mois : 3852 palettes sorties, taux de service 98 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2025-10-02-05 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 02/10/2025 10:51
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 25/10/2025 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2025-10-03-06 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : vendredi 03/10/2025 17:49
+Objet : Re: Réclamation Sahara Électro
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Hajar ALAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 63249-H-53). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2025-10-06-07 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/10/2025 08:16
+Objet : Retard camion 56188-A-16
+
+Le camion 56188-A-16 aura 3h de retard sur le chargement Cosmétiques Lalla Asmaa. Je préviens le client. Peux-tu décaler le créneau du quai 6 ?
+
+Fouad RHAZI
+
+=== Message 2025-10-06-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : lundi 06/10/2025 13:47
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2025-10-06-09 ===
+De : Fatima-Zahra BENJELLOUN-TOUIMI <f.benjellountouimi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 06/10/2025 14:32
+Objet : Demande de congé
+
+Bonjour chef,
+
+Je voudrais poser 4 jours de congé à partir du 19/11/2025. Pouvez-vous valider ?
+
+Merci,
+Fatima-Zahra BENJELLOUN-TOUIMI
+
+=== Message 2025-10-06-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM; Hicham LAMRANI
+Date : lundi 06/10/2025 17:44
+Objet : Heures supplémentaires 2025 — relance
+
+Bonjour,
+
+À ce jour aucune heure supplémentaire de 2025 n'a été payée alors que les fins de journée tardives se sont multipliées avec Maison Nadia. Je souhaite un calendrier écrit de régularisation avant la fin du mois.
+
+Abdelilah Bennaceur
+
+=== Message 2025-10-07-11 ===
+De : Mourad ELKHATTABI <m.elkhattabi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 07/10/2025 17:36
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 21/10/2025 (14h-17h). Liste des 5 participants à confirmer avant vendredi.
+
+Mourad ELKHATTABI
+
+=== Message 2025-10-08-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Mourad ELKHATTABI
+Date : mercredi 08/10/2025 17:51
+Objet : Rapport hebdo quai — semaine 41
+
+Bonjour,
+
+Semaine 41 : 703 palettes entrées, 904 sorties, 0 incident(s) de manutention sans blessure. Taux d'occupation 74 %. Point d'attention : quai 1, joint de quai usé.
+
+Abdelilah
+
+=== Message 2025-10-15-13 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 15/10/2025 12:50
+Objet : Re: Attestation de salaire
+
+Bonjour Abdelilah,
+
+L'attestation sera prête demain à 10h au bureau RH.
+
+Cordialement,
+Salma GHANNAM
+
+=== Message 2025-10-16-14 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : jeudi 16/10/2025 15:54
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM

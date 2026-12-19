@@ -1,0 +1,160 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mars 2021
+
+=== Message 2021-03-01-01 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : lundi 01/03/2021 12:08
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Textiles Oum Rabii réalisera un audit du site le 14/03/2021. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 04/03/2021.
+
+Youssef BENHADDOU
+
+=== Message 2021-03-02-02 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : mardi 02/03/2021 13:12
+Objet : Re: Réclamation Papeteries Bouznika
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Fatima-Zahra JABRI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 69933-A-40). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2021-03-02-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Salma GHANNAM
+Date : mardi 02/03/2021 13:57
+Objet : Attestation de salaire
+
+Bonjour Madame,
+
+Pourriez-vous me remettre une attestation de salaire pour mon dossier bancaire ? Merci d'avance.
+
+Abdelilah Bennaceur
+
+=== Message 2021-03-04-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 04/03/2021 17:32
+Objet : Réclamation Comptoir Chaouia — colis endommagés
+
+Abdelilah,
+
+Comptoir Chaouia signale 8 cartons endommagés sur la livraison 78040. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2021-03-05-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 05/03/2021 15:18
+Objet : Arrivage Sahara Électro — 29 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 8h au quai 3 (29 palettes, BL 17875). Prévoir deux caristes et la zone de stockage C2. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2021-03-05-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : vendredi 05/03/2021 16:03
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2021-03-08-07 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 08/03/2021 13:05
+Objet : Écart de comptage BL 52279
+
+Bonjour,
+
+À la réception du BL 52279 (Textiles Oum Rabii), nous avons compté 29 palettes pour 32 annoncées. Réserve portée sur le bordereau du transporteur (camion 48791-H-52). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2021-03-08-08 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 08/03/2021 17:58
+Objet : Écart de comptage BL 40471
+
+Bonjour,
+
+À la réception du BL 40471 (Pharma Dayet), nous avons compté 78 palettes pour 81 annoncées. Réserve portée sur le bordereau du transporteur (camion 73383-B-32). Photos jointes. Je vous laisse prévenir le client.
+
+Abdelilah
+
+=== Message 2021-03-13-09 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous les chefs de service
+Date : samedi 13/03/2021 11:30
+Objet : Chiffres d'activité février
+
+Bonjour à tous,
+
+Activité du mois : 9656 palettes sorties, taux de service 95 %. Merci aux équipes pour la tenue du quai. Prochain point mensuel jeudi à 10h.
+
+Hicham LAMRANI
+
+=== Message 2021-03-16-10 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 16/03/2021 08:20
+Objet : Chariot n°2 en panne
+
+Abdelilah,
+
+Le chariot n°4 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-03-17-11 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mercredi 17/03/2021 08:21
+Objet : Chariot n°4 en panne
+
+Abdelilah,
+
+Le chariot n°5 est immobilisé (problème hydraulique). Le prestataire passe demain matin. Pense à réaffecter les caristes sur les chariots restants.
+
+Fouad RHAZI
+
+=== Message 2021-03-18-12 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 18/03/2021 10:00
+Objet : Arrivage Sahara Électro — 13 palettes
+
+Abdelilah,
+
+Arrivage prévu demain à partir de 7h au quai 2 (13 palettes, BL 89373). Prévoir deux caristes et la zone de stockage A7. Merci de me remonter les écarts de comptage avant 17h.
+
+Cordialement,
+Youssef BENHADDOU
+
+=== Message 2021-03-23-13 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 23/03/2021 08:38
+Objet : Réclamation Textiles Oum Rabii — colis endommagés
+
+Abdelilah,
+
+Textiles Oum Rabii signale 9 cartons endommagés sur la livraison 96347. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU

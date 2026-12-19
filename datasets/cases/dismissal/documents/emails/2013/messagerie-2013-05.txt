@@ -1,0 +1,70 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — mai 2013
+
+=== Message 2013-05-02-01 ===
+De : Hicham LAMRANI <h.lamrani@logiservices-anfa.example>
+À : tous
+Date : jeudi 02/05/2013 08:34
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Hicham LAMRANI
+
+=== Message 2013-05-02-02 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 02/05/2013 11:32
+Objet : Réclamation Pharma Dayet — colis endommagés
+
+Abdelilah,
+
+Pharma Dayet signale 3 cartons endommagés sur la livraison 69280. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2013-05-06-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : lundi 06/05/2013 09:54
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 5 à 15h. Pas de souci.
+
+Abdelilah
+
+=== Message 2013-05-07-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 07/05/2013 15:59
+Objet : Audit client — préparation
+
+Abdelilah,
+
+Papeteries Bouznika réalisera un audit du site le 21/05/2013. Merci de revoir l'affichage sécurité, le marquage au sol et les fiches d'emplacement avant le 11/05/2013.
+
+Youssef BENHADDOU
+
+=== Message 2013-05-13-05 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 13/05/2013 09:45
+Objet : Re: Réclamation Boissons Rif Atlantique
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHERKAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 64769-B-10). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2013-05-28-06 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 28/05/2013 13:56
+Objet : Retard camion 10518-H-60
+
+Le camion 10518-H-60 aura 3h de retard sur le chargement Agrumes du Souss Export. Je préviens le client. Peux-tu décaler le créneau du quai 3 ?
+
+Fouad RHAZI

@@ -1,0 +1,28 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+BULLETIN DE PAIE — Janvier 2026
+Employeur : Logiservices Anfa SA — ICE 001234567000089 — RC Casablanca 287451 — N° CNSS employeur 4521378
+Adresse : Route de Médiouna, km 9, Casablanca
+Salarié : Abdelilah BENNACEUR — Matricule M0312 — CIN BE482915 — N° CNSS 108745236
+Emploi : Responsable d'exploitation entrepôt — Catégorie : Agent de maîtrise — Date d'entrée : 03/09/2012 — Ancienneté : 13 an(s) 4 mois
+Période : du 01/01/2026 au 31/01/2026 — Jours payés : 26 — Base horaire : 191 h/mois — Taux horaire de référence : 49,9738
+Situation familiale : marié — 3 enfants à charge
+------------------------------------------------------------------------------
+GAINS                                                   Base         Montant
+Salaire de base                                           26        8 300,00
+Prime d’ancienneté (15 % du salaire de base)                        1 245,00
+Heures supplémentaires majorées 25 %                  9,00 h          562,21
+Indemnité de transport (exonérée)                                     350,00
+SALAIRE BRUT                                                       10 457,21
+Brut soumis à cotisations                                          10 107,21
+RETENUES                                          
+CNSS part salariale (4,48 % plafonné à 6 000)                         268,80
+AMO part salariale (2,26 %)                                           228,42
+Mutuelle complémentaire                                               120,00
+Frais professionnels (déduits pour l’IR)                            2 526,80
+Net imposable                                                       6 963,19
+Impôt sur le revenu (IR) après charges de famille                     814,15
+NET À PAYER                                                         9 025,84
+------------------------------------------------------------------------------
+Congés payés : acquis ce mois 1,50 j — pris ce mois 0,00 j — cumul acquis 240,00 j — cumul pris 196,00 j — SOLDE 44,00 j
+Paiement par virement le 31/01/2026 — compte MA64 011 780 0000123456789012 34
+Ce bulletin doit être conservé sans limitation de durée. Logiciel de paie PaieMaroc Pro 7.

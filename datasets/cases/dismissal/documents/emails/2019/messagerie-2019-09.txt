@@ -1,0 +1,153 @@
+FICTIONAL DOCUMENT — demo case file, journal.omg.ma
+EXPORT MESSAGERIE — boîtes hicham, direction, RH, exploitation — filtre « Bennaceur » — septembre 2019
+
+=== Message 2019-09-07-01 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : samedi 07/09/2019 09:05
+Objet : Re: Retard camion
+
+OK Fouad, je mets le quai 1 à 16h. Pas de souci.
+
+Abdelilah
+
+=== Message 2019-09-07-02 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 07/09/2019 09:31
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 13/09/2019 à 10h en salle de réunion, ordre du jour : volumes Bricolage Zerktouni, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2019-09-09-03 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : lundi 09/09/2019 12:01
+Objet : Rapport hebdo quai — semaine 37
+
+Bonjour,
+
+Semaine 37 : 932 palettes entrées, 804 sorties, 3 incident(s) de manutention sans blessure. Taux d'occupation 68 %. Point d'attention : quai 3, joint de quai usé.
+
+Abdelilah
+
+=== Message 2019-09-10-04 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 10/09/2019 13:57
+Objet : Réclamation Maison Nadia Distribution — colis endommagés
+
+Abdelilah,
+
+Maison Nadia Distribution signale 2 cartons endommagés sur la livraison 61306. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2019-09-10-05 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : mardi 10/09/2019 17:56
+Objet : Formation sécurité chariots
+
+Abdelilah,
+
+Session de recyclage conduite de chariots le 30/09/2019 (14h-17h). Liste des 8 participants à confirmer avant vendredi.
+
+Youssef BENHADDOU
+
+=== Message 2019-09-12-06 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : tous
+Date : jeudi 12/09/2019 11:53
+Objet : Rappel mutuelle / CNSS
+
+Bonjour à tous,
+
+Rappel : les justificatifs de situation familiale (naissance, mariage) sont à remettre au service RH avant la fin du mois pour la mise à jour des déclarations CNSS et de la mutuelle.
+
+Salma GHANNAM
+
+=== Message 2019-09-14-07 ===
+De : Youssef BENHADDOU <y.benhaddou@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 14/09/2019 07:59
+Objet : Réclamation Comptoir Chaouia — colis endommagés
+
+Abdelilah,
+
+Comptoir Chaouia signale 3 cartons endommagés sur la livraison 30596. Peux-tu vérifier les photos de chargement et me dire si l'emballage a été contrôlé au départ ?
+
+Youssef BENHADDOU
+
+=== Message 2019-09-14-08 ===
+De : Imane TAHIRI <i.tahiri@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : samedi 14/09/2019 11:01
+Objet : Réunion planning
+
+Bonjour,
+
+Réunion planning le 15/09/2019 à 16h en salle de réunion, ordre du jour : volumes Comptoir Chaouia, renforts intérim, maintenance des quais.
+
+Cordialement
+
+=== Message 2019-09-19-09 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : jeudi 19/09/2019 15:12
+Objet : Retard camion 17631-A-30
+
+Le camion 17631-A-30 aura 2h de retard sur le chargement Sahara Électro. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI
+
+=== Message 2019-09-20-10 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Fouad RHAZI
+Date : vendredi 20/09/2019 11:10
+Objet : Besoin camion lundi — Papeteries Bouznika
+
+Fouad,
+
+Peux-tu me confirmer un PL pour Papeteries Bouznika (61 palettes) ? Chargement au quai 2 à 9h30. Dis-moi si le 28886-H-11 est disponible.
+
+Merci,
+Abdelilah
+
+=== Message 2019-09-20-11 ===
+De : Salma GHANNAM <s.ghannam@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 20/09/2019 16:38
+Objet : Visite médicale du travail
+
+Bonjour Abdelilah,
+
+La médecine du travail passera le 05/10/2019 pour les visites périodiques. Merci de libérer les agents du quai par groupes de trois entre 9h et 12h.
+
+Cordialement
+
+=== Message 2019-09-27-12 ===
+De : Abdelilah BENNACEUR <a.bennaceur@logiservices-anfa.example>
+À : Youssef BENHADDOU
+Date : vendredi 27/09/2019 11:49
+Objet : Re: Réclamation Boissons Rif Atlantique
+
+Bonjour,
+
+J'ai vérifié : le contrôle de départ a été fait par Latifa CHERKAOUI, palette filmée et sanglée. Les dégâts semblent venir du transport (camion 28381-H-25). Je prépare la déclaration au transporteur.
+
+Abdelilah
+
+=== Message 2019-09-27-13 ===
+De : Fouad RHAZI <f.rhazi@logiservices-anfa.example>
+À : Abdelilah BENNACEUR
+Date : vendredi 27/09/2019 12:52
+Objet : Retard camion 19916-B-16
+
+Le camion 19916-B-16 aura 3h de retard sur le chargement Textiles Oum Rabii. Je préviens le client. Peux-tu décaler le créneau du quai 5 ?
+
+Fouad RHAZI

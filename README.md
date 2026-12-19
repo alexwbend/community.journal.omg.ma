@@ -1,5 +1,38 @@
 # journal.omg.ma
 
+Morocco's Bulletin officiel and the legal sources around it as open, machine-readable law: 12,744 issues from
+1912 to today, in Arabic and French, converted to Akoma Ntoso, joined into FRBR works, and served by a public
+explorer, an open JSON:API and a legal chat that cites the article it answers from.
+
+- Live: https://journal.omg.ma
+- API: https://api.journal.omg.ma (JSON:API 1.1; `/openapi.yaml`, `/docs`)
+
+An independent open-data project of Open Moroccan Governance; not an official government service.
+
+**Building from this repository.** The deployment secrets are not part of this public copy: start from the
+`.sample` files beside `secrets/` and `core/secrets/`. The SPA depends on a private package,
+`integration.identity.mathematikoi.co`, fetched over SSH, so `npm install` at the root needs access to it; the
+pipeline (`core/`) and the API's code read without it.
+
+## Built with SubQ Savant
+
+The pipeline's model work runs on Subquadratic's SubQ models (`core/services/models/subquadratic.ts`, the
+OpenAI-compatible chat API at api.subq.ai), chosen per lane in `core/services/models/lanes.ts`:
+
+- **SubQ Savant 1.4** answers first in every text lane: `vision` (a scanned page read into lines, the index's
+  tables of contents and the texts' scanned bodies, a whole range of pages in one request when the index reads
+  them together), `akn` and `akn-retry` (each parsed text converted to Akoma Ntoso, then retried with the
+  gate's findings), and `rules` and `rules-retry` (each stored act's LegalRuleML companion).
+- **SubQ Snap 1.3** is the decision model of `categorize`: it scores every option of an index entry's
+  classification (kind, section, EuroVoc domains, significance) in one call, cached by the entry's normalized
+  text, so the same text is decided once.
+
+Long context is the point: a Bulletin issue runs to hundreds of pages, and Savant reads an issue's pages in
+one request instead of summarized chunks. Every lane is a fallback list: when SubQ is paused for credit or a
+key is missing, the next provider's model answers instead (`MODELS_<LANE>` overrides a lane's list).
+
+## Architecture
+
 SPA and API, started from `application.boilerplates.mathematikoi.agency` (git remote `starter`).
 
 - `index.html`, `index.tsx`, `features/`, `components/`, `services/theme`: the SPA (React, Vite, antd), one
@@ -34,23 +67,6 @@ SPA and API, started from `application.boilerplates.mathematikoi.agency` (git re
 - `core/`: the pipeline (Bun, Dagu, Postgres), which owns the corpus database: its schema, its migrations and
   every write. Added from `pipeline.boilerplates.mathematikoi.agency` as a git subtree (remote `pipeline-starter`);
   see `core/README.md`. `services/database/client` is generated from core's schema: `cd core && bunx prisma generate`.
-
-## Built with SubQ Savant
-
-The pipeline's model work runs on Subquadratic's SubQ models (`core/services/models/subquadratic.ts`, the
-OpenAI-compatible chat API at api.subq.ai), chosen per lane in `core/services/models/lanes.ts`:
-
-- **SubQ Savant 1.4** answers first in every text lane: `vision` (a scanned page read into lines, the index's
-  tables of contents and the texts' scanned bodies, a whole range of pages in one request when the index reads
-  them together), `akn` and `akn-retry` (each parsed text converted to Akoma Ntoso, then retried with the
-  gate's findings), and `rules` and `rules-retry` (each stored act's LegalRuleML companion).
-- **SubQ Snap 1.3** is the decision model of `categorize`: it scores every option of an index entry's
-  classification (kind, section, EuroVoc domains, significance) in one call, cached by the entry's normalized
-  text, so the same text is decided once.
-
-Long context is the point: a Bulletin issue runs to hundreds of pages, and Savant reads an issue's pages in
-one request instead of summarized chunks. Every lane is a fallback list: when SubQ is paused for credit or a
-key is missing, the next provider's model answers instead (`MODELS_<LANE>` overrides a lane's list).
 
 ## Gazette archive
 

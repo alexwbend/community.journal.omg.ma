@@ -16,4 +16,106 @@
 # The sources: the UN Treaty Collection (treaties.un.org) for UN-registered treaties; the MFA
 # publishes no public register today (checked 2026-12-08). Fill a record when its treaty is
 # reviewed; the nightly check (sources/treaties) reports convention entries with no record.
-treaties: []
+treaties:
+  # Batch 1, reviewed 2026-12-19 (issue #19). How to read it:
+  #
+  # - Scope. The multilateral treaties whose loi portant approbation the French general
+  #   edition published from 2018 on (38 found through /entries); these 8 are the ones whose
+  #   depositary register could be read. Bilateral treaties and the remaining 30 come later.
+  # - Sources. Each fact comes from the depositary's own register, never from the Bulletin
+  #   officiel: the UN Treaty Collection, NORMLEX for ILO conventions, the HCCH status table.
+  # - "Approved" is not "bound". Six treaties below were approved by a Moroccan loi, yet the
+  #   depositary does not list Morocco. They are recorded as `unknown` with that reason, so
+  #   isInForce() answers false; the record does not claim Morocco never ratified.
+  # - Nothing is computed. An in-force date is kept only where the register prints it. For
+  #   the Kigali Amendment UNTC gives Morocco's deposit date but not its own entry into
+  #   force (the 90-day rule would give 2022-07-21), so that date is left out on purpose.
+  # - Linking (open question). approvalTextNumber/approvalTitle name the general edition's
+  #   entry that published the approval loi (the promulgating dahir's number, as the French
+  #   edition prints it, with dashes), as this file's header describes. The nightly check
+  #   (sources/treaties) links against the conventions editions' entries instead, whose
+  #   number is probably the dahir publishing the treaty itself. If so, these records will
+  #   show there as unlinked until the right number is set.
+
+  - id: bbnj-2023
+    title: Agreement under the United Nations Convention on the Law of the Sea on the Conservation and Sustainable Use of Marine Biological Diversity of Areas beyond National Jurisdiction
+    unNumber: "59087"
+    approvalTextNumber: "1-25-27"
+    approvalTitle: "portant promulgation de la loi n° 10-24 portant approbation de l'Accord se rapportant à la Convention des Nations Unies sur le droit de la mer et portant sur la conservation et l'utilisation durable de la diversité biologique marine des zones ne relevant pas de la juridiction nationale, adopté à New York le 19 juin 2023 et signé par le Royaume du Maroc le 21 septembre 2023"
+    events:
+      - kind: signed
+        date: "2023-09-21"
+        source: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+      - kind: deposited
+        date: "2025-09-19"
+        source: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+        note: Instrument of acceptance (A), as UNTC lists it.
+      - kind: in-force
+        date: "2026-01-17"
+        source: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+        note: UNTC's printed entry into force of the Agreement (art. 68(1)). Morocco deposited before that day, so this is also the day it binds Morocco.
+
+  - id: kigali-amendment-2016
+    title: Amendment to the Montreal Protocol on Substances that Deplete the Ozone Layer (Kigali, 15 October 2016)
+    approvalTextNumber: "1-18-75"
+    approvalTitle: "portant promulgation de la loi n° 08-18 portant approbation de l'Amendement au Protocole de Montréal relatif aux substances qui appauvrissent la couche d'ozone, adopté à Kigali - Rwanda - le 15 octobre 2016"
+    events:
+      - kind: deposited
+        date: "2022-04-22"
+        source: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en
+        note: Instrument of ratification, acceptance or approval (UNTC's column; no provisional application listed). No in-force event on purpose; see the batch note above.
+
+  - id: singapore-mediation-2018
+    title: United Nations Convention on International Settlement Agreements Resulting from Mediation
+    unNumber: "56376"
+    approvalTextNumber: "1-22-10"
+    approvalTitle: "portant promulgation de la loi n° 47-21 portant approbation de la Convention des Nations-Unies sur les accords de règlement internationaux issus de la médiation, adoptée à New York le 20 décembre 2018."
+    events: []
+    unknown:
+      reason: Approved by loi n° 47-21, but UNTC lists no signature or instrument from Morocco (status as at 2026-12-19).
+      source: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXII-4&chapter=22&clang=_en
+
+  - id: hcch-child-support-2007
+    title: Convention of 23 November 2007 on the International Recovery of Child Support and Other Forms of Family Maintenance
+    approvalTextNumber: "1-23-12"
+    approvalTitle: "portant promulgation de la loi n° 26-22 portant approbation de la Convention de La Haye sur le recouvrement international des aliments destinés aux enfants et à d'autres membres de la famille, adoptée à La Haye le 23 novembre 2007."
+    events: []
+    unknown:
+      reason: Approved by loi n° 26-22, but Morocco is not listed in the HCCH status table (checked 2026-12-19).
+      source: https://www.hcch.net/en/instruments/conventions/status-table/?cid=131
+
+  - id: ilo-c118-1962
+    title: Equality of Treatment (Social Security) Convention, 1962 (No. 118)
+    approvalTextNumber: "1-25-05"
+    approvalTitle: "portant promulgation de la loi n° 51-22 portant approbation de la Convention n° 118 concernant l'égalité de traitement des nationaux et des non-nationaux en matière de sécurité sociale, adoptée par la Conférence générale de l'Organisation internationale du travail à sa quarante-sixième session, tenue à Genève le 28 juin 1962"
+    events: []
+    unknown:
+      reason: Approved by loi n° 51-22, but NORMLEX's list of Morocco's 65 ratified conventions does not include it (checked 2026-12-19).
+      source: https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000:11200:0::NO:11200:P11200_COUNTRY_ID:102993
+
+  - id: ilo-c173-1992
+    title: Protection of Workers' Claims (Employer's Insolvency) Convention, 1992 (No. 173)
+    approvalTextNumber: "1-25-04"
+    approvalTitle: "portant promulgation de la loi n° 93-21 portant approbation de la Convention n° 173 concernant la protection des créances des travailleurs en cas d'insolvabilité de leur employeur, 1992, adoptée par la Conférence générale de l'Organisation internationale du travail à sa soixante-dix-neuvième session, tenue à Genève le 23 juin 1992"
+    events: []
+    unknown:
+      reason: Approved by loi n° 93-21, but NORMLEX's list of Morocco's 65 ratified conventions does not include it (checked 2026-12-19).
+      source: https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000:11200:0::NO:11200:P11200_COUNTRY_ID:102993
+
+  - id: ilo-c148-1977
+    title: Working Environment (Air Pollution, Noise and Vibration) Convention, 1977 (No. 148)
+    approvalTextNumber: "1-23-46"
+    approvalTitle: "portant promulgation de la loi n° 92-21 portant approbation de la Convention n° 148 concernant la protection des travailleurs contre les risques professionnels dus à la pollution de l'air, au bruit et aux vibrations sur les lieux de travail, 1977, adoptée par la Conférence générale de l'Organisation internationale du travail à sa soixante-troisième session tenue à Genève le 20 juin 1977"
+    events: []
+    unknown:
+      reason: Approved by loi n° 92-21, but NORMLEX's list of Morocco's 65 ratified conventions does not include it (checked 2026-12-19).
+      source: https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000:11200:0::NO:11200:P11200_COUNTRY_ID:102993
+
+  - id: ilo-c120-1964
+    title: Hygiene (Commerce and Offices) Convention, 1964 (No. 120)
+    approvalTextNumber: "1-18-73"
+    approvalTitle: "portant promulgation de la loi n° 30-17 portant approbation de la Convention n° 120 concernant l'hygiène dans le commerce et les bureaux, adoptée par la Conférence générale de l'Organisation Internationale du Travail dans sa 48ème session tenue à Genève le 8 juillet 1964"
+    events: []
+    unknown:
+      reason: Approved by loi n° 30-17, but NORMLEX's list of Morocco's 65 ratified conventions does not include it (checked 2026-12-19).
+      source: https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000:11200:0::NO:11200:P11200_COUNTRY_ID:102993

@@ -4,9 +4,9 @@ x-context: omayma
 # journal.omg.ma is served at journal.omg.ma and journal.openmoroccangovernment.site (the omg.ma
 # zone and openmoroccangovernment.site are both on Cloudflare): SPA (nginx) and API (Node), plus core
 # (core/docker-compose.yml: Postgres and the pipeline), which owns the corpus database the api reads.
-# secrets/*.env and core/secrets/*.env are encrypted with git-crypt, so run `git-crypt unlock` after
-# cloning. The build fetches the private identity package over SSH, so load a key with GitHub access
-# first: `ssh-add`.
+# secrets/*.env and core/secrets/*.env hold deployment values and are not in this public copy;
+# start from the .sample files beside them. The build fetches the private identity package over
+# SSH, so load a key with GitHub access first: `ssh-add`.
 # Start: docker --context omayma compose up -d --build   ·   Stop: docker --context omayma compose down
 name: journal-omg-ma
 

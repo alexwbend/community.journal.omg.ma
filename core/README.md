@@ -16,13 +16,13 @@ the primer in [pipeline/README.md](pipeline/README.md) first.
 | `enrichers/` | One file per enricher. `inspection.ts` reads each archived PDF's text layer: pages, words and printed page number per page, text or scan, whether it has an index. `reading.ts` then reads every inspected page's text layer into lines in reading order, and whether it is readable (free; never calls a model). `location.ts` turns each index entry's printed pages into PDF pages and confirms that a heading for the text sits at its start page (Text: `pdfStart`, `pdfEnd`, `located`, `startLine`; the `page-unconfirmed` flag on Entry; free, from what reading stored). |
 | `services/` | Shared modules: `database` (Prisma client + `schema.prisma`), `stage` (the run modes every enricher uses), `storage` (R2), `pdf` (a PDF's text layer, read from R2 with range requests, through pdf.js), `models` (paid model calls: cache, batches, credit; see [services/models/README.md](services/models/README.md)), `pages` (the page reader: any page as its lines in reading order, from the text layer, or read by a vision model on demand when the page is a scan or its layer reads as noise; see the top of `services/pages/index.ts`), `index` (the vocabulary of an entry's type and the verification of entries, which flags what a misread digit shows in; see the top of `services/index/verify.ts`), `location` (where each entry's text starts and ends in the PDF, and whether its heading is there: pure functions; see the top of `services/location/index.ts`), `parliament` (what the three parliamentary sources share: the reconcile of a listing into `Work` and `Version`, the R2 keys of a document, and the parsing helpers with their tests; see the top of `services/parliament/index.ts`). |
 | `pipeline/` | Dagu's config and DAGs: which stage runs when, and after what. |
-| `secrets/` | Environment files, encrypted with git-crypt. |
+| `secrets/` | Environment files; the public copy ships the samples only. |
 
 ## Run
 
 ```bash
 bun install
-git-crypt unlock               # decrypts secrets/*.env
+cp secrets/pipeline.env.sample secrets/pipeline.development.env   # fill it in
 npm run development            # Postgres, schema, pipeline → UI on http://localhost:8080/backoffice/pipeline
 npm run development:stop
 ```
@@ -79,11 +79,10 @@ bun --env-file=secrets/pipeline.development.env enrichers/location.ts ar/6922 ar
 | --- | --- |
 | `secrets/pipeline.development.env` | `npm run development` and the `*:development` scripts. |
 | `secrets/pipeline.env` | Production: compose's `--env-file` and the pipeline container's `env_file`. Each project creates its own. |
-| `secrets/pipeline.env.sample` | Not encrypted. Documents every variable. |
+| `secrets/pipeline.env.sample` | Documents every variable; copy it to the env files above (the public copy ships no real env files). |
 
-`secrets/*.env` are encrypted with git-crypt. To give someone access, run
-`git-crypt add-gpg-user --no-commit <their key>`, then commit the new key file.
-Without `--no-commit`, git-crypt commits on its own.
+Real env files are per-deployment values and stay out of the public repository; the
+samples document every variable they hold.
 
 ## Deploy
 
@@ -113,8 +112,6 @@ Before the first commit:
 
 - replace every `pipeline.boilerplates.mathematikoi.agency` and
   `pipeline-boilerplates-mathematikoi-agency` with the project's name;
-- know that a clone shares the starter's git-crypt key: anyone who can unlock the
-  starter can unlock the project's `secrets/`;
 - replace the example source, enricher and `Item` model with the project's own.
 
 Later changes to the starter are merged with `git fetch starter && git merge starter/main`.

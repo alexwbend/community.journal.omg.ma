@@ -2,8 +2,8 @@
 x-context: change-me
 
 # core.journal.omg.ma: Postgres and the pipeline (Dagu running the
-# sources and enrichers). secrets/*.env are encrypted with git-crypt: run `git-crypt unlock`
-# after cloning.
+# sources and enrichers). secrets/*.env are local deployment values: copy
+# secrets/pipeline.env.sample and fill it in.
 # Development: npm run development   ·   Stop: npm run development:stop
 # Production:  docker --context <x-context> compose --env-file secrets/pipeline.env up -d --build
 name: journal-omg-ma

@@ -139,8 +139,8 @@ npm run application:development   # SPA on http://localhost:5173
 npm run api:development           # API on the PORT of secrets/api.development.env
 ```
 
-`secrets/*.env` are encrypted with git-crypt: run `git-crypt unlock` after cloning.
-`secrets/api.env.sample` lists the variables they hold; core's are in `core/secrets/`.
+The env files themselves are not in this public copy: start from `secrets/api.env.sample`
+(core's from `core/secrets/pipeline.env.sample`) and fill in your own values.
 
 The SPA reads these from `.env.application.development` (`application:development`) and
 `.env.application.production` (`application:build`):

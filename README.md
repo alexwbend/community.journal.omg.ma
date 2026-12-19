@@ -52,7 +52,12 @@ question, and checks every quote in the answer by code against the context. The 
 | Quotes found verbatim in the context | 11 of 12 (the twelfth, an Arabic article, is not verbatim) |
 | Time, cost | 198 s; about $0.18 of input at Savant's price |
 
-The answer key (`facts.md`) was written before the run. What this is not: the run goes straight to the Savant
+With the other side's reply and exhibits added (`runs/q6.json`, the opening file plus turns 1 and 2: 1,196
+documents), the same session is **3,165,608 tokens in one request**, and the question is a reasoned draft
+judgement: facts, issues, eleven findings, figures and a dispositif, each tied to documents and to articles of
+the Code du travail as printed in the Bulletin. 58 of its 63 quotes are found verbatim; 523 s.
+
+The answer key (`facts.md`) was written before the runs. What this is not: the run goes straight to the Savant
 API, not yet through the product's chat; there is no retrieval baseline on the same model; the file's legal
 references are placeholders, and the answer cites articles only from the law texts in its context.
 

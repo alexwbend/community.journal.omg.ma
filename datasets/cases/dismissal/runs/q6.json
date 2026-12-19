@@ -1,0 +1,285 @@
+{
+  "qid": "Q6",
+  "question": "Draft the reasoned judgement the court should render: summary of facts and claims, issues, the findings on each (faute grave, procedure, règlement intérieur, the 2017 warnings, seniority and reference salary, notice, severance, damages, 2025 overtime, paid leave, CNSS 2022), each tied to the specific documents and to the specific articles of the Code du travail and of the social security dahir; give figures and a dispositif. Flag what remains uncertain.",
+  "upto": "turn-2",
+  "documents": 1196,
+  "chars": 6674995,
+  "laws": [
+    {
+      "title": "Code du travail — loi n° 65-99 (dahir n° 1-03-194), Bulletin officiel ar/5167",
+      "chars": 223376
+    },
+    {
+      "title": "Régime de sécurité sociale — dahir portant loi n° 1-72-184, Bulletin officiel ar/3121",
+      "chars": 37462
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3165608,
+    "completion_tokens": 37090,
+    "total_tokens": 3202698,
+    "prompt_tokens_details": {
+      "cached_tokens": 3165568
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 29823
+    }
+  },
+  "error": null,
+  "seconds": 523,
+  "answer": "# DRAFT REASONED JUDGMENT\n\n**TRIBUNAL DE PREMIÈRE INSTANCE DE CASABLANCA — CHAMBRE SOCIALE**  \n**Dossier 4417/1501/2026**  \n**BENNACEUR Abdelilah v. Logiservices Anfa SA**\n\n*This is a reasoned draft for the session; it is not an actual judgment. Figures are in MAD.*\n\n---\n\n## I. Facts and claims\n\n### A. Employment relationship\n\nAbdelilah Bennaceur was hired by Logiservices Anfa SA by a fixed-term contract “à compter du 03/09/2012” for twelve months, from 03/09/2012 to 02/09/2013 (`documents/contrat/01-contrat-cdd-2012-09-03.md`). He continued in service without interruption. The avenant of 03/09/2013 converted the relationship to an indefinite-term contract but also stated that the clause “ne remet pas en cause la date d'entrée du Salarié dans l'entreprise, qui reste celle portée sur ses bulletins de paie” (`documents/contrat/02-avenant-cdi-2013-09-03.md`). The 2016 avenant repeated that “Son ancienneté, pour le calcul de la prime d'ancienneté et de toute indemnité, est décomptée depuis son entrée dans la société, le 03/09/2012, comme le mentionnent ses bulletins de paie” (`documents/contrat/03-avenant-2016-01-01-promotion.md`). Every payslip in the file states “Date d'entrée : 03/09/2012”.\n\nHis last signed salary avenant, dated 15/03/2023, set his base salary at 8,300 MAD from 01/04/2023 (`documents/contrat/06-avenant-2023-04-01-responsable-exploitation.md`). The May 2026 payslip shows “Salaire de base 26 8 300,00”, “Prime d’ancienneté (15 % du salaire de base) 1 245,00” and “Taux horaire de référence : 49,9738” (`documents/payslips/2026/bulletin-2026-05.txt`).\n\n### B. The 14/05/2026 event\n\nOn 13/05/2026 the weekly planning was updated:\n\n> “Mise à jour du mercredi 13/05/2026 17:40 : A. Bennaceur absent jeudi 14/05 à partir de 13h00 (rendez-vous médical, accord de H. Lamrani donné ce jour) ; supervision du quai assurée par M. Elkhattabi et F. Rhazi l'après-midi. Camion 8745-B-6 réservé jeudi 16h pour transfert Nouaceur (palette Maison Nadia).”  \n> — `documents/planning/2026/planning-2026-05-11.csv`\n\nThe DG’s WhatsApp exchange on 14/05/2026 records:\n\n> “[14/05/2026, 12:44:00] Abdelilah: Bonjour M. Lamrani, je dois m'absenter à partir de 13h aujourd'hui, rdv cardio à 14h. Mourad est au courant.”  \n> “[14/05/2026, 12:47:00] Hicham Lamrani (DG): OK pas de souci. Pensez juste à dire à Fouad que la palette Maison Nadia pour Nouaceur part ce soir, Imane a fait le transfert.”  \n> — `exhibits/turn-2/whatsapp/conversation-dg.txt`\n\nThe cardiology certificate confirms the appointment “le jeudi 14/05/2026 de 14h05 à 15h10” (`exhibits/turn-2/certificat-medical-2026-05-14.md`).\n\nThe site director’s own email of 14/05/2026 states:\n\n> “Abdelilah était parti à 13h pour son rendez-vous médical, c'est F. Rhazi qui a supervisé le chargement avec moi.”  \n> — `documents/emails/2026/messagerie-2026-05.txt` (message 2026-05-14-06)\n\nThe truck 8745-B-6 was driven by **Abdelillah BENACER**, badge 0463:\n\n> “14/05/2026;16:42:18;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-26-0747;IT;Site Nouaceur”  \n> — `documents/registre-vehicules/2026/vehicules-2026-05.csv`\n\nThe GPS telemetry for the same vehicle on 14/05/2026 records “8745-B-6;Abdelillah BENACER” (`exhibits/turn-1/gps-telemetrie/telemetrie-flotte-2026-05-14.csv`). The company’s own org chart warns that “le nom de M. BENACER (chauffeur) et celui de M. BENNACEUR (responsable d'exploitation) sont parfois confondus dans les registres internes ; leurs matricules sont M0587 et M0312” (`documents/entreprise/organigramme-2026.md`).\n\nThe incident report of 15/05/2026 states:\n\n> “Le transfert TR-26-0873 avait été saisi la veille par l'assistante de la direction générale, sur instruction de la DG. Le bon de sortie a été présenté au gardien. La sortie WMS côté Casablanca n'a pas été validée dans la journée.”  \n> “À 08h47 ce jour, j'ai validé la sortie dans le WMS ; le transfert est soldé et la palette est reçue à Nouaceur (17h34, 48 cartons conformes).”  \n> “Incident classé : retard de validation WMS, sans perte de marchandise.”  \n> — `exhibits/turn-1/rapport-incident-2026-05-15.md`\n\n### C. Dismissal procedure\n\nThe DG’s email of 15/05/2026 already characterised the facts as serious misconduct: “J'estime que c'est une faute grave (sortie de marchandise hors procédure). Voyez avec le cabinet comment procéder” (`documents/emails/2026/messagerie-2026-05.txt`). The employee was placed on “dispense d’activité” from 18/05/2026.\n\nThe convocation is dated 05/06/2026 and fixes the hearing on “jeudi 18/06/2026 à 10h00” (`documents/procedure/convocation-entretien-2026-06-05.md`). The hearing was held on 18/06/2026. The minutes record:\n\n> “لم يحضر الجلسة أي مندوب للأجراء ولا أي ممثل نقابي، ولم يُطلب من الأجير في بداية الجلسة إن كان يرغب في الاستعانة بأحدهما.”  \n> — `documents/procedure/proces-verbal-entretien-2026-06-18.md`\n\nThe dismissal letter is dated 25/06/2026 and states that the hearing “s'est tenu le **19/06/2026**” (`documents/procedure/lettre-licenciement-2026-06-25.md`). It was posted on 30/06/2026 at 15h12 and received on 02/07/2026 (`documents/procedure/recepisse-lettre-recommandee-2026-06-30.md`).\n\n### D. Claims\n\nThe employee (`documents/requete/requete-introductive-2026-08-03.md`) claims notice indemnity, severance, damages for abusive dismissal, 2025 overtime (233.25 h), unused paid leave (47.5 days), CNSS regularization for 2022 (18 days declared instead of 26), and a work certificate.\n\nThe employer (`exhibits/turn-1/conclusions-employeur-2026-10-12.md`) pleads that the dismissal was for serious misconduct, that the CNSS claim is outside the court’s jurisdiction, that older claims are prescribed, and, subsidiarily, that seniority runs from 03/09/2013, that the reference salary is 7,200 MAD, that there is no overtime, and that only 12 leave days are due.\n\n---\n\n## II. Issues\n\n1. Was serious misconduct (*faute grave*) established?\n2. Was the dismissal procedure valid?\n3. Was the 2024 règlement intérieur, and in particular its article 31, enforceable against the employee?\n4. What is the effect of the 2017 warnings?\n5. What seniority and reference salary should be applied?\n6. What notice indemnity, severance and damages are due?\n7. Are the 2025 overtime hours payable?\n8. What paid leave is due?\n9. What should be done about the CNSS 2022 under-declaration?\n\n---\n\n## III. Findings\n\n### 1. Serious misconduct is not established\n\n**Finding: the dismissal is without acceptable justification under Article 35 and is abusive under Article 41.**\n\nThe Code du travail, Article 35, provides:\n\n> “يمنع فصل الأجير دون مبرر مقبول إلا إذا كان المبرر مرتبطا بكفاءته أو بسلوكه في نطاق الفقرة الأخيرة من المادة 37 والمادة 39 أدناه، أو تحتمه ضرورة سير المقاولة في نطاق المادتين 66 و67 أدناه.”\n\nArticle 61 allows dismissal without notice, severance or damages only “عند ارتكابه خطأ جسيما”. Article 39 defines serious misconduct as conduct “يمكن أن تؤدي إلى الفصل” and lists, among others, theft, breach of trust, violence, intoxication, or serious damage intentionally caused.\n\nNone of these is proved. The employee was authorized to leave at 13h (`documents/planning/2026/planning-2026-05-11.csv`; `exhibits/turn-2/whatsapp/conversation-dg.txt`). He was at a cardiology appointment from 14h05 to 15h10 (`exhibits/turn-2/certificat-medical-2026-05-14.md`). The truck was driven by another employee (`documents/registre-vehicules/2026/vehicules-2026-05.csv`; `exhibits/turn-1/gps-telemetrie/telemetrie-flotte-2026-05-14.csv`). The palette was received at Nouaceur and the WMS was regularized (`exhibits/turn-1/rapport-incident-2026-05-15.md`). The site director himself wrote that the employee left at 13h (`documents/emails/2026/messagerie-2026-05.txt`).\n\nArticle 63 places the burden of proving a justifiable reason on the employer:\n\n> “يقع على عاتق المشغل عبء إثبات وجود مبرر مقبول للفصل”\n\nThe employer has not discharged that burden. The dismissal letter’s premises — that the employee left with the truck at 16h40 and that the palette was not found — are contradicted by the employer’s own records.\n\n### 2. The 2024 règlement intérieur is not enforceable\n\n**Finding: article 31 of the 2024 règlement intérieur cannot be invoked against the employee; the enforceable version at the date of the facts was the 2019 version.**\n\nArticle 138 of the Code requires the employer to adopt internal rules and submit them to the competent governmental authority “من أجل الموافقة عليه”. Article 140 requires the employer to inform employees and display the rules:\n\n> “يجب على المشغل أن يحيط الأجراء علما بالنظام الداخلي، وأن يقوم بإلصاقه في المكان الذي اعتاد الأجراء دخوله، وفي المكان الذي تؤدى فيه عادة أجورهم.”\n\nThe 2024 text itself states: “Visa : *en attente à la date d'établissement du présent exemplaire*. Affichage : *non encore effectué*” (`documents/reglement-interieur/reglement-interieur-2024.md`). The inspection file confirms: “Aucun visa ni courrier en retour ne figure au dossier” (`documents/reglement-interieur/depot-ri-2024-inspection.md`). The site director admits: “Il est exact que le règlement 2024 n'avait pas encore été affiché à la date des faits, la DRH attendant le visa de l'inspection du travail” (`exhibits/turn-1/attestation-elkhattabi-2026-06-02.md`). No signed receipt exists for the 2024 version (`documents/reglement-interieur/accuse-reception-ri-2019.md`: “Nota : aucune liste d'émargement n'existe pour la version 2024 dans le dossier du personnel.”).\n\nThe 2019 règlement intérieur, which was visaed, displayed and signed by the employee, contains a different rule. Its article 11 provides:\n\n> “En cas d'urgence reconnue par l'un d'eux, le chargement peut partir avant l'établissement du bon, lequel est régularisé dans les quarante-huit heures.”  \n> — `documents/reglement-interieur/reglement-interieur-2019.md`\n\nArticle 11 of the Code du travail also requires application of the more favourable contractual or internal-rules provision:\n\n> “لا تحول أحكام هذا القانون دون تطبيق مقتضيات الأنظمة الأساسية، أو عقد الشغل، أو اتفاقية الشغل الجماعية، أو النظام الداخلي، أو ما جرى عليه العرف من أحكام أكثر فائدة للأجراء.”\n\nIn any event, the bon was signed by the DG’s assistant on the DG’s instruction, and the note of 01/10/2024 itself states that transfer bons “peuvent être visés par la direction générale ou son assistante” (`exhibits/turn-1/note-de-service-2024-10-01.md`). That note was only posted at the P2 gate, with “Aucune liste d'émargement, aucune diffusion par courriel à M. Bennaceur”. It therefore cannot supply the missing formal enforceability of article 31.\n\n### 3. The 2017 warnings cannot be revived\n\n**Finding: the warnings of 12/04/2017 and 03/10/2017 are stale and cannot justify a 2026 dismissal.**\n\nThe 2019 règlement intérieur, Article 20, provides:\n\n> “Un avertissement ou un blâme n'est plus pris en compte pour déterminer la sanction d'une faute nouvelle lorsqu'il s'est écoulé douze mois sans nouvelle sanction.”  \n> — `documents/reglement-interieur/reglement-interieur-2019.md`\n\nArticle 38 of the Code also refers to exhaustion of disciplinary sanctions “داخل السنة”. The 2018 evaluation states: “Les deux avertissements de 2017 n'ont donné lieu à aucun nouvel incident ; je propose de considérer le sujet comme clos” (`documents/evaluations/evaluation-2018.md`). Nine years later, they cannot convert a non-established 2026 fact into serious misconduct.\n\n### 4. The dismissal procedure was irregular\n\n**Finding: the employer breached Articles 62, 63 and 64. These breaches reinforce the abusive character of the dismissal.**\n\nArticle 62 requires the employee to be heard “داخل أجل لا يتعدى ثمانية أيام ابتداء من التاريخ الذي تبين فيه ارتكاب الفعل المنسوب إليه”, in the presence of the employee’s delegate or union representative. The employer knew of the facts by 15/05/2026 at the latest (`documents/emails/2026/messagerie-2026-05.txt`), yet the convocation was sent on 05/06/2026 and the hearing held on 18/06/2026. Even on the employer’s asserted date of 20/05/2026, the hearing was more than eight days later.\n\nThe minutes record that no delegate attended and that the employee was not asked whether he wanted one (`documents/procedure/proces-verbal-entretien-2026-06-18.md`). The delegate’s WhatsApp messages state: “Personne de la DRH ne m'a rien dit ni demandé. Je suis là le 18” and later “Personne ne m'a prévenue pour ton entretien, j'étais au bureau toute la matinée !” (`exhibits/turn-2/whatsapp/conversation-delegue.txt`).\n\nArticle 63 requires notification of the dismissal decision “داخل أجل ثمانية وأربعين ساعة من تاريخ اتخاذ المقرر المذكور”. The letter is dated 25/06/2026 but was deposited at the post office on 30/06/2026 (`documents/procedure/recepisse-lettre-recommandee-2026-06-30.md`). That is five days later.\n\nArticle 64 requires the dismissal decision to state the reasons, the date of the hearing and to be accompanied by the minutes. The letter states the hearing was on “19/06/2026”, whereas the minutes show 18/06/2026 (`documents/procedure/lettre-licenciement-2026-06-25.md`; `documents/procedure/proces-verbal-entretien-2026-06-18.md`).\n\nThe 90-day time limit in Article 65 is not an issue: the letter was received on 02/07/2026 and the claim was filed on 03/08/2026.\n\n### 5. Seniority and reference salary\n\n**Finding: seniority runs from 03/09/2012, and the reference monthly salary is at least 9,545 MAD.**\n\nThe employer’s own documents contradict its subsidiary calculation:\n- the 2013 avenant preserves “la date d'entrée du Salarié dans l'entreprise”;\n- the 2016 avenant says seniority is “décomptée depuis son entrée dans la société, le 03/09/2012”;\n- every payslip states “Date d'entrée : 03/09/2012”;\n- the employer’s own subsidiary calculation admits: “Observation : le dernier avenant signé est celui du 15/03/2023 (8 300 MAD), non pris en compte” (`exhibits/turn-1/calcul-subsidiaire-employeur.md`).\n\nAt 25/06/2026 seniority is therefore 13 years, 9 months and 22 days.\n\nFor the salary, Article 57 of the Code lists the components of the reference wage and excludes “المبالغ المستردة لتغطية مصاريف أو لنفقات سبق أن تحملها الأجير بسبب شغله”. The 350 MAD transport allowance is therefore excluded. The base salary (8,300 MAD) plus the 15% seniority bonus (1,245 MAD) gives **9,545 MAD**. Article 350 of the Code sets the 15% rate after twelve years:\n\n> “- 15 % من الأجر المؤدى له ، بعد قضائه اثنتي عشرة سنة في الشغل؛”\n\nIf the Court adopts the 52-week average under Article 55 and includes paid overtime, the figure would be higher (about 9,787 MAD excluding transport, on an indicative 12-month calculation). The Court should at least reject the employer’s 8,280 MAD.\n\n### 6. Notice indemnity\n\n**Finding: notice indemnity is due because there is no serious misconduct.**\n\nArticle 51 provides:\n\n> “يترتب عن إنهاء عقد الشغل غير محدد المدة ، دون إعطاء أجل الإخطار، أو قبل انصرام مدته، أداء الطرف المسؤول عن الإنهاء، تعويضا عن الإخطار الآخر، يعادل الأجر الذي كان من المفروض أن يتقاضاه الأجير، لو استمر في أداء شغله، ما لم يتعلق الأمر بخطأ جسيم.”\n\nThe precise notice period is not fixed in the extracts of the Code supplied. The employer’s own subsidiary calculation uses two months. Using that figure: **2 × 9,545 = 19,090 MAD**. If the applicable collective agreement or custom provides a different period, this figure must be adjusted.\n\n### 7. Severance\n\n**Finding: severance is due under Articles 52 and 53.**\n\nArticle 52 requires severance for an employee dismissed after six months under an indefinite-term contract. Article 53 sets the scale per year or part-year of actual service:\n- 96 hours for the first five years;\n- 144 hours for years six to ten;\n- 192 hours for years eleven to fifteen;\n- 240 hours beyond fifteen.\n\nWith 13 full years and a commenced 14th year: 5×96 = 480 h; 5×144 = 720 h; 4×192 = 768 h; **total 1,968 h**. At the hourly rate of 49.9738 MAD (documented on the payslip): **1,968 × 49.9738 = 98,348.44 MAD**.\n\nIf the Court prorates the last part-year instead of counting it as a full year, the figure would be 1,929.6 h × 49.9738 = 96,429.36 MAD. Article 53’s words “سنة، أو جزء من السنة” support the full 1,968 h.\n\n### 8. Damages for abusive dismissal\n\n**Finding: damages under Article 41 are due.**\n\nArticle 41 provides:\n\n> “في حالة تعذر أي اتفاق بواسطة الصلح التمهيدي، يحق للأجير رفع دعوى أمام المحكمة المختصة، التي لها أن تحكم، في حالة ثبوت فصل الأجير تعسفا، إما بإرجاع الأجير إلى شغله أو حصوله على تعويض عن الضرر يحدد مبلغه على أساس أجر شهر ونصف عن كل سنة عمل أو جزء من السنة على أن لا يتعدى سقف 36 شهرا.”\n\nFourteen commenced years × 1.5 = **21 months**, below the 36-month cap. At 9,545 MAD: **21 × 9,545 = 200,445 MAD**.\n\nArticle 59 also preserves notice indemnity and, where applicable, loss-of-employment compensation. The latter is not quantified in the file and should be reserved to the CNSS/competent scheme.\n\n### 9. 2025 overtime\n\n**Finding: 233.25 hours of overtime were validated and must be paid.**\n\nArticle 196 requires overtime to be paid “بالإضافة إلى أجورهم، تعويضا عن الساعات الإضافية”. Article 201 fixes the increase at 25% for daytime hours and 50% for night hours in non-agricultural activities.\n\nThe 2025 registers record for M0312, every month, the status “valide — paiement différé (décision DG)” (e.g. `documents/registre-heures-sup/2025/hs-2025-01.csv`: “M0312;Abdelilah BENNACEUR;21,00;21,00;Mourad ELKHATTABI;valide — paiement différé (décision DG)”; and `hs-2025-12.csv`: “16,50”). The validated monthly totals are 21.00 + 19.00 + 16.75 + 21.50 + 26.00 + 27.50 + 23.25 + 17.00 + 14.00 + 21.00 + 9.75 + 16.50 = **233.25 h**.\n\nThe DG himself wrote on 15/01/2025: “On décale les HS cette année, ne t'inquiète pas, tu seras réglé en fin d'exercice” (`exhibits/turn-2/whatsapp/conversation-dg.txt`). That is not a legal waiver by the employee.\n\nUsing the 25% daytime rate: 233.25 × 49.9738 × 1.25 = **14,570.49 MAD**. If night hours are proved, Article 201 requires 50% for those hours.\n\n### 10. Paid leave\n\n**Finding: the documented balance is 47.5 days.**\n\nThe June 2026 payslip states “SOLDE 47,50 j” (`documents/payslips/2026/bulletin-2026-06.txt`). Articles 251, 252 and 254 require compensation for unused leave on termination, whatever the reason for termination. Article 242 makes any waiver void:\n\n> “يكون باطلا، كل اتفاق على التنازل المسبق عن الحق في العطلة السنوية المؤدى عنها، أو على التخلي عن التمتع بها ، ولو كان ذلك مقابل تعويض.”\n\nThe employer’s 12-day figure in `documents/procedure/solde-de-tout-compte-2026-06-30.md` is unsupported. The daily rate is 9,545 ÷ 26 = 367.1154 MAD (the 26-day equivalence is also used in Article 238). **47.5 × 367.1154 = 17,437.98 MAD**.\n\nIf the Court applies a strict two-year prescription under Article 395 to the oldest leave, the result would be lower (at least about 36 days, since 1.5 days × 24 months = 36), but the cumulative balance printed on the payslips is an acknowledgment and should be given effect.\n\n### 11. CNSS 2022\n\n**Finding: the employer must regularize the 2022 declarations; the Court cannot fix the contribution amount itself.**\n\nEvery 2022 DAMANCOM bordereau declares 18 days for the employee. For example:\n\n> “108745236;Abdelilah BENNACEUR;18;5949.57;5949.57;401.00;1254.76”  \n> — `documents/cnss/2022/damancom-2022-01.csv`\n\n> “108745236;Abdelilah BENNACEUR;18;11360.88;6000.00;525.56;1914.60”  \n> — `documents/cnss/2022/damancom-2022-12.csv`\n\nThe payslips for the same months state “Jours payés : 26” (`documents/payslips/2022/bulletin-2022-01.txt`). That is 96 days under-declared over 2022 (8 days × 12 months).\n\nThe social security dahir, Article 15, requires the employer to register and declare its employees:\n\n> “يجب على جميع المستخدمين الذين يستخدمون في المغرب أشخاصا يفرض عليهم هذا النظام القيام بما يلي: الانخراط في الصندوق الوطني للضمان الاجتماعي ... تسجيل مأجوريهم والمتدربين المهنيين لديهم بالصندوق الوطني للضمان الاجتماعي...”\n\nArticle 19 requires contributions to be assessed on “مجموع الأجور التي يتقاضاها المستفيدون ... بما في ذلك التعويضات والمنح والمكافآت وجميع المنافع النقدية الأخرى والمنافع العينية”.\n\nOn jurisdiction, Article 71 of the dahir gives social courts jurisdiction over disputes arising from its application, except criminal matters and matters belonging to another court. The employer’s objection is partly correct only as to the **amount**: the CNSS, not the Court, liquidates contributions. The Court can and should order the employer to file corrected declarations. Article 28 (recovery by the CNSS) and Article 76 (five-year prescription of the recovery action) govern the liquidation; the 2022 months are within five years of the 03/08/2026 claim.\n\n---\n\n## IV. Figures retained in the draft\n\n| Item | Basis | Amount (MAD) |\n|---|---|---:|\n| Reference monthly salary | 8,300 base + 1,245 (15%) | **9,545.00** |\n| Hourly rate | 9,545 ÷ 191 | **49.9738** |\n| Notice indemnity | 2 months × 9,545 (period provisional) | **19,090.00** |\n| Severance | 1,968 h × 49.9738 | **98,348.44** |\n| Damages (Art. 41) | 21 months × 9,545 | **200,445.00** |\n| 2025 overtime | 233.25 h × 49.9738 × 1.25 | **14,570.49** |\n| Paid leave | 47.5 d × (9,545 ÷ 26) | **17,437.98** |\n| **Total principal** | | **349,891.91** |\n| CNSS 2022 | Regularization of 96 missing days | to be liquidated by CNSS |\n| Work certificate | Article 72 | non-monetary |\n\nThe employer’s subsidiary calculation is rejected: it uses 03/09/2013, 7,200 MAD and 12 leave days.\n\n---\n\n## V. Dispositif\n\n**The Court should:**\n\n1. **Declare** the claim admissible and timely under Article 65 of the Code du travail;\n\n2. **Reject** the employer’s plea of prescription; **reject in part** the objection of jurisdiction, holding that the social court is competent to order the employer to regularize the CNSS declarations, while reserving the liquidation of contributions to the CNSS;\n\n3. **Rules** that the dismissal of 25/06/2026 was neither justified by serious misconduct nor by any acceptable reason under Article 35, and that it is abusive under Article 41;\n\n4. **Orders** Logiservices Anfa SA to pay Abdelilah Bennaceur:\n   - **19,090.00 MAD** notice indemnity;\n   - **98,348.44 MAD** severance;\n   - **200,445.00 MAD** damages for abusive dismissal;\n   - **14,570.49 MAD** for 2025 overtime;\n   - **17,437.98 MAD** for unused paid leave;\n   - **total: 349,891.91 MAD**, subject to credit for any sums already paid under the June 2026 payslip;\n\n5. **Orders** the employer to file corrected CNSS declarations for 2022 at 26 days per month and to pay any resulting contributions, under CNSS liquidation;\n\n6. **Orders** the employer to deliver a work certificate dated from 03/09/2012 within eight days of service, under Article 72;\n\n7. **Declares** that the unsigned final settlement receipt of 30/06/2026 has no liberatory effect;\n\n8. **Awards** legal interest on the sums due, if the applicable procedure permits, and **provisional execution** as claimed, subject to the court’s appreciation;\n\n9. **Reserves** any loss-of-employment compensation and any further sums if the 52-week average or night overtime is later established;\n\n10. **Dismisses** the employer’s subsidiary calculation and **orders** it to bear costs.\n\n---\n\n## VI. What remains uncertain\n\n1. **Notice period.** The Code extracts supplied do not fix its length. Two months is taken from the employer’s own calculation. A collective agreement or custom may provide otherwise.\n2. **Reference salary.** 9,545 MAD is the certain minimum (base + 15% seniority). If Article 55’s 52-week average includes paid overtime, the figure rises (about 9,787 MAD on an indicative calculation, excluding transport).\n3. **Leave prescription.** If a strict two-year rule is applied to the oldest leave, 47.5 days could be reduced to about 36 days; the payslip acknowledgment supports 47.5.\n4. **Overtime rate.** 25% is used because night work is not proved. Article 201 would require 50% for night hours.\n5. **CNSS.** The Court can order corrected declarations but cannot fix the amount. Because several 2022 salaries were at or near the 6,000 MAD ceiling, the financial contribution impact may be smaller than the 96-day discrepancy suggests, but the days affect benefits and retirement rights.\n6. **Damages versus simple unjustification.** The draft finds the dismissal abusive because of the false factual premises, the non-enforceable 2024 rules, and the procedural breaches. If the Court finds only an unjustified dismissal, Article 41 damages would still be the appropriate remedy.\n7. **Loss-of-employment compensation.** Article 59 reserves it, but no amount is quantified in the file.",
+  "quotes": [
+    {
+      "quote": "à compter du 03/09/2012",
+      "found": false
+    },
+    {
+      "quote": "ne remet pas en cause la date d'entrée du Salarié dans l'entreprise, qui reste celle portée sur ses bulletins de paie",
+      "found": true
+    },
+    {
+      "quote": "Son ancienneté, pour le calcul de la prime d'ancienneté et de toute indemnité, est décomptée depuis son entrée dans la société, le 03/09/2012, comme le mentionnent ses bulletins de paie",
+      "found": true
+    },
+    {
+      "quote": "Date d'entrée : 03/09/2012",
+      "found": true
+    },
+    {
+      "quote": "Salaire de base 26 8 300,00",
+      "found": true
+    },
+    {
+      "quote": "Prime d'ancienneté (15 % du salaire de base) 1 245,00",
+      "found": true
+    },
+    {
+      "quote": "Taux horaire de référence : 49,9738",
+      "found": true
+    },
+    {
+      "quote": "Mise à jour du mercredi 13/05/2026 17:40 : A. Bennaceur absent jeudi 14/05 à partir de 13h00 (rendez-vous médical, accord de H. Lamrani donné ce jour) ; supervision du quai assurée par M. Elkhattabi et F. Rhazi l'après-midi. Camion 8745-B-6 réservé jeudi 16h pour transfert Nouaceur (palette Maison Nadia).",
+      "found": true
+    },
+    {
+      "quote": "[14/05/2026, 12:44:00] Abdelilah: Bonjour M. Lamrani, je dois m'absenter à partir de 13h aujourd'hui, rdv cardio à 14h. Mourad est au courant.",
+      "found": true
+    },
+    {
+      "quote": "[14/05/2026, 12:47:00] Hicham Lamrani (DG): OK pas de souci. Pensez juste à dire à Fouad que la palette Maison Nadia pour Nouaceur part ce soir, Imane a fait le transfert.",
+      "found": true
+    },
+    {
+      "quote": "le jeudi 14/05/2026 de 14h05 à 15h10",
+      "found": false
+    },
+    {
+      "quote": "Abdelilah était parti à 13h pour son rendez-vous médical, c'est F. Rhazi qui a supervisé le chargement avec moi.",
+      "found": true
+    },
+    {
+      "quote": "14/05/2026;16:42:18;SORTIE;8745-B-6;camion PL;Abdelillah BENACER;0463;BS-26-0747;IT;Site Nouaceur",
+      "found": true
+    },
+    {
+      "quote": "8745-B-6;Abdelillah BENACER",
+      "found": true
+    },
+    {
+      "quote": "le nom de M. BENACER (chauffeur) et celui de M. BENNACEUR (responsable d'exploitation) sont parfois confondus dans les registres internes ; leurs matricules sont M0587 et M0312",
+      "found": true
+    },
+    {
+      "quote": "Le transfert TR-26-0873 avait été saisi la veille par l'assistante de la direction générale, sur instruction de la DG. Le bon de sortie a été présenté au gardien. La sortie WMS côté Casablanca n'a pas été validée dans la journée.",
+      "found": true
+    },
+    {
+      "quote": "À 08h47 ce jour, j'ai validé la sortie dans le WMS ; le transfert est soldé et la palette est reçue à Nouaceur (17h34, 48 cartons conformes).",
+      "found": true
+    },
+    {
+      "quote": "Incident classé : retard de validation WMS, sans perte de marchandise.",
+      "found": true
+    },
+    {
+      "quote": "J'estime que c'est une faute grave (sortie de marchandise hors procédure). Voyez avec le cabinet comment procéder",
+      "found": true
+    },
+    {
+      "quote": "dispense d'activité",
+      "found": true
+    },
+    {
+      "quote": "jeudi 18/06/2026 à 10h00",
+      "found": true
+    },
+    {
+      "quote": "لم يحضر الجلسة أي مندوب للأجراء ولا أي ممثل نقابي، ولم يُطلب من الأجير في بداية الجلسة إن كان يرغب في الاستعانة بأحدهما.",
+      "found": true
+    },
+    {
+      "quote": "s'est tenu le **19/06/2026**",
+      "found": true
+    },
+    {
+      "quote": "يمنع فصل الأجير دون مبرر مقبول إلا إذا كان المبرر مرتبطا بكفاءته أو بسلوكه في نطاق الفقرة الأخيرة من المادة 37 والمادة 39 أدناه، أو تحتمه ضرورة سير المقاولة في نطاق المادتين 66 و67 أدناه.",
+      "found": false
+    },
+    {
+      "quote": "عند ارتكابه خطأ جسيما",
+      "found": true
+    },
+    {
+      "quote": "يمكن أن تؤدي إلى الفصل",
+      "found": true
+    },
+    {
+      "quote": "يقع على عاتق المشغل عبء إثبات وجود مبرر مقبول للفصل",
+      "found": true
+    },
+    {
+      "quote": "من أجل الموافقة عليه",
+      "found": true
+    },
+    {
+      "quote": "يجب على المشغل أن يحيط الأجراء علما بالنظام الداخلي، وأن يقوم بإلصاقه في المكان الذي اعتاد الأجراء دخوله، وفي المكان الذي تؤدى فيه عادة أجورهم.",
+      "found": true
+    },
+    {
+      "quote": "Visa : *en attente à la date d'établissement du présent exemplaire*. Affichage : *non encore effectué*",
+      "found": true
+    },
+    {
+      "quote": "Aucun visa ni courrier en retour ne figure au dossier",
+      "found": true
+    },
+    {
+      "quote": "Il est exact que le règlement 2024 n'avait pas encore été affiché à la date des faits, la DRH attendant le visa de l'inspection du travail",
+      "found": true
+    },
+    {
+      "quote": "Nota : aucune liste d'émargement n'existe pour la version 2024 dans le dossier du personnel.",
+      "found": true
+    },
+    {
+      "quote": "En cas d'urgence reconnue par l'un d'eux, le chargement peut partir avant l'établissement du bon, lequel est régularisé dans les quarante-huit heures.",
+      "found": true
+    },
+    {
+      "quote": "لا تحول أحكام هذا القانون دون تطبيق مقتضيات الأنظمة الأساسية، أو عقد الشغل، أو اتفاقية الشغل الجماعية، أو النظام الداخلي، أو ما جرى عليه العرف من أحكام أكثر فائدة للأجراء.",
+      "found": true
+    },
+    {
+      "quote": "peuvent être visés par la direction générale ou son assistante",
+      "found": true
+    },
+    {
+      "quote": "Aucune liste d'émargement, aucune diffusion par courriel à M. Bennaceur",
+      "found": true
+    },
+    {
+      "quote": "Un avertissement ou un blâme n'est plus pris en compte pour déterminer la sanction d'une faute nouvelle lorsqu'il s'est écoulé douze mois sans nouvelle sanction.",
+      "found": true
+    },
+    {
+      "quote": "Les deux avertissements de 2017 n'ont donné lieu à aucun nouvel incident ; je propose de considérer le sujet comme clos",
+      "found": true
+    },
+    {
+      "quote": "داخل أجل لا يتعدى ثمانية أيام ابتداء من التاريخ الذي تبين فيه ارتكاب الفعل المنسوب إليه",
+      "found": true
+    },
+    {
+      "quote": "Personne de la DRH ne m'a rien dit ni demandé. Je suis là le 18",
+      "found": true
+    },
+    {
+      "quote": "Personne ne m'a prévenue pour ton entretien, j'étais au bureau toute la matinée !",
+      "found": true
+    },
+    {
+      "quote": "داخل أجل ثمانية وأربعين ساعة من تاريخ اتخاذ المقرر المذكور",
+      "found": false
+    },
+    {
+      "quote": "la date d'entrée du Salarié dans l'entreprise",
+      "found": true
+    },
+    {
+      "quote": "décomptée depuis son entrée dans la société, le 03/09/2012",
+      "found": true
+    },
+    {
+      "quote": "Date d'entrée : 03/09/2012",
+      "found": true
+    },
+    {
+      "quote": "Observation : le dernier avenant signé est celui du 15/03/2023 (8 300 MAD), non pris en compte",
+      "found": true
+    },
+    {
+      "quote": "المبالغ المستردة لتغطية مصاريف أو لنفقات سبق أن تحملها الأجير بسبب شغله",
+      "found": true
+    },
+    {
+      "quote": "- 15 % من الأجر المؤدى له ، بعد قضائه اثنتي عشرة سنة في الشغل؛",
+      "found": true
+    },
+    {
+      "quote": "يترتب عن إنهاء عقد الشغل غير محدد المدة ، دون إعطاء أجل الإخطار، أو قبل انصرام مدته، أداء الطرف المسؤول عن الإنهاء، تعويضا عن الإخطار الآخر، يعادل الأجر الذي كان من المفروض أن يتقاضاه الأجير، لو استمر في أداء شغله، ما لم يتعلق الأمر بخطأ جسيم.",
+      "found": true
+    },
+    {
+      "quote": "سنة، أو جزء من السنة",
+      "found": true
+    },
+    {
+      "quote": "في حالة تعذر أي اتفاق بواسطة الصلح التمهيدي، يحق للأجير رفع دعوى أمام المحكمة المختصة، التي لها أن تحكم، في حالة ثبوت فصل الأجير تعسفا، إما بإرجاع الأجير إلى شغله أو حصوله على تعويض عن الضرر يحدد مبلغه على أساس أجر شهر ونصف عن كل سنة عمل أو جزء من السنة على أن لا يتعدى سقف 36 شهرا.",
+      "found": true
+    },
+    {
+      "quote": "بالإضافة إلى أجورهم، تعويضا عن الساعات الإضافية",
+      "found": true
+    },
+    {
+      "quote": "valide - paiement différé (décision DG)",
+      "found": true
+    },
+    {
+      "quote": "M0312;Abdelilah BENNACEUR;21,00;21,00;Mourad ELKHATTABI;valide - paiement différé (décision DG)",
+      "found": true
+    },
+    {
+      "quote": "On décale les HS cette année, ne t'inquiète pas, tu seras réglé en fin d'exercice",
+      "found": true
+    },
+    {
+      "quote": "SOLDE 47,50 j",
+      "found": true
+    },
+    {
+      "quote": "يكون باطلا، كل اتفاق على التنازل المسبق عن الحق في العطلة السنوية المؤدى عنها، أو على التخلي عن التمتع بها ، ولو كان ذلك مقابل تعويض.",
+      "found": true
+    },
+    {
+      "quote": "108745236;Abdelilah BENNACEUR;18;5949.57;5949.57;401.00;1254.76",
+      "found": true
+    },
+    {
+      "quote": "108745236;Abdelilah BENNACEUR;18;11360.88;6000.00;525.56;1914.60",
+      "found": true
+    },
+    {
+      "quote": "Jours payés : 26",
+      "found": true
+    },
+    {
+      "quote": "يجب على جميع المستخدمين الذين يستخدمون في المغرب أشخاصا يفرض عليهم هذا النظام القيام بما يلي: الانخراط في الصندوق الوطني للضمان الاجتماعي ... تسجيل مأجوريهم والمتدربين المهنيين لديهم بالصندوق الوطني للضمان الاجتماعي...",
+      "found": false
+    },
+    {
+      "quote": "مجموع الأجور التي يتقاضاها المستفيدون ... بما في ذلك التعويضات والمنح والمكافآت وجميع المنافع النقدية الأخرى والمنافع العينية",
+      "found": true
+    }
+  ]
+}
